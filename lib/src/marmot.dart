@@ -145,9 +145,28 @@ class Marmot {
     keyPackageEventJson: keyPackageEventJson,
   );
 
+  /// Add multiple members at once. Returns a single commit event plus
+  /// welcome rumors for each new member.
+  Future<groups.MemberChangeResult> addMembers(
+    String groupId,
+    List<String> keyPackageEventJsons,
+  ) => groups.addMembers(
+    dbPath: dbPath,
+    groupId: groupId,
+    keyPackageEventJsons: keyPackageEventJsons,
+  );
+
+  /// Roll back an uncommitted pending MLS commit (e.g. after a failed publish).
+  Future<void> clearPendingCommit(String groupId) =>
+      groups.clearPendingCommit(dbPath: dbPath, groupId: groupId);
+
   /// Remove a member by npub. Returns the commit event to publish.
   Future<groups.MemberChangeResult> removeMember(String groupId, String npub) =>
       groups.removeMember(dbPath: dbPath, groupId: groupId, npub: npub);
+
+  /// Remove multiple members by their npubs. Returns the commit event to publish.
+  Future<groups.MemberChangeResult> removeMembers(String groupId, List<String> npubs) =>
+      groups.removeMembers(dbPath: dbPath, groupId: groupId, npubs: npubs);
 
   /// Edit group metadata (name / description / relays / admins). Only the
   /// fields you pass are changed. Returns the kind:445 commit event JSON to

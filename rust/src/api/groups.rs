@@ -197,12 +197,29 @@ pub fn add_member(
     group_id: String,
     key_package_event_json: String,
 ) -> Result<MemberChangeResult, MarmotError> {
+    add_members(db_path, group_id, vec![key_package_event_json])
+}
+
+pub fn add_members(
+    db_path: String,
+    group_id: String,
+    key_package_event_jsons: Vec<String>,
+) -> Result<MemberChangeResult, MarmotError> {
     let gid = group_id_from_hex(&group_id)?;
-    let events = parse_events(&[key_package_event_json])?;
+        
+    let events = parse_events(&key_package_event_jsons)?;
+    
     state::with_state(&db_path, |s| {
         let result = s.mdk.add_members(&gid, &events)?;
         s.mdk.merge_pending_commit(&gid)?;
         Ok(member_change_dto(result))
+    })
+}
+
+pub fn clear_pending_commit(db_path: String, group_id: String) -> Result<(), MarmotError> {
+    let gid = group_id_from_hex(&group_id)?;
+    state::with_state(&db_path, |s| {
+        s.mdk.clear_pending_commit(&gid).map_err(Into::into)
     })
 }
 
@@ -211,10 +228,22 @@ pub fn remove_member(
     group_id: String,
     npub: String,
 ) -> Result<MemberChangeResult, MarmotError> {
+    remove_members(db_path, group_id, vec![npub])
+}
+
+pub fn remove_members(
+    db_path: String,
+    group_id: String,
+    npubs: Vec<String>,
+) -> Result<MemberChangeResult, MarmotError> {
     let gid = group_id_from_hex(&group_id)?;
-    let pubkey = parse_pubkey(&npub)?;
+    let mut pubkeys = Vec::new();
+    for npub in npubs {
+        pubkeys.push(parse_pubkey(&npub)?);
+    }
+    
     state::with_state(&db_path, |s| {
-        let result = s.mdk.remove_members(&gid, &[pubkey])?;
+        let result = s.mdk.remove_members(&gid, &pubkeys)?;
         s.mdk.merge_pending_commit(&gid)?;
         Ok(member_change_dto(result))
     })
@@ -626,7 +655,7 @@ mod tests {
             .expect("sign carol")
             .as_json();
 
-        let added = add_member(alice.db.clone(), group_id.clone(), carol_signed)
+        let added = add_members(alice.db.clone(), group_id.clone(), vec![carol_signed])
             .expect("add member");
         assert!(!added.evolution_event_json.is_empty());
         assert_eq!(added.welcome_rumors.len(), 1);

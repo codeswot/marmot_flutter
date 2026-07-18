@@ -69,6 +69,24 @@ Future<MemberChangeResult> addMember({
   keyPackageEventJson: keyPackageEventJson,
 );
 
+Future<MemberChangeResult> addMembers({
+  required String dbPath,
+  required String groupId,
+  required List<String> keyPackageEventJsons,
+}) => RustLib.instance.api.crateApiGroupsAddMembers(
+  dbPath: dbPath,
+  groupId: groupId,
+  keyPackageEventJsons: keyPackageEventJsons,
+);
+
+Future<void> clearPendingCommit({
+  required String dbPath,
+  required String groupId,
+}) => RustLib.instance.api.crateApiGroupsClearPendingCommit(
+  dbPath: dbPath,
+  groupId: groupId,
+);
+
 Future<MemberChangeResult> removeMember({
   required String dbPath,
   required String groupId,
@@ -77,6 +95,16 @@ Future<MemberChangeResult> removeMember({
   dbPath: dbPath,
   groupId: groupId,
   npub: npub,
+);
+
+Future<MemberChangeResult> removeMembers({
+  required String dbPath,
+  required String groupId,
+  required List<String> npubs,
+}) => RustLib.instance.api.crateApiGroupsRemoveMembers(
+  dbPath: dbPath,
+  groupId: groupId,
+  npubs: npubs,
 );
 
 Future<String> updateGroupMetadata({

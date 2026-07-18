@@ -1,3 +1,9 @@
+## 0.0.7
+
+- New `Marmot.addMembers(groupId, keyPackageJsons)` — batch add multiple members in a single network commit.
+- New `Marmot.removeMembers(groupId, npubs)` — batch remove multiple members in a single network commit.
+- New `Marmot.clearPendingCommit(groupId)` — clear MDK's pending commit lock to recover from interrupted operations.
+
 ## 0.0.6
 
 - New `Marmot.getGroup(groupId)` — get a single group's metadata and state by its ID.

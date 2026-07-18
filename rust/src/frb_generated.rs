@@ -38,7 +38,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.12.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -706852805;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 790008292;
 
 // Section: executor
 
@@ -113,6 +113,45 @@ fn wire__crate__api__groups__add_member_impl(
                         api_db_path,
                         api_group_id,
                         api_key_package_event_json,
+                    )?;
+                    Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__groups__add_members_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "add_members",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_db_path = <String>::sse_decode(&mut deserializer);
+            let api_group_id = <String>::sse_decode(&mut deserializer);
+            let api_key_package_event_jsons = <Vec<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::error::MarmotError>((move || {
+                    let output_ok = crate::api::groups::add_members(
+                        api_db_path,
+                        api_group_id,
+                        api_key_package_event_jsons,
                     )?;
                     Ok(output_ok)
                 })())
@@ -247,6 +286,41 @@ fn wire__crate__api__groups__clear_group_image_impl(
                 transform_result_sse::<_, crate::api::error::MarmotError>((move || {
                     let output_ok =
                         crate::api::groups::clear_group_image(api_db_path, api_group_id)?;
+                    Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__groups__clear_pending_commit_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "clear_pending_commit",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_db_path = <String>::sse_decode(&mut deserializer);
+            let api_group_id = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::error::MarmotError>((move || {
+                    let output_ok =
+                        crate::api::groups::clear_pending_commit(api_db_path, api_group_id)?;
                     Ok(output_ok)
                 })())
             }
@@ -1213,6 +1287,42 @@ fn wire__crate__api__groups__remove_member_impl(
         },
     )
 }
+fn wire__crate__api__groups__remove_members_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "remove_members",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_db_path = <String>::sse_decode(&mut deserializer);
+            let api_group_id = <String>::sse_decode(&mut deserializer);
+            let api_npubs = <Vec<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::error::MarmotError>((move || {
+                    let output_ok =
+                        crate::api::groups::remove_members(api_db_path, api_group_id, api_npubs)?;
+                    Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__init__remove_session_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -2104,65 +2214,68 @@ fn pde_ffi_dispatcher_primary_impl(
     match func_id {
         1 => wire__crate__api__groups__accept_welcome_impl(port, ptr, rust_vec_len, data_len),
         2 => wire__crate__api__groups__add_member_impl(port, ptr, rust_vec_len, data_len),
-        3 => wire__crate__api__messages__build_media_rumor_impl(port, ptr, rust_vec_len, data_len),
-        4 => {
+        3 => wire__crate__api__groups__add_members_impl(port, ptr, rust_vec_len, data_len),
+        4 => wire__crate__api__messages__build_media_rumor_impl(port, ptr, rust_vec_len, data_len),
+        5 => {
             wire__crate__api__messages__build_unsigned_rumor_impl(port, ptr, rust_vec_len, data_len)
         }
-        5 => wire__crate__api__groups__clear_group_image_impl(port, ptr, rust_vec_len, data_len),
-        6 => wire__crate__api__groups__create_impl(port, ptr, rust_vec_len, data_len),
-        7 => wire__crate__api__key_packages__create_impl(port, ptr, rust_vec_len, data_len),
-        8 => wire__crate__api__key_packages__create_signed_event_impl(
+        6 => wire__crate__api__groups__clear_group_image_impl(port, ptr, rust_vec_len, data_len),
+        7 => wire__crate__api__groups__clear_pending_commit_impl(port, ptr, rust_vec_len, data_len),
+        8 => wire__crate__api__groups__create_impl(port, ptr, rust_vec_len, data_len),
+        9 => wire__crate__api__key_packages__create_impl(port, ptr, rust_vec_len, data_len),
+        10 => wire__crate__api__key_packages__create_signed_event_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        9 => wire__crate__api__groups__decrypt_group_image_blob_impl(
+        11 => wire__crate__api__groups__decrypt_group_image_blob_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        10 => wire__crate__api__media__decrypt_media_impl(port, ptr, rust_vec_len, data_len),
-        11 => wire__crate__api__groups__delete_group_impl(port, ptr, rust_vec_len, data_len),
-        12 => wire__crate__api__groups__delete_messages_for_group_impl(
+        12 => wire__crate__api__media__decrypt_media_impl(port, ptr, rust_vec_len, data_len),
+        13 => wire__crate__api__groups__delete_group_impl(port, ptr, rust_vec_len, data_len),
+        14 => wire__crate__api__groups__delete_messages_for_group_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        13 => wire__crate__api__media__encrypt_media_impl(port, ptr, rust_vec_len, data_len),
-        14 => wire__crate__api__identity__generate_impl(port, ptr, rust_vec_len, data_len),
-        15 => wire__crate__api__groups__get_group_impl(port, ptr, rust_vec_len, data_len),
-        16 => wire__crate__api__messages__get_last_message_impl(port, ptr, rust_vec_len, data_len),
-        17 => wire__crate__api__groups__get_members_impl(port, ptr, rust_vec_len, data_len),
-        18 => wire__crate__api__messages__get_message_impl(port, ptr, rust_vec_len, data_len),
-        19 => wire__crate__api__messages__get_messages_impl(port, ptr, rust_vec_len, data_len),
-        20 => {
+        15 => wire__crate__api__media__encrypt_media_impl(port, ptr, rust_vec_len, data_len),
+        16 => wire__crate__api__identity__generate_impl(port, ptr, rust_vec_len, data_len),
+        17 => wire__crate__api__groups__get_group_impl(port, ptr, rust_vec_len, data_len),
+        18 => wire__crate__api__messages__get_last_message_impl(port, ptr, rust_vec_len, data_len),
+        19 => wire__crate__api__groups__get_members_impl(port, ptr, rust_vec_len, data_len),
+        20 => wire__crate__api__messages__get_message_impl(port, ptr, rust_vec_len, data_len),
+        21 => wire__crate__api__messages__get_messages_impl(port, ptr, rust_vec_len, data_len),
+        22 => {
             wire__crate__api__groups__get_pending_welcomes_impl(port, ptr, rust_vec_len, data_len)
         }
-        21 => wire__crate__api__identity__import_from_nsec_impl(port, ptr, rust_vec_len, data_len),
-        22 => wire__crate__api__init__init_app_impl(port, ptr, rust_vec_len, data_len),
-        23 => wire__crate__api__init__init_keyring_store_impl(port, ptr, rust_vec_len, data_len),
-        24 => wire__crate__api__init__init_mdk_impl(port, ptr, rust_vec_len, data_len),
-        25 => wire__crate__api__groups__leave_group_impl(port, ptr, rust_vec_len, data_len),
-        26 => wire__crate__api__groups__list_impl(port, ptr, rust_vec_len, data_len),
-        27 => wire__crate__api__identity__npub_from_nsec_impl(port, ptr, rust_vec_len, data_len),
-        28 => wire__crate__api__groups__prepare_group_image_impl(port, ptr, rust_vec_len, data_len),
-        29 => wire__crate__api__messages__process_incoming_impl(port, ptr, rust_vec_len, data_len),
-        30 => wire__crate__api__groups__process_welcome_impl(port, ptr, rust_vec_len, data_len),
-        31 => {
+        23 => wire__crate__api__identity__import_from_nsec_impl(port, ptr, rust_vec_len, data_len),
+        24 => wire__crate__api__init__init_app_impl(port, ptr, rust_vec_len, data_len),
+        25 => wire__crate__api__init__init_keyring_store_impl(port, ptr, rust_vec_len, data_len),
+        26 => wire__crate__api__init__init_mdk_impl(port, ptr, rust_vec_len, data_len),
+        27 => wire__crate__api__groups__leave_group_impl(port, ptr, rust_vec_len, data_len),
+        28 => wire__crate__api__groups__list_impl(port, ptr, rust_vec_len, data_len),
+        29 => wire__crate__api__identity__npub_from_nsec_impl(port, ptr, rust_vec_len, data_len),
+        30 => wire__crate__api__groups__prepare_group_image_impl(port, ptr, rust_vec_len, data_len),
+        31 => wire__crate__api__messages__process_incoming_impl(port, ptr, rust_vec_len, data_len),
+        32 => wire__crate__api__groups__process_welcome_impl(port, ptr, rust_vec_len, data_len),
+        33 => {
             wire__crate__api__identity__pubkey_hex_from_npub_impl(port, ptr, rust_vec_len, data_len)
         }
-        32 => wire__crate__api__groups__remove_member_impl(port, ptr, rust_vec_len, data_len),
-        33 => wire__crate__api__init__remove_session_impl(port, ptr, rust_vec_len, data_len),
-        34 => wire__crate__api__messages__send_impl(port, ptr, rust_vec_len, data_len),
-        35 => wire__crate__api__groups__set_group_image_impl(port, ptr, rust_vec_len, data_len),
-        36 => wire__crate__api__key_packages__sign_event_impl(port, ptr, rust_vec_len, data_len),
-        37 => {
+        34 => wire__crate__api__groups__remove_member_impl(port, ptr, rust_vec_len, data_len),
+        35 => wire__crate__api__groups__remove_members_impl(port, ptr, rust_vec_len, data_len),
+        36 => wire__crate__api__init__remove_session_impl(port, ptr, rust_vec_len, data_len),
+        37 => wire__crate__api__messages__send_impl(port, ptr, rust_vec_len, data_len),
+        38 => wire__crate__api__groups__set_group_image_impl(port, ptr, rust_vec_len, data_len),
+        39 => wire__crate__api__key_packages__sign_event_impl(port, ptr, rust_vec_len, data_len),
+        40 => {
             wire__crate__api__groups__update_group_metadata_impl(port, ptr, rust_vec_len, data_len)
         }
-        38 => wire__crate__api__identity__validate_nsec_impl(port, ptr, rust_vec_len, data_len),
+        41 => wire__crate__api__identity__validate_nsec_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
