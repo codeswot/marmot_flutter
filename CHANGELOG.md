@@ -1,3 +1,8 @@
+## 0.0.8
+
+- New `Marmot.setLogLevel(MarmotLogLevel)` — runtime control of native log verbosity. Default stays `Trace`; apps that don't want openmls per-KDF trace lines flooding the console (and slowing message processing) should lower it once at startup, e.g. `Marmot.setLogLevel(MarmotLogLevel.info)`.
+- New `Marmot.processIncomingWithKind(eventJson)` — returns `MarmotProcessResult` with `kind` (`applicationMessage`, `commit`, `proposal`, `externalJoinProposal`, `unprocessable`, `previouslyFailed`), affected `groupId` when known, and the decoded message for application messages. Lets callers react per message type and refresh only the affected group.
+
 ## 0.0.7
 
 - New `Marmot.addMembers(groupId, keyPackageJsons)` — batch add multiple members in a single network commit.

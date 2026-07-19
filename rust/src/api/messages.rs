@@ -121,10 +121,32 @@ pub fn send(
     })
 }
 
+pub enum MarmotProcessKind {
+    ApplicationMessage,
+    Commit,
+    Proposal,
+    ExternalJoinProposal,
+    Unprocessable,
+    PreviouslyFailed,
+}
+
+pub struct MarmotProcessResult {
+    pub kind: MarmotProcessKind,
+    pub group_id: Option<String>,
+    pub message: Option<MarmotMessage>,
+}
+
 pub fn process_incoming(
     db_path: String,
     nostr_event_json: String,
 ) -> Result<Option<MarmotMessage>, MarmotError> {
+    Ok(process_incoming_with_kind(db_path, nostr_event_json)?.message)
+}
+
+pub fn process_incoming_with_kind(
+    db_path: String,
+    nostr_event_json: String,
+) -> Result<MarmotProcessResult, MarmotError> {
     let event = Event::from_json(&nostr_event_json)
         .map_err(|e| MarmotError::InvalidEvent(e.to_string()))?;
     state::with_state(&db_path, |s| match s.mdk.process_message(&event)? {
@@ -146,9 +168,48 @@ pub fn process_incoming(
                     dimensions_height: r.dimensions.map(|d| d.1),
                 })
                 .collect();
-            Ok(Some(message_dto(&message, media)?))
+            let group_id = Some(group_id_hex(&message.mls_group_id));
+            Ok(MarmotProcessResult {
+                kind: MarmotProcessKind::ApplicationMessage,
+                group_id,
+                message: Some(message_dto(&message, media)?),
+            })
         }
-        _ => Ok(None),
+        MessageProcessingResult::Commit { mls_group_id } => Ok(MarmotProcessResult {
+            kind: MarmotProcessKind::Commit,
+            group_id: Some(group_id_hex(&mls_group_id)),
+            message: None,
+        }),
+        MessageProcessingResult::Proposal(_) => Ok(MarmotProcessResult {
+            kind: MarmotProcessKind::Proposal,
+            group_id: None,
+            message: None,
+        }),
+        MessageProcessingResult::PendingProposal { mls_group_id }
+        | MessageProcessingResult::IgnoredProposal { mls_group_id, .. } => {
+            Ok(MarmotProcessResult {
+                kind: MarmotProcessKind::Proposal,
+                group_id: Some(group_id_hex(&mls_group_id)),
+                message: None,
+            })
+        }
+        MessageProcessingResult::ExternalJoinProposal { mls_group_id } => {
+            Ok(MarmotProcessResult {
+                kind: MarmotProcessKind::ExternalJoinProposal,
+                group_id: Some(group_id_hex(&mls_group_id)),
+                message: None,
+            })
+        }
+        MessageProcessingResult::Unprocessable { mls_group_id } => Ok(MarmotProcessResult {
+            kind: MarmotProcessKind::Unprocessable,
+            group_id: Some(group_id_hex(&mls_group_id)),
+            message: None,
+        }),
+        MessageProcessingResult::PreviouslyFailed => Ok(MarmotProcessResult {
+            kind: MarmotProcessKind::PreviouslyFailed,
+            group_id: None,
+            message: None,
+        }),
     })
 }
 

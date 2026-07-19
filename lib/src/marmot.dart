@@ -96,6 +96,14 @@ class Marmot {
     return Marmot._(dbPath: dbPath);
   }
 
+  /// Adjust native log verbosity at runtime. Defaults to [MarmotLogLevel.trace];
+  /// apps that don't want per-message MLS trace output (openmls logs every KDF
+  /// expand) should lower this once at startup.
+  static Future<void> setLogLevel(init.MarmotLogLevel level) async {
+    await ensureNativeLibrary();
+    await init.setLogLevel(level: level);
+  }
+
   // ---------------------------------------------------------------------------
   // Groups
   // ---------------------------------------------------------------------------
@@ -342,6 +350,17 @@ class Marmot {
   /// non-application events (e.g. commits, which are still applied).
   Future<messages.MarmotMessage?> processIncoming(String nostrEventJson) =>
       messages.processIncoming(dbPath: dbPath, nostrEventJson: nostrEventJson);
+
+  /// Like [processIncoming], but also reports what kind of MLS message the
+  /// event was via [MarmotProcessResult.kind], along with the affected
+  /// [MarmotProcessResult.groupId] when known. Useful for callers that need to
+  /// distinguish applied commits/proposals from unprocessable events.
+  Future<messages.MarmotProcessResult> processIncomingWithKind(
+    String nostrEventJson,
+  ) => messages.processIncomingWithKind(
+    dbPath: dbPath,
+    nostrEventJson: nostrEventJson,
+  );
 
   /// List stored messages for a group, newest first. Paginate with
   /// [MessageListParams].

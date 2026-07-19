@@ -38,7 +38,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.12.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 790008292;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1688721475;
 
 // Section: executor
 
@@ -1179,6 +1179,43 @@ fn wire__crate__api__messages__process_incoming_impl(
         },
     )
 }
+fn wire__crate__api__messages__process_incoming_with_kind_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "process_incoming_with_kind",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_db_path = <String>::sse_decode(&mut deserializer);
+            let api_nostr_event_json = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::error::MarmotError>((move || {
+                    let output_ok = crate::api::messages::process_incoming_with_kind(
+                        api_db_path,
+                        api_nostr_event_json,
+                    )?;
+                    Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__groups__process_welcome_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -1442,6 +1479,41 @@ fn wire__crate__api__groups__set_group_image_impl(
         },
     )
 }
+fn wire__crate__api__init__set_log_level_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "set_log_level",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_level = <crate::api::init::MarmotLogLevel>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Result::<_, ()>::Ok({
+                        crate::api::init::set_log_level(api_level);
+                    })?;
+                    Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__key_packages__sign_event_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -1677,6 +1749,13 @@ impl SseDecode for crate::api::groups::GroupMetadataUpdate {
     }
 }
 
+impl SseDecode for i32 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        deserializer.cursor.read_i32::<NativeEndian>().unwrap()
+    }
+}
+
 impl SseDecode for i64 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1898,6 +1977,22 @@ impl SseDecode for crate::api::groups::MarmotGroup {
     }
 }
 
+impl SseDecode for crate::api::init::MarmotLogLevel {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::init::MarmotLogLevel::Off,
+            1 => crate::api::init::MarmotLogLevel::Error,
+            2 => crate::api::init::MarmotLogLevel::Warn,
+            3 => crate::api::init::MarmotLogLevel::Info,
+            4 => crate::api::init::MarmotLogLevel::Debug,
+            5 => crate::api::init::MarmotLogLevel::Trace,
+            _ => unreachable!("Invalid variant for MarmotLogLevel: {}", inner),
+        };
+    }
+}
+
 impl SseDecode for crate::api::messages::MarmotMediaRef {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1954,6 +2049,37 @@ impl SseDecode for crate::api::messages::MarmotMessage {
             payload_json: var_payloadJson,
             timestamp_secs: var_timestampSecs,
             media: var_media,
+        };
+    }
+}
+
+impl SseDecode for crate::api::messages::MarmotProcessKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::messages::MarmotProcessKind::ApplicationMessage,
+            1 => crate::api::messages::MarmotProcessKind::Commit,
+            2 => crate::api::messages::MarmotProcessKind::Proposal,
+            3 => crate::api::messages::MarmotProcessKind::ExternalJoinProposal,
+            4 => crate::api::messages::MarmotProcessKind::Unprocessable,
+            5 => crate::api::messages::MarmotProcessKind::PreviouslyFailed,
+            _ => unreachable!("Invalid variant for MarmotProcessKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::messages::MarmotProcessResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::api::messages::MarmotProcessKind>::sse_decode(deserializer);
+        let mut var_groupId = <Option<String>>::sse_decode(deserializer);
+        let mut var_message =
+            <Option<crate::api::messages::MarmotMessage>>::sse_decode(deserializer);
+        return crate::api::messages::MarmotProcessResult {
+            kind: var_kind,
+            group_id: var_groupId,
+            message: var_message,
         };
     }
 }
@@ -2196,13 +2322,6 @@ impl SseDecode for () {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {}
 }
 
-impl SseDecode for i32 {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        deserializer.cursor.read_i32::<NativeEndian>().unwrap()
-    }
-}
-
 fn pde_ffi_dispatcher_primary_impl(
     func_id: i32,
     port: flutter_rust_bridge::for_generated::MessagePort,
@@ -2262,20 +2381,27 @@ fn pde_ffi_dispatcher_primary_impl(
         29 => wire__crate__api__identity__npub_from_nsec_impl(port, ptr, rust_vec_len, data_len),
         30 => wire__crate__api__groups__prepare_group_image_impl(port, ptr, rust_vec_len, data_len),
         31 => wire__crate__api__messages__process_incoming_impl(port, ptr, rust_vec_len, data_len),
-        32 => wire__crate__api__groups__process_welcome_impl(port, ptr, rust_vec_len, data_len),
-        33 => {
+        32 => wire__crate__api__messages__process_incoming_with_kind_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        33 => wire__crate__api__groups__process_welcome_impl(port, ptr, rust_vec_len, data_len),
+        34 => {
             wire__crate__api__identity__pubkey_hex_from_npub_impl(port, ptr, rust_vec_len, data_len)
         }
-        34 => wire__crate__api__groups__remove_member_impl(port, ptr, rust_vec_len, data_len),
-        35 => wire__crate__api__groups__remove_members_impl(port, ptr, rust_vec_len, data_len),
-        36 => wire__crate__api__init__remove_session_impl(port, ptr, rust_vec_len, data_len),
-        37 => wire__crate__api__messages__send_impl(port, ptr, rust_vec_len, data_len),
-        38 => wire__crate__api__groups__set_group_image_impl(port, ptr, rust_vec_len, data_len),
-        39 => wire__crate__api__key_packages__sign_event_impl(port, ptr, rust_vec_len, data_len),
-        40 => {
+        35 => wire__crate__api__groups__remove_member_impl(port, ptr, rust_vec_len, data_len),
+        36 => wire__crate__api__groups__remove_members_impl(port, ptr, rust_vec_len, data_len),
+        37 => wire__crate__api__init__remove_session_impl(port, ptr, rust_vec_len, data_len),
+        38 => wire__crate__api__messages__send_impl(port, ptr, rust_vec_len, data_len),
+        39 => wire__crate__api__groups__set_group_image_impl(port, ptr, rust_vec_len, data_len),
+        40 => wire__crate__api__init__set_log_level_impl(port, ptr, rust_vec_len, data_len),
+        41 => wire__crate__api__key_packages__sign_event_impl(port, ptr, rust_vec_len, data_len),
+        42 => {
             wire__crate__api__groups__update_group_metadata_impl(port, ptr, rust_vec_len, data_len)
         }
-        41 => wire__crate__api__identity__validate_nsec_impl(port, ptr, rust_vec_len, data_len),
+        43 => wire__crate__api__identity__validate_nsec_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -2531,6 +2657,31 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::groups::MarmotGroup>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::init::MarmotLogLevel {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Off => 0.into_dart(),
+            Self::Error => 1.into_dart(),
+            Self::Warn => 2.into_dart(),
+            Self::Info => 3.into_dart(),
+            Self::Debug => 4.into_dart(),
+            Self::Trace => 5.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::init::MarmotLogLevel
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::init::MarmotLogLevel>
+    for crate::api::init::MarmotLogLevel
+{
+    fn into_into_dart(self) -> crate::api::init::MarmotLogLevel {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::messages::MarmotMediaRef {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -2602,6 +2753,53 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::messages::MarmotMessage>
     for crate::api::messages::MarmotMessage
 {
     fn into_into_dart(self) -> crate::api::messages::MarmotMessage {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::messages::MarmotProcessKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::ApplicationMessage => 0.into_dart(),
+            Self::Commit => 1.into_dart(),
+            Self::Proposal => 2.into_dart(),
+            Self::ExternalJoinProposal => 3.into_dart(),
+            Self::Unprocessable => 4.into_dart(),
+            Self::PreviouslyFailed => 5.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::messages::MarmotProcessKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::messages::MarmotProcessKind>
+    for crate::api::messages::MarmotProcessKind
+{
+    fn into_into_dart(self) -> crate::api::messages::MarmotProcessKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::messages::MarmotProcessResult {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.group_id.into_into_dart().into_dart(),
+            self.message.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::messages::MarmotProcessResult
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::messages::MarmotProcessResult>
+    for crate::api::messages::MarmotProcessResult
+{
+    fn into_into_dart(self) -> crate::api::messages::MarmotProcessResult {
         self
     }
 }
@@ -2833,6 +3031,13 @@ impl SseEncode for crate::api::groups::GroupMetadataUpdate {
     }
 }
 
+impl SseEncode for i32 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        serializer.cursor.write_i32::<NativeEndian>(self).unwrap();
+    }
+}
+
 impl SseEncode for i64 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -3009,6 +3214,26 @@ impl SseEncode for crate::api::groups::MarmotGroup {
     }
 }
 
+impl SseEncode for crate::api::init::MarmotLogLevel {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::init::MarmotLogLevel::Off => 0,
+                crate::api::init::MarmotLogLevel::Error => 1,
+                crate::api::init::MarmotLogLevel::Warn => 2,
+                crate::api::init::MarmotLogLevel::Info => 3,
+                crate::api::init::MarmotLogLevel::Debug => 4,
+                crate::api::init::MarmotLogLevel::Trace => 5,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for crate::api::messages::MarmotMediaRef {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -3042,6 +3267,35 @@ impl SseEncode for crate::api::messages::MarmotMessage {
         <Option<String>>::sse_encode(self.payload_json, serializer);
         <i64>::sse_encode(self.timestamp_secs, serializer);
         <Vec<crate::api::messages::MarmotMediaRef>>::sse_encode(self.media, serializer);
+    }
+}
+
+impl SseEncode for crate::api::messages::MarmotProcessKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::messages::MarmotProcessKind::ApplicationMessage => 0,
+                crate::api::messages::MarmotProcessKind::Commit => 1,
+                crate::api::messages::MarmotProcessKind::Proposal => 2,
+                crate::api::messages::MarmotProcessKind::ExternalJoinProposal => 3,
+                crate::api::messages::MarmotProcessKind::Unprocessable => 4,
+                crate::api::messages::MarmotProcessKind::PreviouslyFailed => 5,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::messages::MarmotProcessResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::messages::MarmotProcessKind>::sse_encode(self.kind, serializer);
+        <Option<String>>::sse_encode(self.group_id, serializer);
+        <Option<crate::api::messages::MarmotMessage>>::sse_encode(self.message, serializer);
     }
 }
 
@@ -3236,13 +3490,6 @@ impl SseEncode for u8 {
 impl SseEncode for () {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {}
-}
-
-impl SseEncode for i32 {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        serializer.cursor.write_i32::<NativeEndian>(self).unwrap();
-    }
 }
 
 #[cfg(not(target_family = "wasm"))]

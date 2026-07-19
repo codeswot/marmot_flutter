@@ -77,6 +77,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   GroupMetadataUpdate dco_decode_group_metadata_update(dynamic raw);
 
   @protected
+  int dco_decode_i_32(dynamic raw);
+
+  @protected
   PlatformInt64 dco_decode_i_64(dynamic raw);
 
   @protected
@@ -116,6 +119,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MarmotGroup dco_decode_marmot_group(dynamic raw);
 
   @protected
+  MarmotLogLevel dco_decode_marmot_log_level(dynamic raw);
+
+  @protected
   MarmotMediaRef dco_decode_marmot_media_ref(dynamic raw);
 
   @protected
@@ -123,6 +129,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MarmotMessage dco_decode_marmot_message(dynamic raw);
+
+  @protected
+  MarmotProcessKind dco_decode_marmot_process_kind(dynamic raw);
+
+  @protected
+  MarmotProcessResult dco_decode_marmot_process_result(dynamic raw);
 
   @protected
   MediaRefInput dco_decode_media_ref_input(dynamic raw);
@@ -257,6 +269,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  int sse_decode_i_32(SseDeserializer deserializer);
+
+  @protected
   PlatformInt64 sse_decode_i_64(SseDeserializer deserializer);
 
   @protected
@@ -306,6 +321,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MarmotGroup sse_decode_marmot_group(SseDeserializer deserializer);
 
   @protected
+  MarmotLogLevel sse_decode_marmot_log_level(SseDeserializer deserializer);
+
+  @protected
   MarmotMediaRef sse_decode_marmot_media_ref(SseDeserializer deserializer);
 
   @protected
@@ -313,6 +331,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MarmotMessage sse_decode_marmot_message(SseDeserializer deserializer);
+
+  @protected
+  MarmotProcessKind sse_decode_marmot_process_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarmotProcessResult sse_decode_marmot_process_result(
+    SseDeserializer deserializer,
+  );
 
   @protected
   MediaRefInput sse_decode_media_ref_input(SseDeserializer deserializer);
@@ -380,9 +408,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_decode_unit(SseDeserializer deserializer);
-
-  @protected
-  int sse_decode_i_32(SseDeserializer deserializer);
 
   @protected
   void sse_encode_String(String self, SseSerializer serializer);
@@ -475,6 +500,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_i_32(int self, SseSerializer serializer);
+
+  @protected
   void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer);
 
   @protected
@@ -538,6 +566,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_marmot_group(MarmotGroup self, SseSerializer serializer);
 
   @protected
+  void sse_encode_marmot_log_level(
+    MarmotLogLevel self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_marmot_media_ref(
     MarmotMediaRef self,
     SseSerializer serializer,
@@ -548,6 +582,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_marmot_message(MarmotMessage self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_marmot_process_kind(
+    MarmotProcessKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_marmot_process_result(
+    MarmotProcessResult self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_media_ref_input(MediaRefInput self, SseSerializer serializer);
@@ -629,9 +675,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_unit(void self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_i_32(int self, SseSerializer serializer);
 }
 
 // Section: wire_class

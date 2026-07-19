@@ -70,6 +70,14 @@ Future<MarmotMessage?> processIncoming({
   nostrEventJson: nostrEventJson,
 );
 
+Future<MarmotProcessResult> processIncomingWithKind({
+  required String dbPath,
+  required String nostrEventJson,
+}) => RustLib.instance.api.crateApiMessagesProcessIncomingWithKind(
+  dbPath: dbPath,
+  nostrEventJson: nostrEventJson,
+);
+
 /// List messages for a group, newest first. Paginate with [MessageListParams].
 Future<List<MarmotMessage>> getMessages({
   required String dbPath,
@@ -193,6 +201,35 @@ class MarmotMessage {
           payloadJson == other.payloadJson &&
           timestampSecs == other.timestampSecs &&
           media == other.media;
+}
+
+enum MarmotProcessKind {
+  applicationMessage,
+  commit,
+  proposal,
+  externalJoinProposal,
+  unprocessable,
+  previouslyFailed,
+}
+
+class MarmotProcessResult {
+  final MarmotProcessKind kind;
+  final String? groupId;
+  final MarmotMessage? message;
+
+  const MarmotProcessResult({required this.kind, this.groupId, this.message});
+
+  @override
+  int get hashCode => kind.hashCode ^ groupId.hashCode ^ message.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is MarmotProcessResult &&
+          runtimeType == other.runtimeType &&
+          kind == other.kind &&
+          groupId == other.groupId &&
+          message == other.message;
 }
 
 class MessageListParams {

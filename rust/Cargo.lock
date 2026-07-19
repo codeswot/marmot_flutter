@@ -1734,6 +1734,7 @@ dependencies = [
  "keyring-core",
  "libsqlite3-sys",
  "linux-keyutils-keyring-store",
+ "log",
  "mdk-core",
  "mdk-memory-storage",
  "mdk-sqlite-storage",

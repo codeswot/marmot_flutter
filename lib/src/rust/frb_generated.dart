@@ -73,7 +73,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.12.0';
 
   @override
-  int get rustContentHash => 790008292;
+  int get rustContentHash => -1688721475;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -247,6 +247,11 @@ abstract class RustLibApi extends BaseApi {
     required String nostrEventJson,
   });
 
+  Future<MarmotProcessResult> crateApiMessagesProcessIncomingWithKind({
+    required String dbPath,
+    required String nostrEventJson,
+  });
+
   Future<void> crateApiGroupsProcessWelcome({
     required String dbPath,
     required String wrapperEventId,
@@ -283,6 +288,8 @@ abstract class RustLibApi extends BaseApi {
     required List<int> imageNonce,
     required List<int> imageUploadKey,
   });
+
+  Future<void> crateApiInitSetLogLevel({required MarmotLogLevel level});
 
   Future<String> crateApiKeyPackagesSignEvent({
     required String nsec,
@@ -1413,6 +1420,41 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<MarmotProcessResult> crateApiMessagesProcessIncomingWithKind({
+    required String dbPath,
+    required String nostrEventJson,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(dbPath, serializer);
+          sse_encode_String(nostrEventJson, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 32,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_marmot_process_result,
+          decodeErrorData: sse_decode_marmot_error,
+        ),
+        constMeta: kCrateApiMessagesProcessIncomingWithKindConstMeta,
+        argValues: [dbPath, nostrEventJson],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiMessagesProcessIncomingWithKindConstMeta =>
+      const TaskConstMeta(
+        debugName: "process_incoming_with_kind",
+        argNames: ["dbPath", "nostrEventJson"],
+      );
+
+  @override
   Future<void> crateApiGroupsProcessWelcome({
     required String dbPath,
     required String wrapperEventId,
@@ -1428,7 +1470,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 32,
+            funcId: 33,
             port: port_,
           );
         },
@@ -1459,7 +1501,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 33,
+            funcId: 34,
             port: port_,
           );
         },
@@ -1496,7 +1538,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 34,
+            funcId: 35,
             port: port_,
           );
         },
@@ -1532,7 +1574,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 35,
+            funcId: 36,
             port: port_,
           );
         },
@@ -1563,7 +1605,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 36,
+            funcId: 37,
             port: port_,
           );
         },
@@ -1597,7 +1639,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 37,
+            funcId: 38,
             port: port_,
           );
         },
@@ -1639,7 +1681,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 38,
+            funcId: 39,
             port: port_,
           );
         },
@@ -1675,6 +1717,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<void> crateApiInitSetLogLevel({required MarmotLogLevel level}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_marmot_log_level(level, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 40,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiInitSetLogLevelConstMeta,
+        argValues: [level],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiInitSetLogLevelConstMeta =>
+      const TaskConstMeta(debugName: "set_log_level", argNames: ["level"]);
+
+  @override
   Future<String> crateApiKeyPackagesSignEvent({
     required String nsec,
     required String unsignedEventJson,
@@ -1688,7 +1758,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 39,
+            funcId: 41,
             port: port_,
           );
         },
@@ -1725,7 +1795,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 40,
+            funcId: 42,
             port: port_,
           );
         },
@@ -1756,7 +1826,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 41,
+            funcId: 43,
             port: port_,
           );
         },
@@ -1933,6 +2003,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  int dco_decode_i_32(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as int;
+  }
+
+  @protected
   PlatformInt64 dco_decode_i_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dcoDecodeI64(raw);
@@ -2068,6 +2144,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  MarmotLogLevel dco_decode_marmot_log_level(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return MarmotLogLevel.values[raw as int];
+  }
+
+  @protected
   MarmotMediaRef dco_decode_marmot_media_ref(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -2112,6 +2194,25 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       payloadJson: dco_decode_opt_String(arr[5]),
       timestampSecs: dco_decode_i_64(arr[6]),
       media: dco_decode_list_marmot_media_ref(arr[7]),
+    );
+  }
+
+  @protected
+  MarmotProcessKind dco_decode_marmot_process_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return MarmotProcessKind.values[raw as int];
+  }
+
+  @protected
+  MarmotProcessResult dco_decode_marmot_process_result(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return MarmotProcessResult(
+      kind: dco_decode_marmot_process_kind(arr[0]),
+      groupId: dco_decode_opt_String(arr[1]),
+      message: dco_decode_opt_box_autoadd_marmot_message(arr[2]),
     );
   }
 
@@ -2486,6 +2587,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  int sse_decode_i_32(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getInt32();
+  }
+
+  @protected
   PlatformInt64 sse_decode_i_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getPlatformInt64();
@@ -2697,6 +2804,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  MarmotLogLevel sse_decode_marmot_log_level(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return MarmotLogLevel.values[inner];
+  }
+
+  @protected
   MarmotMediaRef sse_decode_marmot_media_ref(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_url = sse_decode_String(deserializer);
@@ -2747,6 +2861,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       payloadJson: var_payloadJson,
       timestampSecs: var_timestampSecs,
       media: var_media,
+    );
+  }
+
+  @protected
+  MarmotProcessKind sse_decode_marmot_process_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return MarmotProcessKind.values[inner];
+  }
+
+  @protected
+  MarmotProcessResult sse_decode_marmot_process_result(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_marmot_process_kind(deserializer);
+    var var_groupId = sse_decode_opt_String(deserializer);
+    var var_message = sse_decode_opt_box_autoadd_marmot_message(deserializer);
+    return MarmotProcessResult(
+      kind: var_kind,
+      groupId: var_groupId,
+      message: var_message,
     );
   }
 
@@ -2983,12 +3121,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  int sse_decode_i_32(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    return deserializer.buffer.getInt32();
-  }
-
-  @protected
   void sse_encode_String(String self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_prim_u_8_strict(utf8.encoder.convert(self), serializer);
@@ -3156,6 +3288,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_opt_String(self.description, serializer);
     sse_encode_opt_list_String(self.relayUrls, serializer);
     sse_encode_opt_list_String(self.adminNpubs, serializer);
+  }
+
+  @protected
+  void sse_encode_i_32(int self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putInt32(self);
   }
 
   @protected
@@ -3343,6 +3481,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_marmot_log_level(
+    MarmotLogLevel self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
   void sse_encode_marmot_media_ref(
     MarmotMediaRef self,
     SseSerializer serializer,
@@ -3376,6 +3523,26 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_opt_String(self.payloadJson, serializer);
     sse_encode_i_64(self.timestampSecs, serializer);
     sse_encode_list_marmot_media_ref(self.media, serializer);
+  }
+
+  @protected
+  void sse_encode_marmot_process_kind(
+    MarmotProcessKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_marmot_process_result(
+    MarmotProcessResult self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_marmot_process_kind(self.kind, serializer);
+    sse_encode_opt_String(self.groupId, serializer);
+    sse_encode_opt_box_autoadd_marmot_message(self.message, serializer);
   }
 
   @protected
@@ -3587,11 +3754,5 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   @protected
   void sse_encode_unit(void self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-  }
-
-  @protected
-  void sse_encode_i_32(int self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    serializer.buffer.putInt32(self);
   }
 }

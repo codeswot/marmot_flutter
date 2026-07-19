@@ -12,6 +12,7 @@ export 'src/identity.dart';
 // Models & config
 export 'src/rust/state.dart' show StorageConfig;
 export 'src/rust/api/identity.dart' show NostrKeypair;
+export 'src/rust/api/init.dart' show MarmotLogLevel;
 export 'src/rust/api/key_packages.dart' show KeyPackageEventData;
 export 'src/rust/api/groups.dart'
     show
@@ -24,6 +25,11 @@ export 'src/rust/api/groups.dart'
         GroupMetadataUpdate,
         GroupImagePrepared;
 export 'src/rust/api/messages.dart'
-    show MarmotMessage, MarmotMediaRef, MessageListParams;
+    show
+        MarmotMessage,
+        MarmotMediaRef,
+        MessageListParams,
+        MarmotProcessKind,
+        MarmotProcessResult;
 export 'src/rust/api/media.dart' show EncryptedMediaOutput, MediaRefInput;
 export 'src/rust/api/error.dart' show MarmotError;

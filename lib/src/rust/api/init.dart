@@ -8,6 +8,12 @@ import '../state.dart';
 import 'error.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+/// Adjust native log verbosity at runtime. Logging defaults to `Trace`;
+/// apps that don't want per-message MLS trace output (openmls logs every
+/// KDF expand) should lower this right after init.
+Future<void> setLogLevel({required MarmotLogLevel level}) =>
+    RustLib.instance.api.crateApiInitSetLogLevel(level: level);
+
 Future<void> initKeyringStore() =>
     RustLib.instance.api.crateApiInitInitKeyringStore();
 
@@ -19,3 +25,5 @@ Future<void> initMdk({
 
 Future<void> removeSession({required String dbPath}) =>
     RustLib.instance.api.crateApiInitRemoveSession(dbPath: dbPath);
+
+enum MarmotLogLevel { off, error, warn, info, debug, trace }
