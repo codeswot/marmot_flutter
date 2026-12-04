@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:marmot_flutter/marmot_flutter.dart';
 
 import 'conversation_page.dart';

@@ -1,7 +1,7 @@
 // Drives the example app's UI against a local relay: create two identities, list them, create a
 // group from one, accept the invitation in the other, and send a message back. Both accounts live
 // in one Marmot instance. Run with `just e2e-app`. Image upload is not covered (needs a Blossom server).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:marmot_flutter/marmot_flutter.dart';
