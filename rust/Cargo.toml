@@ -38,9 +38,10 @@ libsqlite3-sys = { git = "https://github.com/rusqlite/rusqlite.git", rev = "5ae7
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
 
-# Same as upstream's workspace profile: workspace profiles do not apply to a
-# dependency. strip = "none" is ours: under Xcode's build environment, stripped
-# proc-macro dylibs fail to load ("mis-aligned LINKEDIT string pool").
+# Upstream's workspace profile (tool/bump.sh warns when it differs): workspace profiles do not
+# apply to a dependency. Ours on top: opt-level = 1 and strip = "none" in profile.dev.package."*"
+# (under Xcode's build environment, stripped proc-macro dylibs fail to load: "mis-aligned LINKEDIT
+# string pool").
 [profile.dev]
 debug = "line-tables-only"
 incremental = false
@@ -56,3 +57,4 @@ opt-level = 3
 [profile.release]
 lto = "thin"
 codegen-units = 1
+strip = "none"

@@ -10,6 +10,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 tag=${1:?usage: tool/bump.sh <tag> [--pin-only]}
 pin_only=${2:-}
+[ -z "$pin_only" ] || [ "$pin_only" = --pin-only ] || { echo "bump: unknown argument $pin_only (usage: tool/bump.sh <tag> [--pin-only])" >&2; exit 1; }
 die() { echo "bump: $*" >&2; exit 1; }
 
 results=()
@@ -17,7 +18,8 @@ summary() {
   local rc=$?
   {
     echo "### Results for $tag"
-    printf -- '- %s\n' "${results[@]}"
+    # ${arr[@]+...}: an empty array is an unbound variable under set -u on bash 3.2
+    for r in ${results[@]+"${results[@]}"}; do echo "- $r"; done
     echo
     echo "### api/surface.txt"
     if [ -n "$(git status --porcelain api/surface.txt)" ]; then
@@ -30,10 +32,11 @@ summary() {
   rm -rf "${tmp:-}"
   exit $rc
 }
-step() { # step <name> <cmd...>: run, record, stop on failure
+failed=0
+step() { # step <name> <cmd...>: run and record; later steps still run (failure is reported at the end)
   local name=$1 rc; shift; echo "== $name"
   set +e; "$@" 2>&1 | tee -a "${BUMP_LOG:-/dev/null}"; rc=${PIPESTATUS[0]}; set -e
-  if [ "$rc" = 0 ]; then results+=("pass: $name"); else results+=("FAIL: $name"); exit 1; fi
+  if [ "$rc" = 0 ]; then results+=("pass: $name"); else results+=("FAIL: $name"); failed=1; fi
 }
 tmp=$(mktemp -d); trap summary EXIT
 
@@ -60,6 +63,7 @@ grep -q '^upstream = .*tag = "' rust/Cargo.toml || die "no upstream tag line in 
 sed "/^upstream = /s/tag = \"[^\"]*\"/tag = \"$tag\"/" rust/Cargo.toml > "$tmp/c"
 awk '/^\[patch.crates-io\]/{f=1;next} /^\[/{f=0} f&&/^[a-z0-9_-]+ *=/' "$up/Cargo.toml" > "$tmp/patch"
 [ -s "$tmp/patch" ] || die "upstream $tag has no [patch.crates-io] entries"
+grep -q '}[[:space:]]*$' "$tmp/patch" && ! grep -vq '}[[:space:]]*$' "$tmp/patch" || die "upstream [patch.crates-io] has an entry that is not a single-line inline table: $(cat "$tmp/patch")"
 awk -v pf="$tmp/patch" '/^\[patch.crates-io\]/{print; while((getline l < pf)>0) print l; f=1; next} /^\[/{f=0} f&&/^[a-z0-9_-]+ *=/{next} {print}' "$tmp/c" > rust/Cargo.toml
 
 # Cargo.lock: upstream's, then cargo adds our crate and drops what only upstream's other crates use
@@ -90,3 +94,4 @@ step "check-pin" just check-pin
 step "generate" just generate
 step "test-bridgegen" just test-bridgegen
 step "test" just test
+exit $failed
