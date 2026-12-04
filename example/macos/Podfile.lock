@@ -4,15 +4,11 @@ PODS:
   - FlutterMacOS (1.0.0)
   - marmot_dart (0.0.1):
     - FlutterMacOS
-  - shared_preferences_foundation (0.0.1):
-    - Flutter
-    - FlutterMacOS
 
 DEPENDENCIES:
   - file_picker (from `Flutter/ephemeral/.symlinks/plugins/file_picker/macos`)
   - FlutterMacOS (from `Flutter/ephemeral`)
   - marmot_dart (from `Flutter/ephemeral/.symlinks/plugins/marmot_dart/macos`)
-  - shared_preferences_foundation (from `Flutter/ephemeral/.symlinks/plugins/shared_preferences_foundation/darwin`)
 
 EXTERNAL SOURCES:
   file_picker:
@@ -21,15 +17,12 @@ EXTERNAL SOURCES:
     :path: Flutter/ephemeral
   marmot_dart:
     :path: Flutter/ephemeral/.symlinks/plugins/marmot_dart/macos
-  shared_preferences_foundation:
-    :path: Flutter/ephemeral/.symlinks/plugins/shared_preferences_foundation/darwin
 
 SPEC CHECKSUMS:
   file_picker: e716a70a9fe5fd9e09ebc922d7541464289443af
-  FlutterMacOS: d0db08ddef1a9af05a5ec4b724367152bb0500b1
-  marmot_dart: 3d5fff834178cf713ae3648ea12f12c25cbf2425
-  shared_preferences_foundation: 5086985c1d43c5ba4d5e69a4e8083a389e2909e6
+  FlutterMacOS: c232990155153907050900a2e175c7773903ba4e
+  marmot_dart: ddf2a2e6da564bd14794fda362380f6ac6f65e33
 
-PODFILE CHECKSUM: 54d867c82ac51cbd61b565781b9fada492027009
+PODFILE CHECKSUM: 26ee6f5033708847cf1376fbc9a71d19413c5b16
 
 COCOAPODS: 1.16.2
