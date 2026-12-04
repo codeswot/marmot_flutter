@@ -1,3 +1,16 @@
+## 1.0.0
+
+Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.12.0. The whole upstream API is exposed under upstream's names in lowerCamelCase; the runtime now owns relays, welcomes, key packages and message processing.
+
+- **Breaking:** the 0.0.x API is replaced. See [MIGRATION.md](MIGRATION.md) for a method-by-method map.
+- **Breaking:** 0.0.x groups and databases do not carry over; users re-import their nsec. Stay on `marmot_dart: 0.0.8` if you cannot migrate yet.
+- Entry point is `Marmot.open`; call `await RustLib.init()` first.
+- Every `subscribeX` has a `watchX` stream helper, and every subscription has `watch()`.
+- Keys live in the OS keychain by default (Secret Service on Linux), or in your own `MarmotSecretStore`; external signers are supported.
+- Minimums: Android API 26, iOS 18.0, macOS 15.0.
+- The native library is built from source (Rust 1.97.1, Odin `dev-2026-10`, 8 GB RAM). Precompiled binaries are planned.
+- Optional upstream features (telemetry export, product analytics) are not compiled in.
+
 ## 0.0.8
 
 - New `Marmot.setLogLevel(MarmotLogLevel)` — runtime control of native log verbosity. Default stays `Trace`; apps that don't want openmls per-KDF trace lines flooding the console (and slowing message processing) should lower it once at startup, e.g. `Marmot.setLogLevel(MarmotLogLevel.info)`.
