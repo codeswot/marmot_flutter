@@ -85,7 +85,7 @@ jobs:
         if: steps.tag.outputs.todo == 'true'
         run: |
           rust=$(sed -n 's/^rust=//p' MARMOT_VERSION)
-          rustup toolchain install "$rust" --profile minimal -c llvm-tools-preview
+          rustup toolchain install "$rust" --profile minimal -c llvm-tools-preview -c rustfmt
           rustup default "$rust"
       - uses: ./.github/actions/setup-odin
         if: steps.tag.outputs.todo == 'true'

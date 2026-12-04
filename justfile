@@ -88,5 +88,6 @@ parity: (build-rust "--features metadata-only") _reference (_bridgegen "--check"
     set -eo pipefail
     flutter_rust_bridge_codegen generate
     # porcelain, not `git diff`: also catches untracked files frb newly writes
-    dirty=$(git status --porcelain)
+    # pubspec.lock files follow the local Flutter SDK's pinned packages, not generation
+    dirty=$(git status --porcelain -- . ':(exclude)*pubspec.lock')
     if [ -n "$dirty" ]; then echo "tree differs after generation:" >&2; echo "$dirty" >&2; exit 1; fi

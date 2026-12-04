@@ -66,7 +66,7 @@ jobs:
           sudo apt-get install -y clang cmake ninja-build pkg-config
       - name: Rust toolchain
         run: |
-          rustup toolchain install "$RUST_VERSION" --profile minimal -c llvm-tools-preview
+          rustup toolchain install "$RUST_VERSION" --profile minimal -c llvm-tools-preview -c rustfmt
           rustup default "$RUST_VERSION"
       - uses: ./.github/actions/setup-odin
       - uses: subosito/flutter-action@v2
