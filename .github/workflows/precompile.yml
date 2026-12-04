@@ -10,6 +10,7 @@ on:
       - MARMOT_VERSION
       - 'cargokit/**'
       - .github/workflows/precompile.yml
+      - '.github/actions/setup-odin/**'
   workflow_dispatch:
 
 permissions:
@@ -54,15 +55,14 @@ jobs:
           DART
           hash=$(dart run bin/crate_hash_tool.dart "$GITHUB_WORKSPACE/rust")
           rm bin/crate_hash_tool.dart
-          [ -n "$hash" ] || { echo "empty crate hash" >&2; exit 1; }
+          [[ $hash =~ ^[0-9a-f]{32}$ ]] || { echo "bad crate hash: $hash" >&2; exit 1; }
           tag="precompiled_$hash"
-          if gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "release $tag exists"
-          else
-            gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+          # a push to another ref with the same hash may create it first: tolerate losing that race
+          gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
               --title "Precompiled binaries ${hash:0:8}" \
-              --notes "Precompiled binaries for crate marmot_flutter, crate hash $hash."
-          fi
+              --notes "Precompiled binaries for crate marmot_flutter, crate hash $hash." \
+            || gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null
 
   build:
     needs: release
@@ -102,10 +102,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build pkg-config
       - uses: ./.github/actions/setup-odin
+      # flutter-action has no linux arm64 SDK, so non-Windows jobs only need a Dart on PATH
+      # (run_build_tool.sh falls back to `dart` when FLUTTER_ROOT is unset). Windows needs FLUTTER_ROOT for the .cmd.
+      - uses: dart-lang/setup-dart@v1
+        if: runner.os != 'Windows'
       - uses: subosito/flutter-action@v2
+        if: runner.os == 'Windows'
         with:
           channel: stable
-      # cargokit installs the pinned Rust toolchain and the target itself (rust/rust-toolchain.toml).
+      # cargokit installs the target but only a bare toolchain (no components); upstream's build.rs needs llvm-tools.
+      - name: Rust toolchain with llvm-tools
+        shell: bash
+        run: rustup toolchain install "$(sed -n 's/^rust=//p' MARMOT_VERSION)" --profile minimal -c llvm-tools-preview
       - name: Build, sign and upload
         if: runner.os != 'Windows'
         shell: bash
@@ -130,7 +138,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENSSL_SRC_PERL: C:\Strawberry\perl\bin\perl.exe
         run: |
-          for /f "delims=" %%F in ('where flutter.bat') do set "FLUTTER_BAT=%%F"
-          for %%I in ("%FLUTTER_BAT%\..\..") do set "FLUTTER_ROOT=%%~fI"
           rem a short temp dir keeps vendored OpenSSL under MAX_PATH
           "%GITHUB_WORKSPACE%\cargokit\run_build_tool.cmd" precompile-binaries --manifest-dir="%GITHUB_WORKSPACE%\rust" --repository="%GITHUB_REPOSITORY%" --target=${{ matrix.target }} --temp-dir=C:\pc

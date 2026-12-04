@@ -23,7 +23,7 @@ The Rust library comes as signed precompiled binaries (published as GitHub relea
 
 Source builds need:
 
-- Rust 1.97.1 (`rust/rust-toolchain.toml` selects it; rustup installs it on first build).
+- Rust 1.97.1 (`rust/rust-toolchain.toml` selects it; rustup installs it on first build) with the `llvm-tools-preview` component (`rustup component add llvm-tools-preview --toolchain 1.97.1`); upstream's markdown build step uses its `llvm-nm`, `llvm-objcopy` and `llvm-ar`.
 - The Odin compiler `dev-2026-10`, with `ODIN=/path/to/odin` set in the build environment. Upstream's markdown build step needs it.
 - At least 8 GB of RAM while compiling `marmot-uniffi`.
 - Windows: Strawberry Perl, with `OPENSSL_SRC_PERL` pointing at it (for example `C:\Strawberry\perl\bin\perl.exe`). OpenSSL is built from source and needs a Perl that handles long paths.
