@@ -29,15 +29,25 @@ analyze:
 
 check: check-pin build-rust analyze
 
-# Host-library tests against a local relay (tool/test-relay prints its URL, exits when stdin closes).
-test: build-rust
+# Runs CMD with MARMOT_TEST_RELAY set to a fresh local relay (tool/test-relay prints its URL, exits when stdin closes).
+_with-relay CMD:
     #!/usr/bin/env bash
     set -eo pipefail
     cargo build --quiet --manifest-path tool/test-relay/Cargo.toml
     dir=$(mktemp -d); mkfifo "$dir/stdin"
     tool/test-relay/target/debug/test-relay < "$dir/stdin" > "$dir/out" &
     exec 3> "$dir/stdin"   # closing fd 3 (process exit) stops the relay
-    trap 'kill $! 2>/dev/null || true; rm -rf "$dir"' EXIT
+    trap 'kill $! 2>/dev/null; wait $! 2>/dev/null || true; rm -rf "$dir"' EXIT
     for _ in $(seq 100); do [ -s "$dir/out" ] && break; sleep 0.1; done
-    URL=$(head -n1 "$dir/out")
-    MARMOT_LIB="$PWD/rust/target/debug/libmarmot_dart.{{ if os() == "macos" { "dylib" } else { "so" } }}" MARMOT_TEST_RELAY="$URL" flutter test
+    MARMOT_TEST_RELAY=$(head -n1 "$dir/out")
+    [ -n "$MARMOT_TEST_RELAY" ] || { echo "test relay printed no URL" >&2; exit 1; }
+    export MARMOT_TEST_RELAY
+    {{CMD}}
+
+# Host-library tests against a local relay.
+test: build-rust
+    MARMOT_LIB="$PWD/rust/target/debug/libmarmot_dart.{{ if os() == "macos" { "dylib" } else { "so" } }}" just _with-relay 'flutter test'
+
+# macOS integration test: two accounts message each other through a local relay. Needs ODIN.
+e2e:
+    just _with-relay 'cd example && flutter test integration_test/messaging_test.dart -d macos --dart-define=MARMOT_TEST_RELAY="$MARMOT_TEST_RELAY"'
