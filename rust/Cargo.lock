@@ -2972,7 +2972,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "marmot_dart"
+name = "marmot_flutter"
 version = "1.0.0"
 dependencies = [
  "allo-isolate",

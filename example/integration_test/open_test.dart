@@ -3,13 +3,13 @@
 // `adb reverse tcp:<port> tcp:<port>` and ws://127.0.0.1:<port>.
 //
 // android_context_missing_is_clear needs the plugin's Context hook skipped: create
-// files/MARMOT_SKIP_ANDROID_HOOK in the debug app before launching (see MarmotDartPlugin.kt) and pass
+// files/MARMOT_SKIP_ANDROID_HOOK in the debug app before launching (see MarmotFlutterPlugin.kt) and pass
 // --dart-define=MARMOT_SKIP_ANDROID_HOOK=true, which also skips the other test.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:marmot_dart/marmot_dart.dart';
+import 'package:marmot_flutter/marmot_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'support.dart';
@@ -49,7 +49,7 @@ void main() {
     addTearDown(() => dir.delete(recursive: true));
     await expectLater(
       _open('${dir.path}/m'),
-      throwsA(isA<StateError>().having((e) => e.message, 'message', 'marmot_dart: Android context not initialised; is the plugin registered?')),
+      throwsA(isA<StateError>().having((e) => e.message, 'message', 'marmot_flutter: Android context not initialised; is the plugin registered?')),
     );
   });
 }

@@ -1,5 +1,7 @@
 # Migrating from 0.0.8 to 1.0.0
 
+First, switch `marmot_dart: ^0.0.x` to `marmot_flutter: ^1.0.0` in `pubspec.yaml` and change every `package:marmot_dart/marmot_dart.dart` import to `package:marmot_flutter/marmot_flutter.dart`. 0.0.x was published as `marmot_dart`.
+
 1.0.0 is a rewrite. The package no longer carries its own API; it exposes upstream's `marmot-uniffi` (pinned in `MARMOT_VERSION`) under upstream's names. The 0.0.x design, where your app fetched and fed Nostr events by hand, is gone: the runtime owns relays, welcomes, key packages and message processing, and you subscribe to results.
 
 ## Data does not carry over

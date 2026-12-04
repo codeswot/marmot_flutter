@@ -148,7 +148,7 @@ class AndroidEnvironment {
 
     return {
       arKey: arValue,
-      // marmot_dart: extra env for upstream's Odin build step.
+      // marmot_flutter: extra env for upstream's Odin build step.
       // Build scripts that read cargo's underscore spelling or the NDK root
       // directly (e.g. marmot-markdown's Odin step) need these too.
       'AR_${target.rust.replaceAll('-', '_')}': arValue,

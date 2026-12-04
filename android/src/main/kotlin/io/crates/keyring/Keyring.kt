@@ -1,5 +1,5 @@
 // Copied verbatim from marmot-uniffi kotlin-support at the pinned tag (see MARMOT_VERSION); the only
-// change is System.loadLibrary("marmot_uniffi") -> "marmot_dart". tool/bump.sh will redo the copy.
+// change is System.loadLibrary("marmot_uniffi") -> "marmot_flutter". tool/bump.sh will redo the copy.
 package io.crates.keyring
 
 import android.content.Context
@@ -20,7 +20,7 @@ import android.content.Context
 class Keyring {
     companion object {
         init {
-            System.loadLibrary("marmot_dart")
+            System.loadLibrary("marmot_flutter")
         }
 
         external fun initializeNdkContext(context: Context)

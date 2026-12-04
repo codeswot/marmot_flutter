@@ -82,8 +82,8 @@ src=$up/crates/marmot-uniffi/kotlin-support/io/crates/keyring/Keyring.kt
 [ "$(grep -cF 'System.loadLibrary("marmot_uniffi")' "$src")" = 1 ] || die 'Keyring.kt: System.loadLibrary("marmot_uniffi") not found exactly once'
 {
   echo '// Copied verbatim from marmot-uniffi kotlin-support at the pinned tag (see MARMOT_VERSION); the only'
-  echo '// change is System.loadLibrary("marmot_uniffi") -> "marmot_dart". tool/bump.sh will redo the copy.'
-  sed 's/System.loadLibrary("marmot_uniffi")/System.loadLibrary("marmot_dart")/' "$src"
+  echo '// change is System.loadLibrary("marmot_uniffi") -> "marmot_flutter". tool/bump.sh will redo the copy.'
+  sed 's/System.loadLibrary("marmot_uniffi")/System.loadLibrary("marmot_flutter")/' "$src"
 } > $kt
 for p in ios macos; do cp "$up/crates/marmot-uniffi/apple-privacy/PrivacyInfo.xcprivacy" $p/Resources/PrivacyInfo.xcprivacy; done
 

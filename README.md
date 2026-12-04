@@ -1,6 +1,8 @@
-# marmot_dart
+# marmot_flutter
 
 End-to-end encrypted group messaging for Flutter, built on the [Marmot protocol](https://github.com/marmot-protocol/marmot) (MLS over Nostr). It wraps upstream's `marmot-uniffi` crate through `flutter_rust_bridge`, so the Dart API is upstream's API.
+
+A pure-Dart `marmot_dart` core (for CLIs and backends) is planned; no date.
 
 Pinned upstream: `marmot-uniffi` `v0.20.0` (see `MARMOT_VERSION`). Upgrading from 0.0.x? Read [MIGRATION.md](MIGRATION.md).
 
@@ -10,9 +12,12 @@ Pinned upstream: `marmot-uniffi` `v0.20.0` (see `MARMOT_VERSION`). Upgrading fro
 
 ## Install
 
-```sh
-flutter pub add marmot_dart
+```yaml
+dependencies:
+  marmot_flutter: ^1.0.0
 ```
+
+or `flutter pub add marmot_flutter`.
 
 Today the Rust library is built from source on your machine. Precompiled, signed binaries (through cargokit) are planned; no date.
 
@@ -33,7 +38,7 @@ Source builds need:
 | Linux | | A running Secret Service (gnome-keyring or KWallet) on D-Bus at runtime. |
 | Windows | | Strawberry Perl for source builds, see above. |
 
-If the Android context is missing, `Marmot.open` throws `StateError('marmot_dart: Android context not initialised; is the plugin registered?')`.
+If the Android context is missing, `Marmot.open` throws `StateError('marmot_flutter: Android context not initialised; is the plugin registered?')`.
 
 **Apple keychain.** The default secret store is the OS keychain. A sandboxed macOS debug app worked with only the `network.client` / `network.server` entitlements. Signed or notarized release builds may need the `keychain-access-groups` entitlement; that is untested. The iOS default-keychain path was tested on an iOS 27.2 simulator only. The plugin links `Security` and `SystemConfiguration` and ships upstream's base privacy manifest as the resource bundle `marmot_dart_privacy`.
 
@@ -46,7 +51,7 @@ If the Android context is missing, `Marmot.open` throws `StateError('marmot_dart
 ## Quick start
 
 ```dart
-import 'package:marmot_dart/marmot_dart.dart';
+import 'package:marmot_flutter/marmot_flutter.dart';
 
 Future<void> main() async {
   await RustLib.init(); // once, before any other call

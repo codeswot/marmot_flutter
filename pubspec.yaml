@@ -1,4 +1,4 @@
-name: marmot_dart
+name: marmot_flutter
 description: "End-to-end encrypted group messaging for Flutter, built on the Marmot protocol (MLS over Nostr) via MDK."
 version: 1.0.0
 homepage: https://github.com/codeswot/marmot_dart
@@ -38,8 +38,8 @@ flutter:
     platforms:
       android:
         ffiPlugin: true
-        package: com.codeswot.marmot_dart
-        pluginClass: MarmotDartPlugin
+        package: com.codeswot.marmot_flutter
+        pluginClass: MarmotFlutterPlugin
       ios:
         ffiPlugin: true
       linux:

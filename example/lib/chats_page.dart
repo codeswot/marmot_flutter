@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:marmot_dart/marmot_dart.dart';
+import 'package:marmot_flutter/marmot_flutter.dart';
 
 import 'conversation_page.dart';
 import 'main.dart';

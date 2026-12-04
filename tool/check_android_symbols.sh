@@ -2,7 +2,7 @@
 # Fails unless <so> exports the JNI symbol of every `external fun` in Keyring.kt (default: the
 # plugin's copy), so a bump that changes upstream's shim cannot drift unnoticed.
 set -eu
-so=${1:?usage: check_android_symbols.sh <libmarmot_dart.so> [Keyring.kt]}
+so=${1:?usage: check_android_symbols.sh <libmarmot_flutter.so> [Keyring.kt]}
 so=$(cd "$(dirname "$so")" && pwd)/$(basename "$so")  # before the cd below
 cd "$(dirname "$0")/.."
 kt=${2:-android/src/main/kotlin/io/crates/keyring/Keyring.kt}

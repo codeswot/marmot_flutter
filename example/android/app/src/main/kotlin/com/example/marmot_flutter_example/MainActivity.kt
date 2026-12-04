@@ -1,4 +1,4 @@
-package com.example.marmot_dart_example
+package com.example.marmot_flutter_example
 
 import io.flutter.embedding.android.FlutterActivity
 

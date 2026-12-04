@@ -1,4 +1,4 @@
-group 'com.codeswot.marmot_dart'
+group 'com.codeswot.marmot_flutter'
 version '1.0'
 
 buildscript {
@@ -22,7 +22,7 @@ rootProject.allprojects {
 apply plugin: 'com.android.library'
 
 android {
-    namespace 'com.codeswot.marmot_dart'
+    namespace 'com.codeswot.marmot_flutter'
     compileSdk 36
     ndkVersion android.ndkVersion
 
@@ -49,5 +49,5 @@ kotlin {
 apply from: "../cargokit/gradle/plugin.gradle"
 cargokit {
     manifestDir = "../rust"
-    libname = "marmot_dart"
+    libname = "marmot_flutter"
 }

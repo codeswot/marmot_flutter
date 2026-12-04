@@ -1,5 +1,5 @@
-name: marmot_dart_example
-description: "Minimal demo for the marmot_dart package."
+name: marmot_flutter_example
+description: "Minimal demo for the marmot_flutter package."
 publish_to: "none"
 version: 1.0.0
 
@@ -10,7 +10,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  marmot_dart:
+  marmot_flutter:
     path: ../
   file_picker: ^8.0.0
   path_provider: ^2.1.5

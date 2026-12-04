@@ -4,7 +4,7 @@ import 'dart:isolate';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:marmot_dart/marmot_dart.dart';
+import 'package:marmot_flutter/marmot_flutter.dart';
 import 'mapstore.dart';
 
 Future<MarmotOptions> options() async => MarmotOptions(
@@ -18,7 +18,7 @@ void main() {
 
   setUpAll(() async {
     final lib = Platform.environment['MARMOT_LIB'];
-    if (lib == null) fail('set MARMOT_LIB to rust/target/debug/libmarmot_dart.{dylib,so}');
+    if (lib == null) fail('set MARMOT_LIB to rust/target/debug/libmarmot_flutter.{dylib,so}');
     await RustLib.init(externalLibrary: ExternalLibrary.open(lib));
   });
   setUp(() => root = Directory.systemTemp.createTempSync('marmot_runtime'));

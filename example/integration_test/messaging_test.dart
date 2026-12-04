@@ -6,7 +6,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:marmot_dart/marmot_dart.dart';
+import 'package:marmot_flutter/marmot_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'support.dart';

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:marmot_dart/marmot_dart.dart';
+import 'package:marmot_flutter/marmot_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'accounts_page.dart';
@@ -75,7 +75,7 @@ class _ExampleAppState extends State<ExampleApp> {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'marmot_dart example',
+    title: 'marmot_flutter example',
     home: FutureBuilder<Marmot>(
       future: _marmot,
       builder: (context, snap) {

@@ -1,3 +1,3 @@
-# marmot_dart_example
+# marmot_flutter_example
 
 A new Flutter project.

@@ -1,4 +1,4 @@
-import 'package:marmot_dart/marmot_dart.dart';
+import 'package:marmot_flutter/marmot_flutter.dart';
 
 /// Test-only plaintext storage keyed by account id, like upstream's MemorySecretStore.
 class MemoryStore implements MarmotSecretStore {

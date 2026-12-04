@@ -1,4 +1,4 @@
-import 'package:marmot_dart/marmot_dart.dart';
+import 'package:marmot_flutter/marmot_flutter.dart';
 import 'dart:async';
 
 enum Mode { ok, throwRaw, throwBadToString, hang }

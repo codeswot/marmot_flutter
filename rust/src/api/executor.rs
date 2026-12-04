@@ -19,7 +19,7 @@ use futures::future::RemoteHandle;
 use futures::task::SpawnExt;
 
 static POOL: LazyLock<ThreadPool> =
-    LazyLock::new(|| ThreadPool::builder().name_prefix("marmot-dart-poll-").create().expect("cannot start the upstream poll threads"));
+    LazyLock::new(|| ThreadPool::builder().name_prefix("marmot-flutter-poll-").create().expect("cannot start the upstream poll threads"));
 
 /// Polls `future` on a thread with no Tokio runtime entered. Dropping the handle drops `future`.
 pub(crate) fn run<F>(future: F) -> RemoteHandle<F::Output>

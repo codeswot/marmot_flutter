@@ -130,7 +130,7 @@ fn marmot_watch(o: &mut String, s: &Surface) -> Result<()> {
 /// `Marmot.watchX(args)` for every `Marmot.subscribeX(args)` whose subscription has `next`.
 pub fn emit(s: &Surface, tag: &str) -> Result<String> {
     let mut o = header(tag);
-    o.push_str("// ignore_for_file: unused_import\nimport 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';\nimport 'package:marmot_dart/src/rust/api/generated/objects.dart';\nimport 'package:marmot_dart/src/rust/api/generated/types.dart';\nimport 'package:marmot_dart/src/watch.dart';\n");
+    o.push_str("// ignore_for_file: unused_import\nimport 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';\nimport 'package:marmot_flutter/src/rust/api/generated/objects.dart';\nimport 'package:marmot_flutter/src/rust/api/generated/types.dart';\nimport 'package:marmot_flutter/src/watch.dart';\n");
     for x in s.objects.iter().filter(|x| x.name.ends_with("Subscription")) {
         let find = |n: &str| s.methods.iter().find(|m| m.self_name == x.name && m.name == n);
         let (next, update) = (find("next"), find("next_update"));

@@ -1,4 +1,4 @@
-package com.codeswot.marmot_dart
+package com.codeswot.marmot_flutter
 
 import android.content.pm.ApplicationInfo
 import io.crates.keyring.Keyring
@@ -6,7 +6,7 @@ import io.flutter.embedding.engine.plugins.FlutterPlugin
 import java.io.File
 
 /** Hands the application Context to the native keyring before Dart can open a runtime. */
-class MarmotDartPlugin : FlutterPlugin {
+class MarmotFlutterPlugin : FlutterPlugin {
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         val ctx = binding.applicationContext
         // Test hook: a debuggable app skips the call when files/MARMOT_SKIP_ANDROID_HOOK exists

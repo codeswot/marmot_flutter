@@ -17,12 +17,12 @@ check-pin:
 # bridge (feature metadata-only; `pub use upstream;` keeps the UNIFFI_META_* symbols linked),
 # so it still runs when the generated code no longer compiles. Then the normal build.
 generate: (build-rust "--features metadata-only")
-    cargo run --quiet --manifest-path tool/bridgegen/Cargo.toml -- rust/target/debug/libmarmot_dart.{{ if os() == "macos" { "dylib" } else { "so" } }} --surface api/surface.txt --rust-out rust/src/api/generated --dart-out lib/src/generated
+    cargo run --quiet --manifest-path tool/bridgegen/Cargo.toml -- rust/target/debug/libmarmot_flutter.{{ if os() == "macos" { "dylib" } else { "so" } }} --surface api/surface.txt --rust-out rust/src/api/generated --dart-out lib/src/generated
     flutter_rust_bridge_codegen generate
     just build-rust
 
 test-bridgegen: (build-rust "--features metadata-only")
-    MARMOT_LIB={{justfile_directory()}}/rust/target/debug/libmarmot_dart.{{ if os() == "macos" { "dylib" } else { "so" } }} cargo test --manifest-path tool/bridgegen/Cargo.toml
+    MARMOT_LIB={{justfile_directory()}}/rust/target/debug/libmarmot_flutter.{{ if os() == "macos" { "dylib" } else { "so" } }} cargo test --manifest-path tool/bridgegen/Cargo.toml
 
 # Moves the pin to an upstream tag (re-copies everything from upstream, regenerates, tests). Needs ODIN and network.
 bump TAG *ARGS:
@@ -54,7 +54,7 @@ _with-relay CMD:
 
 # Host-library tests against a local relay.
 test: build-rust
-    MARMOT_LIB="$PWD/rust/target/debug/libmarmot_dart.{{ if os() == "macos" { "dylib" } else { "so" } }}" just _with-relay 'flutter test'
+    MARMOT_LIB="$PWD/rust/target/debug/libmarmot_flutter.{{ if os() == "macos" { "dylib" } else { "so" } }}" just _with-relay 'flutter test'
 
 # macOS integration test: two accounts message each other through a local relay. Needs ODIN.
 e2e:
@@ -77,7 +77,7 @@ _reference:
     curl -fsSL -o rust/target/API-REFERENCE.md "https://github.com/marmot-protocol/mdk/releases/download/marmotkit-$tag/API-REFERENCE.md"
 
 _bridgegen *ARGS:
-    cargo run --quiet --manifest-path tool/bridgegen/Cargo.toml -- rust/target/debug/libmarmot_dart.{{ if os() == "macos" { "dylib" } else { "so" } }} --surface api/surface.txt --rust-out rust/src/api/generated --dart-out lib/src/generated --frb-dart lib/src/rust/api/generated --reference rust/target/API-REFERENCE.md --coverage COVERAGE.md {{ARGS}}
+    cargo run --quiet --manifest-path tool/bridgegen/Cargo.toml -- rust/target/debug/libmarmot_flutter.{{ if os() == "macos" { "dylib" } else { "so" } }} --surface api/surface.txt --rust-out rust/src/api/generated --dart-out lib/src/generated --frb-dart lib/src/rust/api/generated --reference rust/target/API-REFERENCE.md --coverage COVERAGE.md {{ARGS}}
 
 # Regenerates COVERAGE.md (counts, plus the comparison with upstream's API-REFERENCE.md for the pinned tag). Needs ODIN and network.
 coverage: (build-rust "--features metadata-only") _reference (_bridgegen)

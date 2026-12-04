@@ -3,10 +3,10 @@ import 'dart:io';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:marmot_dart/src/rust/api/generated/functions.dart';
-import 'package:marmot_dart/src/rust/api/generated/objects.dart';
-import 'package:marmot_dart/src/rust/api/generated/types.dart';
-import 'package:marmot_dart/src/rust/frb_generated.dart';
+import 'package:marmot_flutter/src/rust/api/generated/functions.dart';
+import 'package:marmot_flutter/src/rust/api/generated/objects.dart';
+import 'package:marmot_flutter/src/rust/api/generated/types.dart';
+import 'package:marmot_flutter/src/rust/frb_generated.dart';
 
 Future<Marmot> open(String root) async => Marmot.newWithConfiguration(
       rootPath: root,
@@ -22,7 +22,7 @@ void main() {
 
   setUpAll(() async {
     final lib = Platform.environment['MARMOT_LIB'];
-    if (lib == null) fail('set MARMOT_LIB to rust/target/debug/libmarmot_dart.{dylib,so}');
+    if (lib == null) fail('set MARMOT_LIB to rust/target/debug/libmarmot_flutter.{dylib,so}');
     await RustLib.init(externalLibrary: ExternalLibrary.open(lib));
   });
   setUp(() => root = Directory.systemTemp.createTempSync('marmot_smoke'));

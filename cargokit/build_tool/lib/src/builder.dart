@@ -130,7 +130,7 @@ class RustBuilder {
   CargoBuildOptions? get _buildOptions =>
       environment.crateOptions.cargo[environment.configuration];
 
-  // marmot_dart: pinned rust-toolchain.toml channel support.
+  // marmot_flutter: pinned rust-toolchain.toml channel support.
   /// A pinned `rust-toolchain.toml` channel in the crate wins over the
   /// stable/beta/nightly option, so cargokit builds with the same compiler
   /// as `cargo` run by hand in that directory.

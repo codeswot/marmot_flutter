@@ -6,18 +6,18 @@
     "configurations": [
         
         {
-            "name": "marmot_dart",
+            "name": "marmot_flutter",
             "request": "launch",
             "type": "dart"
         },
         {
-            "name": "marmot_dart (profile mode)",
+            "name": "marmot_flutter (profile mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "profile"
         },
         {
-            "name": "marmot_dart (release mode)",
+            "name": "marmot_flutter (release mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "release"
