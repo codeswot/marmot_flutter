@@ -24,7 +24,8 @@ static REGISTRY: LazyLock<Mutex<HashMap<PathBuf, Slot>>> = LazyLock::new(Default
 /// mode).
 fn registry_key(path: &str) -> PathBuf {
     let mut rest: Vec<std::ffi::OsString> = Vec::new();
-    let mut base = PathBuf::from(path);
+    // Absolute first, so a relative root that does not exist yet gets the same key as its absolute form.
+    let mut base = std::path::absolute(path).unwrap_or_else(|_| PathBuf::from(path));
     loop {
         if let Ok(real) = std::fs::canonicalize(&base) {
             base = real;
@@ -73,7 +74,7 @@ pub fn open_marmot(root_path: String, relay_urls: Vec<String>, options: MarmotOp
     Ok(Marmot::from(marmot))
 }
 
-#[cfg(test)]
+#[cfg(all(test, unix))]
 mod tests {
     use super::registry_key;
 

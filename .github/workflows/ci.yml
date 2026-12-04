@@ -6,6 +6,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 env:
   RUST_MIN_STACK: "4194304"
 
@@ -48,6 +51,8 @@ jobs:
         run: just check
       - name: Unit tests
         run: just test
+      - name: Rust unit tests
+        run: just test-rust
       - name: Build linux
         working-directory: example
         run: flutter build linux

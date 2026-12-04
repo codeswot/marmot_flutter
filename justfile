@@ -28,6 +28,10 @@ test-bridgegen: (build-rust "--features metadata-only")
 bump TAG *ARGS:
     bash tool/bump.sh {{TAG}} {{ARGS}}
 
+# Rust unit tests of the plugin crate (executor, runtime registry). Needs ODIN.
+test-rust:
+    cd rust && cargo test
+
 analyze:
     flutter analyze
 
