@@ -27,6 +27,7 @@ class _ChatsPageState extends State<ChatsPage> {
   StreamSubscription<ChatListWindowSnapshotFfi>? _sub;
   ChatListWindowSnapshotFfi? _snapshot;
   bool _ready = false;
+  int _reopens = 0;
   Object? _error;
 
   String get _ref => widget.account.accountIdHex;
@@ -39,6 +40,15 @@ class _ChatsPageState extends State<ChatsPage> {
 
   void _fail(Object e) {
     if (!mounted) return;
+    // Upstream: ChatPresentationNotReady is retryable. The stream ended, so reopen the window.
+    if (e is MarmotKitError_ChatPresentationNotReady && _reopens++ < 3) {
+      _sub?.cancel();
+      _sub = null;
+      _window?.cancel();
+      _window = null;
+      _open();
+      return;
+    }
     setState(() => _error = e);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
   }

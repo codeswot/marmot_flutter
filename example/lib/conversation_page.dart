@@ -31,6 +31,9 @@ class _ConversationPageState extends State<ConversationPage> {
   StreamSubscription<ConversationWindowSnapshotFfi>? _sub;
   ConversationWindowSnapshotFfi? _snapshot;
   bool _ready = false;
+  int _reopens = 0;
+  final _installed =
+      StreamController<ConversationWindowSnapshotFfi>.broadcast();
   Object? _error;
   TimelineMessageRecordFfi? _replyTo;
 
@@ -45,6 +48,15 @@ class _ConversationPageState extends State<ConversationPage> {
 
   void _fail(Object e) {
     if (!mounted) return;
+    // Upstream: NotReady is retryable. The stream ended with the error, so reopen the window.
+    if (e is MarmotKitError_ConversationWindowNotReady && _reopens++ < 3) {
+      _sub?.cancel();
+      _sub = null;
+      _window?.cancel();
+      _window = null;
+      _open();
+      return;
+    }
     setState(() => _error = e);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
   }
@@ -60,6 +72,7 @@ class _ConversationPageState extends State<ConversationPage> {
       return;
     }
     setState(() => _snapshot = s);
+    _installed.add(s);
   }
 
   Future<void> _open() async {
@@ -90,28 +103,42 @@ class _ConversationPageState extends State<ConversationPage> {
   void dispose() {
     _sub?.cancel(); // also cancels the upstream window
     if (_sub == null) _window?.cancel();
+    _installed.close();
     _text.dispose();
     super.dispose();
   }
 
-  /// Runs a revisioned window command with the installed revision. On `StaleWindow` it installs
-  /// the latest replacement and retries once with its revision.
+  /// Runs a revisioned window command with the installed revision. On `StaleWindow` it waits for
+  /// the replacement the `next()` stream delivers (snapshot() is take-once, so it is never called
+  /// again) and retries once with that revision.
   Future<void> _command(
     Future<ConversationWindowSnapshotFfi> Function(
       ConversationWindowRevisionFfi revision,
     )
     run,
   ) async {
-    final window = _window, current = _snapshot;
-    if (window == null || current == null) return;
+    final current = _snapshot;
+    if (_window == null || current == null) return;
     ConversationWindowSnapshotFfi result;
     try {
       result = await run(current.revision);
     } on MarmotKitError_ConversationWindowStale {
-      final latest = await window.snapshot();
-      if (latest == null) rethrow;
-      _install(latest);
-      result = await run(latest.revision);
+      bool newer(ConversationWindowSnapshotFfi s) =>
+          s.revision.generation == current.revision.generation &&
+          s.revision.sequence > current.revision.sequence;
+      // The replacement may already be installed; otherwise wait for it.
+      final latest = _snapshot!;
+      final replacement = newer(latest)
+          ? latest
+          : await _installed.stream
+                .firstWhere(newer)
+                .timeout(
+                  const Duration(seconds: 5),
+                  onTimeout: () => throw StateError(
+                    'The conversation changed while loading; try again.',
+                  ),
+                );
+      result = await run(replacement.revision);
     }
     _install(result);
   }
