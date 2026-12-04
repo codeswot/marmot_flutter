@@ -7,7 +7,7 @@ Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.12
 - Entry point is `Marmot.open`; call `await RustLib.init()` first.
 - Every `subscribeX` has a `watchX` stream helper, and every subscription has `watch()`.
 - Keys live in the OS keychain by default (Secret Service on Linux), or in your own `MarmotSecretStore`; external signers are supported.
-- Minimums: Android API 26, iOS 18.0, macOS 15.0.
+- Minimums: Android API 26 (consuming app on AGP 9.0+, Gradle 9.1+, JDK 17), iOS 18.0, macOS 15.0, Flutter 3.47.8.
 - The native library is built from source (Rust 1.97.1, Odin `dev-2026-10`, 8 GB RAM). Precompiled binaries are planned.
 - Optional upstream features (telemetry export, product analytics) are not compiled in.
 

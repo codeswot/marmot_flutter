@@ -27,7 +27,7 @@ Source builds need:
 
 | Platform | Minimum | Notes |
 | --- | --- | --- |
-| Android | minSdk 26 | Nothing beyond adding the package; the plugin initialises the keyring context itself. API 26 itself has not been verified on a device. |
+| Android | minSdk 26 | The consuming app needs Android Gradle Plugin 9.0 or newer (the plugin relies on AGP 9's built-in Kotlin), Gradle 9.1 or newer and JDK 17 (the example app builds with AGP 9.0.1, Gradle 9.1.0 and JDK 17). The plugin initialises the keyring context itself. API 26 itself has not been verified on a device. |
 | iOS | 18.0 | Keychain, see below. |
 | macOS | 15.0 | Keychain, see below. |
 | Linux | | A running Secret Service (gnome-keyring or KWallet) on D-Bus at runtime. |
@@ -104,6 +104,8 @@ Future<void> main() async {
 Notes:
 
 - `watch()` on any subscription, and `marmot.watchEvents()` / `watchTimelineMessages(...)` and the other `watchX` helpers, return a `Stream`; cancelling the listener cancels the upstream subscription.
+- A `watchX` helper opens its own subscription and disposes it when the stream ends. Where upstream's `snapshot()` has the same type as `next()`, the stream starts with the snapshot (initial state arrives only that way). Where the types differ (for example `watchChatList`, `watchMessages`), the stream carries `next()` results only: call `subscribeX`, `snapshot()` once, then `.watch()`.
+- Subscription handles you open yourself (`subscribeX`, `openChatListWindow`, `openConversationWindow`) are yours: call `dispose()` on them when you are done (after `cancel()`, and once any `watch()` stream on them has finished), or the upstream subscription stays registered until the garbage collector finalises the handle.
 - `openChatListWindow` and `openConversationWindow` are upstream's prepared screens. The raw `subscribeChats`, `subscribeMessages`, `messages`, `chatList` calls are marked "Lower-level" in API-GUIDE.md; use them for custom clients only.
 - To keep keys somewhere other than the OS keychain, implement `MarmotSecretStore` and pass `MarmotOptions(secretStore: await buildSecretStore(store))`. For an external signer (Amber, NIP-55), implement `MarmotExternalSigner`, wrap it with `buildExternalSigner` and call `loginExternalSigner`. The store or signer is moved into the call that receives it: use one instance per open.
 - Your `MarmotSecretStore` must not block. Upstream calls it on its own runtime, and a call that does not return is cut off after 10 seconds. Dart exceptions thrown inside callbacks are caught and returned to Rust as failures.
