@@ -7,7 +7,7 @@ build-rust:
     set -eo pipefail
     cd rust
     cargo build 2>&1 | tee ../.build-rust.log
-    if grep -q 'patch .* was not used' ../.build-rust.log; then echo "unused patch" >&2; exit 1; fi
+    if grep -qi 'was not used in the crate graph' ../.build-rust.log; then echo "unused patch" >&2; exit 1; fi
     rm -f ../.build-rust.log
 
 check-pin:
