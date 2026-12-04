@@ -16,7 +16,7 @@ fn surface_names(s: &Surface) -> BTreeSet<String> {
 /// Names of the `### \`...\`` headings under "Methods by source module".
 fn reference_names(md: &str) -> BTreeSet<String> {
     let body = md.split_once("\n## Methods by source module").map_or("", |(_, b)| b);
-    body.lines().filter_map(|l| l.strip_prefix("### `")?.strip_suffix('`')).map(String::from).collect()
+    body.lines().map(str::trim_end).filter_map(|l| l.strip_prefix("### `")?.strip_suffix('`')).map(String::from).collect()
 }
 
 /// Fails, naming every difference, unless the reference and `s` export the same names.

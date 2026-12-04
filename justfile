@@ -72,5 +72,9 @@ coverage: (build-rust "--features metadata-only") _reference (_bridgegen)
 
 # CI guard: committed bridge output and COVERAGE.md match a fresh generation, frb output is current, export names match upstream's reference. Needs ODIN and network.
 parity: (build-rust "--features metadata-only") _reference (_bridgegen "--check")
+    #!/usr/bin/env bash
+    set -eo pipefail
     flutter_rust_bridge_codegen generate
-    git diff --exit-code
+    # porcelain, not `git diff`: also catches untracked files frb newly writes
+    dirty=$(git status --porcelain)
+    if [ -n "$dirty" ]; then echo "tree differs after generation:" >&2; echo "$dirty" >&2; exit 1; fi

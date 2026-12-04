@@ -4,21 +4,49 @@ use camino::Utf8PathBuf;
 
 const MARMOT_VERSION: &str = include_str!("../../../MARMOT_VERSION");
 
-/// Writes `text` to `path`; with `check`, records the path in `stale` if the file differs.
-fn put(path: &str, text: &str, check: bool, stale: &mut Vec<String>) -> Result<()> {
-    if check {
-        if std::fs::read_to_string(path).unwrap_or_default() != text {
-            stale.push(path.into());
+/// Output sink: writes files, or with `check` records files that differ. `wanted` collects every path emitted.
+#[derive(Default)]
+struct Out {
+    check: bool,
+    stale: Vec<String>,
+    wanted: std::collections::BTreeSet<String>,
+}
+
+impl Out {
+    fn put(&mut self, path: &str, text: &str) -> Result<()> {
+        self.wanted.insert(path.into());
+        if self.check {
+            if std::fs::read_to_string(path).unwrap_or_default() != text {
+                self.stale.push(path.into());
+            }
+            return Ok(());
         }
-        return Ok(());
+        std::fs::write(path, text).with_context(|| format!("writing {path}"))
     }
-    std::fs::write(path, text).with_context(|| format!("writing {path}"))
+
+    /// `dir` is owned by bridgegen: files in it that were not emitted are orphans (removed, or with `check` reported).
+    fn sweep(&mut self, dir: &str) -> Result<()> {
+        if !std::path::Path::new(dir).exists() {
+            return Ok(());
+        }
+        for f in std::fs::read_dir(dir)? {
+            let path = f?.path().to_string_lossy().into_owned();
+            if !self.wanted.contains(&path) {
+                if self.check {
+                    self.stale.push(format!("{path} (orphan)"));
+                } else {
+                    std::fs::remove_file(&path)?;
+                }
+            }
+        }
+        Ok(())
+    }
 }
 
 fn main() -> Result<()> {
-    let (mut lib, mut surface, mut rust_out, mut dart_out, mut check) = (None, None, None, None, false);
+    let (mut lib, mut surface, mut rust_out, mut dart_out) = (None, None, None, None);
     let (mut reference, mut coverage_out, mut frb_dart) = (None, None, None);
-    let mut stale = Vec::new();
+    let mut out = Out::default();
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
         match a.as_str() {
@@ -27,7 +55,7 @@ fn main() -> Result<()> {
             "--reference" => reference = Some(args.next().context("--reference needs API-REFERENCE.md")?),
             "--coverage" => coverage_out = Some(args.next().context("--coverage needs a path")?),
             "--frb-dart" => frb_dart = Some(args.next().context("--frb-dart needs a directory")?),
-            "--check" => check = true,
+            "--check" => out.check = true,
             "--dart-out" => dart_out = Some(args.next().context("--dart-out needs a directory")?),
             _ if a.starts_with("--") => bail!("unknown flag {a}"),
             _ if lib.is_none() => lib = Some(Utf8PathBuf::from(a)),
@@ -44,18 +72,20 @@ fn main() -> Result<()> {
     emitted.defaults_not_carried.extend(objects.defaults_not_carried);
     emitted.dart_renamed.extend(objects.dart_renamed);
     if let Some(dir) = &rust_out {
-        if !check {
+        if !out.check {
             std::fs::create_dir_all(&dir)?;
         }
         for (name, text) in &emitted.files {
-            put(&format!("{dir}/{name}"), text, check, &mut stale)?;
+            out.put(&format!("{dir}/{name}"), text)?;
         }
+        out.sweep(dir)?;
     }
     if let Some(dir) = &dart_out {
-        if !check {
+        if !out.check {
             std::fs::create_dir_all(&dir)?;
         }
-        put(&format!("{dir}/watch.g.dart"), &emit_dart::emit(&s, tag)?, check, &mut stale)?;
+        out.put(&format!("{dir}/watch.g.dart"), &emit_dart::emit(&s, tag)?)?;
+        out.sweep(dir)?;
     }
     if let Some(p) = surface {
         let mut text = render(&s);
@@ -67,10 +97,10 @@ fn main() -> Result<()> {
                 }
             }
         }
-        put(&p, &text, check, &mut stale)?;
+        out.put(&p, &text)?;
     }
     let mut mismatch = None;
-    if let Some(out) = coverage_out {
+    if let Some(cov) = coverage_out {
         let md = std::fs::read_to_string(reference.context("--coverage needs --reference")?)?;
         let frb = frb_dart.context("--coverage needs --frb-dart")?;
         let mut dart = Vec::new();
@@ -91,10 +121,10 @@ fn main() -> Result<()> {
                 "MISMATCH: see bridgegen output.".to_string()
             }
         };
-        put(&out, &coverage::report(tag, &s, &rules, &dart, &comparison), check, &mut stale)?;
+        out.put(&cov, &coverage::report(tag, &s, &rules, &dart, &comparison))?;
     }
-    if !stale.is_empty() {
-        bail!("out of date; run `just generate` (and `just coverage`): {}", stale.join(", "));
+    if !out.stale.is_empty() {
+        bail!("out of date; run `just generate` (and `just coverage`): {}", out.stale.join(", "));
     }
     if let Some(e) = mismatch {
         return Err(e);
