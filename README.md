@@ -41,7 +41,7 @@ If the Android context is missing, `Marmot.open` throws `StateError('marmot_dart
 
 **Linux without a desktop session** (headless CI): run under `dbus-run-session` with an unlocked `gnome-keyring-daemon --components=secrets`, or pass your own secret store.
 
-**Telemetry.** This package builds `marmot-uniffi` with no optional features. Upstream's own MarmotKit releases enable `otlp-export`, `product-analytics-export` and `app-performance-telemetry`; here those are compiled out. The API surface is identical (the parity check compares 495 names, 0 differences). The bundled Apple privacy manifest is upstream's base manifest, which declares no analytics and no coarse location. Whether to enable them is not decided.
+**Telemetry.** This package builds `marmot-uniffi` with no optional features. Upstream's own MarmotKit releases enable `otlp-export`, `product-analytics-export` and `app-performance-telemetry`; here those are compiled out. The API surface is identical (see COVERAGE.md for the parity check). The bundled Apple privacy manifest is upstream's base manifest, which declares no analytics and no coarse location. Whether to enable them is not decided.
 
 ## Quick start
 

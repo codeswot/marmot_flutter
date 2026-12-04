@@ -63,10 +63,10 @@ PRs opened with `GITHUB_TOKEN` do not trigger `ci.yml`. The watch job runs the L
 
 `flutter pub publish --dry-run` should show no errors. The remaining warnings are expected: `flutter_rust_bridge` is pinned to exactly `2.12.0` on purpose (the Rust crate must match), and the dry run flags uncommitted files. `.pubignore` replaces `.gitignore` for pub, so keep its copy of the ignore rules in sync and keep `docs/`, `.superpowers/` and build output out of the archive.
 
-Pub does not package hidden directories. `rust/.cargo/config.toml` (which sets `RUST_MIN_STACK`) is therefore not in the published package; check how a source build from pub.dev behaves before relying on it.
+`RUST_MIN_STACK` in `rust/.cargo/config.toml` applies to cargo-launched processes only (tests and binaries, same as upstream's own config). Pub does not package hidden directories, so the file is absent from the archive, which changes nothing for apps: upstream's runtime (`crates/marmot-uniffi/src/tokio_runtime.rs`) builds with default thread stacks, as Swift and Kotlin hosts do.
 
 ## Signing precompiled binaries
 
-Precompiled binaries are not live yet. When they are, the private key is the repository secret `CARGOKIT_PRIVATE_KEY` and the public key is in `rust/cargokit.yaml` (that file does not exist yet).
+Precompiled binaries are not live yet. When they are, the private key will be the repository secret `CARGOKIT_PRIVATE_KEY` and the public key is in `rust/cargokit.yaml` (that file does not exist yet).
 
 To rotate: generate a new pair with cargokit's `gen-key` command (`cd cargokit/build_tool && dart pub get && dart run bin/build_tool.dart gen-key`; it prints both keys), replace the public key in `rust/cargokit.yaml` and the `CARGOKIT_PRIVATE_KEY` secret, then republish the binaries. App builds pinned to the old key then fall back to building from source.

@@ -13,7 +13,7 @@ dependencies:
   marmot_dart: 0.0.8
 ```
 
-Pin the exact version; there is no caret range that keeps you on 0.0.x once 1.0.0 is out.
+`^0.0.8` is equivalent: for 0.0.x, pub treats it as `>=0.0.8 <0.0.9`.
 
 ## Setup changes
 
