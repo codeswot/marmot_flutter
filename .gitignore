@@ -33,3 +33,4 @@ migrate_working_dir/
 # Swift Package Manager
 .build/
 .swiftpm/
+.build-rust.log

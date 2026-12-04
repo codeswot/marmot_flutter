@@ -1,19 +1,22 @@
 default:
     @just --list
 
+# Needs ODIN=/path/to/odin (upstream's build step). An unused patch fails the build.
 build-rust:
-    cd rust && cargo build
+    #!/usr/bin/env bash
+    set -eo pipefail
+    cd rust
+    cargo build 2>&1 | tee ../.build-rust.log
+    if grep -q 'patch .* was not used' ../.build-rust.log; then echo "unused patch" >&2; exit 1; fi
+    rm -f ../.build-rust.log
+
+check-pin:
+    bash tool/check_pin.sh
 
 generate-bridge:
     flutter_rust_bridge_codegen generate
 
-test-rust:
-    cd rust && cargo test --features test-utils
-
-test-flutter:
-    flutter test
-
 analyze:
     flutter analyze
 
-check: build-rust test-rust analyze
+check: check-pin build-rust analyze

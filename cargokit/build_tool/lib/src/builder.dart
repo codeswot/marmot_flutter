@@ -2,6 +2,8 @@
 /// Details: https://fzyzcjy.github.io/flutter_rust_bridge/manual/integrate/builtin
 library;
 
+import 'dart:io';
+
 import 'package:collection/collection.dart';
 import 'package:logging/logging.dart';
 import 'package:path/path.dart' as path;
@@ -128,7 +130,19 @@ class RustBuilder {
   CargoBuildOptions? get _buildOptions =>
       environment.crateOptions.cargo[environment.configuration];
 
-  String get _toolchain => _buildOptions?.toolchain.name ?? 'stable';
+  // marmot_dart: pinned rust-toolchain.toml channel support.
+  /// A pinned `rust-toolchain.toml` channel in the crate wins over the
+  /// stable/beta/nightly option, so cargokit builds with the same compiler
+  /// as `cargo` run by hand in that directory.
+  String get _toolchain {
+    final file = File(path.join(environment.manifestDir, 'rust-toolchain.toml'));
+    if (file.existsSync()) {
+      final match = RegExp(r'^\s*channel\s*=\s*"([^"]+)"', multiLine: true)
+          .firstMatch(file.readAsStringSync());
+      if (match != null) return match.group(1)!;
+    }
+    return _buildOptions?.toolchain.name ?? 'stable';
+  }
 
   /// Returns the path of directory containing build artifacts.
   Future<String> build() async {
