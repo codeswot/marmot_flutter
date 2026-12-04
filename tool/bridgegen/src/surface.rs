@@ -102,11 +102,5 @@ pub fn render(s: &Surface) -> String {
     for x in &s.custom_types {
         writeln!(o, "custom_type {}={}", x.name, ty(&x.builtin)).unwrap();
     }
-    for x in &s.uniffi_traits {
-        writeln!(o, "uniffi_trait {x:?}").unwrap();
-    }
-    for x in &s.object_trait_impls {
-        writeln!(o, "object_trait_impl {} : {}", ty(&x.ty), x.trait_name).unwrap();
-    }
     o
 }

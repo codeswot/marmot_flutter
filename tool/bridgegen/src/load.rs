@@ -3,8 +3,8 @@ use camino::Utf8Path;
 use uniffi_bindgen::macro_metadata::extract_from_library;
 use uniffi_meta::{
     ConstructorMetadata, CustomTypeMetadata, EnumMetadata, FnMetadata,
-    MethodMetadata, Metadata, ObjectImpl, ObjectMetadata, ObjectTraitImplMetadata, RecordMetadata,
-    TraitMethodMetadata, UniffiTraitMetadata,
+    MethodMetadata, Metadata, ObjectImpl, ObjectMetadata, RecordMetadata,
+    TraitMethodMetadata,
 };
 
 /// Everything upstream (`marmot_uniffi*` module paths) exports, sorted by name.
@@ -20,20 +20,29 @@ pub struct Surface {
     pub trait_methods: Vec<TraitMethodMetadata>,
     // Stored, not dropped: later tasks decide (Task 3 errors on custom types).
     pub custom_types: Vec<CustomTypeMetadata>,
-    pub uniffi_traits: Vec<UniffiTraitMetadata>,
-    pub object_trait_impls: Vec<ObjectTraitImplMetadata>,
 }
 
 pub fn load(library: &Utf8Path) -> Result<Surface> {
+    route(extract_from_library(library)?)
+}
+
+pub fn route(items: Vec<Metadata>) -> Result<Surface> {
     let mut s = Surface::default();
-    for item in extract_from_library(library)? {
+    for item in items {
         if !item.module_path().starts_with("marmot_uniffi") {
             continue;
         }
         // Exhaustive on purpose: a new Metadata variant in a uniffi bump breaks the build here.
         match item {
-            // Macro-only crate: namespace/UDL markers carry no API.
-            Metadata::Namespace(_) | Metadata::UdlFile(_) => {}
+            Metadata::Namespace(n) => {
+                if n.crate_name != "marmot_uniffi" {
+                    bail!("unsupported metadata: Namespace crate `{}` (expected marmot_uniffi)", n.crate_name);
+                }
+            }
+            Metadata::UdlFile(u) => bail!(
+                "unsupported metadata variant UdlFile `{}`: upstream is proc-macro only; its export mechanism changed",
+                u.file_stub
+            ),
             Metadata::Func(f) => s.functions.push(f),
             Metadata::Object(o) => match o.imp {
                 ObjectImpl::Struct => s.objects.push(o),
@@ -49,8 +58,11 @@ pub fn load(library: &Utf8Path) -> Result<Surface> {
             Metadata::Method(m) => s.methods.push(m),
             Metadata::TraitMethod(m) => s.trait_methods.push(m),
             Metadata::CustomType(c) => s.custom_types.push(c),
-            Metadata::UniffiTrait(t) => s.uniffi_traits.push(t),
-            Metadata::ObjectTraitImpl(t) => s.object_trait_impls.push(t),
+            // Named error rather than an unstable Debug rendering: v0.20.0 has none; add a rule when one appears.
+            Metadata::UniffiTrait(t) => bail!("unsupported metadata variant UniffiTrait: {t:?}"),
+            Metadata::ObjectTraitImpl(t) => {
+                bail!("unsupported metadata variant ObjectTraitImpl: {} for {:?}", t.trait_name, t.ty)
+            }
         }
     }
     s.objects.sort_by(|a, b| a.name.cmp(&b.name));
