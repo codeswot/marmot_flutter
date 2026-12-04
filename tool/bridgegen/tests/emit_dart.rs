@@ -36,6 +36,7 @@ fn surface() -> Surface {
         objects: vec![object("Marmot"), object("TimelineMessagesSubscription"), object("UserSearchSubscription")],
         methods: vec![
             method("TimelineMessagesSubscription", "next", vec![], Some(opt(rec_t("TimelinePageFfi")))),
+            method("TimelineMessagesSubscription", "snapshot", vec![], Some(opt(rec_t("TimelinePageFfi")))),
             method("TimelineMessagesSubscription", "next_update", vec![], Some(opt(rec_t("TimelineUpdateFfi")))),
             method("UserSearchSubscription", "next_update", vec![], Some(opt(rec_t("UserSearchUpdateFfi")))),
             method(
@@ -83,4 +84,18 @@ fn watch_name_colliding_with_a_marmot_method_errors() {
     s.methods.push(method("Marmot", "watch_timeline_messages", vec![], None));
     let e = format!("{:#}", emit(&s, "v0.20.0").err().unwrap());
     assert!(e.contains("watchTimelineMessages"), "{e}");
+}
+
+#[test]
+fn marmot_watch_emits_snapshot_when_types_match_and_releases_the_handle() {
+    let d = emit(&surface(), "v0.20.0").unwrap();
+    assert!(d.contains("s.next(), snapshot: (s) => s.snapshot(), release: (s) => s.dispose())"), "{d}");
+}
+
+#[test]
+fn marmot_watch_skips_snapshot_when_types_differ() {
+    let mut s = surface();
+    s.methods.iter_mut().find(|m| m.name == "snapshot").unwrap().return_type = Some(Type::Sequence { inner_type: Box::new(rec_t("TimelinePageFfi")) });
+    let d = emit(&s, "v0.20.0").unwrap();
+    assert!(!d.contains("snapshot: (s)") && d.contains("does NOT emit `snapshot()`"), "{d}");
 }

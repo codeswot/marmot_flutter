@@ -95,12 +95,25 @@ fn marmot_watch(o: &mut String, s: &Surface) -> Result<()> {
         }
         let params = if m.inputs.is_empty() { String::new() } else { format!("{{{}}}", req.into_iter().chain(opt).collect::<Vec<_>>().join(", ")) };
         let t = item(next)?;
+        // Upstream delivers initial state only through `snapshot()` (take-once, before `next()`).
+        let snap = s.methods.iter().find(|n| n.self_name == *sub && n.name == "snapshot").filter(|n| match (&n.return_type, &next.return_type) {
+            (Some(Type::Optional { inner_type: a }), Some(Type::Optional { inner_type: b })) => a == b,
+            (Some(a), Some(Type::Optional { inner_type: b })) => a == &**b,
+            _ => false,
+        });
+        let (first, extra) = if snap.is_some() {
+            ("emits `snapshot()` first, then", ", snapshot: (s) => s.snapshot()")
+        } else if s.methods.iter().any(|n| n.self_name == *sub && n.name == "snapshot") {
+            ("does NOT emit `snapshot()` (its type differs from the stream's; use the subscribe call, `snapshot()` and `.watch()`), only", "")
+        } else {
+            ("emits", "")
+        };
         if !body.is_empty() {
             body.push('\n');
         }
         writeln!(
             body,
-            "  /// [{}] then `{sub}.watch()`: ends on `null`, cancels the subscription when the listener cancels.\n  Stream<{t}> {watch}({params}) =>\n      watchStream<{sub}, {t}>(() => {}({}), (s) => s.cancel(), (s) => s.next());",
+            "  /// [{}] then `{sub}.watch()`; {first} every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.\n  Stream<{t}> {watch}({params}) =>\n      watchStream<{sub}, {t}>(() => {}({}), (s) => s.cancel(), (s) => s.next(){extra}, release: (s) => s.dispose());",
             camel(&m.name),
             camel(&m.name),
             args.join(", ")

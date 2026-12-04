@@ -42,10 +42,7 @@ class _ChatsPageState extends State<ChatsPage> {
     if (!mounted) return;
     // Upstream: ChatPresentationNotReady is retryable. The stream ended, so reopen the window.
     if (e is MarmotKitError_ChatPresentationNotReady && _reopens++ < 3) {
-      _sub?.cancel();
-      _sub = null;
-      _window?.cancel();
-      _window = null;
+      _closeWindow();
       _open();
       return;
     }
@@ -87,10 +84,24 @@ class _ChatsPageState extends State<ChatsPage> {
     }
   }
 
+  /// Cancels the window, then disposes the handle once the stream's loop has finished (so no
+  /// `next()` is still using it). The handle is ours, so we dispose it.
+  void _closeWindow() {
+    final w = _window, s = _sub;
+    _window = null;
+    _sub = null;
+    if (w == null) return;
+    if (s == null) {
+      w.cancel();
+      w.dispose();
+    } else {
+      s.cancel().whenComplete(w.dispose); // also cancels the upstream window
+    }
+  }
+
   @override
   void dispose() {
-    _sub?.cancel(); // also cancels the upstream window
-    if (_sub == null) _window?.cancel();
+    _closeWindow();
     super.dispose();
   }
 

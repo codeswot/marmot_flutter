@@ -116,51 +116,51 @@ extension UserSearchSubscriptionWatch on UserSearchSubscription {
 }
 
 extension MarmotWatch on Marmot {
-  /// [subscribeAccountAttention] then `AccountAttentionSubscription.watch()`: ends on `null`, cancels the subscription when the listener cancels.
+  /// [subscribeAccountAttention] then `AccountAttentionSubscription.watch()`; emits `snapshot()` first, then every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
   Stream<AccountAttentionSnapshotFfi> watchAccountAttention() =>
-      watchStream<AccountAttentionSubscription, AccountAttentionSnapshotFfi>(() => subscribeAccountAttention(), (s) => s.cancel(), (s) => s.next());
+      watchStream<AccountAttentionSubscription, AccountAttentionSnapshotFfi>(() => subscribeAccountAttention(), (s) => s.cancel(), (s) => s.next(), snapshot: (s) => s.snapshot(), release: (s) => s.dispose());
 
-  /// [subscribeAttachmentTransfers] then `AttachmentTransferSubscription.watch()`: ends on `null`, cancels the subscription when the listener cancels.
+  /// [subscribeAttachmentTransfers] then `AttachmentTransferSubscription.watch()`; emits every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
   Stream<AttachmentTransferSnapshotFfi> watchAttachmentTransfers({required String accountRef, required String groupIdHex, required List<AttachmentLocalTargetFfi> targets}) =>
-      watchStream<AttachmentTransferSubscription, AttachmentTransferSnapshotFfi>(() => subscribeAttachmentTransfers(accountRef: accountRef, groupIdHex: groupIdHex, targets: targets), (s) => s.cancel(), (s) => s.next());
+      watchStream<AttachmentTransferSubscription, AttachmentTransferSnapshotFfi>(() => subscribeAttachmentTransfers(accountRef: accountRef, groupIdHex: groupIdHex, targets: targets), (s) => s.cancel(), (s) => s.next(), release: (s) => s.dispose());
 
-  /// [subscribeBlockedUsers] then `BlockListSubscription.watch()`: ends on `null`, cancels the subscription when the listener cancels.
+  /// [subscribeBlockedUsers] then `BlockListSubscription.watch()`; emits `snapshot()` first, then every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
   Stream<BlockListSnapshotFfi> watchBlockedUsers({required String accountRef}) =>
-      watchStream<BlockListSubscription, BlockListSnapshotFfi>(() => subscribeBlockedUsers(accountRef: accountRef), (s) => s.cancel(), (s) => s.next());
+      watchStream<BlockListSubscription, BlockListSnapshotFfi>(() => subscribeBlockedUsers(accountRef: accountRef), (s) => s.cancel(), (s) => s.next(), snapshot: (s) => s.snapshot(), release: (s) => s.dispose());
 
-  /// [subscribeChatList] then `ChatListSubscription.watch()`: ends on `null`, cancels the subscription when the listener cancels.
+  /// [subscribeChatList] then `ChatListSubscription.watch()`; does NOT emit `snapshot()` (its type differs from the stream's; use the subscribe call, `snapshot()` and `.watch()`), only every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
   Stream<ChatListRowFfi> watchChatList({required String accountRef, required bool includeArchived}) =>
-      watchStream<ChatListSubscription, ChatListRowFfi>(() => subscribeChatList(accountRef: accountRef, includeArchived: includeArchived), (s) => s.cancel(), (s) => s.next());
+      watchStream<ChatListSubscription, ChatListRowFfi>(() => subscribeChatList(accountRef: accountRef, includeArchived: includeArchived), (s) => s.cancel(), (s) => s.next(), release: (s) => s.dispose());
 
-  /// [subscribeChats] then `ChatsSubscription.watch()`: ends on `null`, cancels the subscription when the listener cancels.
+  /// [subscribeChats] then `ChatsSubscription.watch()`; does NOT emit `snapshot()` (its type differs from the stream's; use the subscribe call, `snapshot()` and `.watch()`), only every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
   Stream<AppGroupRecordFfi> watchChats({required String accountRef, required bool includeArchived}) =>
-      watchStream<ChatsSubscription, AppGroupRecordFfi>(() => subscribeChats(accountRef: accountRef, includeArchived: includeArchived), (s) => s.cancel(), (s) => s.next());
+      watchStream<ChatsSubscription, AppGroupRecordFfi>(() => subscribeChats(accountRef: accountRef, includeArchived: includeArchived), (s) => s.cancel(), (s) => s.next(), release: (s) => s.dispose());
 
-  /// [subscribeEvents] then `EventsSubscription.watch()`: ends on `null`, cancels the subscription when the listener cancels.
+  /// [subscribeEvents] then `EventsSubscription.watch()`; emits every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
   Stream<MarmotEventFfi> watchEvents() =>
-      watchStream<EventsSubscription, MarmotEventFfi>(() => subscribeEvents(), (s) => s.cancel(), (s) => s.next());
+      watchStream<EventsSubscription, MarmotEventFfi>(() => subscribeEvents(), (s) => s.cancel(), (s) => s.next(), release: (s) => s.dispose());
 
-  /// [subscribeGroupState] then `GroupStateSubscription.watch()`: ends on `null`, cancels the subscription when the listener cancels.
+  /// [subscribeGroupState] then `GroupStateSubscription.watch()`; emits `snapshot()` first, then every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
   Stream<AppGroupRecordFfi> watchGroupState({required String accountRef, required String groupIdHex}) =>
-      watchStream<GroupStateSubscription, AppGroupRecordFfi>(() => subscribeGroupState(accountRef: accountRef, groupIdHex: groupIdHex), (s) => s.cancel(), (s) => s.next());
+      watchStream<GroupStateSubscription, AppGroupRecordFfi>(() => subscribeGroupState(accountRef: accountRef, groupIdHex: groupIdHex), (s) => s.cancel(), (s) => s.next(), snapshot: (s) => s.snapshot(), release: (s) => s.dispose());
 
-  /// [subscribeMessages] then `MessagesSubscription.watch()`: ends on `null`, cancels the subscription when the listener cancels.
+  /// [subscribeMessages] then `MessagesSubscription.watch()`; does NOT emit `snapshot()` (its type differs from the stream's; use the subscribe call, `snapshot()` and `.watch()`), only every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
   Stream<MessageUpdateFfi> watchMessages({required String accountRef, String? groupIdHex, int? limit, Uint64List? kinds}) =>
-      watchStream<MessagesSubscription, MessageUpdateFfi>(() => subscribeMessages(accountRef: accountRef, groupIdHex: groupIdHex, limit: limit, kinds: kinds), (s) => s.cancel(), (s) => s.next());
+      watchStream<MessagesSubscription, MessageUpdateFfi>(() => subscribeMessages(accountRef: accountRef, groupIdHex: groupIdHex, limit: limit, kinds: kinds), (s) => s.cancel(), (s) => s.next(), release: (s) => s.dispose());
 
-  /// [subscribeNotifications] then `NotificationsSubscription.watch()`: ends on `null`, cancels the subscription when the listener cancels.
+  /// [subscribeNotifications] then `NotificationsSubscription.watch()`; emits every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
   Stream<NotificationUpdateFfi> watchNotifications() =>
-      watchStream<NotificationsSubscription, NotificationUpdateFfi>(() => subscribeNotifications(), (s) => s.cancel(), (s) => s.next());
+      watchStream<NotificationsSubscription, NotificationUpdateFfi>(() => subscribeNotifications(), (s) => s.cancel(), (s) => s.next(), release: (s) => s.dispose());
 
-  /// [subscribeOnboarding] then `OnboardingSubscription.watch()`: ends on `null`, cancels the subscription when the listener cancels.
+  /// [subscribeOnboarding] then `OnboardingSubscription.watch()`; emits `snapshot()` first, then every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
   Stream<OnboardingSnapshotFfi> watchOnboarding({required String accountRef}) =>
-      watchStream<OnboardingSubscription, OnboardingSnapshotFfi>(() => subscribeOnboarding(accountRef: accountRef), (s) => s.cancel(), (s) => s.next());
+      watchStream<OnboardingSubscription, OnboardingSnapshotFfi>(() => subscribeOnboarding(accountRef: accountRef), (s) => s.cancel(), (s) => s.next(), snapshot: (s) => s.snapshot(), release: (s) => s.dispose());
 
-  /// [subscribeRelayLiveness] then `RelayLivenessSubscription.watch()`: ends on `null`, cancels the subscription when the listener cancels.
+  /// [subscribeRelayLiveness] then `RelayLivenessSubscription.watch()`; emits `snapshot()` first, then every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
   Stream<List<RelayLivenessFfi>> watchRelayLiveness({required String accountRef}) =>
-      watchStream<RelayLivenessSubscription, List<RelayLivenessFfi>>(() => subscribeRelayLiveness(accountRef: accountRef), (s) => s.cancel(), (s) => s.next());
+      watchStream<RelayLivenessSubscription, List<RelayLivenessFfi>>(() => subscribeRelayLiveness(accountRef: accountRef), (s) => s.cancel(), (s) => s.next(), snapshot: (s) => s.snapshot(), release: (s) => s.dispose());
 
-  /// [subscribeTimelineMessages] then `TimelineMessagesSubscription.watch()`: ends on `null`, cancels the subscription when the listener cancels.
+  /// [subscribeTimelineMessages] then `TimelineMessagesSubscription.watch()`; emits `snapshot()` first, then every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
   Stream<TimelinePageFfi> watchTimelineMessages({required String accountRef, String? groupIdHex, int? limit}) =>
-      watchStream<TimelineMessagesSubscription, TimelinePageFfi>(() => subscribeTimelineMessages(accountRef: accountRef, groupIdHex: groupIdHex, limit: limit), (s) => s.cancel(), (s) => s.next());
+      watchStream<TimelineMessagesSubscription, TimelinePageFfi>(() => subscribeTimelineMessages(accountRef: accountRef, groupIdHex: groupIdHex, limit: limit), (s) => s.cancel(), (s) => s.next(), snapshot: (s) => s.snapshot(), release: (s) => s.dispose());
 }

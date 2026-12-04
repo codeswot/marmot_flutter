@@ -8926,14 +8926,14 @@ class MarmotOptions {
   final MarmotDeploymentFfi deployment;
 
   const MarmotOptions({
-    this.relayPolicy,
-    this.cursorPersistence,
-    this.clientName,
-    this.devicePlatform,
-    this.secretStore,
-    this.attachmentAcquisitionMode,
+    this.relayPolicy = null,
+    this.cursorPersistence = null,
+    this.clientName = null,
+    this.devicePlatform = null,
+    this.secretStore = null,
+    this.attachmentAcquisitionMode = null,
     this.disablePublicAvatarAcquisition = false,
-    this.moderationReportConfig,
+    this.moderationReportConfig = null,
     required this.deployment,
   });
 
@@ -9011,7 +9011,7 @@ class MediaAttachmentReferenceFfi {
     required this.mediaType,
     required this.version,
     required this.sourceEpoch,
-    this.sourceEpochIdentity,
+    this.sourceEpochIdentity = null,
     this.dim,
     this.thumbhash,
   });
@@ -10718,7 +10718,7 @@ class OnboardingSnapshotFfi {
     this.proposal,
     this.singleDeviceNotice,
     required this.cancellationPending,
-    this.createdInboxList,
+    this.createdInboxList = null,
   });
 
   @override
@@ -13997,7 +13997,7 @@ class UserProfileMetadataFfi {
     this.displayName,
     this.about,
     this.picture,
-    this.banner,
+    this.banner = null,
     this.nip05,
     this.lud16,
   });
