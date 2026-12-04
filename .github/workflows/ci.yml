@@ -35,22 +35,19 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: just
       - run: flutter pub get
-      - run: flutter analyze
-      - name: Build host library, local relay
-        run: |
-          (cd rust && cargo build)
-          cargo build --manifest-path tool/test-relay/Cargo.toml
-      - name: Unit tests and integration test (headless desktop)
-        run: |
-          tail -f /dev/null | tool/test-relay/target/debug/test-relay > "$RUNNER_TEMP/relay.out" &
-          for _ in $(seq 100); do [ -s "$RUNNER_TEMP/relay.out" ] && break; sleep 0.1; done
-          export MARMOT_TEST_RELAY=$(head -n1 "$RUNNER_TEMP/relay.out")
-          [ -n "$MARMOT_TEST_RELAY" ]
-          MARMOT_LIB="$PWD/rust/target/debug/libmarmot_dart.so" flutter test
-          cd example
-          flutter build linux
-          dbus-run-session -- bash -c 'echo -n ci | gnome-keyring-daemon --unlock --components=secrets >/dev/null; xvfb-run -a flutter test integration_test/open_test.dart -d linux -r expanded --dart-define=MARMOT_TEST_RELAY="$MARMOT_TEST_RELAY"'
+      - name: Check (pin, build, analyze)
+        run: just check
+      - name: Unit tests
+        run: just test
+      - name: Build linux
+        working-directory: example
+        run: flutter build linux
+      - name: Integration test (headless desktop)
+        run: dbus-run-session -- bash -c 'echo -n ci | gnome-keyring-daemon --unlock --components=secrets >/dev/null; xvfb-run -a just e2e-apple linux'
 
   windows:
     runs-on: windows-latest
@@ -82,10 +79,13 @@ jobs:
         env:
           OPENSSL_SRC_PERL: C:\Strawberry\perl\bin\perl.exe
         run: |
-          tail -f /dev/null | tool/test-relay/target/debug/test-relay.exe > "$RUNNER_TEMP/relay.out" &
-          for _ in $(seq 100); do [ -s "$RUNNER_TEMP/relay.out" ] && break; sleep 0.1; done
-          export MARMOT_TEST_RELAY=$(head -n1 "$RUNNER_TEMP/relay.out")
-          [ -n "$MARMOT_TEST_RELAY" ]
+          out="$(cygpath -u "$RUNNER_TEMP")/relay.out"
+          tail -f /dev/null 2>/dev/null | tool/test-relay/target/debug/test-relay.exe > "$out" 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for _ in $(seq 100); do [ -s "$out" ] && break; sleep 0.1; done
+          MARMOT_TEST_RELAY=$(head -n1 "$out")
+          [ -n "$MARMOT_TEST_RELAY" ] || { echo "test relay printed no URL" >&2; exit 1; }
+          export MARMOT_TEST_RELAY
           cd example
           flutter build windows
           flutter test integration_test/open_test.dart -d windows -r expanded --dart-define=MARMOT_TEST_RELAY="$MARMOT_TEST_RELAY"
