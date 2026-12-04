@@ -12,6 +12,10 @@ futures = "0.3"
 futures-timer = "3"
 upstream = { package = "marmot-uniffi", git = "https://github.com/marmot-protocol/mdk", tag = "v0.20.0" }
 
+[features]
+# Host library without the bridge, read by tool/bridgegen (see justfile `generate`).
+metadata-only = []
+
 [workspace]
 
 [patch.crates-io]
