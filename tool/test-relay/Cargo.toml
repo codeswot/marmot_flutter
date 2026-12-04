@@ -1,0 +1,12 @@
+[package]
+name = "test-relay"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+# Version from upstream's lock (rust/Cargo.lock).
+nostr-relay-builder = "0.44"
+tokio = { version = "1", features = ["rt-multi-thread", "io-std", "io-util", "macros"] }
+
+[workspace]

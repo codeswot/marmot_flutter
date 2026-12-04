@@ -35,3 +35,4 @@ migrate_working_dir/
 .swiftpm/
 .build-rust.log
 /tool/bridgegen/target
+/tool/test-relay/target

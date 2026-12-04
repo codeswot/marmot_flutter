@@ -68,22 +68,36 @@ fn store_value(r: Result<CallbackResult, String>) -> Result<Option<String>, UpEr
     }
 }
 
+/// Only an explicit answer counts; a missing or odd answer is an unavailable keystore.
+fn store_bool(r: Result<CallbackResult, String>) -> Result<bool, UpError> {
+    match store_value(r)?.as_deref() {
+        Some("true") => Ok(true),
+        Some("false") => Ok(false),
+        other => Err(keystore(format!("secret store answered {other:?} where true or false was expected"))),
+    }
+}
+
+/// A write or remove must be answered with `Ok`; `Missing` is never success.
+fn store_done(r: Result<CallbackResult, String>) -> Result<(), UpError> {
+    store_value(r)?.map(|_| ()).ok_or_else(|| keystore("secret store did not confirm the write or remove".into()))
+}
+
 impl upstream::SecretStore for DartSecretStore {
     fn has_secret_for_label(&self, label: String) -> Result<bool, UpError> {
-        Ok(store_value(wait((self.has_label)(label)))?.as_deref() == Some("true"))
+        store_bool(wait((self.has_label)(label)))
     }
     fn has_secret_for_account_id(&self, account_id_hex: String) -> Result<bool, UpError> {
-        Ok(store_value(wait((self.has_account)(account_id_hex)))?.as_deref() == Some("true"))
+        store_bool(wait((self.has_account)(account_id_hex)))
     }
     fn write_secret(&self, label: String, account_id_hex: String, secret_key_hex: String) -> Result<(), UpError> {
-        store_value(wait((self.write)(label, account_id_hex, secret_key_hex))).map(|_| ())
+        store_done(wait((self.write)(label, account_id_hex, secret_key_hex)))
     }
     fn load_secret(&self, label: String, account_id_hex: String) -> Result<String, UpError> {
         store_value(wait((self.load)(label, account_id_hex)))?
             .ok_or_else(|| UpError::SecretNotFound { details: "no secret for account".into() })
     }
     fn remove_secret(&self, label: String, account_id_hex: String) -> Result<(), UpError> {
-        store_value(wait((self.remove)(label, account_id_hex))).map(|_| ())
+        store_done(wait((self.remove)(label, account_id_hex)))
     }
 }
 
@@ -121,6 +135,7 @@ fn signer_value(r: Result<CallbackResult, String>) -> Result<String, UpError> {
     match r {
         Ok(CallbackResult::Ok { value }) => Ok(value),
         Ok(CallbackResult::Missing) | Ok(CallbackResult::Failed { .. }) => Err(UpError::ExternalSignerRejected),
+        // Upstream's trait methods carry no account, so there is nothing to name here.
         Err(_) => Err(UpError::ExternalSignerUnavailable { account: String::new() }),
     }
 }

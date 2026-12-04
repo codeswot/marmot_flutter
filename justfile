@@ -28,3 +28,16 @@ analyze:
     flutter analyze
 
 check: check-pin build-rust analyze
+
+# Host-library tests against a local relay (tool/test-relay prints its URL, exits when stdin closes).
+test: build-rust
+    #!/usr/bin/env bash
+    set -eo pipefail
+    cargo build --quiet --manifest-path tool/test-relay/Cargo.toml
+    dir=$(mktemp -d); mkfifo "$dir/stdin"
+    tool/test-relay/target/debug/test-relay < "$dir/stdin" > "$dir/out" &
+    exec 3> "$dir/stdin"   # closing fd 3 (process exit) stops the relay
+    trap 'kill $! 2>/dev/null || true; rm -rf "$dir"' EXIT
+    for _ in $(seq 100); do [ -s "$dir/out" ] && break; sleep 0.1; done
+    URL=$(head -n1 "$dir/out")
+    MARMOT_LIB="$PWD/rust/target/debug/libmarmot_dart.{{ if os() == "macos" { "dylib" } else { "so" } }}" MARMOT_TEST_RELAY="$URL" flutter test

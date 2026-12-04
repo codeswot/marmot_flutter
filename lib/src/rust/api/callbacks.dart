@@ -8,7 +8,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
 part 'callbacks.freezed.dart';
 
-// These functions are ignored because they are not marked as `pub`: `keystore`, `signer_value`, `store_value`, `wait`
+// These functions are ignored because they are not marked as `pub`: `keystore`, `signer_value`, `store_bool`, `store_done`, `store_value`, `wait`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `has_secret_for_account_id`, `has_secret_for_label`, `load_secret`, `nip04_decrypt`, `nip04_encrypt`, `nip44_decrypt`, `nip44_encrypt`, `public_key`, `remove_secret`, `sign_event`, `write_secret`
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<DartExternalAccountSigner>>

@@ -10,6 +10,7 @@ import 'api/callbacks.dart';
 import 'api/generated/functions.dart';
 import 'api/generated/objects.dart';
 import 'api/generated/types.dart';
+import 'api/runtime.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'frb_generated.dart';

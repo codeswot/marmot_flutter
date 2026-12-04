@@ -7,6 +7,7 @@ import 'api/callbacks.dart';
 import 'api/generated/functions.dart';
 import 'api/generated/objects.dart';
 import 'api/generated/types.dart';
+import 'api/runtime.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'frb_generated.dart';
@@ -69,7 +70,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.12.0';
 
   @override
-  int get rustContentHash => -110164152;
+  int get rustContentHash => 724461506;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -3272,6 +3273,12 @@ abstract class RustLibApi extends BaseApi {
   crateApiGeneratedFunctionsMarmotDeploymentWhiteNoise();
 
   Future<BigInt> crateApiGeneratedFunctionsMaxFileMediaCiphertextBytes();
+
+  Future<Marmot> crateApiRuntimeOpenMarmot({
+    required String rootPath,
+    required List<String> relayUrls,
+    required MarmotOptions options,
+  });
 
   Future<MediaAttachmentReferenceFfi>
   crateApiGeneratedFunctionsParseMediaImetaTag({
@@ -25102,6 +25109,43 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<Marmot> crateApiRuntimeOpenMarmot({
+    required String rootPath,
+    required List<String> relayUrls,
+    required MarmotOptions options,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(rootPath, serializer);
+          sse_encode_list_String(relayUrls, serializer);
+          sse_encode_box_autoadd_marmot_options(options, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 500,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMarmot,
+          decodeErrorData: sse_decode_marmot_kit_error,
+        ),
+        constMeta: kCrateApiRuntimeOpenMarmotConstMeta,
+        argValues: [rootPath, relayUrls, options],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRuntimeOpenMarmotConstMeta => const TaskConstMeta(
+    debugName: "open_marmot",
+    argNames: ["rootPath", "relayUrls", "options"],
+  );
+
+  @override
   Future<MediaAttachmentReferenceFfi>
   crateApiGeneratedFunctionsParseMediaImetaTag({
     required MessageTagFfi tag,
@@ -25116,7 +25160,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 500,
+            funcId: 501,
             port: port_,
           );
         },
@@ -25149,7 +25193,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 501,
+            funcId: 502,
             port: port_,
           );
         },
