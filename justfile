@@ -56,3 +56,21 @@ e2e:
 # An iOS simulator reaches the host's 127.0.0.1 directly; a physical Android device needs `adb reverse` first.
 e2e-apple DEVICE='macos':
     just _with-relay 'cd example && flutter test integration_test/open_test.dart -d "{{DEVICE}}" --dart-define=MARMOT_TEST_RELAY="$MARMOT_TEST_RELAY"'
+
+_reference:
+    #!/usr/bin/env bash
+    set -eo pipefail
+    tag=$(sed -n 's/^tag=//p' MARMOT_VERSION)
+    mkdir -p rust/target
+    curl -fsSL -o rust/target/API-REFERENCE.md "https://github.com/marmot-protocol/mdk/releases/download/marmotkit-$tag/API-REFERENCE.md"
+
+_bridgegen *ARGS:
+    cargo run --quiet --manifest-path tool/bridgegen/Cargo.toml -- rust/target/debug/libmarmot_dart.{{ if os() == "macos" { "dylib" } else { "so" } }} --surface api/surface.txt --rust-out rust/src/api/generated --dart-out lib/src/generated --frb-dart lib/src/rust/api/generated --reference rust/target/API-REFERENCE.md --coverage COVERAGE.md {{ARGS}}
+
+# Regenerates COVERAGE.md (counts, plus the comparison with upstream's API-REFERENCE.md for the pinned tag). Needs ODIN and network.
+coverage: (build-rust "--features metadata-only") _reference (_bridgegen)
+
+# CI guard: committed bridge output and COVERAGE.md match a fresh generation, frb output is current, export names match upstream's reference. Needs ODIN and network.
+parity: (build-rust "--features metadata-only") _reference (_bridgegen "--check")
+    flutter_rust_bridge_codegen generate
+    git diff --exit-code

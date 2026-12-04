@@ -49,6 +49,40 @@ jobs:
       - name: Integration test (headless desktop)
         run: dbus-run-session -- bash -c 'echo -n ci | gnome-keyring-daemon --unlock --components=secrets >/dev/null; xvfb-run -a just e2e-apple linux'
 
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config
+      - name: Rust 1.97.1
+        run: |
+          rustup toolchain install 1.97.1 --profile minimal -c llvm-tools-preview
+          rustup default 1.97.1
+      - name: Odin dev-2026-10
+        run: |
+          gh release download dev-2026-10 -R odin-lang/Odin -p 'odin-linux-amd64-dev-2026-10.tar.gz' -D "$RUNNER_TEMP"
+          mkdir -p "$RUNNER_TEMP/odin" && tar xzf "$RUNNER_TEMP/odin-linux-amd64-dev-2026-10.tar.gz" -C "$RUNNER_TEMP/odin" --strip-components=1
+          "$RUNNER_TEMP/odin/odin" version
+          echo "ODIN=$RUNNER_TEMP/odin/odin" >> "$GITHUB_ENV"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: just
+      - run: cargo install flutter_rust_bridge_codegen --version 2.12.0 --locked
+      - run: flutter pub get
+      - name: Bridgegen tests
+        run: just test-bridgegen
+      - name: Parity (bridgegen --check, frb generate, upstream API-REFERENCE.md)
+        run: just parity
+
   windows:
     runs-on: windows-latest
     timeout-minutes: 120
