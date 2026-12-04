@@ -1,0 +1,3 @@
+precompiled_binaries:
+  url_prefix: https://github.com/codeswot/marmot_flutter/releases/download/precompiled_
+  public_key: 12a8d55bb44cffe881ad39afaa44cebc161039c55fb8a5899cab5edd8ae9ee3b

@@ -19,7 +19,7 @@ dependencies:
 
 or `flutter pub add marmot_flutter`.
 
-Today the Rust library is built from source on your machine. Precompiled, signed binaries (through cargokit) are planned; no date.
+The Rust library comes as signed precompiled binaries (published as GitHub releases `precompiled_<hash>` of this repository and verified against the public key in `rust/cargokit.yaml`) or is built from source. Cargokit's default applies: with no `rustup` on the machine the build downloads the precompiled binary; with `rustup` it builds from source, unless your app has a `cargokit_options.yaml` next to its `pubspec.yaml` containing `use_precompiled_binaries: true`. If no binary is published for the current sources and target, the build falls back to source (and fails without `rustup`). Precompiled Linux binaries are built on Ubuntu 22.04 and need glibc 2.35 or newer.
 
 Source builds need:
 

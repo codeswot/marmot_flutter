@@ -22,7 +22,6 @@ jobs:
         shell: bash
         run: |
           echo "RUST_VERSION=$(sed -n 's/^rust=//p' MARMOT_VERSION)" >> "$GITHUB_ENV"
-          echo "ODIN_VERSION=$(sed -n 's/^odin=//p' MARMOT_VERSION)" >> "$GITHUB_ENV"
       - name: System packages
         run: |
           sudo apt-get update
@@ -32,14 +31,7 @@ jobs:
         run: |
           rustup toolchain install "$RUST_VERSION" --profile minimal -c llvm-tools-preview
           rustup default "$RUST_VERSION"
-      - name: Odin
-        run: |
-          gh release download "$ODIN_VERSION" -R odin-lang/Odin -p "odin-linux-amd64-$ODIN_VERSION.tar.gz" -D "$RUNNER_TEMP"
-          mkdir -p "$RUNNER_TEMP/odin" && tar xzf "$RUNNER_TEMP/odin-linux-amd64-$ODIN_VERSION.tar.gz" -C "$RUNNER_TEMP/odin" --strip-components=1
-          "$RUNNER_TEMP/odin/odin" version
-          echo "ODIN=$RUNNER_TEMP/odin/odin" >> "$GITHUB_ENV"
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: ./.github/actions/setup-odin
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -68,7 +60,6 @@ jobs:
         shell: bash
         run: |
           echo "RUST_VERSION=$(sed -n 's/^rust=//p' MARMOT_VERSION)" >> "$GITHUB_ENV"
-          echo "ODIN_VERSION=$(sed -n 's/^odin=//p' MARMOT_VERSION)" >> "$GITHUB_ENV"
       - name: System packages
         run: |
           sudo apt-get update
@@ -77,14 +68,7 @@ jobs:
         run: |
           rustup toolchain install "$RUST_VERSION" --profile minimal -c llvm-tools-preview
           rustup default "$RUST_VERSION"
-      - name: Odin
-        run: |
-          gh release download "$ODIN_VERSION" -R odin-lang/Odin -p "odin-linux-amd64-$ODIN_VERSION.tar.gz" -D "$RUNNER_TEMP"
-          mkdir -p "$RUNNER_TEMP/odin" && tar xzf "$RUNNER_TEMP/odin-linux-amd64-$ODIN_VERSION.tar.gz" -C "$RUNNER_TEMP/odin" --strip-components=1
-          "$RUNNER_TEMP/odin/odin" version
-          echo "ODIN=$RUNNER_TEMP/odin/odin" >> "$GITHUB_ENV"
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: ./.github/actions/setup-odin
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -107,23 +91,13 @@ jobs:
         shell: bash
         run: |
           echo "RUST_VERSION=$(sed -n 's/^rust=//p' MARMOT_VERSION)" >> "$GITHUB_ENV"
-          echo "ODIN_VERSION=$(sed -n 's/^odin=//p' MARMOT_VERSION)" >> "$GITHUB_ENV"
       - name: Rust toolchain
         shell: bash
         run: |
           rustup toolchain install "$RUST_VERSION" --profile minimal -c llvm-tools-preview
           rustup target add x86_64-pc-windows-msvc --toolchain "$RUST_VERSION"
           rustup default "$RUST_VERSION"
-      - name: Odin
-        shell: pwsh
-        run: |
-          gh release download $env:ODIN_VERSION -R odin-lang/Odin -p "odin-windows-amd64-$env:ODIN_VERSION.zip" -D $env:RUNNER_TEMP
-          Expand-Archive "$env:RUNNER_TEMP\odin-windows-amd64-$env:ODIN_VERSION.zip" -DestinationPath "$env:RUNNER_TEMP\odin"
-          $odin = Get-ChildItem -Recurse "$env:RUNNER_TEMP\odin" -Filter odin.exe | Select-Object -First 1
-          & $odin.FullName version
-          "ODIN=$($odin.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: ./.github/actions/setup-odin
       - uses: subosito/flutter-action@v2
         with:
           channel: stable

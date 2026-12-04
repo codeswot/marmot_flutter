@@ -81,18 +81,14 @@ jobs:
           NEW: ${{ steps.tag.outputs.new }}
         run: |
           bash tool/bump.sh "$NEW" --pin-only || { echo "::error::cannot pin upstream $NEW (see log above): tag missing, files missing upstream, or an unparsable pin"; exit 1; }
-      - name: Rust and Odin from the new pin
+      - name: Rust from the new pin
         if: steps.tag.outputs.todo == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          rust=$(sed -n 's/^rust=//p' MARMOT_VERSION); odin=$(sed -n 's/^odin=//p' MARMOT_VERSION)
+          rust=$(sed -n 's/^rust=//p' MARMOT_VERSION)
           rustup toolchain install "$rust" --profile minimal -c llvm-tools-preview
           rustup default "$rust"
-          gh release download "$odin" -R odin-lang/Odin -p "odin-linux-amd64-$odin.tar.gz" -D "$RUNNER_TEMP"
-          mkdir -p "$RUNNER_TEMP/odin" && tar xzf "$RUNNER_TEMP/odin-linux-amd64-$odin.tar.gz" -C "$RUNNER_TEMP/odin" --strip-components=1
-          "$RUNNER_TEMP/odin/odin" version
-          echo "ODIN=$RUNNER_TEMP/odin/odin" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/setup-odin
+        if: steps.tag.outputs.todo == 'true'
       - run: flutter pub get
         if: steps.tag.outputs.todo == 'true'
       - name: Bump

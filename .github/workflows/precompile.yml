@@ -1,0 +1,136 @@
+name: Precompile
+# Builds, signs and uploads the Rust library for every platform to the release `precompiled_<crate hash>`
+# (cargokit's scheme, see MAINTAINING.md). Runs from the pushed ref: workflow_dispatch only exists once this file
+# is on the default branch, until then a push to a v* branch is the trigger.
+on:
+  push:
+    branches: [main, 'v[0-9]*']
+    paths:
+      - 'rust/**'
+      - MARMOT_VERSION
+      - 'cargokit/**'
+      - .github/workflows/precompile.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Two runs for the same ref must not race to create the same release.
+concurrency:
+  group: precompile-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  RUST_MIN_STACK: "4194304"
+  # Match the podspecs (ios 18.0, macos 15.0); nothing else sets these in CI.
+  IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+  MACOSX_DEPLOYMENT_TARGET: "15.0"
+
+jobs:
+  # cargokit creates the release itself when it is missing, which the parallel matrix jobs would race on.
+  # Create it once here, every matrix job then only finds it and uploads.
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Create release for the crate hash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # same computation cargokit uses for the tag; the script is a scratch file of this run only
+          cd cargokit/build_tool
+          dart pub get
+          cat > bin/crate_hash_tool.dart <<'DART'
+          import 'package:build_tool/src/crate_hash.dart';
+          void main(List<String> a) => print(CrateHash.compute(a.first));
+          DART
+          hash=$(dart run bin/crate_hash_tool.dart "$GITHUB_WORKSPACE/rust")
+          rm bin/crate_hash_tool.dart
+          [ -n "$hash" ] || { echo "empty crate hash" >&2; exit 1; }
+          tag="precompiled_$hash"
+          if gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "release $tag exists"
+          else
+            gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "Precompiled binaries ${hash:0:8}" \
+              --notes "Precompiled binaries for crate marmot_flutter, crate hash $hash."
+          fi
+
+  build:
+    needs: release
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Apple: one macOS arm64 runner builds all of them. x86_64-apple-ios is what Xcode asks for on an Intel simulator.
+          - { os: macos-latest, target: aarch64-apple-ios }
+          - { os: macos-latest, target: aarch64-apple-ios-sim }
+          - { os: macos-latest, target: x86_64-apple-ios }
+          - { os: macos-latest, target: aarch64-apple-darwin }
+          - { os: macos-latest, target: x86_64-apple-darwin }
+          # Android: min SDK 26, NDK of the runner image.
+          - { os: ubuntu-latest, target: armv7-linux-androideabi, android: true }
+          - { os: ubuntu-latest, target: aarch64-linux-android, android: true }
+          - { os: ubuntu-latest, target: i686-linux-android, android: true }
+          - { os: ubuntu-latest, target: x86_64-linux-android, android: true }
+          # Linux: oldest GitHub image, so the binaries need glibc 2.35 at most (cargokit's --glibc-version needs cargo-zigbuild).
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu }
+          - { os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: echo "CARGOKIT_TOOL_TEMP_DIR=$RUNNER_TEMP/cargokit_tool" >> "$GITHUB_ENV"
+        shell: bash
+      - name: System packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config
+      - uses: ./.github/actions/setup-odin
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      # cargokit installs the pinned Rust toolchain and the target itself (rust/rust-toolchain.toml).
+      - name: Build, sign and upload
+        if: runner.os != 'Windows'
+        shell: bash
+        env:
+          PRIVATE_KEY: ${{ secrets.CARGOKIT_PRIVATE_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET: ${{ matrix.target }}
+          ANDROID: ${{ matrix.android }}
+        run: |
+          args=()
+          if [ "$ANDROID" = true ]; then
+            args+=(--android-sdk-location "$ANDROID_HOME" --android-ndk-version "$(basename "$ANDROID_NDK_LATEST_HOME")" --android-min-sdk-version 26)
+          fi
+          # cargokit's runner script and the tool both resolve paths from a temp dir: pass absolute ones
+          "$GITHUB_WORKSPACE/cargokit/run_build_tool.sh" precompile-binaries \
+            --manifest-dir="$GITHUB_WORKSPACE/rust" --repository="$GITHUB_REPOSITORY" --target="$TARGET" "${args[@]}"
+      - name: Build, sign and upload (windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        env:
+          PRIVATE_KEY: ${{ secrets.CARGOKIT_PRIVATE_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENSSL_SRC_PERL: C:\Strawberry\perl\bin\perl.exe
+        run: |
+          for /f "delims=" %%F in ('where flutter.bat') do set "FLUTTER_BAT=%%F"
+          for %%I in ("%FLUTTER_BAT%\..\..") do set "FLUTTER_ROOT=%%~fI"
+          rem a short temp dir keeps vendored OpenSSL under MAX_PATH
+          "%GITHUB_WORKSPACE%\cargokit\run_build_tool.cmd" precompile-binaries --manifest-dir="%GITHUB_WORKSPACE%\rust" --repository="%GITHUB_REPOSITORY%" --target=${{ matrix.target }} --temp-dir=C:\pc
