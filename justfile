@@ -16,7 +16,7 @@ check-pin:
 # Needs ODIN. bridgegen reads upstream's UniFFI metadata from the host build
 # (rust/src/lib.rs `pub use upstream;` keeps the UNIFFI_META_* symbols linked).
 generate: build-rust
-    cargo run --quiet --manifest-path tool/bridgegen/Cargo.toml -- rust/target/debug/libmarmot_dart.{{ if os() == "macos" { "dylib" } else { "so" } }} --surface api/surface.txt
+    cargo run --quiet --manifest-path tool/bridgegen/Cargo.toml -- rust/target/debug/libmarmot_dart.{{ if os() == "macos" { "dylib" } else { "so" } }} --surface api/surface.txt --rust-out rust/src/api/generated
     flutter_rust_bridge_codegen generate
 
 test-bridgegen: build-rust

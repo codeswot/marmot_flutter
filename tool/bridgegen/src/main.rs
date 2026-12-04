@@ -1,30 +1,55 @@
 use anyhow::{bail, Context, Result};
-use bridgegen::{load::load, surface::render};
+use bridgegen::{classify::classify, emit_types, load::load, surface::render};
 use camino::Utf8PathBuf;
 
+const MARMOT_VERSION: &str = include_str!("../../../MARMOT_VERSION");
+
+/// Writes `text` to `path`, or with `check` fails if the file differs.
+fn put(path: &str, text: &str, check: bool) -> Result<()> {
+    if check {
+        if std::fs::read_to_string(path).unwrap_or_default() != text {
+            bail!("{path} is out of date; run `just generate`");
+        }
+        return Ok(());
+    }
+    std::fs::write(path, text).with_context(|| format!("writing {path}"))
+}
+
 fn main() -> Result<()> {
-    let (mut lib, mut surface, mut check) = (None, None, false);
+    let (mut lib, mut surface, mut rust_out, mut check) = (None, None, None, false);
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
         match a.as_str() {
             "--surface" => surface = Some(args.next().context("--surface needs a path")?),
+            "--rust-out" => rust_out = Some(args.next().context("--rust-out needs a directory")?),
             "--check" => check = true,
-            "--rust-out" | "--dart-out" => bail!("{a} not implemented yet"),
+            "--dart-out" => bail!("{a} not implemented yet"),
             _ if a.starts_with("--") => bail!("unknown flag {a}"),
             _ if lib.is_none() => lib = Some(Utf8PathBuf::from(a)),
             _ => bail!("unexpected argument {a}"),
         }
     }
     let lib = lib.context("usage: bridgegen <library> [--surface FILE] [--rust-out DIR] [--dart-out DIR] [--check]")?;
-    let text = render(&load(&lib)?);
-    if let Some(p) = surface {
-        if check {
-            if std::fs::read_to_string(&p).unwrap_or_default() != text {
-                bail!("{p} is out of date; run `just generate`");
-            }
-        } else {
-            std::fs::write(&p, text).with_context(|| format!("writing {p}"))?;
+    let tag = MARMOT_VERSION.lines().find_map(|l| l.strip_prefix("tag=")).context("MARMOT_VERSION has no tag=")?;
+    let s = load(&lib)?;
+    let emitted = emit_types::emit(&s, &classify(&s)?, tag)?;
+    if let Some(dir) = rust_out {
+        if !check {
+            std::fs::create_dir_all(&dir)?;
         }
+        for (name, text) in &emitted.files {
+            put(&format!("{dir}/{name}"), text, check)?;
+        }
+    }
+    if let Some(p) = surface {
+        let mut text = render(&s);
+        if !emitted.defaults_not_carried.is_empty() {
+            text.push_str("defaults-not-carried\n");
+            for d in &emitted.defaults_not_carried {
+                text.push_str(&format!("  {d}\n"));
+            }
+        }
+        put(&p, &text, check)?;
     }
     Ok(())
 }

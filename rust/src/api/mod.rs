@@ -1,3 +1,5 @@
+pub mod callbacks;
+pub mod generated;
 use flutter_rust_bridge::frb;
 
 #[frb(init)]

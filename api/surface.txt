@@ -961,3 +961,5 @@ enum TimelineSubscriptionUpdateFfi { Page { page: TimelinePageFfi }, Projection 
 enum TimelineUpdateTriggerFfi { NewMessage, MessageEditedOrReprojected, ReactionAdded, ReactionRemoved, MessageDeleted, ReplyPreviewChanged, AgentItem, GroupSystem, CustomEvent, DeliveryOrSendStateChanged, ReceiptChanged, SnapshotRefresh }
 enum UnrecognizedSignInStateFfi { Prompt, NotNow, LinkedElsewhere, RejectedElsewhere }
 enum UsageDiagnosticsDecisionFfi { AcceptanceRequired, Declined, Granted }
+defaults-not-carried
+  AttachmentStorageUsageFfi.draft_bytes = UInt(0, Decimal, UInt64)
