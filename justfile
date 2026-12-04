@@ -51,3 +51,8 @@ test: build-rust
 # macOS integration test: two accounts message each other through a local relay. Needs ODIN.
 e2e:
     just _with-relay 'cd example && flutter test integration_test/messaging_test.dart -d macos --dart-define=MARMOT_TEST_RELAY="$MARMOT_TEST_RELAY"'
+
+# Platform integration test (open_test.dart) on DEVICE (a macOS, iOS-simulator or Android device id) against a local relay. Needs ODIN.
+# An iOS simulator reaches the host's 127.0.0.1 directly; a physical Android device needs `adb reverse` first.
+e2e-apple DEVICE='macos':
+    just _with-relay 'cd example && flutter test integration_test/open_test.dart -d "{{DEVICE}}" --dart-define=MARMOT_TEST_RELAY="$MARMOT_TEST_RELAY"'

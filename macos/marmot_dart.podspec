@@ -2,16 +2,17 @@
 # To learn more about a Podspec see http://guides.cocoapods.org/syntax/podspec.html.
 # Run `pod lib lint marmot_dart.podspec` to validate before publishing.
 #
+require 'yaml'
+
 Pod::Spec.new do |s|
   s.name             = 'marmot_dart'
-  s.version          = '0.0.1'
-  s.summary          = 'A new Flutter FFI plugin project.'
-  s.description      = <<-DESC
-A new Flutter FFI plugin project.
-                       DESC
-  s.homepage         = 'http://example.com'
+  pubspec            = YAML.load_file(File.join(__dir__, '..', 'pubspec.yaml'))
+  s.version          = pubspec['version']
+  s.summary          = 'End-to-end encrypted group messaging for Flutter (Marmot protocol, MLS over Nostr).'
+  s.description      = pubspec['description']
+  s.homepage         = pubspec['homepage']
   s.license          = { :file => '../LICENSE' }
-  s.author           = { 'Your Company' => 'email@example.com' }
+  s.author           = { 'codeswot' => 'https://github.com/codeswot' }
   s.module_name      = 'marmot_dart'
 
   # This will ensure the source files in Classes/ are included in the native
@@ -21,8 +22,10 @@ A new Flutter FFI plugin project.
   s.source           = { :path => '.' }
   s.source_files     = 'marmot_dart/Sources/marmot_dart/**/*'
   s.dependency 'FlutterMacOS'
-
   s.platform = :osx, '15.0'
+  s.frameworks = 'Security', 'SystemConfiguration'
+  s.resource_bundles = { 'marmot_dart_privacy' => ['Resources/PrivacyInfo.xcprivacy'] }
+
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES' }
   s.swift_version = '5.0'
 
