@@ -82,6 +82,7 @@ class _ConversationPageState extends State<ConversationPage> {
       );
       if (!mounted) {
         window.cancel();
+        window.dispose();
         return;
       }
       _window = window;

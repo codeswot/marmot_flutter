@@ -48,8 +48,11 @@ Stream<T> watchStream<S, T extends Object>(
           await resumed.future;
         }
       } finally {
-        cancelOnce(s);
-        release?.call(s);
+        try {
+          cancelOnce(s);
+        } finally {
+          release?.call(s);
+        }
       }
     } catch (e, st) {
       if (!stopped) out.addError(e, st);

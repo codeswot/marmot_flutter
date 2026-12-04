@@ -31,6 +31,7 @@ jobs:
       old: ${{ steps.tag.outputs.old }}
       new: ${{ steps.tag.outputs.new }}
       outcome: ${{ steps.bump.outcome }}
+      sha: ${{ steps.tag.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,6 +46,7 @@ jobs:
           # releases also include marmotkit-v*, marmotc-v*, wn-agent-v*: only plain v* are the crate releases
           new=${INPUT_TAG:-$(gh release list -R marmot-protocol/mdk --exclude-pre-releases --limit 100 --json tagName -q '.[].tagName' | grep '^v' | sort -V | tail -n1)}
           [ -n "$new" ] || { echo "no upstream release found" >&2; exit 1; }
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           old=$(sed -n 's/^tag=//p' MARMOT_VERSION)
           echo "old=$old" >> "$GITHUB_OUTPUT"
           echo "new=$new" >> "$GITHUB_OUTPUT"
@@ -131,7 +133,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          ref: ${{ needs.bump.outputs.sha }}
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:

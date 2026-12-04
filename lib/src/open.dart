@@ -17,14 +17,8 @@ Future<Marmot> openMarmotRuntime({
   required List<String> relayUrls,
   required MarmotOptions options,
 }) async {
-  final bool androidReady;
-  try {
-    androidReady = androidContextReady();
-  } on Error catch (e) {
-    // frb's `late` api field: the one error an uninitialised RustLib raises.
-    if (!e.toString().contains('has not been initialized')) rethrow;
-    throw StateError('marmot_flutter: call `await RustLib.init()` before Marmot.open');
-  }
+  // Before `RustLib.init()`, frb's own StateError tells the caller to `await RustLib.init()`.
+  final androidReady = androidContextReady();
   if (!androidReady) {
     throw StateError('marmot_flutter: Android context not initialised; is the plugin registered?');
   }

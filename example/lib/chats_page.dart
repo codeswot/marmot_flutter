@@ -70,6 +70,7 @@ class _ChatsPageState extends State<ChatsPage> {
       );
       if (!mounted) {
         window.cancel();
+        window.dispose();
         return;
       }
       _window = window;
