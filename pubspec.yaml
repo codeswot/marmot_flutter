@@ -1,8 +1,9 @@
 name: marmot_flutter
 description: "End-to-end encrypted group messaging for Flutter, built on the Marmot protocol (MLS over Nostr) via MDK."
 version: 1.0.0
-homepage: https://github.com/codeswot/marmot_dart
-repository: https://github.com/codeswot/marmot_dart
+homepage: https://github.com/codeswot/marmot_flutter
+repository: https://github.com/codeswot/marmot_flutter
+issue_tracker: https://github.com/codeswot/marmot_flutter/issues
 topics:
   - nostr
   - mls
