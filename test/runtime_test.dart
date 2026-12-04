@@ -25,9 +25,9 @@ void main() {
   tearDown(() => root.deleteSync(recursive: true));
 
   test('second_open_same_isolate_is_runtime_busy', () async {
-    final a = await openMarmotRuntime(rootPath: root.path, relayUrls: const [], options: await options());
+    final a = await Marmot.open(rootPath: root.path, relayUrls: const [], options: await options());
     await expectLater(
-      openMarmotRuntime(rootPath: root.path, relayUrls: const [], options: await options()),
+      Marmot.open(rootPath: root.path, relayUrls: const [], options: await options()),
       throwsA(const MarmotKitError.runtimeBusy()),
     );
     expect(await a.storageIsClosed(), isFalse);
@@ -40,10 +40,10 @@ void main() {
     // Stands in for a hot restart: the opening isolate exits without closing.
     await Isolate.run(() async {
       await RustLib.init(externalLibrary: ExternalLibrary.open(lib));
-      await openMarmotRuntime(rootPath: path, relayUrls: const [], options: await options());
+      await Marmot.open(rootPath: path, relayUrls: const [], options: await options());
     });
     final store = MapStore();
-    final m = await openMarmotRuntime(
+    final m = await Marmot.open(
       rootPath: path,
       relayUrls: [relay],
       options: MarmotOptions(
@@ -58,11 +58,21 @@ void main() {
   }, timeout: const Timeout(Duration(minutes: 2)));
 
   test('reopen_after_close_constructs_new', () async {
-    final a = await openMarmotRuntime(rootPath: root.path, relayUrls: const [], options: await options());
+    final a = await Marmot.open(rootPath: root.path, relayUrls: const [], options: await options());
     await a.shutdownAndClose();
     expect(await a.storageIsClosed(), isTrue);
-    final b = await openMarmotRuntime(rootPath: root.path, relayUrls: const [], options: await options());
+    final b = await Marmot.open(rootPath: root.path, relayUrls: const [], options: await options());
     expect(await b.storageIsClosed(), isFalse);
     await b.shutdownAndClose();
+  });
+
+  test('open_without_rustlib_init_is_a_clear_error', () async {
+    final opts = await options();
+    final path = root.path;
+    // A fresh isolate has not run RustLib.init.
+    await expectLater(
+      Isolate.run(() => Marmot.open(rootPath: path, relayUrls: const [], options: opts)),
+      throwsA(isA<StateError>().having((e) => e.message, 'message', contains('RustLib.init()'))),
+    );
   });
 }

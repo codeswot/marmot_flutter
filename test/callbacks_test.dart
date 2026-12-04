@@ -14,7 +14,7 @@ void main() {
   Future<Marmot> open(MapStore store) async {
     final dir = Directory.systemTemp.createTempSync('marmot_cb');
     roots.add(dir);
-    return openMarmotRuntime(
+    return Marmot.open(
       rootPath: dir.path,
       relayUrls: [relay],
       options: MarmotOptions(

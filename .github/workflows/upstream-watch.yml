@@ -9,14 +9,14 @@ on:
         required: false
 
 # PRs opened with GITHUB_TOKEN do not trigger other workflows, so ci.yml does not run on the bump PR;
-# this job runs the pin check, generate, bridgegen tests and host tests itself and reports them in the PR body.
+# the bump job runs the pin check, generate, bridgegen tests and host tests itself and the PR body reports them.
 # For ci.yml on the PR too, push with a PAT or GitHub App token secret instead of GITHUB_TOKEN.
+#
+# Two jobs: `bump` runs cargo, build.rs and bump.sh with a read-only token and hands the result over as an
+# artifact; `pr` holds the write-scoped token and never runs cargo or bump.sh.
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
-# GH_TOKEN is set only on the steps that call gh or push, never on steps that run cargo (build.rs and
-# proc-macro code of dependencies must not see a write-scoped token).
 env:
   RUST_MIN_STACK: "4194304"
 
@@ -24,6 +24,13 @@ jobs:
   bump:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    permissions:
+      contents: read
+    outputs:
+      todo: ${{ steps.tag.outputs.todo }}
+      old: ${{ steps.tag.outputs.old }}
+      new: ${{ steps.tag.outputs.new }}
+      outcome: ${{ steps.bump.outcome }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,15 +100,52 @@ jobs:
         env:
           NEW: ${{ steps.tag.outputs.new }}
         run: BUMP_LOG="$RUNNER_TEMP/bump.log" BUMP_SUMMARY="$RUNNER_TEMP/summary.md" bash tool/bump.sh "$NEW"
-      - name: Open pull request
+      - name: Package result
         if: steps.tag.outputs.todo == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
-          BASE: ${{ github.event.repository.default_branch }}
-          OLD: ${{ steps.tag.outputs.old }}
           NEW: ${{ steps.tag.outputs.new }}
           OUTCOME: ${{ steps.bump.outcome }}
         run: |
+          out="$RUNNER_TEMP/result"; mkdir -p "$out"
+          git add -A
+          git diff --cached --binary > "$out/changes.patch"
+          cp "$RUNNER_TEMP/summary.md" "$out/summary.md" 2>/dev/null || echo "bump produced no summary" > "$out/summary.md"
+          tail -n 80 "$RUNNER_TEMP/bump.log" > "$out/log-tail.txt" 2>/dev/null || true
+          if [ ! -s "$out/changes.patch" ]; then
+            echo "::error::bump to $NEW ($OUTCOME) changed no files, nothing to open a PR for"; cat "$out/log-tail.txt"; exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.tag.outputs.todo == 'true'
+        with:
+          name: bump-result
+          path: ${{ runner.temp }}/result
+
+  pr:
+    needs: bump
+    if: needs.bump.outputs.todo == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: bump-result
+          path: ${{ runner.temp }}/result
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+          OLD: ${{ needs.bump.outputs.old }}
+          NEW: ${{ needs.bump.outputs.new }}
+          OUTCOME: ${{ needs.bump.outputs.outcome }}
+        run: |
+          res="$RUNNER_TEMP/result"
           branch="bump/marmot-$NEW"
           version=${NEW#v}
           if gh api "repos/marmot-protocol/mdk/contents/docs/integration/$version.md?ref=$NEW" >/dev/null 2>&1; then
@@ -114,20 +158,17 @@ jobs:
             echo
             echo "$docs_line"
             echo
-            cat "$RUNNER_TEMP/summary.md" 2>/dev/null || echo "bump produced no summary"
+            cat "$res/summary.md"
             if [ "$OUTCOME" != success ]; then
               echo
               echo "### Failing log (tail)"
-              echo '```'; tail -n 80 "$RUNNER_TEMP/bump.log" 2>/dev/null; echo '```'
+              echo '```'; cat "$res/log-tail.txt"; echo '```'
             fi
           } > "$RUNNER_TEMP/body.md"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "::error::bump to $NEW ($OUTCOME) changed no files, nothing to open a PR for"; tail -n 80 "$RUNNER_TEMP/bump.log" 2>/dev/null || true; exit 1
-          fi
           git checkout -b "$branch"
-          git add -A
+          git apply --index "$res/changes.patch"
           git commit -m "chore: bump upstream Marmot to $NEW"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
           draft=(); [ "$OUTCOME" = success ] || draft=(--draft)
