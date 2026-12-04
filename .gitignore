@@ -41,3 +41,6 @@ migrate_working_dir/
 /ios/Flutter/
 /ios/Runner/
 /macos/Flutter/
+
+# Agent planning docs (kept out of the repo)
+/docs/superpowers/
