@@ -3278,6 +3278,7 @@ abstract class RustLibApi extends BaseApi {
     required String rootPath,
     required List<String> relayUrls,
     required MarmotOptions options,
+    required PlatformInt64 ownerPort,
   });
 
   Future<MediaAttachmentReferenceFfi>
@@ -25113,6 +25114,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     required String rootPath,
     required List<String> relayUrls,
     required MarmotOptions options,
+    required PlatformInt64 ownerPort,
   }) {
     return handler.executeNormal(
       NormalTask(
@@ -25121,6 +25123,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_String(rootPath, serializer);
           sse_encode_list_String(relayUrls, serializer);
           sse_encode_box_autoadd_marmot_options(options, serializer);
+          sse_encode_i_64(ownerPort, serializer);
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
@@ -25134,7 +25137,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeErrorData: sse_decode_marmot_kit_error,
         ),
         constMeta: kCrateApiRuntimeOpenMarmotConstMeta,
-        argValues: [rootPath, relayUrls, options],
+        argValues: [rootPath, relayUrls, options, ownerPort],
         apiImpl: this,
       ),
     );
@@ -25142,7 +25145,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kCrateApiRuntimeOpenMarmotConstMeta => const TaskConstMeta(
     debugName: "open_marmot",
-    argNames: ["rootPath", "relayUrls", "options"],
+    argNames: ["rootPath", "relayUrls", "options", "ownerPort"],
   );
 
   @override

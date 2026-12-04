@@ -1,6 +1,5 @@
 // Secret-store callbacks against the host debug library (MARMOT_LIB) and a local relay
 // (MARMOT_TEST_RELAY, started by `just test`).
-import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
@@ -9,45 +8,8 @@ import 'package:marmot_dart/marmot_dart.dart';
 import 'package:marmot_dart/src/rust/api/generated/functions.dart';
 import 'package:marmot_dart/src/rust/api/generated/objects.dart';
 import 'package:marmot_dart/src/rust/api/generated/types.dart';
-import 'package:marmot_dart/src/rust/api/runtime.dart';
-
-enum Mode { ok, throwRaw, hang }
-
-class MapStore implements MarmotSecretStore {
-  final secrets = <String, String>{};
-  final calls = <String>[];
-  Mode loadMode = Mode.ok;
-
-  @override
-  Future<bool> hasSecretForLabel(String label) async => secrets.containsKey(label);
-  @override
-  Future<bool> hasSecretForAccountId(String id) async => secrets.containsKey(id);
-  @override
-  Future<void> writeSecret(String label, String id, String hex) async {
-    calls.add('write');
-    secrets[label] = hex;
-    secrets[id] = hex;
-  }
-
-  @override
-  Future<String?> loadSecret(String label, String id) async {
-    calls.add('load');
-    switch (loadMode) {
-      case Mode.hang:
-        return Completer<String?>().future;
-      case Mode.throwRaw:
-        throw StateError('raw throw from Dart');
-      case Mode.ok:
-        return secrets[id] ?? secrets[label];
-    }
-  }
-
-  @override
-  Future<void> removeSecret(String label, String id) async {
-    secrets.remove(label);
-    secrets.remove(id);
-  }
-}
+import 'package:marmot_dart/src/open.dart';
+import 'mapstore.dart';
 
 void main() {
   late String relay;
@@ -56,7 +18,7 @@ void main() {
   Future<Marmot> open(MapStore store) async {
     final dir = Directory.systemTemp.createTempSync('marmot_cb');
     roots.add(dir);
-    return openMarmot(
+    return openMarmotRuntime(
       rootPath: dir.path,
       relayUrls: [relay],
       options: MarmotOptions(
@@ -103,6 +65,31 @@ void main() {
     await m.shutdownAndClose();
   }, timeout: const Timeout(Duration(minutes: 2)));
 
+  test('secret_store_throwable_with_throwing_toString_becomes_error', () async {
+    final store = MapStore();
+    final m = await open(store);
+    final acct = await create(m);
+    store.loadMode = Mode.throwBadToString;
+    await expectLater(m.revealNsec(accountRef: acct.accountIdHex), throwsA(isA<MarmotKitError_KeystoreUnavailable>()));
+    await m.shutdownAndClose();
+  }, timeout: const Timeout(Duration(minutes: 2)));
+
+  test('external_signer_throw_becomes_rejected', () async {
+    final m = await open(MapStore());
+    final signer = await buildExternalSigner(_ThrowingSigner());
+    await expectLater(
+      m.loginExternalSigner(
+        publicKey: '0' * 64,
+        signer: signer,
+        defaultRelays: [relay],
+        bootstrapRelays: [relay],
+        inboxRelays: [relay],
+      ),
+      throwsA(isA<MarmotKitError_ExternalSignerRejected>()),
+    );
+    await m.shutdownAndClose();
+  }, timeout: const Timeout(Duration(minutes: 2)));
+
   test('secret_store_hang_times_out_without_blocking_other_root', () async {
     final store = MapStore();
     final m = await open(store);
@@ -119,4 +106,19 @@ void main() {
     await m.shutdownAndClose();
     await m2.shutdownAndClose();
   }, timeout: const Timeout(Duration(minutes: 2)));
+}
+
+class _ThrowingSigner implements MarmotExternalSigner {
+  @override
+  Future<String> publicKey() async => throw StateError('no key');
+  @override
+  Future<String> signEvent(String unsignedEventJson) async => throw StateError('no');
+  @override
+  Future<String> nip04Encrypt(String publicKey, String content) async => throw StateError('no');
+  @override
+  Future<String> nip04Decrypt(String publicKey, String encryptedContent) async => throw StateError('no');
+  @override
+  Future<String> nip44Encrypt(String publicKey, String content) async => throw StateError('no');
+  @override
+  Future<String> nip44Decrypt(String publicKey, String payload) async => throw StateError('no');
 }

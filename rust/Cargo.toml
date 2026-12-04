@@ -11,6 +11,8 @@ flutter_rust_bridge = "=2.12.0"
 # thread-pool: api/executor.rs polls upstream futures outside any Tokio runtime (ruling R11).
 futures = { version = "0.3", features = ["thread-pool"] }
 futures-timer = "3"
+# Probes whether the isolate that opened an instance is still alive; already in the lock via frb.
+allo-isolate = "0.1.27"
 # Subscription cancel signal (watch) and select! in generated receive methods; version from upstream's lock.
 tokio = { version = "1.52.1", features = ["macros", "sync"] }
 upstream = { package = "marmot-uniffi", git = "https://github.com/marmot-protocol/mdk", tag = "v0.20.0" }

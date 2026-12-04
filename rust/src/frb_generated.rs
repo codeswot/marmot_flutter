@@ -28331,6 +28331,7 @@ fn wire__crate__api__runtime__open_marmot_impl(
             let api_relay_urls = <Vec<String>>::sse_decode(&mut deserializer);
             let api_options =
                 <crate::api::generated::types::MarmotOptions>::sse_decode(&mut deserializer);
+            let api_owner_port = <i64>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, crate::api::generated::types::MarmotKitError>(
@@ -28339,6 +28340,7 @@ fn wire__crate__api__runtime__open_marmot_impl(
                             api_root_path,
                             api_relay_urls,
                             api_options,
+                            api_owner_port,
                         )?;
                         Ok(output_ok)
                     })(),

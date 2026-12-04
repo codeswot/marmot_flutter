@@ -9,18 +9,26 @@ import 'generated/objects.dart';
 import 'generated/types.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-/// Returns the live instance for `root_path` (`!storage_is_closed()`), else constructs one and
-/// registers it, replacing a closed one. Runs on frb's thread pool, which has no Tokio runtime,
-/// so upstream uses its own runtime like any other host.
+// These functions are ignored because they are not marked as `pub`: `owner_alive`, `registry_key`
+// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `Entry`
+
+/// Opens the Marmot app at `root_path`.
 ///
-/// The map lock is held only to find the root's slot; construction holds just that root's slot,
-/// so a slow open of one root never blocks another.
+/// `owner_port` is a native port of a receive port the calling isolate keeps open for its
+/// lifetime. A live instance whose owner is still alive is not shared: construction goes ahead
+/// and upstream answers `RuntimeBusy`. A live instance whose owner is gone (hot restart, exited
+/// isolate) is shut down and closed first, then replaced using the caller's options.
+///
+/// Runs on frb's thread pool, which has no Tokio runtime, so upstream uses its own runtime like
+/// any other host. The map lock is held only to find the root's slot.
 Future<Marmot> openMarmot({
   required String rootPath,
   required List<String> relayUrls,
   required MarmotOptions options,
+  required PlatformInt64 ownerPort,
 }) => RustLib.instance.api.crateApiRuntimeOpenMarmot(
   rootPath: rootPath,
   relayUrls: relayUrls,
   options: options,
+  ownerPort: ownerPort,
 );

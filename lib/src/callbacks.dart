@@ -37,7 +37,20 @@ Future<CallbackResult> _guard(FutureOr<CallbackResult> Function() body) async {
   try {
     return await body();
   } catch (e, st) {
-    return CallbackResult.failed(message: '$e\n$st');
+    return CallbackResult.failed(message: _describe(e, st));
+  }
+}
+
+// Building the message runs user code (toString), which can throw too.
+String _describe(Object e, StackTrace st) {
+  try {
+    return '$e\n$st';
+  } catch (_) {
+    try {
+      return '${e.runtimeType}';
+    } catch (_) {
+      return 'unprintable error';
+    }
   }
 }
 

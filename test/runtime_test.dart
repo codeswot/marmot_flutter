@@ -1,12 +1,14 @@
 // Registry behaviour against the host debug library (MARMOT_LIB, from `just build-rust`).
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:marmot_dart/marmot_dart.dart';
+import 'package:marmot_dart/src/open.dart';
 import 'package:marmot_dart/src/rust/api/generated/functions.dart';
 import 'package:marmot_dart/src/rust/api/generated/types.dart';
-import 'package:marmot_dart/src/rust/api/runtime.dart';
-import 'package:marmot_dart/src/rust/frb_generated.dart';
+import 'mapstore.dart';
 
 Future<MarmotOptions> options() async => MarmotOptions(
       relayPolicy: RelayPolicyFfi.allowLoopback,
@@ -15,6 +17,7 @@ Future<MarmotOptions> options() async => MarmotOptions(
 
 void main() {
   late Directory root;
+  final relay = Platform.environment['MARMOT_TEST_RELAY'] ?? '';
 
   setUpAll(() async {
     final lib = Platform.environment['MARMOT_LIB'];
@@ -24,19 +27,44 @@ void main() {
   setUp(() => root = Directory.systemTemp.createTempSync('marmot_runtime'));
   tearDown(() => root.deleteSync(recursive: true));
 
-  test('reopen_same_root_returns_live_instance', () async {
-    final a = await openMarmot(rootPath: root.path, relayUrls: const [], options: await options());
-    final b = await openMarmot(rootPath: root.path, relayUrls: const [], options: await options());
-    expect(await b.listAccounts(), isEmpty);
+  test('second_open_same_isolate_is_runtime_busy', () async {
+    final a = await openMarmotRuntime(rootPath: root.path, relayUrls: const [], options: await options());
+    await expectLater(
+      openMarmotRuntime(rootPath: root.path, relayUrls: const [], options: await options()),
+      throwsA(const MarmotKitError.runtimeBusy()),
+    );
     expect(await a.storageIsClosed(), isFalse);
-    await b.shutdownAndClose();
+    await a.shutdownAndClose();
   });
 
+  test('open_after_owner_isolate_exits_replaces_stale_instance', () async {
+    final lib = Platform.environment['MARMOT_LIB']!;
+    final path = root.path;
+    // Stands in for a hot restart: the opening isolate exits without closing.
+    await Isolate.run(() async {
+      await RustLib.init(externalLibrary: ExternalLibrary.open(lib));
+      await openMarmotRuntime(rootPath: path, relayUrls: const [], options: await options());
+    });
+    final store = MapStore();
+    final m = await openMarmotRuntime(
+      rootPath: path,
+      relayUrls: [relay],
+      options: MarmotOptions(
+        relayPolicy: RelayPolicyFfi.allowLoopback,
+        deployment: await marmotDeploymentNeutral(),
+        secretStore: await buildSecretStore(store),
+      ),
+    );
+    await m.createIdentity(defaultRelays: [relay], bootstrapRelays: [relay], inboxRelays: [relay]);
+    expect(store.calls, contains('write'), reason: 'the new store, not the dead isolate\'s, is used');
+    await m.shutdownAndClose();
+  }, timeout: const Timeout(Duration(minutes: 2)));
+
   test('reopen_after_close_constructs_new', () async {
-    final a = await openMarmot(rootPath: root.path, relayUrls: const [], options: await options());
+    final a = await openMarmotRuntime(rootPath: root.path, relayUrls: const [], options: await options());
     await a.shutdownAndClose();
     expect(await a.storageIsClosed(), isTrue);
-    final b = await openMarmot(rootPath: root.path, relayUrls: const [], options: await options());
+    final b = await openMarmotRuntime(rootPath: root.path, relayUrls: const [], options: await options());
     expect(await b.storageIsClosed(), isFalse);
     await b.shutdownAndClose();
   });

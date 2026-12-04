@@ -2975,6 +2975,7 @@ dependencies = [
 name = "marmot_dart"
 version = "1.0.0"
 dependencies = [
+ "allo-isolate",
  "flutter_rust_bridge",
  "futures",
  "futures-timer",
