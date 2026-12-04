@@ -69,6 +69,13 @@ awk -v pf="$tmp/patch" '/^\[patch.crates-io\]/{print; while((getline l < pf)>0) 
 # Cargo.lock: upstream's, then cargo adds our crate and drops what only upstream's other crates use
 cp "$up/Cargo.lock" rust/Cargo.lock
 
+# bridgegen reads upstream's UniFFI metadata with its own uniffi_* crates: the hand pin must follow upstream's lock
+up_uniffi=$(awk '$0=="name = \"uniffi\""{f=1;next} f&&/^version = /{gsub(/"/,"",$3);print $3;exit}' "$up/Cargo.lock")
+[ -n "$up_uniffi" ] || die "no uniffi entry in upstream Cargo.lock"
+for c in uniffi_bindgen uniffi_meta; do
+  [ "$(sed -n "s/^$c = \"=\([^\"]*\)\".*/\1/p" tool/bridgegen/Cargo.toml)" = "$up_uniffi" ] || die "tool/bridgegen/Cargo.toml $c is not pinned to upstream's uniffi $up_uniffi (update the =pins and Cargo.lock by hand)"
+done
+
 # Files copied from upstream
 kt=android/src/main/kotlin/io/crates/keyring/Keyring.kt
 src=$up/crates/marmot-uniffi/kotlin-support/io/crates/keyring/Keyring.kt
@@ -92,6 +99,7 @@ echo "pin files rewritten for $tag ($commit)"
 
 step "check-pin" just check-pin
 step "generate" just generate
+step "coverage" just coverage
 step "test-bridgegen" just test-bridgegen
 step "test" just test
 exit $failed

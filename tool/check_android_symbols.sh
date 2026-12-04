@@ -3,6 +3,7 @@
 # plugin's copy), so a bump that changes upstream's shim cannot drift unnoticed.
 set -eu
 so=${1:?usage: check_android_symbols.sh <libmarmot_dart.so> [Keyring.kt]}
+so=$(cd "$(dirname "$so")" && pwd)/$(basename "$so")  # before the cd below
 cd "$(dirname "$0")/.."
 kt=${2:-android/src/main/kotlin/io/crates/keyring/Keyring.kt}
 sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}
