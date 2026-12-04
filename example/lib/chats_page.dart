@@ -6,6 +6,12 @@ import 'package:marmot_dart/marmot_dart.dart';
 import 'conversation_page.dart';
 import 'main.dart';
 
+String presentationText(PresentationTextFfi t) => switch (t) {
+  PresentationTextFfi_Literal(:final text) => text,
+  PresentationTextFfi_UnnamedGroup() => 'Group',
+  PresentationTextFfi_UnavailableConversation() => 'Unavailable conversation',
+};
+
 class ChatsPage extends StatefulWidget {
   const ChatsPage({super.key, required this.marmot, required this.account});
 
@@ -17,104 +23,79 @@ class ChatsPage extends StatefulWidget {
 }
 
 class _ChatsPageState extends State<ChatsPage> {
-  final _rows = <String, ChatListRowFfi>{};
-  StreamSubscription<ChatListSubscriptionUpdateFfi>? _sub;
+  ChatListWindowSubscription? _window;
+  StreamSubscription<ChatListWindowSnapshotFfi>? _sub;
+  ChatListWindowSnapshotFfi? _snapshot;
+  bool _ready = false;
+  Object? _error;
 
-  String get _ref => widget.account.label;
+  String get _ref => widget.account.accountIdHex;
 
   @override
   void initState() {
     super.initState();
-    _listen();
+    _open();
   }
 
-  Future<void> _listen() async {
-    final sub = await widget.marmot.subscribeChatList(
-      accountRef: _ref,
-      includeArchived: false,
-    );
-    if (!mounted) {
-      sub.cancel();
+  void _fail(Object e) {
+    if (!mounted) return;
+    setState(() => _error = e);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+  }
+
+  /// Every window result replaces the whole list; an equal or older sequence (a command result and
+  /// its stream echo can arrive in either order) is ignored.
+  void _install(ChatListWindowSnapshotFfi s) {
+    final cur = _snapshot;
+    if (cur != null &&
+        cur.subscriptionGeneration == s.subscriptionGeneration &&
+        s.sequence <= cur.sequence) {
       return;
     }
-    // The subscription carries changes only: subscribed first, then the current rows are loaded.
-    _sub = sub.watchUpdates().listen(
-      (u) => setState(() {
-        switch (u) {
-          case ChatListSubscriptionUpdateFfi_Row(:final row):
-            _rows[row.groupIdHex] = row;
-          case ChatListSubscriptionUpdateFfi_RemoveRow(:final groupIdHex):
-            _rows.remove(groupIdHex);
-          case ChatListSubscriptionUpdateFfi_Snapshot(:final rows):
-            _rows
-              ..clear()
-              ..addEntries(rows.map((r) => MapEntry(r.groupIdHex, r)));
-        }
-      }),
-      onError: (Object e) {
-        if (mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text('$e')));
-        }
-      },
-    );
-    final current = await widget.marmot.chatList(
-      accountRef: _ref,
-      includeArchived: false,
-    );
-    if (!mounted) return;
-    setState(() {
-      for (final r in current) {
-        _rows.putIfAbsent(r.groupIdHex, () => r);
+    setState(() => _snapshot = s);
+  }
+
+  Future<void> _open() async {
+    try {
+      final window = await widget.marmot.openChatListWindow(
+        accountRef: _ref,
+        view: ChatListViewFfi.chats,
+      );
+      if (!mounted) {
+        window.cancel();
+        return;
       }
-    });
+      _window = window;
+      // Upstream's pattern: snapshot() once, then one next() loop (what watch() runs).
+      final first = await window.snapshot();
+      if (!mounted) return;
+      if (first != null) _install(first);
+      _sub = window.watch().listen(_install, onError: _fail);
+      setState(() => _ready = true);
+    } catch (e) {
+      _fail(e);
+    }
   }
 
   @override
   void dispose() {
-    _sub?.cancel();
+    _sub?.cancel(); // also cancels the upstream window
+    if (_sub == null) _window?.cancel();
     super.dispose();
   }
 
   Future<void> _newGroup() async {
-    final name = TextEditingController(text: 'New group');
-    final member = TextEditingController();
-    final ok = await showDialog<bool>(
+    final input = await showDialog<(String, String)>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('New group'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: name,
-              decoration: const InputDecoration(labelText: 'Name'),
-            ),
-            TextField(
-              controller: member,
-              decoration: const InputDecoration(labelText: 'Member npub'),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Create'),
-          ),
-        ],
-      ),
+      builder: (_) => const _NewGroupDialog(),
     );
-    if (ok != true || !mounted) return;
+    if (input == null || !mounted) return;
+    final (groupName, memberRef) = input;
     await guarded(context, () async {
       final r = await widget.marmot.createGroup(
         accountRef: _ref,
-        name: name.text,
-        memberRefs: [member.text.trim()],
+        name: groupName,
+        memberRefs: [memberRef],
       );
       if (r.groupIdHex == null) {
         throw StateError('no group created: ${r.memberOutcomes}');
@@ -124,62 +105,67 @@ class _ChatsPageState extends State<ChatsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final rows = _rows.values.toList()
-      ..sort((a, b) => b.activitySortAt.compareTo(a.activitySortAt));
+    final rows = _snapshot?.rows ?? const <PresentedChatRowFfi>[];
     return Scaffold(
       appBar: AppBar(title: Text('Chats: ${widget.account.label}')),
-      body: ListView(
-        children: [
-          for (final r in rows)
-            ListTile(
-              title: Text(r.title.isEmpty ? r.groupName : r.title),
-              subtitle: Text(
-                r.pendingConfirmation
-                    ? 'Invitation'
-                    : (r.lastMessage?.plaintext ?? ''),
-                maxLines: 1,
-              ),
-              onTap: r.pendingConfirmation
-                  ? null
-                  : () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => ConversationPage(
-                          marmot: widget.marmot,
-                          account: widget.account,
-                          group: r,
-                        ),
-                      ),
+      body: _error != null
+          ? Center(child: Text('Could not open the chat list: $_error'))
+          : !_ready
+          ? const Center(child: CircularProgressIndicator())
+          : rows.isEmpty
+          ? const Center(child: Text('No chats yet'))
+          : ListView(
+              children: [
+                for (final p in rows)
+                  ListTile(
+                    title: Text(presentationText(p.presentation.title)),
+                    subtitle: Text(
+                      p.row.pendingConfirmation
+                          ? 'Invitation'
+                          : (p.row.lastMessage?.plaintext ?? ''),
+                      maxLines: 1,
                     ),
-              trailing: r.pendingConfirmation
-                  ? Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        TextButton(
-                          onPressed: () => guarded(
-                            context,
-                            () => widget.marmot.acceptGroupInvite(
-                              accountRef: _ref,
-                              groupIdHex: r.groupIdHex,
+                    onTap: p.row.pendingConfirmation
+                        ? null
+                        : () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => ConversationPage(
+                                marmot: widget.marmot,
+                                account: widget.account,
+                                groupIdHex: p.row.groupIdHex,
+                              ),
                             ),
                           ),
-                          child: const Text('Accept'),
-                        ),
-                        TextButton(
-                          onPressed: () => guarded(
-                            context,
-                            () => widget.marmot.declineGroupInvite(
-                              accountRef: _ref,
-                              groupIdHex: r.groupIdHex,
-                            ),
-                          ),
-                          child: const Text('Decline'),
-                        ),
-                      ],
-                    )
-                  : null,
+                    trailing: p.row.pendingConfirmation
+                        ? Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              TextButton(
+                                onPressed: () => guarded(
+                                  context,
+                                  () => widget.marmot.acceptGroupInvite(
+                                    accountRef: _ref,
+                                    groupIdHex: p.row.groupIdHex,
+                                  ),
+                                ),
+                                child: const Text('Accept'),
+                              ),
+                              TextButton(
+                                onPressed: () => guarded(
+                                  context,
+                                  () => widget.marmot.declineGroupInvite(
+                                    accountRef: _ref,
+                                    groupIdHex: p.row.groupIdHex,
+                                  ),
+                                ),
+                                child: const Text('Decline'),
+                              ),
+                            ],
+                          )
+                        : null,
+                  ),
+              ],
             ),
-        ],
-      ),
       floatingActionButton: FloatingActionButton(
         onPressed: _newGroup,
         tooltip: 'New group',
@@ -187,4 +173,53 @@ class _ChatsPageState extends State<ChatsPage> {
       ),
     );
   }
+}
+
+/// Owns its controllers, so they are disposed only after the dialog's exit animation.
+class _NewGroupDialog extends StatefulWidget {
+  const _NewGroupDialog();
+
+  @override
+  State<_NewGroupDialog> createState() => _NewGroupDialogState();
+}
+
+class _NewGroupDialogState extends State<_NewGroupDialog> {
+  final _name = TextEditingController(text: 'New group');
+  final _member = TextEditingController();
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _member.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('New group'),
+    content: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        TextField(
+          controller: _name,
+          decoration: const InputDecoration(labelText: 'Name'),
+        ),
+        TextField(
+          controller: _member,
+          decoration: const InputDecoration(labelText: 'Member npub'),
+        ),
+      ],
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('Cancel'),
+      ),
+      TextButton(
+        onPressed: () =>
+            Navigator.pop(context, (_name.text, _member.text.trim())),
+        child: const Text('Create'),
+      ),
+    ],
+  );
 }

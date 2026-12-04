@@ -53,7 +53,6 @@ void main() {
       if (!await marmot.storageIsClosed()) await marmot.shutdownAndClose();
     });
 
-    await tester.runAsync(() async {}); // keep real async available below
     await tester.pumpWidget(
       ExampleApp(
         relay: relay,
@@ -167,6 +166,13 @@ void main() {
       tester,
       'Alice receives Bob\'s message',
       () => find.text('hello from bob').evaluate().isNotEmpty,
+    );
+    // Alice reacts; the reaction chip appears through the window.
+    await tester.tap(find.byTooltip('React'));
+    await pumpUntil(
+      tester,
+      'Alice reaction shown',
+      () => find.textContaining('👍 1').evaluate().isNotEmpty,
     );
   }, timeout: const Timeout(Duration(minutes: 4)));
 }

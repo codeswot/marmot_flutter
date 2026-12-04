@@ -5,6 +5,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:marmot_dart/marmot_dart.dart';
 
+import 'chats_page.dart' show presentationText;
 import 'main.dart';
 
 class ConversationPage extends StatefulWidget {
@@ -12,12 +13,12 @@ class ConversationPage extends StatefulWidget {
     super.key,
     required this.marmot,
     required this.account,
-    required this.group,
+    required this.groupIdHex,
   });
 
   final Marmot marmot;
   final AccountSummaryFfi account;
-  final ChatListRowFfi group;
+  final String groupIdHex;
 
   @override
   State<ConversationPage> createState() => _ConversationPageState();
@@ -26,53 +27,93 @@ class ConversationPage extends StatefulWidget {
 class _ConversationPageState extends State<ConversationPage> {
   final _text = TextEditingController();
   final _images = <String, Future<MediaDownloadResultFfi>>{};
-  TimelineMessagesSubscription? _timeline;
-  StreamSubscription<TimelinePageFfi>? _sub;
-  TimelinePageFfi? _page;
+  ConversationWindowSubscription? _window;
+  StreamSubscription<ConversationWindowSnapshotFfi>? _sub;
+  ConversationWindowSnapshotFfi? _snapshot;
+  bool _ready = false;
+  Object? _error;
   TimelineMessageRecordFfi? _replyTo;
 
-  String get _ref => widget.account.label;
-  String get _group => widget.group.groupIdHex;
+  String get _ref => widget.account.accountIdHex;
+  String get _group => widget.groupIdHex;
 
   @override
   void initState() {
     super.initState();
-    _listen();
+    _open();
   }
 
-  Future<void> _listen() async {
-    final timeline = await widget.marmot.subscribeTimelineMessages(
-      accountRef: _ref,
-      groupIdHex: _group,
-      limit: 30,
-    );
-    if (!mounted) {
-      timeline.cancel();
+  void _fail(Object e) {
+    if (!mounted) return;
+    setState(() => _error = e);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+  }
+
+  /// Every window result replaces the whole window. A command result and its stream echo can
+  /// arrive in either order, so an equal or older sequence in the same generation is ignored.
+  void _install(ConversationWindowSnapshotFfi s) {
+    if (!mounted) return;
+    final cur = _snapshot?.revision;
+    if (cur != null &&
+        cur.generation == s.revision.generation &&
+        s.revision.sequence <= cur.sequence) {
       return;
     }
-    _timeline = timeline;
-    _sub = timeline.watch().listen(
-      (page) => setState(() => _page = page),
-      onError: (Object e) {
-        if (mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text('$e')));
-        }
-      },
-    );
-    // The stream carries changes only; the current window comes from snapshot().
-    final first = await timeline.snapshot();
-    if (mounted && _page == null && first != null) {
-      setState(() => _page = first);
+    setState(() => _snapshot = s);
+  }
+
+  Future<void> _open() async {
+    try {
+      final window = await widget.marmot.openConversationWindow(
+        accountRef: _ref,
+        groupIdHex: _group,
+        mode: ConversationOpenModeFfi.automatic,
+        timeoutMs: 0, // zero selects upstream's 30 second deadline
+      );
+      if (!mounted) {
+        window.cancel();
+        return;
+      }
+      _window = window;
+      // Upstream's pattern: snapshot() once, then one next() loop (what watch() runs).
+      final first = await window.snapshot();
+      if (!mounted) return;
+      if (first != null) _install(first);
+      _sub = window.watch().listen(_install, onError: _fail);
+      setState(() => _ready = true);
+    } catch (e) {
+      _fail(e);
     }
   }
 
   @override
   void dispose() {
-    _sub?.cancel(); // also cancels the upstream subscription
+    _sub?.cancel(); // also cancels the upstream window
+    if (_sub == null) _window?.cancel();
     _text.dispose();
     super.dispose();
+  }
+
+  /// Runs a revisioned window command with the installed revision. On `StaleWindow` it installs
+  /// the latest replacement and retries once with its revision.
+  Future<void> _command(
+    Future<ConversationWindowSnapshotFfi> Function(
+      ConversationWindowRevisionFfi revision,
+    )
+    run,
+  ) async {
+    final window = _window, current = _snapshot;
+    if (window == null || current == null) return;
+    ConversationWindowSnapshotFfi result;
+    try {
+      result = await run(current.revision);
+    } on MarmotKitError_ConversationWindowStale {
+      final latest = await window.snapshot();
+      if (latest == null) rethrow;
+      _install(latest);
+      result = await run(latest.revision);
+    }
+    _install(result);
   }
 
   Future<void> _send() => guarded(context, () async {
@@ -93,6 +134,7 @@ class _ConversationPageState extends State<ConversationPage> {
         text: text,
       );
     }
+    if (!mounted) return;
     _text.clear();
     setState(() => _replyTo = null);
   });
@@ -125,10 +167,17 @@ class _ConversationPageState extends State<ConversationPage> {
     );
   });
 
-  Future<void> _older() => guarded(context, () async {
-    final page = await _timeline!.paginateBackwards(count: 30);
-    setState(() => _page = page);
-  });
+  Future<void> _older() => guarded(
+    context,
+    () => _command(
+      (rev) => _window!.page(
+        revision: rev,
+        direction: ConversationPageDirectionFfi.older,
+        count: 30,
+        timeoutMs: 0,
+      ),
+    ),
+  );
 
   Widget _media(TimelineMessageRecordFfi m) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -157,8 +206,13 @@ class _ConversationPageState extends State<ConversationPage> {
     ],
   );
 
-  Widget _message(TimelineMessageRecordFfi m) {
+  Widget _message(
+    ConversationMessageFfi cm,
+    Map<String, ConversationIdentityFfi> identities,
+  ) {
+    final m = cm.timeline;
     final mine = m.direction == 'sent';
+    final sender = identities[m.sender]?.displayName;
     return Align(
       alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
       child: Card(
@@ -170,6 +224,8 @@ class _ConversationPageState extends State<ConversationPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (!mine && sender != null)
+                  Text(sender, style: Theme.of(context).textTheme.labelSmall),
                 if (m.replyPreview != null)
                   Text(
                     '> ${m.replyPreview!.plaintext}',
@@ -180,10 +236,12 @@ class _ConversationPageState extends State<ConversationPage> {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    for (final r in m.reactions.byEmoji)
+                    for (final r in cm.references.reactions.items)
                       Padding(
                         padding: const EdgeInsets.only(right: 4),
-                        child: Text('${r.emoji} ${r.count}'),
+                        child: Text(
+                          '${r.emoji} ${r.count}${r.viewerReacted ? ' (you)' : ''}',
+                        ),
                       ),
                     IconButton(
                       tooltip: 'React',
@@ -211,66 +269,86 @@ class _ConversationPageState extends State<ConversationPage> {
 
   @override
   Widget build(BuildContext context) {
-    final page = _page;
+    final win = _snapshot;
+    // No snapshot or header.epoch == null: live authority is not there yet and every send
+    // capability is false, so the composer follows capabilities rather than guessing.
+    final canSend = win?.header.capabilities.canSend ?? false;
+    final identities = {
+      for (final i in win?.identities ?? const <ConversationIdentityFfi>[])
+        i.accountIdHex: i,
+    };
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          widget.group.title.isEmpty
-              ? widget.group.groupName
-              : widget.group.title,
+          win == null
+              ? 'Conversation'
+              : presentationText(win.header.selected.title),
         ),
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: page == null
-                ? const Center(child: CircularProgressIndicator())
-                : ListView(
-                    children: [
-                      if (page.hasMoreBefore)
-                        TextButton(
-                          onPressed: _older,
-                          child: const Text('Load older'),
+      body: _error != null
+          ? Center(child: Text('Could not open the conversation: $_error'))
+          : !_ready
+          ? const Center(child: CircularProgressIndicator())
+          : Column(
+              children: [
+                if (win != null && win.header.epoch == null)
+                  const LinearProgressIndicator(),
+                Expanded(
+                  child: win == null || win.messages.isEmpty
+                      ? const Center(child: Text('No messages yet'))
+                      : ListView(
+                          children: [
+                            if (win.hasMoreBefore)
+                              TextButton(
+                                onPressed: _older,
+                                child: const Text('Load older'),
+                              ),
+                            for (final m in win.messages)
+                              _message(m, identities),
+                          ],
                         ),
-                      for (final m in page.messages) _message(m),
+                ),
+                if (_replyTo != null)
+                  ListTile(
+                    dense: true,
+                    title: Text(
+                      'Replying to: ${_replyTo!.plaintext}',
+                      maxLines: 1,
+                    ),
+                    trailing: IconButton(
+                      icon: const Icon(Icons.close),
+                      onPressed: () => setState(() => _replyTo = null),
+                    ),
+                  ),
+                Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Row(
+                    children: [
+                      IconButton(
+                        tooltip: 'Send image',
+                        icon: const Icon(Icons.image),
+                        onPressed: canSend ? _sendImage : null,
+                      ),
+                      Expanded(
+                        child: TextField(
+                          controller: _text,
+                          enabled: canSend,
+                          decoration: InputDecoration(
+                            hintText: canSend ? 'Message' : 'Cannot send yet',
+                          ),
+                          onSubmitted: (_) => _send(),
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: 'Send',
+                        icon: const Icon(Icons.send),
+                        onPressed: canSend ? _send : null,
+                      ),
                     ],
                   ),
-          ),
-          if (_replyTo != null)
-            ListTile(
-              dense: true,
-              title: Text('Replying to: ${_replyTo!.plaintext}', maxLines: 1),
-              trailing: IconButton(
-                icon: const Icon(Icons.close),
-                onPressed: () => setState(() => _replyTo = null),
-              ),
-            ),
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Row(
-              children: [
-                IconButton(
-                  tooltip: 'Send image',
-                  icon: const Icon(Icons.image),
-                  onPressed: _sendImage,
-                ),
-                Expanded(
-                  child: TextField(
-                    controller: _text,
-                    decoration: const InputDecoration(hintText: 'Message'),
-                    onSubmitted: (_) => _send(),
-                  ),
-                ),
-                IconButton(
-                  tooltip: 'Send',
-                  icon: const Icon(Icons.send),
-                  onPressed: _send,
                 ),
               ],
             ),
-          ),
-        ],
-      ),
     );
   }
 }
