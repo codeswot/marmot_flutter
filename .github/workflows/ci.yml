@@ -1,0 +1,91 @@
+name: CI
+on:
+  push:
+    branches: [main, v1]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  RUST_MIN_STACK: "4194304"
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev \
+            libdbus-1-dev dbus-x11 gnome-keyring xvfb
+      - name: Rust 1.97.1
+        run: |
+          rustup toolchain install 1.97.1 --profile minimal -c llvm-tools-preview
+          rustup default 1.97.1
+      - name: Odin dev-2026-10
+        run: |
+          gh release download dev-2026-10 -R odin-lang/Odin -p 'odin-linux-amd64-dev-2026-10.tar.gz' -D "$RUNNER_TEMP"
+          mkdir -p "$RUNNER_TEMP/odin" && tar xzf "$RUNNER_TEMP/odin-linux-amd64-dev-2026-10.tar.gz" -C "$RUNNER_TEMP/odin" --strip-components=1
+          "$RUNNER_TEMP/odin/odin" version
+          echo "ODIN=$RUNNER_TEMP/odin/odin" >> "$GITHUB_ENV"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: flutter analyze
+      - name: Build host library, local relay
+        run: |
+          (cd rust && cargo build)
+          cargo build --manifest-path tool/test-relay/Cargo.toml
+      - name: Unit tests and integration test (headless desktop)
+        run: |
+          tail -f /dev/null | tool/test-relay/target/debug/test-relay > "$RUNNER_TEMP/relay.out" &
+          for _ in $(seq 100); do [ -s "$RUNNER_TEMP/relay.out" ] && break; sleep 0.1; done
+          export MARMOT_TEST_RELAY=$(head -n1 "$RUNNER_TEMP/relay.out")
+          [ -n "$MARMOT_TEST_RELAY" ]
+          MARMOT_LIB="$PWD/rust/target/debug/libmarmot_dart.so" flutter test
+          cd example
+          flutter build linux
+          dbus-run-session -- bash -c 'echo -n ci | gnome-keyring-daemon --unlock --components=secrets >/dev/null; xvfb-run -a flutter test integration_test/open_test.dart -d linux -r expanded --dart-define=MARMOT_TEST_RELAY="$MARMOT_TEST_RELAY"'
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust 1.97.1
+        run: |
+          rustup toolchain install 1.97.1 --profile minimal -c llvm-tools-preview
+          rustup target add x86_64-pc-windows-msvc --toolchain 1.97.1
+          rustup default 1.97.1
+      - name: Odin dev-2026-10
+        shell: pwsh
+        run: |
+          gh release download dev-2026-10 -R odin-lang/Odin -p 'odin-windows-amd64-dev-2026-10.zip' -D $env:RUNNER_TEMP
+          Expand-Archive "$env:RUNNER_TEMP\odin-windows-amd64-dev-2026-10.zip" -DestinationPath "$env:RUNNER_TEMP\odin"
+          $odin = Get-ChildItem -Recurse "$env:RUNNER_TEMP\odin" -Filter odin.exe | Select-Object -First 1
+          & $odin.FullName version
+          "ODIN=$($odin.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Build local relay
+        run: cargo build --manifest-path tool/test-relay/Cargo.toml
+      - name: Build and integration test on Windows
+        shell: bash
+        env:
+          OPENSSL_SRC_PERL: C:\Strawberry\perl\bin\perl.exe
+        run: |
+          tail -f /dev/null | tool/test-relay/target/debug/test-relay.exe > "$RUNNER_TEMP/relay.out" &
+          for _ in $(seq 100); do [ -s "$RUNNER_TEMP/relay.out" ] && break; sleep 0.1; done
+          export MARMOT_TEST_RELAY=$(head -n1 "$RUNNER_TEMP/relay.out")
+          [ -n "$MARMOT_TEST_RELAY" ]
+          cd example
+          flutter build windows
+          flutter test integration_test/open_test.dart -d windows -r expanded --dart-define=MARMOT_TEST_RELAY="$MARMOT_TEST_RELAY"
