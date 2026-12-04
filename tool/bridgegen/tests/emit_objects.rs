@@ -88,7 +88,20 @@ fn objects_rs() -> String {
 fn async_method_calls_ffi_wrapper() {
     let o = objects_rs();
     assert!(o.contains("pub async fn start(&self) -> Result<(), MarmotKitError>"), "{o}");
-    assert!(o.contains("self.inner.__ffi_start().await?"), "{o}");
+    // R11: polled by api/executor.rs, outside any Tokio runtime, so upstream uses its own.
+    assert!(o.contains("let inner = self.inner.clone();\n        Ok(crate::api::executor::run(async move { inner.__ffi_start().await }).await?)"), "{o}");
+}
+
+#[test]
+fn async_args_are_converted_before_moving_to_the_executor() {
+    let (mut s, rules) = fixture();
+    let mut name = FnParamMetadata::simple("label", Type::String);
+    name.by_ref = true;
+    s.methods.push(method("Marmot", "watch", true, vec![name, FnParamMetadata::simple("sub", obj_t("EventsSubscription"))], None, None));
+    let o = emit(&s, &rules, "v0.20.0").unwrap().files.into_iter().find(|(n, _)| *n == "objects.rs").unwrap().1;
+    assert!(o.contains("pub async fn watch(&self, label: String, sub: &EventsSubscription)"), "{o}");
+    assert!(o.contains("let sub = sub.inner.clone();"), "{o}");
+    assert!(o.contains("async move { inner.__ffi_watch(&label, sub).await }"), "{o}");
 }
 
 #[test]
@@ -115,7 +128,7 @@ fn receive_method_selects_on_cancel() {
     let o = objects_rs();
     assert!(o.contains("#[frb(sync)]\n    pub fn cancel(&self)"), "{o}");
     assert!(o.contains("tokio::select!"), "{o}");
-    assert!(o.contains("self.inner.__ffi_next()"), "{o}");
+    assert!(o.contains("v = crate::api::executor::run(async move { inner.__ffi_next().await }) =>"), "{o}");
     assert!(o.contains("wait_for(|c| *c)"), "{o}");
 }
 
@@ -141,4 +154,13 @@ fn dart_builtin_identifier_keeps_its_name() {
     s.methods.push(method("Marmot", "export", false, vec![], Some(Type::String), None));
     let o = emit(&s, &rules, "v0.20.0").unwrap().files.into_iter().find(|(n, _)| *n == "objects.rs").unwrap().1;
     assert!(o.contains("    #[frb(name = \"export\")]\n    pub fn export(&self)"), "{o}");
+}
+
+#[test]
+fn dart_builtin_parameter_errors() {
+    // frb would rename it `set_` and has no attribute for parameters.
+    let (mut s, rules) = fixture();
+    s.methods.push(method("Marmot", "put", false, vec![FnParamMetadata::simple("set", Type::String)], None, None));
+    let e = format!("{:#}", emit(&s, &rules, "v0.20.0").err().unwrap());
+    assert!(e.contains("Marmot.put") && e.contains("`set`"), "{e}");
 }

@@ -840,7 +840,7 @@ class AppBlobEndpointFfi {
 class AppGroupEncryptedMediaComponentFfi {
   final int componentId;
   final String component;
-  final bool required_;
+  final bool required;
   final EncryptedMediaVersionFfi? version;
   final String mediaFormat;
   final List<String> allowedLocatorKinds;
@@ -849,7 +849,7 @@ class AppGroupEncryptedMediaComponentFfi {
   const AppGroupEncryptedMediaComponentFfi({
     required this.componentId,
     required this.component,
-    required this.required_,
+    required this.required,
     this.version,
     required this.mediaFormat,
     required this.allowedLocatorKinds,
@@ -860,7 +860,7 @@ class AppGroupEncryptedMediaComponentFfi {
   int get hashCode =>
       componentId.hashCode ^
       component.hashCode ^
-      required_.hashCode ^
+      required.hashCode ^
       version.hashCode ^
       mediaFormat.hashCode ^
       allowedLocatorKinds.hashCode ^
@@ -873,7 +873,7 @@ class AppGroupEncryptedMediaComponentFfi {
           runtimeType == other.runtimeType &&
           componentId == other.componentId &&
           component == other.component &&
-          required_ == other.required_ &&
+          required == other.required &&
           version == other.version &&
           mediaFormat == other.mediaFormat &&
           allowedLocatorKinds == other.allowedLocatorKinds &&
@@ -2759,7 +2759,7 @@ class AvatarBytesFfi {
   final AvatarAvailabilityFfi availability;
   final BigInt contentRevision;
   final BigInt byteCount;
-  final bool deferred_;
+  final bool deferred;
 
   /// Empty unless a complete validated cache entry fit the batch budget.
   final Uint8List bytes;
@@ -2772,7 +2772,7 @@ class AvatarBytesFfi {
     required this.availability,
     required this.contentRevision,
     required this.byteCount,
-    required this.deferred_,
+    required this.deferred,
     required this.bytes,
     this.mediaType,
     required this.width,
@@ -2785,7 +2785,7 @@ class AvatarBytesFfi {
       availability.hashCode ^
       contentRevision.hashCode ^
       byteCount.hashCode ^
-      deferred_.hashCode ^
+      deferred.hashCode ^
       bytes.hashCode ^
       mediaType.hashCode ^
       width.hashCode ^
@@ -2800,7 +2800,7 @@ class AvatarBytesFfi {
           availability == other.availability &&
           contentRevision == other.contentRevision &&
           byteCount == other.byteCount &&
-          deferred_ == other.deferred_ &&
+          deferred == other.deferred &&
           bytes == other.bytes &&
           mediaType == other.mediaType &&
           width == other.width &&
@@ -5260,28 +5260,27 @@ class EmojiSetInstallProgressFfi {
 }
 
 class EmojiSetInstallResultFfi {
-  final EmojiSetFfi set_;
+  final EmojiSetFfi set;
   final int installedCount;
 
   /// Parse-time skips first, then install-time ones.
   final List<EmojiSkipFfi> skipped;
 
   const EmojiSetInstallResultFfi({
-    required this.set_,
+    required this.set,
     required this.installedCount,
     required this.skipped,
   });
 
   @override
-  int get hashCode =>
-      set_.hashCode ^ installedCount.hashCode ^ skipped.hashCode;
+  int get hashCode => set.hashCode ^ installedCount.hashCode ^ skipped.hashCode;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is EmojiSetInstallResultFfi &&
           runtimeType == other.runtimeType &&
-          set_ == other.set_ &&
+          set == other.set &&
           installedCount == other.installedCount &&
           skipped == other.skipped;
 }
@@ -7768,14 +7767,14 @@ enum MaintenancePhaseFfi {
 class MaintenanceRunSummaryFfi {
   final int published;
   final List<String> messageIds;
-  final int deferred_;
+  final int deferred;
   final int ambiguousExposure;
   final int failures;
 
   const MaintenanceRunSummaryFfi({
     required this.published,
     required this.messageIds,
-    required this.deferred_,
+    required this.deferred,
     required this.ambiguousExposure,
     required this.failures,
   });
@@ -7784,7 +7783,7 @@ class MaintenanceRunSummaryFfi {
   int get hashCode =>
       published.hashCode ^
       messageIds.hashCode ^
-      deferred_.hashCode ^
+      deferred.hashCode ^
       ambiguousExposure.hashCode ^
       failures.hashCode;
 
@@ -7795,7 +7794,7 @@ class MaintenanceRunSummaryFfi {
           runtimeType == other.runtimeType &&
           published == other.published &&
           messageIds == other.messageIds &&
-          deferred_ == other.deferred_ &&
+          deferred == other.deferred &&
           ambiguousExposure == other.ambiguousExposure &&
           failures == other.failures;
 }
@@ -11234,7 +11233,7 @@ class ProductAnalyticsRuntimeConfigFfi {
   final ProductAnalyticsMetadataFfi metadata;
   final List<ProductEventSchemaFfi> registry;
   final bool allowLoopback;
-  final String operator_;
+  final String operator;
 
   const ProductAnalyticsRuntimeConfigFfi({
     this.eventsEndpoint,
@@ -11242,7 +11241,7 @@ class ProductAnalyticsRuntimeConfigFfi {
     required this.metadata,
     required this.registry,
     required this.allowLoopback,
-    required this.operator_,
+    required this.operator,
   });
 
   @override
@@ -11252,7 +11251,7 @@ class ProductAnalyticsRuntimeConfigFfi {
       metadata.hashCode ^
       registry.hashCode ^
       allowLoopback.hashCode ^
-      operator_.hashCode;
+      operator.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -11264,7 +11263,7 @@ class ProductAnalyticsRuntimeConfigFfi {
           metadata == other.metadata &&
           registry == other.registry &&
           allowLoopback == other.allowLoopback &&
-          operator_ == other.operator_;
+          operator == other.operator;
 }
 
 class ProductEventFfi {

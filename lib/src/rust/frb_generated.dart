@@ -26968,7 +26968,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     return AppGroupEncryptedMediaComponentFfi(
       componentId: dco_decode_u_32(arr[0]),
       component: dco_decode_String(arr[1]),
-      required_: dco_decode_bool(arr[2]),
+      required: dco_decode_bool(arr[2]),
       version: dco_decode_opt_box_autoadd_encrypted_media_version_ffi(arr[3]),
       mediaFormat: dco_decode_String(arr[4]),
       allowedLocatorKinds: dco_decode_list_String(arr[5]),
@@ -27834,7 +27834,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       availability: dco_decode_avatar_availability_ffi(arr[1]),
       contentRevision: dco_decode_u_64(arr[2]),
       byteCount: dco_decode_u_64(arr[3]),
-      deferred_: dco_decode_bool(arr[4]),
+      deferred: dco_decode_bool(arr[4]),
       bytes: dco_decode_list_prim_u_8_strict(arr[5]),
       mediaType: dco_decode_opt_String(arr[6]),
       width: dco_decode_u_32(arr[7]),
@@ -30000,7 +30000,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     if (arr.length != 3)
       throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
     return EmojiSetInstallResultFfi(
-      set_: dco_decode_emoji_set_ffi(arr[0]),
+      set: dco_decode_emoji_set_ffi(arr[0]),
       installedCount: dco_decode_u_32(arr[1]),
       skipped: dco_decode_list_emoji_skip_ffi(arr[2]),
     );
@@ -32211,7 +32211,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     return MaintenanceRunSummaryFfi(
       published: dco_decode_u_32(arr[0]),
       messageIds: dco_decode_list_String(arr[1]),
-      deferred_: dco_decode_u_32(arr[2]),
+      deferred: dco_decode_u_32(arr[2]),
       ambiguousExposure: dco_decode_u_32(arr[3]),
       failures: dco_decode_u_32(arr[4]),
     );
@@ -35111,7 +35111,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       metadata: dco_decode_product_analytics_metadata_ffi(arr[2]),
       registry: dco_decode_list_product_event_schema_ffi(arr[3]),
       allowLoopback: dco_decode_bool(arr[4]),
-      operator_: dco_decode_String(arr[5]),
+      operator: dco_decode_String(arr[5]),
     );
   }
 
@@ -38066,7 +38066,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_componentId = sse_decode_u_32(deserializer);
     var var_component = sse_decode_String(deserializer);
-    var var_required_ = sse_decode_bool(deserializer);
+    var var_required = sse_decode_bool(deserializer);
     var var_version = sse_decode_opt_box_autoadd_encrypted_media_version_ffi(
       deserializer,
     );
@@ -38078,7 +38078,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     return AppGroupEncryptedMediaComponentFfi(
       componentId: var_componentId,
       component: var_component,
-      required_: var_required_,
+      required: var_required,
       version: var_version,
       mediaFormat: var_mediaFormat,
       allowedLocatorKinds: var_allowedLocatorKinds,
@@ -39165,7 +39165,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_availability = sse_decode_avatar_availability_ffi(deserializer);
     var var_contentRevision = sse_decode_u_64(deserializer);
     var var_byteCount = sse_decode_u_64(deserializer);
-    var var_deferred_ = sse_decode_bool(deserializer);
+    var var_deferred = sse_decode_bool(deserializer);
     var var_bytes = sse_decode_list_prim_u_8_strict(deserializer);
     var var_mediaType = sse_decode_opt_String(deserializer);
     var var_width = sse_decode_u_32(deserializer);
@@ -39175,7 +39175,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       availability: var_availability,
       contentRevision: var_contentRevision,
       byteCount: var_byteCount,
-      deferred_: var_deferred_,
+      deferred: var_deferred,
       bytes: var_bytes,
       mediaType: var_mediaType,
       width: var_width,
@@ -41724,11 +41724,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    var var_set_ = sse_decode_emoji_set_ffi(deserializer);
+    var var_set = sse_decode_emoji_set_ffi(deserializer);
     var var_installedCount = sse_decode_u_32(deserializer);
     var var_skipped = sse_decode_list_emoji_skip_ffi(deserializer);
     return EmojiSetInstallResultFfi(
-      set_: var_set_,
+      set: var_set,
       installedCount: var_installedCount,
       skipped: var_skipped,
     );
@@ -44908,13 +44908,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_published = sse_decode_u_32(deserializer);
     var var_messageIds = sse_decode_list_String(deserializer);
-    var var_deferred_ = sse_decode_u_32(deserializer);
+    var var_deferred = sse_decode_u_32(deserializer);
     var var_ambiguousExposure = sse_decode_u_32(deserializer);
     var var_failures = sse_decode_u_32(deserializer);
     return MaintenanceRunSummaryFfi(
       published: var_published,
       messageIds: var_messageIds,
-      deferred_: var_deferred_,
+      deferred: var_deferred,
       ambiguousExposure: var_ambiguousExposure,
       failures: var_failures,
     );
@@ -48726,14 +48726,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_metadata = sse_decode_product_analytics_metadata_ffi(deserializer);
     var var_registry = sse_decode_list_product_event_schema_ffi(deserializer);
     var var_allowLoopback = sse_decode_bool(deserializer);
-    var var_operator_ = sse_decode_String(deserializer);
+    var var_operator = sse_decode_String(deserializer);
     return ProductAnalyticsRuntimeConfigFfi(
       eventsEndpoint: var_eventsEndpoint,
       appKey: var_appKey,
       metadata: var_metadata,
       registry: var_registry,
       allowLoopback: var_allowLoopback,
-      operator_: var_operator_,
+      operator: var_operator,
     );
   }
 
@@ -52095,7 +52095,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_u_32(self.componentId, serializer);
     sse_encode_String(self.component, serializer);
-    sse_encode_bool(self.required_, serializer);
+    sse_encode_bool(self.required, serializer);
     sse_encode_opt_box_autoadd_encrypted_media_version_ffi(
       self.version,
       serializer,
@@ -53058,7 +53058,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_avatar_availability_ffi(self.availability, serializer);
     sse_encode_u_64(self.contentRevision, serializer);
     sse_encode_u_64(self.byteCount, serializer);
-    sse_encode_bool(self.deferred_, serializer);
+    sse_encode_bool(self.deferred, serializer);
     sse_encode_list_prim_u_8_strict(self.bytes, serializer);
     sse_encode_opt_String(self.mediaType, serializer);
     sse_encode_u_32(self.width, serializer);
@@ -55369,7 +55369,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_emoji_set_ffi(self.set_, serializer);
+    sse_encode_emoji_set_ffi(self.set, serializer);
     sse_encode_u_32(self.installedCount, serializer);
     sse_encode_list_emoji_skip_ffi(self.skipped, serializer);
   }
@@ -57969,7 +57969,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_u_32(self.published, serializer);
     sse_encode_list_String(self.messageIds, serializer);
-    sse_encode_u_32(self.deferred_, serializer);
+    sse_encode_u_32(self.deferred, serializer);
     sse_encode_u_32(self.ambiguousExposure, serializer);
     sse_encode_u_32(self.failures, serializer);
   }
@@ -61369,7 +61369,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_product_analytics_metadata_ffi(self.metadata, serializer);
     sse_encode_list_product_event_schema_ffi(self.registry, serializer);
     sse_encode_bool(self.allowLoopback, serializer);
-    sse_encode_String(self.operator_, serializer);
+    sse_encode_String(self.operator, serializer);
   }
 
   @protected

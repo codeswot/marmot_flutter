@@ -37,6 +37,7 @@ fn main() -> Result<()> {
     let objects = emit_objects::emit(&s, &rules, tag)?;
     emitted.files.extend(objects.files);
     emitted.defaults_not_carried.extend(objects.defaults_not_carried);
+    emitted.dart_renamed.extend(objects.dart_renamed);
     if let Some(dir) = rust_out {
         if !check {
             std::fs::create_dir_all(&dir)?;
@@ -47,10 +48,12 @@ fn main() -> Result<()> {
     }
     if let Some(p) = surface {
         let mut text = render(&s);
-        if !emitted.defaults_not_carried.is_empty() {
-            text.push_str("defaults-not-carried\n");
-            for d in &emitted.defaults_not_carried {
-                text.push_str(&format!("  {d}\n"));
+        for (title, items) in [("defaults-not-carried", &emitted.defaults_not_carried), ("dart-renamed", &emitted.dart_renamed)] {
+            if !items.is_empty() {
+                text.push_str(&format!("{title}\n"));
+                for d in items {
+                    text.push_str(&format!("  {d}\n"));
+                }
             }
         }
         put(&p, &text, check)?;

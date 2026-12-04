@@ -1,5 +1,5 @@
 use crate::classify::{upstream_path, walk, TypeRule};
-use crate::emit_types::{adapter, conv_or, docs, header, rust_ty, Dir, Emitted, Rules};
+use crate::emit_types::{adapter, conv_or, dart_name, docs, header, name_attr, rust_ty, DartName, Dir, Emitted, Rules};
 use crate::load::Surface;
 use anyhow::{bail, Context, Result};
 use std::collections::BTreeSet;
@@ -8,19 +8,6 @@ use uniffi_meta::{FnParamMetadata, MethodMetadata, ObjectImpl, Type};
 
 /// Subscription receive methods: they also end when the handle's `cancel()` is called.
 const RECEIVE: [&str; 2] = ["next", "next_update"];
-
-/// Dart built-in identifiers: legal method names, but frb appends `_` to them. An explicit
-/// `#[frb(name)]` keeps upstream's spelling (Kotlin and Swift say `export()`).
-const DART_BUILTIN: [&str; 22] = [
-    "abstract", "as", "covariant", "deferred", "dynamic", "export", "extension", "external", "factory", "get", "implements",
-    "import", "interface", "late", "library", "mixin", "operator", "part", "required", "set", "static", "typedef",
-];
-
-fn dart_name(o: &mut String, indent: &str, name: &str) {
-    if DART_BUILTIN.contains(&name) {
-        writeln!(o, "{indent}#[frb(name = \"{name}\")]").unwrap();
-    }
-}
 
 fn is_subscription(name: &str) -> bool {
     name.ends_with("Subscription")
@@ -31,6 +18,9 @@ fn is_subscription(name: &str) -> bool {
 /// optional handle is an explicit `RustAutoOpaque<X>` (frb clones its Arc instead of moving it).
 fn param(p: &FnParamMetadata, rules: &Rules, is_async: bool) -> Result<(String, String)> {
     let n = &p.name;
+    if !matches!(dart_name(n), DartName::Plain) {
+        bail!("parameter `{n}` is a Dart keyword: frb renames it and has no attribute for parameters");
+    }
     let (decl, arg) = match &p.ty {
         Type::Object { name, imp: ObjectImpl::Struct, .. } => (format!("&{name}"), format!("{n}.inner.clone()")),
         Type::Optional { inner_type } if matches!(**inner_type, Type::Object { imp: ObjectImpl::Struct, .. }) => {
@@ -55,23 +45,36 @@ fn param(p: &FnParamMetadata, rules: &Rules, is_async: bool) -> Result<(String, 
             (rust_ty(t)?, conv_or(n, t, rules, Dir::Down)?)
         }
     };
-    Ok((format!("{n}: {decl}"), if p.by_ref { format!("&{arg}") } else { arg }))
+    Ok((format!("{n}: {decl}"), arg))
 }
 
-/// Parameter declarations and call arguments, comma-joined. frb has no argument defaults, so a
-/// uniffi default leaves the parameter required and is listed in `not_carried` (api/surface.txt).
-fn params(at: &str, ps: &[FnParamMetadata], rules: &Rules, is_async: bool, not_carried: &mut Vec<String>) -> Result<(Vec<String>, String)> {
-    let mut decls = Vec::new();
+/// A signature's parameters: declarations, call arguments (comma-joined) and, for async calls,
+/// the `let` lines that convert each argument before the call moves to the executor (an `&X`
+/// cannot cross into its `async move`). frb has no argument defaults, so a uniffi default leaves
+/// the parameter required and is listed in `not_carried` (api/surface.txt).
+struct Params {
+    decls: Vec<String>,
+    args: String,
+    lets: String,
+}
+
+fn params(at: &str, ps: &[FnParamMetadata], rules: &Rules, is_async: bool, not_carried: &mut Vec<String>) -> Result<Params> {
+    let mut out = Params { decls: Vec::new(), args: String::new(), lets: String::new() };
     let mut args = Vec::new();
     for p in ps {
         if let Some(lit) = &p.default {
             not_carried.push(format!("{at}({}) = {lit:?}", p.name));
         }
-        let (d, a) = param(p, rules, is_async)?;
-        decls.push(d);
-        args.push(a);
+        let (d, mut a) = param(p, rules, is_async)?;
+        if is_async && a != p.name {
+            writeln!(out.lets, "        let {} = {a};", p.name).unwrap();
+            a = p.name.clone();
+        }
+        out.decls.push(d);
+        args.push(if p.by_ref { format!("&{a}") } else { a });
     }
-    Ok((decls, args.join(", ")))
+    out.args = args.join(", ");
+    Ok(out)
 }
 
 fn ret_ty(ret: &Option<Type>, throws: &Option<Type>) -> Result<String> {
@@ -96,11 +99,12 @@ fn body(call: &str, ret: &Option<Type>, throws: &Option<Type>, rules: &Rules) ->
     Ok(if throws.is_some() { format!("Ok({v})") } else { v })
 }
 
-fn method(o: &mut String, m: &MethodMetadata, rules: &Rules, not_carried: &mut Vec<String>) -> Result<()> {
-    let (decls, args) = params(&format!("{}.{}", m.self_name, m.name), &m.inputs, rules, m.is_async, not_carried)?;
+fn method(o: &mut String, m: &MethodMetadata, rules: &Rules, not_carried: &mut Vec<String>, renamed: &mut Vec<String>) -> Result<()> {
+    let Params { decls, args, lets } = params(&format!("{}.{}", m.self_name, m.name), &m.inputs, rules, m.is_async, not_carried)?;
     let sig_params = std::iter::once("&self".to_string()).chain(decls).collect::<Vec<_>>().join(", ");
     let ret = ret_ty(&m.return_type, &m.throws)?;
-    let ffi = format!("self.inner.__ffi_{}({args})", m.name);
+    // R11: polled outside any Tokio runtime (api/executor.rs), so upstream uses its own runtime.
+    let ffi = format!("crate::api::executor::run(async move {{ inner.__ffi_{}({args}).await }})", m.name);
     let call = match (m.is_async, m.takes_self_by_arc) {
         (true, false) => format!("{ffi}.await"),
         (true, true) => bail!("unsupported async method taking `self: Arc<Self>`: no `__ffi_` wrapper"),
@@ -109,8 +113,11 @@ fn method(o: &mut String, m: &MethodMetadata, rules: &Rules, not_carried: &mut V
     };
     let asy = if m.is_async { "async " } else { "" };
     docs(o, "    ", &m.docstring);
-    dart_name(o, "    ", &m.name);
+    name_attr(o, "    ", &format!("{}.{}", m.self_name, m.name), &m.name, renamed);
     writeln!(o, "    pub {asy}fn {}({sig_params}){ret} {{", m.name).unwrap();
+    if m.is_async {
+        write!(o, "        let inner = self.inner.clone();\n{lets}").unwrap();
+    }
     if m.is_async && is_subscription(&m.self_name) && RECEIVE.contains(&m.name.as_str()) {
         if !matches!(m.return_type, Some(Type::Optional { .. })) {
             bail!("receive method does not return Option: no value to end it with on cancel");
@@ -144,9 +151,9 @@ fn cancel(o: &mut String, upstream_cancel: Option<&MethodMetadata>) -> Result<()
     match upstream_cancel {
         None => {}
         Some(m) if !m.is_async => o.push_str("        self.inner.cancel();\n"),
-        // ponytail: a thread per async cancel; cancel is rare, no runtime handle here.
+        // Polled to completion outside any Tokio runtime (api/executor.rs); cancel() returns at once.
         Some(_) => o.push_str(
-            "        let inner = self.inner.clone();\n        std::thread::spawn(move || futures::executor::block_on(inner.__ffi_cancel()));\n",
+            "        let inner = self.inner.clone();\n        crate::api::executor::run(async move { inner.__ffi_cancel().await }).forget();\n",
         ),
     }
     o.push_str("    }\n");
@@ -180,6 +187,7 @@ fn uses(o: &mut String, adapters: BTreeSet<&str>) {
 /// `objects.rs` (every upstream object with its constructors and methods) and `functions.rs`.
 pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
     let mut not_carried = Vec::new();
+    let mut renamed = Vec::new();
     for o in &s.objects {
         if rules.get(&o.name) != Some(&TypeRule::Opaque) {
             bail!("object `{}` is not classified Opaque", o.name);
@@ -207,7 +215,7 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
             if c.is_async {
                 bail!("unsupported async constructor `{at}`: no `__ffi_` wrapper for constructors");
             }
-            let (decls, args) = params(&at, &c.inputs, rules, false, &mut not_carried).with_context(|| format!("in `{at}`"))?;
+            let Params { decls, args, .. } = params(&at, &c.inputs, rules, false, &mut not_carried).with_context(|| format!("in `{at}`"))?;
             let ret = ret_ty(&Some(Type::Object { module_path: x.module_path.clone(), name: x.name.clone(), imp: ObjectImpl::Struct }), &c.throws)
                 .with_context(|| format!("in `{at}`"))?;
             // Upstream constructors return `Self` or `Arc<Self>`; `Arc::from` takes either.
@@ -223,7 +231,7 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
                 upstream_cancel = Some(m);
                 continue;
             }
-            method(&mut o, m, rules, &mut not_carried).with_context(|| format!("in `{}.{}`", m.self_name, m.name))?;
+            method(&mut o, m, rules, &mut not_carried, &mut renamed).with_context(|| format!("in `{}.{}`", m.self_name, m.name))?;
         }
         if sub {
             cancel(&mut o, upstream_cancel).with_context(|| format!("in `{}.cancel`", x.name))?;
@@ -238,13 +246,13 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
         if x.is_async {
             bail!("unsupported async function `{at}`: no `__ffi_` wrapper for free functions");
         }
-        let (decls, args) = params(at, &x.inputs, rules, false, &mut not_carried).with_context(|| format!("in `{at}`"))?;
+        let Params { decls, args, .. } = params(at, &x.inputs, rules, false, &mut not_carried).with_context(|| format!("in `{at}`"))?;
         let ret = ret_ty(&x.return_type, &x.throws).with_context(|| format!("in `{at}`"))?;
         writeln!(f).unwrap();
         docs(&mut f, "", &x.docstring);
-        dart_name(&mut f, "", at);
+        name_attr(&mut f, "", at, at, &mut renamed);
         writeln!(f, "pub fn {at}({}){ret} {{", decls.join(", ")).unwrap();
         writeln!(f, "    {}\n}}", body(&format!("{}({args})", upstream_path(&x.module_path, at)), &x.return_type, &x.throws, rules)?).unwrap();
     }
-    Ok(Emitted { files: vec![("objects.rs", o), ("functions.rs", f)], defaults_not_carried: not_carried })
+    Ok(Emitted { files: vec![("objects.rs", o), ("functions.rs", f)], defaults_not_carried: not_carried, dart_renamed: renamed })
 }

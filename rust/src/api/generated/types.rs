@@ -305,6 +305,7 @@ pub use upstream::AppGroupEncryptedMediaComponentFfi;
 pub struct _AppGroupEncryptedMediaComponentFfi {
     pub component_id: u32,
     pub component: String,
+    #[frb(name = "required")]
     pub required: bool,
     pub version: Option<EncryptedMediaVersionFfi>,
     pub media_format: String,
@@ -985,6 +986,7 @@ pub struct _AvatarBytesFfi {
     pub availability: AvatarAvailabilityFfi,
     pub content_revision: u64,
     pub byte_count: u64,
+    #[frb(name = "deferred")]
     pub deferred: bool,
     /// Empty unless a complete validated cache entry fit the batch budget.
     pub bytes: Vec<u8>,
@@ -1896,6 +1898,7 @@ pub struct _EmojiSetInstallProgressFfi {
 pub use upstream::EmojiSetInstallResultFfi;
 #[frb(mirror(EmojiSetInstallResultFfi))]
 pub struct _EmojiSetInstallResultFfi {
+    #[frb(name = "set")]
     pub set: EmojiSetFfi,
     pub installed_count: u32,
     /// Parse-time skips first, then install-time ones.
@@ -2710,6 +2713,7 @@ pub use upstream::MaintenanceRunSummaryFfi;
 pub struct _MaintenanceRunSummaryFfi {
     pub published: u32,
     pub message_ids: Vec<String>,
+    #[frb(name = "deferred")]
     pub deferred: u32,
     pub ambiguous_exposure: u32,
     pub failures: u32,
@@ -3511,6 +3515,7 @@ pub struct _ProductAnalyticsRuntimeConfigFfi {
     pub metadata: ProductAnalyticsMetadataFfi,
     pub registry: Vec<ProductEventSchemaFfi>,
     pub allow_loopback: bool,
+    #[frb(name = "operator")]
     pub operator: String,
 }
 

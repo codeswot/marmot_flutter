@@ -53,11 +53,12 @@ impl From<Arc<upstream::AccountAttentionSubscription>> for AccountAttentionSubsc
 
 impl AccountAttentionSubscription {
     pub async fn next(&self) -> Result<Option<AccountAttentionSnapshotFfi>, MarmotKitError> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => Ok(None),
-            v = self.inner.__ffi_next() => Ok(v?.map(|v| v.into())),
+            v = crate::api::executor::run(async move { inner.__ffi_next().await }) => Ok(v?.map(|v| v.into())),
         }
     }
     /// Take the initial account set once. Unavailable entries never contain invented totals.
@@ -121,11 +122,12 @@ impl AttachmentTransferSubscription {
     /// progress-only changes at most four per second. None means closed. Errors
     /// terminate this observation; close/drop never cancels acquisition.
     pub async fn next(&self) -> Result<Option<AttachmentTransferSnapshotFfi>, MarmotKitError> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => Ok(None),
-            v = self.inner.__ffi_next() => Ok(v?),
+            v = crate::api::executor::run(async move { inner.__ffi_next().await }) => Ok(v?),
         }
     }
     /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
@@ -151,11 +153,12 @@ impl From<Arc<upstream::BackupRestoreSubscription>> for BackupRestoreSubscriptio
 
 impl BackupRestoreSubscription {
     pub async fn next(&self) -> Option<BackupRestoreStatusFfi> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => None,
-            v = self.inner.__ffi_next() => v,
+            v = crate::api::executor::run(async move { inner.__ffi_next().await }) => v,
         }
     }
     /// Initial snapshot exactly once. Query status after an uncertain RPC.
@@ -183,11 +186,12 @@ impl From<Arc<upstream::BlockListSubscription>> for BlockListSubscription {
 
 impl BlockListSubscription {
     pub async fn next(&self) -> Option<BlockListSnapshotFfi> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => None,
-            v = self.inner.__ffi_next() => v,
+            v = crate::api::executor::run(async move { inner.__ffi_next().await }) => v,
         }
     }
     pub fn snapshot(&self) -> Option<BlockListSnapshotFfi> {
@@ -239,11 +243,12 @@ impl ChatListSubscription {
     /// `next` and `next_update` consume the same stream and must not be mixed
     /// for the lifetime of one subscription.
     pub async fn next(&self) -> Option<ChatListRowFfi> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => None,
-            v = self.inner.__ffi_next() => v.map(|v| v.into()),
+            v = crate::api::executor::run(async move { inner.__ffi_next().await }) => v.map(|v| v.into()),
         }
     }
     /// Typed update stream, including atomic full-list replacement snapshots.
@@ -252,11 +257,12 @@ impl ChatListSubscription {
     /// same underlying stream, while `next` may also hold flattened snapshot
     /// rows in its compatibility buffer.
     pub async fn next_update(&self) -> Option<ChatListSubscriptionUpdateFfi> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => None,
-            v = self.inner.__ffi_next_update() => v.map(|v| v.into()),
+            v = crate::api::executor::run(async move { inner.__ffi_next_update().await }) => v.map(|v| v.into()),
         }
     }
     pub fn snapshot(&self) -> Vec<ChatListRowFfi> {
@@ -284,24 +290,28 @@ impl From<Arc<upstream::ChatListWindowSubscription>> for ChatListWindowSubscript
 impl ChatListWindowSubscription {
     /// One receiver per handle. Cancellation does not consume an update.
     pub async fn next(&self) -> Result<Option<ChatListWindowSnapshotFfi>, MarmotKitError> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => Ok(None),
-            v = self.inner.__ffi_next() => Ok(v?.map(|v| v.into())),
+            v = crate::api::executor::run(async move { inner.__ffi_next().await }) => Ok(v?.map(|v| v.into())),
         }
     }
     /// 1–100 rows, at most 200 retained. Uses the installed snapshot's sequence.
     /// This can run while next() waits; accepted commands survive caller cancellation.
     pub async fn page(&self, sequence: u64, direction: ChatListPageDirectionFfi, count: u32) -> Result<ChatListWindowSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_page(sequence, direction, count).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_page(sequence, direction, count).await }).await?.into())
     }
     pub async fn return_to_top(&self, sequence: u64) -> Result<ChatListWindowSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_return_to_top(sequence).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_return_to_top(sequence).await }).await?.into())
     }
     /// Stable row identity, not pixel offset. A missing/outside anchor is rejected.
     pub async fn set_visible_anchor(&self, sequence: u64, group_id_hex: String) -> Result<ChatListWindowSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_set_visible_anchor(sequence, group_id_hex).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_set_visible_anchor(sequence, group_id_hex).await }).await?.into())
     }
     /// Take the initial complete replacement once, before driving next().
     pub fn snapshot(&self) -> Option<ChatListWindowSnapshotFfi> {
@@ -343,11 +353,12 @@ impl From<Arc<upstream::ChatsSubscription>> for ChatsSubscription {
 
 impl ChatsSubscription {
     pub async fn next(&self) -> Option<AppGroupRecordFfi> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => None,
-            v = self.inner.__ffi_next() => v.map(|v| v.into()),
+            v = crate::api::executor::run(async move { inner.__ffi_next().await }) => v.map(|v| v.into()),
         }
     }
     pub fn snapshot(&self) -> Vec<AppGroupRecordFfi> {
@@ -375,31 +386,36 @@ impl From<Arc<upstream::ConversationWindowSubscription>> for ConversationWindowS
 impl ConversationWindowSubscription {
     /// Missing targets fail explicitly. Commands may run while next() waits.
     pub async fn jump_to_message(&self, revision: ConversationWindowRevisionFfi, message_id_hex: String, timeout_ms: u32) -> Result<ConversationWindowSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_jump_to_message(revision, message_id_hex, timeout_ms).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_jump_to_message(revision, message_id_hex, timeout_ms).await }).await?.into())
     }
     /// One receiver; cancellation leaves pending replacements available. Worker replacement
     /// is terminal: reopen the conversation after Closed/None with a fresh generation.
     pub async fn next(&self) -> Result<Option<ConversationWindowSnapshotFfi>, MarmotKitError> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => Ok(None),
-            v = self.inner.__ffi_next() => Ok(v?.map(|v| v.into())),
+            v = crate::api::executor::run(async move { inner.__ffi_next().await }) => Ok(v?.map(|v| v.into())),
         }
     }
     /// 1–200 rows, at most 200 retained; report a new visible anchor to page beyond
     /// saturated context. Zero timeout uses 30 seconds. After timeout/cancellation an
     /// accepted command may still complete through next(); refresh before retrying.
     pub async fn page(&self, revision: ConversationWindowRevisionFfi, direction: ConversationPageDirectionFfi, count: u32, timeout_ms: u32) -> Result<ConversationWindowSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_page(revision, direction, count, timeout_ms).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_page(revision, direction, count, timeout_ms).await }).await?.into())
     }
     /// Resume following new arrivals. Retains the current row budget (up to 200).
     pub async fn return_to_latest(&self, revision: ConversationWindowRevisionFfi, timeout_ms: u32) -> Result<ConversationWindowSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_return_to_latest(revision, timeout_ms).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_return_to_latest(revision, timeout_ms).await }).await?.into())
     }
     /// Report a row in the installed replacement, not a pixel offset. No read acknowledgement.
     pub async fn set_visible_anchor(&self, revision: ConversationWindowRevisionFfi, message_id_hex: String, timeout_ms: u32) -> Result<ConversationWindowSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_set_visible_anchor(revision, message_id_hex, timeout_ms).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_set_visible_anchor(revision, message_id_hex, timeout_ms).await }).await?.into())
     }
     /// Take once before next(). Complete replacements include every visible identity.
     pub fn snapshot(&self) -> Option<ConversationWindowSnapshotFfi> {
@@ -413,7 +429,7 @@ impl ConversationWindowSubscription {
     pub fn cancel(&self) {
         self.cancel.send_replace(true);
         let inner = self.inner.clone();
-        std::thread::spawn(move || futures::executor::block_on(inner.__ffi_cancel()));
+        crate::api::executor::run(async move { inner.__ffi_cancel().await }).forget();
     }
 }
 
@@ -469,11 +485,12 @@ impl From<Arc<upstream::EventsSubscription>> for EventsSubscription {
 
 impl EventsSubscription {
     pub async fn next(&self) -> Option<MarmotEventFfi> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => None,
-            v = self.inner.__ffi_next() => v.map(|v| v.into()),
+            v = crate::api::executor::run(async move { inner.__ffi_next().await }) => v.map(|v| v.into()),
         }
     }
     /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
@@ -497,11 +514,12 @@ impl From<Arc<upstream::GroupStateSubscription>> for GroupStateSubscription {
 
 impl GroupStateSubscription {
     pub async fn next(&self) -> Option<AppGroupRecordFfi> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => None,
-            v = self.inner.__ffi_next() => v.map(|v| v.into()),
+            v = crate::api::executor::run(async move { inner.__ffi_next().await }) => v.map(|v| v.into()),
         }
     }
     pub fn snapshot(&self) -> Option<AppGroupRecordFfi> {
@@ -595,16 +613,20 @@ impl Marmot {
         Ok(Marmot::from(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_secret_store(root_path, relay_urls, std::sync::Arc::new(secret_store) as std::sync::Arc<dyn upstream::SecretStore>, deployment)?)))
     }
     pub async fn accept_group_invite(&self, account_ref: String, group_id_hex: String) -> Result<AppGroupRecordFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_accept_group_invite(account_ref, group_id_hex).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_accept_group_invite(account_ref, group_id_hex).await }).await?.into())
     }
     /// Read at most 100 indexed account candidates; filtered empty pages can still have a continuation.
     /// Cursors are account-incarnation/query bound and must be discarded on runtime reconstruction or source mutation.
     pub async fn account_attachment_history_page(&self, account_ref: String, query: AccountAttachmentQueryFfi, limit: u32, cursor: Option<RustAutoOpaque<AccountAttachmentCursor>>) -> Result<AccountAttachmentPageReadFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_account_attachment_history_page(account_ref, query, limit, match cursor { Some(v) => Some(v.read().await.inner.clone()), None => None }).await?.into())
+        let inner = self.inner.clone();
+        let cursor = match cursor { Some(v) => Some(v.read().await.inner.clone()), None => None };
+        Ok(crate::api::executor::run(async move { inner.__ffi_account_attachment_history_page(account_ref, query, limit, cursor).await }).await?.into())
     }
     /// Read the constant-work local change token without starting transfers or loading history.
     pub async fn account_attachment_history_version(&self, account_ref: String) -> Result<AccountAttachmentVersion, MarmotKitError> {
-        Ok(self.inner.__ffi_account_attachment_history_version(account_ref).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_account_attachment_history_version(account_ref).await }).await?.into())
     }
     /// What turning on account-devices in the group waits on, so its own
     /// devices can later add and remove each other there without an admin.
@@ -615,7 +637,8 @@ impl Marmot {
     /// `blocking_accounts` names each blocking account, only for an active
     /// admin. Never which of an account's devices, or how many.
     pub async fn account_devices_activation(&self, account_ref: String, group_id_hex: String) -> Result<AccountDevicesReadinessFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_account_devices_activation(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_account_devices_activation(account_ref, group_id_hex).await }).await?)
     }
     /// Return the complete locally cached kind-3 follow list for `account_ref`
     /// as canonical lowercase public-key hex strings.
@@ -645,13 +668,15 @@ impl Marmot {
     /// kind-30443 events from one validated fetch window. Clients can pass a
     /// superseded event id and its source relays to the existing deletion API.
     pub async fn account_key_package_relay_events(&self, account_ref: String, bootstrap_relays: Vec<String>) -> Result<Vec<AccountKeyPackageRelayEventFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_account_key_package_relay_events(account_ref, bootstrap_relays).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_account_key_package_relay_events(account_ref, bootstrap_relays).await }).await?)
     }
     /// List the local and relay-discovered Marmot KeyPackage publications for
     /// `account_ref`. Relay-backed rows are the current winner per addressable
     /// slot in the validated fetch window.
     pub async fn account_key_packages(&self, account_ref: String, bootstrap_relays: Vec<String>) -> Result<Vec<AccountKeyPackageFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_account_key_packages(account_ref, bootstrap_relays).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_account_key_packages(account_ref, bootstrap_relays).await }).await?)
     }
     pub fn account_nip65_relays(&self, account_ref: String) -> Result<Vec<String>, MarmotKitError> {
         Ok(self.inner.account_nip65_relays(account_ref)?)
@@ -661,14 +686,16 @@ impl Marmot {
     /// `history_notices` lists them. Refresh on `RecoveryStatusChanged`.
     /// The recovery runner supplies the catching-up groups and inbox.
     pub async fn account_recovery_status(&self, account_ref: String) -> Result<AccountRecoveryStatusFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_account_recovery_status(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_account_recovery_status(account_ref).await }).await?)
     }
     /// The account's relay health from its held lists, the relay policy and
     /// this process's inbox checks: one row per relay its inbox and NIP-65
     /// lists name, and warnings about invitations sent through its published
     /// inbox list. Local read; never dials. Re-read on `RelayHealthChanged`.
     pub async fn account_relay_health(&self, account_ref: String) -> Result<AccountRelayHealthFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_account_relay_health(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_account_relay_health(account_ref).await }).await?)
     }
     /// Per-account relay lists: the NIP-65 and inbox lists the account has
     /// published, plus the configured default/bootstrap sets.
@@ -677,7 +704,8 @@ impl Marmot {
     }
     /// Read configured relays and the account's current connection state without dialing.
     pub async fn account_relay_liveness(&self, account_ref: String) -> Result<Vec<RelayLivenessFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_account_relay_liveness(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_account_relay_liveness(account_ref).await }).await?)
     }
     /// Read setup readiness without performing network I/O.
     pub fn account_setup_readiness(&self, account_ref: String) -> Result<AccountSetupReadinessFfi, MarmotKitError> {
@@ -699,10 +727,12 @@ impl Marmot {
     /// once the user has seen it (mdk#2332). Returns false, changing nothing,
     /// when the group holds no such record. No network I/O.
     pub async fn acknowledge_change_not_delivered(&self, account_ref: String, group_id_hex: String, commit_id_hex: String) -> Result<bool, MarmotKitError> {
-        Ok(self.inner.__ffi_acknowledge_change_not_delivered(account_ref, group_id_hex, commit_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_acknowledge_change_not_delivered(account_ref, group_id_hex, commit_id_hex).await }).await?)
     }
     pub async fn acknowledge_disband_failure(&self, account_ref: String, group_id_hex: String) -> Result<bool, MarmotKitError> {
-        Ok(self.inner.__ffi_acknowledge_disband_failure(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_acknowledge_disband_failure(account_ref, group_id_hex).await }).await?)
     }
     /// After a group change fails with `GroupCatchingUp`, record that the user
     /// accepts the risk: this device may be behind its group, so the change can
@@ -711,7 +741,8 @@ impl Marmot {
     /// fails, and is not persisted. Returns false when the group is not
     /// catching up.
     pub async fn acknowledge_group_catching_up(&self, account_ref: String, group_id_hex: String) -> Result<bool, MarmotKitError> {
-        Ok(self.inner.__ffi_acknowledge_group_catching_up(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_acknowledge_group_catching_up(account_ref, group_id_hex).await }).await?)
     }
     /// After a group change fails with `GroupCommitUndelivered`, record that the
     /// user accepts the risk: the group's changes have not reached every relay,
@@ -722,21 +753,25 @@ impl Marmot {
     /// refused now gate. Returns false when no relay is owed or has refused a
     /// change of yours.
     pub async fn acknowledge_group_commit_undelivered(&self, account_ref: String, group_id_hex: String) -> Result<bool, MarmotKitError> {
-        Ok(self.inner.__ffi_acknowledge_group_commit_undelivered(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_acknowledge_group_commit_undelivered(account_ref, group_id_hex).await }).await?)
     }
     /// Record Continue anyway for the displayed notice, then resume setup.
     pub async fn acknowledge_onboarding_single_device(&self, account_ref: String, revision: u64) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_acknowledge_onboarding_single_device(account_ref, revision).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_acknowledge_onboarding_single_device(account_ref, revision).await }).await?)
     }
     /// Acknowledge with the epoch and revision from the displayed device notice.
     pub async fn acknowledge_onboarding_single_device_in_epoch(&self, account_ref: String, revision: u64, recovery_epoch: String) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_acknowledge_onboarding_single_device_in_epoch(account_ref, revision, recovery_epoch).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_acknowledge_onboarding_single_device_in_epoch(account_ref, revision, recovery_epoch).await }).await?)
     }
     /// Answer the unrecognized sign-in in `slot_id_hex`. `Reject` records it
     /// in the device group's roster, now or once that is possible. `Dismiss`
     /// only ends a prompt another device already answered.
     pub async fn answer_sign_in(&self, account_ref: String, slot_id_hex: String, response: SignInResponseFfi) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_answer_sign_in(account_ref, slot_id_hex, response).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_answer_sign_in(account_ref, slot_id_hex, response).await }).await?)
     }
     /// Read the process-wide app-performance snapshot for debug/diagnostics
     /// surfaces and on-demand support dumps.
@@ -748,38 +783,46 @@ impl Marmot {
         self.inner.app_performance_snapshot()
     }
     pub async fn approve_onboarding_repair(&self, account_ref: String, revision: u64) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_approve_onboarding_repair(account_ref, revision).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_approve_onboarding_repair(account_ref, revision).await }).await?)
     }
     /// Approve with the epoch and revision from the same displayed snapshot.
     pub async fn approve_onboarding_repair_in_epoch(&self, account_ref: String, revision: u64, recovery_epoch: String) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_approve_onboarding_repair_in_epoch(account_ref, revision, recovery_epoch).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_approve_onboarding_repair_in_epoch(account_ref, revision, recovery_epoch).await }).await?)
     }
     pub async fn attachment_download_policy(&self, account_ref: String) -> Result<AttachmentDownloadPolicyFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_attachment_download_policy(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_attachment_download_policy(account_ref).await }).await?)
     }
     /// Read 1..=100 attachment slots in canonical newest-first order. Rejected slots
     /// consume the limit. Filter categories within returned pages; an empty filtered
     /// page is not exhaustion while has_more is true. No downloads are started.
     /// Keep cursors/versions in memory only and restart after runtime reconstruction.
     pub async fn attachment_history_page(&self, account_ref: String, group_id_hex: String, limit: u32, cursor: Option<RustAutoOpaque<AttachmentHistoryCursor>>) -> Result<AttachmentPageReadFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_attachment_history_page(account_ref, group_id_hex, limit, match cursor { Some(v) => Some(v.read().await.inner.clone()), None => None }).await?.into())
+        let inner = self.inner.clone();
+        let cursor = match cursor { Some(v) => Some(v.read().await.inner.clone()), None => None };
+        Ok(crate::api::executor::run(async move { inner.__ffi_attachment_history_page(account_ref, group_id_hex, limit, cursor).await }).await?.into())
     }
     /// Cheap local refresh signal, including for a fully loaded or empty library.
     /// Compare against the baseline version captured when the current collection began: replacing
     /// that baseline with a newer page can hide a destructive change to earlier rows.
     pub async fn attachment_history_version(&self, account_ref: String, group_id_hex: String) -> Result<AttachmentHistoryVersion, MarmotKitError> {
-        Ok(self.inner.__ffi_attachment_history_version(account_ref, group_id_hex).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_attachment_history_version(account_ref, group_id_hex).await }).await?.into())
     }
     /// The account's "Keep media" setting: `Forever` unless the user chose
     /// a window. Needs no started runtime.
     pub async fn attachment_keep_media(&self, account_ref: String) -> Result<AttachmentKeepMediaFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_attachment_keep_media(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_attachment_keep_media(account_ref).await }).await?)
     }
     /// Local-only metadata for up to 64 original source slots in one group.
     /// Results preserve input order/duplicates. No bytes are loaded, jobs queued,
     /// downloads started or engine state hydrated. Requires no runtime start.
     pub async fn attachment_local_assets(&self, account_ref: String, group_id_hex: String, targets: Vec<AttachmentLocalTargetFfi>) -> Result<Vec<AttachmentLocalAssetFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_attachment_local_assets(account_ref, group_id_hex, targets).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_attachment_local_assets(account_ref, group_id_hex, targets).await }).await?)
     }
     /// Local durable body-removal journal, `limit` 1..=256. A missing or
     /// invalidated cursor returns a captured high-water cursor and requires
@@ -787,22 +830,27 @@ impl Marmot {
     /// Otherwise evict each identity idempotently, persist `next_cursor`, and
     /// continue while `has_more`. Historical states never authorize byte reads.
     pub async fn attachment_removals(&self, account_ref: String, cursor: Option<String>, limit: u32) -> Result<AttachmentBodyRemovalPageFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_attachment_removals(account_ref, cursor, limit).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_attachment_removals(account_ref, cursor, limit).await }).await?)
     }
     /// Chats by retained attachment bytes, largest first, `limit` (1..=256)
     /// per page. Pass the page's `next_cursor` to continue.
     pub async fn attachment_storage_by_chat(&self, account_ref: String, limit: u32, cursor: Option<RustAutoOpaque<ChatStorageCursor>>) -> Result<ChatStoragePageFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_attachment_storage_by_chat(account_ref, limit, match cursor { Some(v) => Some(v.read().await.inner.clone()), None => None }).await?.into())
+        let inner = self.inner.clone();
+        let cursor = match cursor { Some(v) => Some(v.read().await.inner.clone()), None => None };
+        Ok(crate::api::executor::run(async move { inner.__ffi_attachment_storage_by_chat(account_ref, limit, cursor).await }).await?.into())
     }
     /// Account-wide attachment storage across both body layouts: media-store
     /// bytes (a shared file counted once), legacy database bytes, the
     /// retained attachment count, and the database's size and free pages.
     /// Reads no bodies; needs no started runtime.
     pub async fn attachment_storage_usage(&self, account_ref: String) -> Result<AttachmentStorageUsageFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_attachment_storage_usage(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_attachment_storage_usage(account_ref).await }).await?)
     }
     pub async fn attachment_transfer_snapshot(&self, account_ref: String, group_id_hex: String, targets: Vec<AttachmentLocalTargetFfi>) -> Result<AttachmentTransferSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_attachment_transfer_snapshot(account_ref, group_id_hex, targets).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_attachment_transfer_snapshot(account_ref, group_id_hex, targets).await }).await?)
     }
     /// Per-account v5 OTLP audit delivery status: last success, last typed
     /// failure (with the receiver's HTTP status when it answered), whether
@@ -829,40 +877,50 @@ impl Marmot {
     }
     /// Private words-again hints for this CURRENT chat; metadata never creates membership.
     pub async fn backup_history_availability(&self, account_ref: String, group_id_hex: String) -> Result<Vec<BackupHistoryAvailabilityFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_backup_history_availability(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_backup_history_availability(account_ref, group_id_hex).await }).await?)
     }
     /// Read aggregate progress; Complete is eligible work settled, not global completeness.
     pub async fn backup_restore_status(&self, account_ref: String) -> Result<BackupRestoreStatusFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_backup_restore_status(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_backup_restore_status(account_ref).await }).await?)
     }
     /// Current selected account settings, not confirmation or publication history.
     pub async fn backup_settings(&self, account_ref: String) -> Result<BackupSettingsFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_backup_settings(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_backup_settings(account_ref).await }).await?)
     }
     /// Revoke automatic permission before evaluating new host network policy.
     pub async fn begin_attachment_permission_update(&self, account_ref: String) -> Result<String, MarmotKitError> {
-        Ok(self.inner.__ffi_begin_attachment_permission_update(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_begin_attachment_permission_update(account_ref).await }).await?)
     }
     /// Start one manual history-only restore. Words move immediately into the
     /// redacted core guard; managed/generated input copies remain host-owned.
     /// This never changes the current recovery key or joins/re-adds a chat.
     pub async fn begin_backup_restore(&self, account_ref: String, words: String) -> Result<BackupRestoreStatusFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_begin_backup_restore(account_ref, words).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_begin_backup_restore(account_ref, words).await }).await?)
     }
     pub async fn begin_external_signer_onboarding(&self, public_key: String, signer: DartExternalAccountSigner, options: OnboardingOptionsFfi) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_begin_external_signer_onboarding(public_key, std::sync::Arc::new(signer) as std::sync::Arc<dyn upstream::ExternalAccountSignerFfi>, options).await?)
+        let inner = self.inner.clone();
+        let signer = std::sync::Arc::new(signer) as std::sync::Arc<dyn upstream::ExternalAccountSignerFfi>;
+        Ok(crate::api::executor::run(async move { inner.__ffi_begin_external_signer_onboarding(public_key, signer, options).await }).await?)
     }
     /// Persist the identity and return before any network preflight or publication.
     pub async fn begin_onboarding(&self, nsec: String, options: OnboardingOptionsFfi) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_begin_onboarding(nsec, options).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_begin_onboarding(nsec, options).await }).await?)
     }
     /// Generate new backup recovery words for one confirmation flow. Show once;
     /// never persist/log them. This is separate from restoring with old words.
     pub async fn begin_recovery_words(&self, account_ref: String) -> Result<RecoveryWordsFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_begin_recovery_words(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_begin_recovery_words(account_ref).await }).await?)
     }
     pub async fn block_user(&self, account_ref: String, user_account_id_hex: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_block_user(account_ref, user_account_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_block_user(account_ref, user_account_id_hex).await }).await?)
     }
     /// Build one outbound encrypted-media `imeta` tag without publishing it.
     ///
@@ -870,7 +928,8 @@ impl Marmot {
     /// rejects a V1 reference for a V2 group (or a V2 reference for a legacy
     /// V1 group).
     pub async fn build_media_imeta_tag(&self, account_ref: String, group_id_hex: String, reference: MediaAttachmentReferenceFfi) -> Result<MessageTagFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_build_media_imeta_tag(account_ref, group_id_hex, reference).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_build_media_imeta_tag(account_ref, group_id_hex, reference).await }).await?)
     }
     /// Bounded local cached-identity page for many account IDs.
     ///
@@ -895,11 +954,13 @@ impl Marmot {
     /// Cancel only the named operation. A stale valid token returns false;
     /// malformed tokens are InvalidHex. Committed history remains.
     pub async fn cancel_backup_restore(&self, account_ref: String, operation: String) -> Result<bool, MarmotKitError> {
-        Ok(self.inner.__ffi_cancel_backup_restore(account_ref, operation).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_cancel_backup_restore(account_ref, operation).await }).await?)
     }
     /// On the new device: cancel the link.
     pub async fn cancel_device_link(&self, account_ref: String) -> Result<DeviceLinkSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_cancel_device_link(account_ref).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_cancel_device_link(account_ref).await }).await?.into())
     }
     /// Cancel only the operation returned by the refresh status API. Returns
     /// false when that operation already finished or a newer one replaced it.
@@ -913,7 +974,8 @@ impl Marmot {
     /// returns `MarmotKitError::LeaveNotBlocked`. With device groups on,
     /// the account's other devices keep their own blocked leaves.
     pub async fn cancel_leave(&self, account_ref: String, group_id_hex: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_cancel_leave(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_cancel_leave(account_ref, group_id_hex).await }).await?)
     }
     /// Cancel the current interactive onboarding attempt at any step, including
     /// approved or ready checkpoints. The identity stays signed out. Already
@@ -922,21 +984,26 @@ impl Marmot {
     /// Hosts should invalidate the UI attempt, ignore the old subscription, and
     /// await this call before beginning again. Open Chats stays host-owned.
     pub async fn cancel_onboarding(&self, account_ref: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_cancel_onboarding(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_cancel_onboarding(account_ref).await }).await?)
     }
     pub async fn cancel_onboarding_repair(&self, account_ref: String) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_cancel_onboarding_repair(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_cancel_onboarding_repair(account_ref).await }).await?)
     }
     /// Forget the pending confirmation flow; never changes current backups.
     pub async fn cancel_recovery_words(&self, account_ref: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_cancel_recovery_words(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_cancel_recovery_words(account_ref).await }).await?)
     }
     /// Replace this account's selection; accepted open polls remain votable after reclassification.
     pub async fn cast_poll_vote(&self, account_ref: String, group_id_hex: String, poll_event_id: String, option_ids: Vec<String>) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_cast_poll_vote(account_ref, group_id_hex, poll_event_id, option_ids).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_cast_poll_vote(account_ref, group_id_hex, poll_event_id, option_ids).await }).await?)
     }
     pub async fn catch_up_accounts(&self) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_catch_up_accounts().await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_catch_up_accounts().await }).await?)
     }
     /// The held chats whose history from another of this account's devices
     /// is arriving or has arrived: `Receiving` while a delivery waits to be
@@ -947,7 +1014,8 @@ impl Marmot {
     /// `ChatHistoryImportsChanged`, which also fires when a source device is
     /// renamed or removed.
     pub async fn chat_history_imports(&self, account_ref: String) -> Result<Vec<ChatHistoryImportFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_chat_history_imports(account_ref).await?.into_iter().map(|v| v.into()).collect())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_chat_history_imports(account_ref).await }).await?.into_iter().map(|v| v.into()).collect())
     }
     /// Durable chat-list rows for fast app launch. Rows include the group
     /// title/avatar, last kind-9 preview, unread count, and read anchors.
@@ -957,7 +1025,8 @@ impl Marmot {
     /// Select all: every chat ID in `view`. Same as `chat_list_query_ids` with
     /// an unfiltered query.
     pub async fn chat_list_ids(&self, account_ref: String, view: ChatListViewFfi) -> Result<Vec<String>, MarmotKitError> {
-        Ok(self.inner.__ffi_chat_list_ids(account_ref, view).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_chat_list_ids(account_ref, view).await }).await?)
     }
     /// Select all: every chat ID `query` matches, in display order, including
     /// chats beyond any open window; the count is the list length. Fails with
@@ -966,7 +1035,9 @@ impl Marmot {
     /// `MessageText` node reads are still being prepared; retry later. Unlike
     /// a window, this accepts `MessageText`.
     pub async fn chat_list_query_ids(&self, account_ref: String, query: ChatListViewQueryFfi) -> Result<Vec<String>, MarmotKitError> {
-        Ok(self.inner.__ffi_chat_list_query_ids(account_ref, query.into()).await?)
+        let inner = self.inner.clone();
+        let query = query.into();
+        Ok(crate::api::executor::run(async move { inner.__ffi_chat_list_query_ids(account_ref, query).await }).await?)
     }
     /// Read one hydrated chat-list row for a known group.
     ///
@@ -999,7 +1070,8 @@ impl Marmot {
     /// Empty until this device trusts a device group, and always empty unless the host turns device groups on. Read it when
     /// showing the device list; it is not evented.
     pub async fn chats_closed_to_linked_devices(&self, account_ref: String) -> Result<Vec<ChatClosedToLinkedDevicesFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_chats_closed_to_linked_devices(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_chats_closed_to_linked_devices(account_ref).await }).await?)
     }
     /// Check whether the account's inbox relays serve its inbox, and return
     /// the account's relay health after it. The account's worker runs it: one
@@ -1013,12 +1085,14 @@ impl Marmot {
     /// health is the answer; `RelayHealthChanged` follows a changed answer
     /// from the worker.
     pub async fn check_account_relays(&self, account_ref: String) -> Result<AccountRelayHealthFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_check_account_relays(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_check_account_relays(account_ref).await }).await?)
     }
     /// Check the account's KeyPackage slots for new sign-ins now and return
     /// the list after the check. A read that reached no relay fails.
     pub async fn check_sign_ins(&self, account_ref: String) -> Result<Vec<UnrecognizedSignInFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_check_sign_ins(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_check_sign_ins(account_ref).await }).await?)
     }
     /// Classify relay URLs using the same policy enforced at the dial boundary.
     ///
@@ -1028,7 +1102,8 @@ impl Marmot {
         self.inner.classify_relay_endpoints(endpoints)
     }
     pub async fn clear_avatar_cache(&self, account_ref: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_clear_avatar_cache(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_clear_avatar_cache(account_ref).await }).await?)
     }
     /// Clear either a finite or indefinite MDK chat mute.
     pub fn clear_chat_muted(&self, account_ref: String, group_id_hex: String) -> Result<ChatNotificationSettingsFfi, MarmotKitError> {
@@ -1037,16 +1112,19 @@ impl Marmot {
     /// Clear the group's encrypted Blossom avatar by committing the absent
     /// `marmot.group.blossom.image.v1` component state.
     pub async fn clear_group_image(&self, account_ref: String, group_id_hex: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_clear_group_image(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_clear_group_image(account_ref, group_id_hex).await }).await?)
     }
     pub fn clear_message_draft_if_revision(&self, account_ref: String, revision: &MessageDraftRevisionFfi) -> Result<SelectedMessageDraftFfi, MarmotKitError> {
         Ok(self.inner.clear_message_draft_if_revision(account_ref, revision.inner.clone())?.into())
     }
     pub async fn clear_push_registration(&self, account_ref: String) -> Result<PushRegistrationShareOutcomeFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_clear_push_registration(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_clear_push_registration(account_ref).await }).await?)
     }
     pub async fn collect_notifications_after_wake(&self, max_wait_ms: u32, source: NotificationWakeSourceFfi) -> Result<BackgroundNotificationCollectionFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_collect_notifications_after_wake(max_wait_ms, source).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_collect_notifications_after_wake(max_wait_ms, source).await }).await?)
     }
     /// The account's open compromise warning on this device: each item the
     /// user has not seen here, the earliest gathered first. Empty when no
@@ -1055,7 +1133,8 @@ impl Marmot {
     /// account's devices did not. The app writes the wording, and never says
     /// the account's devices stopped them. Always empty unless the host turns device groups on. Refresh on `CompromiseWarningChanged`.
     pub async fn compromise_warning(&self, account_ref: String) -> Result<Vec<CompromiseWarningItemFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_compromise_warning(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_compromise_warning(account_ref).await }).await?)
     }
     /// Install (`Some`) or clear (`None`) the moderation-report destination at runtime.
     /// An invalid config is rejected whole and leaves reporting unconfigured.
@@ -1064,28 +1143,33 @@ impl Marmot {
     }
     /// On the new device: the user says both screens show the same emoji.
     pub async fn confirm_device_link_match(&self, account_ref: String) -> Result<DeviceLinkSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_confirm_device_link_match(account_ref).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_confirm_device_link_match(account_ref).await }).await?.into())
     }
     /// Call only after explicit user consent to replace the active copy. Show
     /// the offer's authenticated inviter and pass its exact id and state token.
     pub async fn confirm_group_rejoin(&self, account_ref: String, welcome_id_hex: String, local_state_token: String) -> Result<GroupRecoveryStatusFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_confirm_group_rejoin(account_ref, welcome_id_hex, local_state_token).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_confirm_group_rejoin(account_ref, welcome_id_hex, local_state_token).await }).await?)
     }
     /// Confirm the two words at MDK's positions, in order. A busy/error result
     /// keeps the core confirmation flow; hosts clear their managed input copies.
     pub async fn confirm_recovery_words(&self, account_ref: String, answers: Vec<String>) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_confirm_recovery_words(account_ref, answers).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_confirm_recovery_words(account_ref, answers).await }).await?)
     }
     pub fn content_reports(&self, account_ref: String, group_id_hex: String, message_id: Option<String>, after: Option<String>, limit: u32) -> Result<ContentReportPageFfi, MarmotKitError> {
         Ok(self.inner.content_reports(account_ref, group_id_hex, message_id, after, limit)?)
     }
     pub async fn continue_onboarding_without(&self, account_ref: String, step: OnboardingStepFfi) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_continue_onboarding_without(account_ref, step).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_continue_onboarding_without(account_ref, step).await }).await?)
     }
     /// Cancel durably, retry explicitly, or remove local bytes. Returns false for
     /// obsolete references or ineligible operations; cancellation preserves ready bytes.
     pub async fn control_attachment(&self, account_ref: String, reference: String, control: AttachmentControlFfi) -> Result<bool, MarmotKitError> {
-        Ok(self.inner.__ffi_control_attachment(account_ref, reference, control).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_control_attachment(account_ref, reference, control).await }).await?)
     }
     /// Create a new MLS group with `name` and the given members. Members are
     /// referenced by `npub` or hex account id. Returns ordered member outcomes
@@ -1096,32 +1180,38 @@ impl Marmot {
     /// `pending_welcome_deliveries` afterward before presenting invitation
     /// success.
     pub async fn create_group(&self, account_ref: String, name: String, member_refs: Vec<String>, description: Option<String>) -> Result<GroupCreationResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_create_group(account_ref, name, member_refs, description).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_create_group(account_ref, name, member_refs, description).await }).await?)
     }
     /// Return member outcomes and, when created, the exact durable chat-list
     /// row available to subscriptions and queries at the response boundary.
     pub async fn create_group_detailed(&self, account_ref: String, name: String, member_refs: Vec<String>, description: Option<String>) -> Result<DetailedGroupCreationResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_create_group_detailed(account_ref, name, member_refs, description).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_create_group_detailed(account_ref, name, member_refs, description).await }).await?.into())
     }
     /// Create a group with an optional initial avatar. MDK prefers an
     /// encrypted Blossom image and uses `source_url` only when the founding
     /// members do not all support that component but do support URL avatars.
     pub async fn create_group_with_initial_image(&self, account_ref: String, name: String, member_refs: Vec<String>, description: Option<String>, initial_image: Option<InitialGroupImageFfi>) -> Result<GroupCreationResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_create_group_with_initial_image(account_ref, name, member_refs, description, initial_image).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_create_group_with_initial_image(account_ref, name, member_refs, description, initial_image).await }).await?)
     }
     pub async fn create_group_with_initial_image_detailed(&self, account_ref: String, name: String, member_refs: Vec<String>, description: Option<String>, initial_image: Option<InitialGroupImageFfi>) -> Result<DetailedGroupCreationResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_create_group_with_initial_image_detailed(account_ref, name, member_refs, description, initial_image).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_create_group_with_initial_image_detailed(account_ref, name, member_refs, description, initial_image).await }).await?.into())
     }
     /// Create a group with forward-compatible founding options. A nonzero
     /// retention value is written into the founding MLS state and Welcome;
     /// it does not emit a follow-up retention commit or publication.
     pub async fn create_group_with_options(&self, account_ref: String, name: String, member_refs: Vec<String>, options: CreateGroupOptionsFfi) -> Result<GroupCreationResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_create_group_with_options(account_ref, name, member_refs, options).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_create_group_with_options(account_ref, name, member_refs, options).await }).await?)
     }
     /// Return member outcomes and the optional canonical group with its exact
     /// durable chat-list row, using the supplied founding options.
     pub async fn create_group_with_options_detailed(&self, account_ref: String, name: String, member_refs: Vec<String>, options: CreateGroupOptionsFfi) -> Result<DetailedGroupCreationResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_create_group_with_options_detailed(account_ref, name, member_refs, options).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_create_group_with_options_detailed(account_ref, name, member_refs, options).await }).await?.into())
     }
     /// Fast founding-image create path. `upload_id` must already be uploaded;
     /// the image component is present in epoch-zero metadata and no Blossom
@@ -1130,7 +1220,8 @@ impl Marmot {
     /// `CreatedGroupMemberReportUnavailable` identifies a canonical group whose
     /// original report was not retained; use that group instead of recreating it.
     pub async fn create_group_with_prepared_initial_image(&self, account_ref: String, name: String, member_refs: Vec<String>, description: Option<String>, upload_id: String) -> Result<GroupCreationResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_create_group_with_prepared_initial_image(account_ref, name, member_refs, description, upload_id).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_create_group_with_prepared_initial_image(account_ref, name, member_refs, description, upload_id).await }).await?)
     }
     /// Compatibility entry point for creating a brand-new Nostr identity.
     /// This retains the historical terminal-success contract: relay lists and
@@ -1143,7 +1234,8 @@ impl Marmot {
     /// `inbox_relays` (default empty) sets the kind-10050 inbox list
     /// separately; empty declares `default_relays` in both lists.
     pub async fn create_identity(&self, default_relays: Vec<String>, bootstrap_relays: Vec<String>, inbox_relays: Vec<String>) -> Result<AccountSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_create_identity(default_relays, bootstrap_relays, inbox_relays).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_create_identity(default_relays, bootstrap_relays, inbox_relays).await }).await?)
     }
     /// Create a generated identity whose first public kind-0 is `profile`,
     /// returning at durable local readiness like `create_identity_with_profile`.
@@ -1154,7 +1246,8 @@ impl Marmot {
     /// `inbox_relays` (default empty) sets the kind-10050 inbox list
     /// separately; empty declares `default_relays` in both lists.
     pub async fn create_identity_with_initial_profile(&self, profile: UserProfileMetadataFfi, default_relays: Vec<String>, bootstrap_relays: Vec<String>, inbox_relays: Vec<String>) -> Result<IdentityCreationResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_create_identity_with_initial_profile(profile, default_relays, bootstrap_relays, inbox_relays).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_create_identity_with_initial_profile(profile, default_relays, bootstrap_relays, inbox_relays).await }).await?)
     }
     /// Create a generated identity and return at durable local readiness with
     /// the exact locally persisted default profile. `readiness` remains the
@@ -1165,28 +1258,34 @@ impl Marmot {
     /// `inbox_relays` (default empty) sets the kind-10050 inbox list
     /// separately; empty declares `default_relays` in both lists.
     pub async fn create_identity_with_profile(&self, default_relays: Vec<String>, bootstrap_relays: Vec<String>, inbox_relays: Vec<String>) -> Result<IdentityCreationResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_create_identity_with_profile(default_relays, bootstrap_relays, inbox_relays).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_create_identity_with_profile(default_relays, bootstrap_relays, inbox_relays).await }).await?)
     }
     /// Create an encrypted NIP-88 poll in a direct or group conversation. Option ids use
     /// `"0"` through `"9"`.
     pub async fn create_poll(&self, account_ref: String, group_id_hex: String, question: String, options: Vec<String>, poll_type: PollTypeFfi, ends_at: Option<u64>) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_create_poll(account_ref, group_id_hex, question, options, poll_type, ends_at).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_create_poll(account_ref, group_id_hex, question, options, poll_type, ends_at).await }).await?)
     }
     /// Create a poll with reply (`e`), NIP-22 (`E`, `K`, `P`), or effect tags.
     /// Rejects `imeta`, `option`, `polltype`, `endsAt`, and `response` context tags.
     /// Generated poll tags plus context tags must total at most 32.
     pub async fn create_tagged_poll(&self, account_ref: String, group_id_hex: String, question: String, options: Vec<String>, poll_type: PollTypeFfi, ends_at: Option<u64>, message_tags: Vec<Vec<String>>) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_create_tagged_poll(account_ref, group_id_hex, question, options, poll_type, ends_at, message_tags).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_create_tagged_poll(account_ref, group_id_hex, question, options, poll_type, ends_at, message_tags).await }).await?)
     }
     /// On a device already signed in: Not now.
     pub async fn decline_device_link(&self, account_ref: String, prompt_id: String) -> Result<DeviceLinkSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_decline_device_link(account_ref, prompt_id).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_decline_device_link(account_ref, prompt_id).await }).await?.into())
     }
     pub async fn decline_group_invite(&self, account_ref: String, group_id_hex: String) -> Result<GroupInviteDeclineResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_decline_group_invite(account_ref, group_id_hex).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_decline_group_invite(account_ref, group_id_hex).await }).await?.into())
     }
     pub async fn decline_group_rejoin(&self, account_ref: String, welcome_id_hex: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_decline_group_rejoin(account_ref, welcome_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_decline_group_rejoin(account_ref, welcome_id_hex).await }).await?)
     }
     /// Deterministic cosmetic display name for a canonical hex account id.
     ///
@@ -1198,7 +1297,8 @@ impl Marmot {
     }
     /// Publish a NIP-09 deletion for a KeyPackage event.
     pub async fn delete_account_key_package(&self, account_ref: String, event_id_hex: String, relays: Vec<String>) -> Result<u64, MarmotKitError> {
-        Ok(self.inner.__ffi_delete_account_key_package(account_ref, event_id_hex, relays).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_delete_account_key_package(account_ref, event_id_hex, relays).await }).await?)
     }
     /// Delete one local JSONL audit log file (e.g. behind a "clear audit log"
     /// button).
@@ -1209,7 +1309,8 @@ impl Marmot {
     /// no session is recording this file, it is simply removed and
     /// `still_recording` is `false`. Pass a `path` from `audit_log_files()`.
     pub async fn delete_audit_log_file(&self, path: String) -> Result<AuditLogDeleteResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_delete_audit_log_file(path).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_delete_audit_log_file(path).await }).await?)
     }
     /// Delete this group's local app data without performing an MLS leave. The
     /// caller should cancel any active UI subscriptions for the group before
@@ -1220,13 +1321,15 @@ impl Marmot {
     /// intact; a future fresh group delivery can recreate a local chat row.
     /// Returns true if any local rows or a live route were removed.
     pub async fn delete_group_local(&self, account_ref: String, group_id_hex: String) -> Result<bool, MarmotKitError> {
-        Ok(self.inner.__ffi_delete_group_local(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_delete_group_local(account_ref, group_id_hex).await }).await?)
     }
     /// Mark `target_message_id` deleted for the whole group. This is a
     /// tombstone — the original stays in everyone's store; clients render a
     /// "message deleted" placeholder.
     pub async fn delete_message(&self, account_ref: String, group_id_hex: String, target_message_id: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_delete_message(account_ref, group_id_hex, target_message_id).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_delete_message(account_ref, group_id_hex, target_message_id).await }).await?)
     }
     /// Delete a saved composer draft. This is a no-op when no draft exists.
     pub fn delete_message_draft(&self, account_ref: String, group_id_hex: String) -> Result<(), MarmotKitError> {
@@ -1234,21 +1337,25 @@ impl Marmot {
     }
     /// Revoke `member_ref`'s admin rights.
     pub async fn demote_admin(&self, account_ref: String, group_id_hex: String, member_ref: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_demote_admin(account_ref, group_id_hex, member_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_demote_admin(account_ref, group_id_hex, member_ref).await }).await?)
     }
     pub async fn demote_admin_detailed(&self, account_ref: String, group_id_hex: String, member_ref: String) -> Result<GroupMutationResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_demote_admin_detailed(account_ref, group_id_hex, member_ref).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_demote_admin_detailed(account_ref, group_id_hex, member_ref).await }).await?.into())
     }
     /// Linking as this device shows it now: its own new-device link, if
     /// any, and the prompts for sign-ins it can link. Re-read on
     /// `DeviceLinkChanged`.
     pub async fn device_link_snapshot(&self, account_ref: String) -> Result<DeviceLinkSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_device_link_snapshot(account_ref).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_device_link_snapshot(account_ref).await }).await?.into())
     }
     /// Durably accept an irreversible disband request. Completion is observed
     /// through normal group state updates after bounded convergence.
     pub async fn disband_group(&self, account_ref: String, group_id_hex: String) -> Result<DisbandRequestFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_disband_group(account_ref, group_id_hex).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_disband_group(account_ref, group_id_hex).await }).await?.into())
     }
     /// Remove a failed own send from this device without publishing anything.
     /// Use it, not `delete_message`, for a message whose timeline row reports
@@ -1258,28 +1365,33 @@ impl Marmot {
     /// `NotFailedSend` means the row is not a failed own send. On `Discarded`,
     /// timeline subscribers receive the row's removal with reason `Cleared`.
     pub async fn discard_failed_send(&self, account_ref: String, group_id_hex: String, message_id_hex: String) -> Result<DiscardFailedSendResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_discard_failed_send(account_ref, group_id_hex, message_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_discard_failed_send(account_ref, group_id_hex, message_id_hex).await }).await?)
     }
     /// Dismiss the compromise warning on this device: everything it gathers
     /// now is seen here, and it stays closed until something new arrives.
     /// Other devices' warnings are unchanged.
     pub async fn dismiss_compromise_warning(&self, account_ref: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_dismiss_compromise_warning(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_dismiss_compromise_warning(account_ref).await }).await?)
     }
     /// Dismiss one old-sibling recognition hint from `snapshot.moves`.
     /// Local presentation only; never links or rejects that slot.
     pub async fn dismiss_device_group_move_sibling(&self, account_ref: String, move_id: String, slot_id_hex: String) -> Result<DeviceLinkSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_dismiss_device_group_move_sibling(account_ref, move_id, slot_id_hex).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_dismiss_device_group_move_sibling(account_ref, move_id, slot_id_hex).await }).await?.into())
     }
     /// Dismiss one notice once the user accepts that this history may be
     /// incomplete. Durable, and recorded as its own outcome, never as
     /// recovered history. Returns false for a stale id; `InvalidHex` for a
     /// malformed one.
     pub async fn dismiss_history_notice(&self, account_ref: String, notice_id: String) -> Result<bool, MarmotKitError> {
-        Ok(self.inner.__ffi_dismiss_history_notice(account_ref, notice_id).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_dismiss_history_notice(account_ref, notice_id).await }).await?)
     }
     pub async fn dismiss_reports(&self, account_ref: String, group_id_hex: String, report_ids: Vec<String>, explanation: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_dismiss_reports(account_ref, group_id_hex, report_ids, explanation).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_dismiss_reports(account_ref, group_id_hex, report_ids, explanation).await }).await?)
     }
     /// Best-effort cached display name for an account id. Returns the Nostr
     /// kind:0 display_name/name when the runtime has projected one, or the
@@ -1289,7 +1401,8 @@ impl Marmot {
         self.inner.display_name(account_id_hex)
     }
     pub async fn download_attachment_again(&self, account_ref: String, group_id_hex: String, target: AttachmentLocalTargetFfi) -> Result<Option<String>, MarmotKitError> {
-        Ok(self.inner.__ffi_download_attachment_again(account_ref, group_id_hex, target).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_download_attachment_again(account_ref, group_id_hex, target).await }).await?)
     }
     /// Fetch and decrypt the group's encrypted Blossom avatar
     /// (`marmot.group.blossom.image.v1`) into raw image bytes (PNG/JPEG/…).
@@ -1298,7 +1411,8 @@ impl Marmot {
     /// when the group also carries a URL avatar, the URL takes precedence
     /// for rendering.
     pub async fn download_group_blossom_image(&self, account_ref: String, group_id_hex: String) -> Result<Vec<u8>, MarmotKitError> {
-        Ok(self.inner.__ffi_download_group_blossom_image(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_download_group_blossom_image(account_ref, group_id_hex).await }).await?)
     }
     /// Fetch an encrypted media blob and decrypt it using the group's
     /// encrypted media component secret.
@@ -1310,18 +1424,21 @@ impl Marmot {
     /// `MediaDownloadFailed` for transport, timeout, integrity, and decryption
     /// failures after a locator was selected.
     pub async fn download_media(&self, account_ref: String, group_id_hex: String, reference: MediaAttachmentReferenceFfi) -> Result<MediaDownloadResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_download_media(account_ref, group_id_hex, reference).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_download_media(account_ref, group_id_hex, reference).await }).await?)
     }
     /// Fetch one untrusted kind:0 profile `picture` URL with MDK dial-safe
     /// HTTPS policy, address pinning, and bounded streaming.
     pub async fn download_profile_image(&self, url: String, max_bytes: u64) -> Result<Vec<u8>, MarmotKitError> {
-        Ok(self.inner.__ffi_download_profile_image(url, max_bytes).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_download_profile_image(url, max_bytes).await }).await?)
     }
     /// Durably queue an edit for a text or reply submitted with a client token.
     /// The edit survives restart, targets the original's authoritative ID, and
     /// is rejected if that original never reaches the engine's durable queue.
     pub async fn edit_local_message_with_client_token(&self, account_ref: String, group_id_hex: String, original_client_token: String, content: String, edit_client_token: String) -> Result<LocalSendAcceptanceFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_edit_local_message_with_client_token(account_ref, group_id_hex, original_client_token, content, edit_client_token).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_edit_local_message_with_client_token(account_ref, group_id_hex, original_client_token, content, edit_client_token).await }).await?)
     }
     /// Edit `target_message_id` by publishing a kind-1009 event that
     /// references it and carries the replacement plaintext in `content`.
@@ -1336,18 +1453,21 @@ impl Marmot {
     /// Timeline rows carry compact edit metadata; `message_edit_history` returns
     /// accepted versions separately. Raw kind-1009 events remain in `messages`.
     pub async fn edit_message(&self, account_ref: String, group_id_hex: String, target_message_id: String, content: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_edit_message(account_ref, group_id_hex, target_message_id, content).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_edit_message(account_ref, group_id_hex, target_message_id, content).await }).await?)
     }
     /// Read one stored set by coordinate or `naddr`. Local only; the read
     /// runs off the caller's thread.
     pub async fn emoji_set(&self, account_ref: String, coordinate: String) -> Result<Option<EmojiSetFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_emoji_set(account_ref, coordinate).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_emoji_set(account_ref, coordinate).await }).await?)
     }
     /// Read stored emoji sets, or only installed ones in install order.
     /// `search` matches title, description, author (hex or `npub`) and
     /// shortcodes. Local only; the read runs off the caller's thread.
     pub async fn emoji_sets(&self, account_ref: String, installed_only: bool, search: Option<String>, limit: Option<u32>) -> Result<Vec<EmojiSetFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_emoji_sets(account_ref, installed_only, search, limit).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_emoji_sets(account_ref, installed_only, search, limit).await }).await?)
     }
     /// Turn on account-devices in one admin Commit now. While device groups
     /// are on, an admin's device also turns it on by itself once the group is
@@ -1356,11 +1476,13 @@ impl Marmot {
     /// `AccountDevicesActivationRefused` unless `account_devices_activation`
     /// would answer `Eligible`.
     pub async fn enable_account_devices(&self, account_ref: String, group_id_hex: String) -> Result<GroupMutationResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_enable_account_devices(account_ref, group_id_hex).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_enable_account_devices(account_ref, group_id_hex).await }).await?.into())
     }
     /// Install lifecycle-v1 and require it in one admin Commit.
     pub async fn enable_group_disbanding(&self, account_ref: String, group_id_hex: String) -> Result<GroupMutationResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_enable_group_disbanding(account_ref, group_id_hex).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_enable_group_disbanding(account_ref, group_id_hex).await }).await?.into())
     }
     /// Look up the reusable existing direct conversation with `peer_account_id`.
     ///
@@ -1384,7 +1506,8 @@ impl Marmot {
     /// [`MarmotKitError::DirectConversationIndexNotReady`] until the one-time
     /// backfill finishes; that is retryable and must not be treated as a miss.
     pub async fn existing_direct_conversation(&self, account_ref: String, peer_account_id: String) -> Result<Option<ExistingDirectConversationFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_existing_direct_conversation(account_ref, peer_account_id).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_existing_direct_conversation(account_ref, peer_account_id).await }).await?)
     }
     /// Export the active account's private key as a password-encrypted NIP-49
     /// `ncryptsec1...` bech32 backup string (mdk#544).
@@ -1402,7 +1525,8 @@ impl Marmot {
     /// Fetch one set from a pasted coordinate or `naddr` (up to 8 of its
     /// relay hints are tried). Text only.
     pub async fn fetch_emoji_set(&self, account_ref: String, input: String) -> Result<EmojiSetFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_fetch_emoji_set(account_ref, input).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_fetch_emoji_set(account_ref, input).await }).await?)
     }
     /// Download one emoji of a stored set for a preview. Reveals the user's
     /// IP address to the image host the set author chose: call only after
@@ -1410,7 +1534,8 @@ impl Marmot {
     /// another stored version fails with `EmojiSetChanged` before any
     /// download. Nothing is stored.
     pub async fn fetch_emoji_set_asset(&self, account_ref: String, coordinate: String, expected_event_id_hex: String, shortcode: String) -> Result<EmojiSetAssetFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_fetch_emoji_set_asset(account_ref, coordinate, expected_event_id_hex, shortcode).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_fetch_emoji_set_asset(account_ref, coordinate, expected_event_id_hex, shortcode).await }).await?)
     }
     /// Download a stored set's cover image (`image_url`) under the emoji
     /// image limits. Reveals the user's IP address to the host the set
@@ -1419,16 +1544,20 @@ impl Marmot {
     /// download). A set without a cover fails with `EmojiSetNotFound`.
     /// Nothing is stored.
     pub async fn fetch_emoji_set_cover(&self, account_ref: String, coordinate: String, expected_event_id_hex: String) -> Result<EmojiSetCoverFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_fetch_emoji_set_cover(account_ref, coordinate, expected_event_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_fetch_emoji_set_cover(account_ref, coordinate, expected_event_id_hex).await }).await?)
     }
     pub async fn fetch_sticker_asset(&self, account_ref: String, sticker_ref: StickerRefFfi) -> Result<StickerAssetFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_fetch_sticker_asset(account_ref, sticker_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_fetch_sticker_asset(account_ref, sticker_ref).await }).await?)
     }
     pub async fn fetch_sticker_pack(&self, account_ref: String, input: String) -> Result<StickerPackFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_fetch_sticker_pack(account_ref, input).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_fetch_sticker_pack(account_ref, input).await }).await?)
     }
     pub async fn flush_product_analytics(&self) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_flush_product_analytics().await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_flush_product_analytics().await }).await?)
     }
     /// Network-free availability of the selected account's direct follows.
     /// Results are keyset-paged by canonical account id, at most 100 rows.
@@ -1452,7 +1581,8 @@ impl Marmot {
     /// or more, the most MDK reads from one list, it returns
     /// `FollowListTooLarge` and publishes nothing.
     pub async fn follow_user(&self, account_ref: String, user_ref: String) -> Result<Vec<String>, MarmotKitError> {
-        Ok(self.inner.__ffi_follow_user(account_ref, user_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_follow_user(account_ref, user_ref).await }).await?)
     }
     /// Reset a group on this account-device, without sending an
     /// MLS leave or disband. Erases local history and protocol state, cancels
@@ -1463,7 +1593,8 @@ impl Marmot {
     /// should close the group's UI subscriptions and clear their media caches.
     /// Returns true when resetting, false when already awaiting a fresh Welcome.
     pub async fn forget_group_local(&self, account_ref: String, group_id_hex: String) -> Result<bool, MarmotKitError> {
-        Ok(self.inner.__ffi_forget_group_local(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_forget_group_local(account_ref, group_id_hex).await }).await?)
     }
     pub fn get_blocked_users(&self, account_ref: String) -> Result<Vec<BlockedUserFfi>, MarmotKitError> {
         Ok(self.inner.get_blocked_users(account_ref)?)
@@ -1473,7 +1604,8 @@ impl Marmot {
     /// (`APP_OWNED_APP_COMPONENT_ID_START`, 0xf000) are protocol space and
     /// are rejected.
     pub async fn group_app_component(&self, account_ref: String, group_id_hex: String, component_id: u16) -> Result<Option<GroupAppComponentFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_group_app_component(account_ref, group_id_hex, component_id).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_group_app_component(account_ref, group_id_hex, component_id).await }).await?)
     }
     /// The group's changes of yours that were not applied, oldest first
     /// (mdk#2332). Each one's call answered `CompletionUnknown` (or
@@ -1485,7 +1617,8 @@ impl Marmot {
     /// `GroupChangeNotDelivered` and `QueuedIntentRefused` events only
     /// notify. Local read; no network I/O.
     pub async fn group_changes_not_delivered(&self, account_ref: String, group_id_hex: String) -> Result<Vec<GroupChangeNotDeliveredFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_group_changes_not_delivered(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_group_changes_not_delivered(account_ref, group_id_hex).await }).await?)
     }
     /// The group's oldest change of yours that a group relay refused, until
     /// acknowledged, or else the oldest one some group relays have not accepted
@@ -1500,26 +1633,31 @@ impl Marmot {
     /// acknowledgement is retried after 30 seconds. No event announces
     /// delivery completing; poll while showing it.
     pub async fn group_commit_delivery(&self, account_ref: String, group_id_hex: String) -> Result<Option<GroupCommitDeliveryFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_group_commit_delivery(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_group_commit_delivery(account_ref, group_id_hex).await }).await?)
     }
     /// Group details and management state captured for conversation loading in
     /// one worker command. The authoritative group record, roster, and MLS
     /// state share one session/snapshot frontier; management state is derived
     /// from those exact returned details without another await.
     pub async fn group_conversation_snapshot(&self, account_ref: String, group_id_hex: String) -> Result<GroupConversationSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_group_conversation_snapshot(account_ref, group_id_hex).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_group_conversation_snapshot(account_ref, group_id_hex).await }).await?.into())
     }
     /// Group plus enriched member rows for detail screens, one per member
     /// account.
     pub async fn group_details(&self, account_ref: String, group_id_hex: String) -> Result<GroupDetailsFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_group_details(account_ref, group_id_hex).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_group_details(account_ref, group_id_hex).await }).await?.into())
     }
     pub async fn group_maintenance_status(&self, account_ref: String, group_id_hex: String) -> Result<GroupMaintenanceStatusFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_group_maintenance_status(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_group_maintenance_status(account_ref, group_id_hex).await }).await?)
     }
     /// Current caller permissions plus per-member action availability.
     pub async fn group_management_state(&self, account_ref: String, group_id_hex: String) -> Result<GroupManagementStateFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_group_management_state(account_ref, group_id_hex).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_group_management_state(account_ref, group_id_hex).await }).await?.into())
     }
     /// Identifier-only rosters for a bounded page of groups.
     ///
@@ -1529,17 +1667,20 @@ impl Marmot {
     /// identifiers, each account once, so recipient-selection screens do not
     /// need a per-group `group_roster` fanout.
     pub async fn group_member_ids_page(&self, account_ref: String, group_ids_hex: Vec<String>) -> Result<Vec<AppGroupMemberIdsFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_group_member_ids_page(account_ref, group_ids_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_group_member_ids_page(account_ref, group_ids_hex).await }).await?)
     }
     /// Membership roster for `group_id_hex`: one row per member account, with
     /// how many of its devices are in the group.
     pub async fn group_members(&self, account_ref: String, group_id_hex: String) -> Result<Vec<AppGroupMemberRecordFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_group_members(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_group_members(account_ref, group_id_hex).await }).await?)
     }
     /// Current MLS state (epoch, member count, required components) for the
     /// conversation developer/debug view.
     pub async fn group_mls_state(&self, account_ref: String, group_id_hex: String) -> Result<AppGroupMlsStateFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_group_mls_state(account_ref, group_id_hex).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_group_mls_state(account_ref, group_id_hex).await }).await?.into())
     }
     /// The group's own commit that has not confirmed yet, or `None`
     /// (mdk#2332). While it is pending, group changes fail with
@@ -1550,34 +1691,40 @@ impl Marmot {
     /// up, which `group_changes_not_delivered` reports for a change of yours.
     /// Poll while showing it. Local read; no network I/O.
     pub async fn group_pending_commit(&self, account_ref: String, group_id_hex: String) -> Result<Option<GroupPendingCommitFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_group_pending_commit(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_group_pending_commit(account_ref, group_id_hex).await }).await?)
     }
     pub async fn group_push_debug_info(&self, account_ref: String, group_id_hex: String) -> Result<GroupPushDebugInfoFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_group_push_debug_info(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_group_push_debug_info(account_ref, group_id_hex).await }).await?)
     }
     /// Re-read on GroupStateUpdated; display uncertainty separately from whether
     /// the user accepted the original invitation. `history_notice_ids` are this
     /// group's "history may be incomplete" occurrences.
     pub async fn group_recovery_status(&self, account_ref: String, group_id_hex: String) -> Result<GroupRecoveryStatusFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_group_recovery_status(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_group_recovery_status(account_ref, group_id_hex).await }).await?)
     }
     /// Lightweight membership roster projection for membership screens: one
     /// entry per member account, and `member_count` counts accounts.
     pub async fn group_roster(&self, account_ref: String, group_id_hex: String) -> Result<GroupRosterFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_group_roster(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_group_roster(account_ref, group_id_hex).await }).await?)
     }
     /// Durable, local "history may be incomplete" notices for the account,
     /// oldest first. Refresh on `HistoryNoticesChanged`; group-scoped ones
     /// also appear in that group's recovery status.
     pub async fn history_notices(&self, account_ref: String) -> Result<Vec<HistoryNoticeFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_history_notices(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_history_notices(account_ref).await }).await?)
     }
     /// Validate a canonical Signal pack link, then refuse before any network
     /// call. The pinned importer cannot be address-pinned, so this command
     /// does not download, upload, or publish. External-signer rejection is
     /// unchanged for a future pinned fetch.
     pub async fn import_signal_sticker_pack(&self, account_ref: String, signal_link: String, blossom_server: Option<String>) -> Result<StickerImportResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_import_signal_sticker_pack(account_ref, signal_link, blossom_server).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_import_signal_sticker_pack(account_ref, signal_link, blossom_server).await }).await?)
     }
     /// Establish the unread baseline the first time a user opens a group.
     /// Existing kind-9 history remains read; later remote kind-9 messages count
@@ -1596,16 +1743,20 @@ impl Marmot {
     /// reports progress and cancels; a cancelled install fails with
     /// `EmojiSetInstallCancelled` and stores nothing.
     pub async fn install_emoji_set(&self, account_ref: String, coordinate: String, expected_event_id_hex: String, control: &EmojiSetInstallControlFfi) -> Result<EmojiSetInstallResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_install_emoji_set(account_ref, coordinate, expected_event_id_hex, control.inner.clone()).await?)
+        let inner = self.inner.clone();
+        let control = control.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_install_emoji_set(account_ref, coordinate, expected_event_id_hex, control).await }).await?)
     }
     pub async fn install_sticker_pack(&self, account_ref: String, input: String) -> Result<StickerPackFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_install_sticker_pack(account_ref, input).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_install_sticker_pack(account_ref, input).await }).await?)
     }
     /// Every installed emoji, in set install order then set order, for a
     /// picker. Shortcode collisions between sets are flagged, not resolved.
     /// Local only; the read runs off the caller's thread.
     pub async fn installed_custom_emoji(&self, account_ref: String) -> Result<Vec<InstalledCustomEmojiFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_installed_custom_emoji(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_installed_custom_emoji(account_ref).await }).await?)
     }
     /// Whether each of this account's invites reached the invited account's
     /// inbox relays (mdk#1706): one answer per group and invited account, for
@@ -1616,31 +1767,36 @@ impl Marmot {
     /// sent after this device upgraded are listed; an older Welcome stays in
     /// `pending_welcome_deliveries`. Local read; no network I/O.
     pub async fn invite_deliveries(&self, account_ref: String, group_id_hex: Option<String>) -> Result<Vec<InviteDeliveryFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_invite_deliveries(account_ref, group_id_hex).await?.into_iter().map(|v| v.into()).collect())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_invite_deliveries(account_ref, group_id_hex).await }).await?.into_iter().map(|v| v.into()).collect())
     }
     /// Invite eligible accounts from `member_refs` and report each account's
     /// resolution outcome. A nonempty request with no eligible account creates
     /// no operation or Commit. Empty requests and native membership-edit
     /// refusals remain errors.
     pub async fn invite_members(&self, account_ref: String, group_id_hex: String, member_refs: Vec<String>) -> Result<InviteMembersResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_invite_members(account_ref, group_id_hex, member_refs).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_invite_members(account_ref, group_id_hex, member_refs).await }).await?)
     }
     /// Same as [`Self::invite_members`], returning the post-mutation group
     /// snapshot.
     pub async fn invite_members_detailed(&self, account_ref: String, group_id_hex: String, member_refs: Vec<String>) -> Result<GroupInviteResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_invite_members_detailed(account_ref, group_id_hex, member_refs).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_invite_members_detailed(account_ref, group_id_hex, member_refs).await }).await?.into())
     }
     /// Same as [`Self::invite_members_with_initial_admins`], returning the
     /// post-mutation group snapshot.
     pub async fn invite_members_detailed_with_initial_admins(&self, account_ref: String, group_id_hex: String, member_refs: Vec<String>, initial_admin_refs: Vec<String>) -> Result<GroupInviteResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_invite_members_detailed_with_initial_admins(account_ref, group_id_hex, member_refs, initial_admin_refs).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_invite_members_detailed_with_initial_admins(account_ref, group_id_hex, member_refs, initial_admin_refs).await }).await?.into())
     }
     /// Invite `member_refs` and grant admin to `initial_admin_refs` in the
     /// same invite commit. Each initial admin must be requested as an invitee;
     /// only selected accounts receive the grant. Inspect ordered member outcomes
     /// even when the optional operation is present.
     pub async fn invite_members_with_initial_admins(&self, account_ref: String, group_id_hex: String, member_refs: Vec<String>, initial_admin_refs: Vec<String>) -> Result<InviteMembersResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_invite_members_with_initial_admins(account_ref, group_id_hex, member_refs, initial_admin_refs).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_invite_members_with_initial_admins(account_ref, group_id_hex, member_refs, initial_admin_refs).await }).await?)
     }
     /// Return whether `account_ref` currently follows `user_ref`, using the
     /// same local cache as [`Self::account_follows`]. `user_ref` accepts npub,
@@ -1658,7 +1814,8 @@ impl Marmot {
         Ok(self.inner.is_user_blocked(account_ref, user_account_id_hex)?)
     }
     pub async fn key_package_maintenance_status(&self, account_ref: String) -> Result<Option<KeyPackageMaintenanceStatusFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_key_package_maintenance_status(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_key_package_maintenance_status(account_ref).await }).await?)
     }
     /// Whether this device's KeyPackage refresh is overdue because its
     /// device group can't take the announcement that must come first. While
@@ -1666,29 +1823,35 @@ impl Marmot {
     /// as fresh. Always false until this device trusts a device group, and unless the host turns device groups on. Refresh on
     /// `KeyPackageRefreshOverdueChanged`.
     pub async fn key_package_refresh_overdue(&self, account_ref: String) -> Result<bool, MarmotKitError> {
-        Ok(self.inner.__ffi_key_package_refresh_overdue(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_key_package_refresh_overdue(account_ref).await }).await?)
     }
     /// Retained attachments, largest first, `limit` (1..=256) per page,
     /// optionally within one chat. Pass the page's `next_cursor` to
     /// continue.
     pub async fn largest_retained_attachments(&self, account_ref: String, group_id_hex: Option<String>, limit: u32, cursor: Option<RustAutoOpaque<RetainedAttachmentsCursor>>) -> Result<RetainedAttachmentsPageFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_largest_retained_attachments(account_ref, group_id_hex, limit, match cursor { Some(v) => Some(v.read().await.inner.clone()), None => None }).await?.into())
+        let inner = self.inner.clone();
+        let cursor = match cursor { Some(v) => Some(v.read().await.inner.clone()), None => None };
+        Ok(crate::api::executor::run(async move { inner.__ffi_largest_retained_attachments(account_ref, group_id_hex, limit, cursor).await }).await?.into())
     }
     pub async fn leave_group(&self, account_ref: String, group_id_hex: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_leave_group(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_leave_group(account_ref, group_id_hex).await }).await?)
     }
     /// On a device already signed in: Link device. `label` is the name the
     /// user gave the new device, at most 64 bytes. Offer both settings on by
     /// default: `add_to_all_chats` adds it to the chats this account's
     /// devices are in, and `bring_history` brings it those chats' history.
     pub async fn link_device(&self, account_ref: String, prompt_id: String, label: String, add_to_all_chats: bool, bring_history: bool) -> Result<DeviceLinkSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_link_device(account_ref, prompt_id, label, add_to_all_chats, bring_history).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_link_device(account_ref, prompt_id, label, add_to_all_chats, bring_history).await }).await?.into())
     }
     /// This account's own devices, from the roster of the device group this
     /// device trusts: this device first, then by when each was linked. Empty
     /// until this device trusts a device group, and always empty unless the host turns device groups on. Refresh on `LinkedDevicesChanged`.
     pub async fn linked_devices(&self, account_ref: String) -> Result<Vec<LinkedDeviceFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_linked_devices(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_linked_devices(account_ref).await }).await?)
     }
     /// All accounts known to the runtime, in stable order. `running` is
     /// `false` for accounts that haven't been brought up by the current
@@ -1727,7 +1890,8 @@ impl Marmot {
     /// It keeps running when the call is cancelled, so an interrupted setup
     /// still completes or rolls back.
     pub async fn login(&self, identity: String, default_relays: Vec<String>, bootstrap_relays: Vec<String>, inbox_relays: Vec<String>) -> Result<AccountSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_login(identity, default_relays, bootstrap_relays, inbox_relays).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_login(identity, default_relays, bootstrap_relays, inbox_relays).await }).await?)
     }
     /// Log in with an external account signer such as Amber/NIP-55.
     ///
@@ -1744,7 +1908,9 @@ impl Marmot {
     /// still completes or rolls back. It can then still ask the signer to sign;
     /// declining rolls the setup back.
     pub async fn login_external_signer(&self, public_key: String, signer: DartExternalAccountSigner, default_relays: Vec<String>, bootstrap_relays: Vec<String>, inbox_relays: Vec<String>) -> Result<AccountSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_login_external_signer(public_key, std::sync::Arc::new(signer) as std::sync::Arc<dyn upstream::ExternalAccountSignerFfi>, default_relays, bootstrap_relays, inbox_relays).await?)
+        let inner = self.inner.clone();
+        let signer = std::sync::Arc::new(signer) as std::sync::Arc<dyn upstream::ExternalAccountSignerFfi>;
+        Ok(crate::api::executor::run(async move { inner.__ffi_login_external_signer(public_key, signer, default_relays, bootstrap_relays, inbox_relays).await }).await?)
     }
     /// Consent-gated one-call recovery for installations stranded before MDK
     /// had durable account-setup journals. This validates the same nsec,
@@ -1757,7 +1923,8 @@ impl Marmot {
     /// It keeps running when the call is cancelled, so an interrupted setup
     /// still completes or rolls back.
     pub async fn login_recovering_incomplete_setup(&self, nsec: String, default_relays: Vec<String>, bootstrap_relays: Vec<String>, acknowledge_possible_key_package_orphan: bool, inbox_relays: Vec<String>) -> Result<AccountSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_login_recovering_incomplete_setup(nsec, default_relays, bootstrap_relays, acknowledge_possible_key_package_orphan, inbox_relays).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_login_recovering_incomplete_setup(nsec, default_relays, bootstrap_relays, acknowledge_possible_key_package_orphan, inbox_relays).await }).await?)
     }
     /// Mark a kind-9 timeline message visible/read. Own kind-9 messages can
     /// advance the marker too, which clears any earlier unread messages.
@@ -1818,7 +1985,9 @@ impl Marmot {
     /// discovering relays, or creating an account. Admitted adoption is runtime-owned;
     /// dropping this wait does not cancel it.
     pub async fn nip46_login(&self, session: &Nip46SessionFfi, default_relays: Vec<String>, bootstrap_relays: Vec<String>, inbox_relays: Vec<String>) -> Result<AccountSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_nip46_login(session.inner.clone(), default_relays, bootstrap_relays, inbox_relays).await?)
+        let inner = self.inner.clone();
+        let session = session.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_nip46_login(session, default_relays, bootstrap_relays, inbox_relays).await }).await?)
     }
     /// Create an offline session; review and approve permissions before pairing.
     pub fn nip46_new(&self, config_json: String) -> Result<Nip46SessionFfi, MarmotKitError> {
@@ -1826,17 +1995,21 @@ impl Marmot {
     }
     /// Attach an imported session to its existing account and persist verified credentials.
     pub async fn nip46_register(&self, account_ref: String, session: &Nip46SessionFfi) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_nip46_register(account_ref, session.inner.clone()).await?)
+        let inner = self.inner.clone();
+        let session = session.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_nip46_register(account_ref, session).await }).await?)
     }
     /// Remove the account-scoped signer credentials and detach the shared session.
     /// It keeps running when the call is cancelled, so the account worker always
     /// stops using the removed signer.
     pub async fn nip46_remove(&self, account_ref: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_nip46_remove(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_nip46_remove(account_ref).await }).await?)
     }
     /// Restore an account's MDK-owned session without a host descriptor or signer callback.
     pub async fn nip46_resume(&self, account_ref: String) -> Result<Nip46SessionFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_nip46_resume(account_ref).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_nip46_resume(account_ref).await }).await?.into())
     }
     /// Normalize a member reference for group-management UI. Accepts hex,
     /// `npub`, `nostr:npub...`, `nprofile`, `nostr:nprofile...`, and
@@ -1856,7 +2029,8 @@ impl Marmot {
     /// observed usable connectivity. This is a scheduling signal only; it does
     /// not recreate application events or weaken exact-replay guarantees.
     pub async fn notify_connectivity_restored(&self) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_notify_connectivity_restored().await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_notify_connectivity_restored().await }).await?)
     }
     /// Convert a hex account id (Nostr public key) into its `npub…` bech32
     /// form for display. `None` if the hex isn't a valid public key.
@@ -1886,7 +2060,9 @@ impl Marmot {
     /// the host sees the lease, and the copy then stays until the account
     /// worker's next start in a new process, which deletes it.
     pub async fn open_attachment_handoff(&self, account_ref: String, group_id_hex: String, target: AttachmentLocalTargetFfi, control: &MediaFileTransferControlFfi) -> Result<Option<AttachmentHandoffFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_open_attachment_handoff(account_ref, group_id_hex, target, control.inner.clone()).await?)
+        let inner = self.inner.clone();
+        let control = control.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_open_attachment_handoff(account_ref, group_id_hex, target, control).await }).await?)
     }
     /// A live window over every chat `query` matches. The filter runs in SQL
     /// before paging, so chats beyond the window still count. A chat enters or
@@ -1896,18 +2072,22 @@ impl Marmot {
     /// window does not accept a `MessageText` node (`MessageTextInWindow`);
     /// use `chat_list_query_ids`.
     pub async fn open_chat_list_query_window(&self, account_ref: String, query: ChatListViewQueryFfi, initial_rows: Option<u32>) -> Result<ChatListWindowSubscription, MarmotKitError> {
-        Ok(self.inner.__ffi_open_chat_list_query_window(account_ref, query.into(), initial_rows).await?.into())
+        let inner = self.inner.clone();
+        let query = query.into();
+        Ok(crate::api::executor::run(async move { inner.__ffi_open_chat_list_query_window(account_ref, query, initial_rows).await }).await?.into())
     }
     /// Bind to one account/view. None defaults to 50; explicit sizes must be 1–100.
     /// Same as `open_chat_list_query_window` with an unfiltered query.
     pub async fn open_chat_list_window(&self, account_ref: String, view: ChatListViewFfi, initial_rows: Option<u32>) -> Result<ChatListWindowSubscription, MarmotKitError> {
-        Ok(self.inner.__ffi_open_chat_list_window(account_ref, view, initial_rows).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_open_chat_list_window(account_ref, view, initial_rows).await }).await?.into())
     }
     /// Open first unread/latest or an explicit message. No implicit mark-read.
     /// Zero timeout uses 30 seconds; timeout/cancellation abandons the opening.
     /// Mode Message requires a message id; other modes reject one. None rows uses 50.
     pub async fn open_conversation_window(&self, account_ref: String, group_id_hex: String, mode: ConversationOpenModeFfi, message_id_hex: Option<String>, initial_rows: Option<u32>, timeout_ms: u32) -> Result<ConversationWindowSubscription, MarmotKitError> {
-        Ok(self.inner.__ffi_open_conversation_window(account_ref, group_id_hex, mode, message_id_hex, initial_rows, timeout_ms).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_open_conversation_window(account_ref, group_id_hex, mode, message_id_hex, initial_rows, timeout_ms).await }).await?.into())
     }
     /// `open_attachment_handoff` for a draft attachment: a plaintext copy
     /// for an OS surface that needs a real file (thumbnails, playback),
@@ -1916,12 +2096,16 @@ impl Marmot {
     /// attachment. Cancel only through `control`, as for
     /// `open_attachment_handoff`.
     pub async fn open_message_draft_attachment_handoff(&self, account_ref: String, revision: &MessageDraftRevisionFfi, attachment_id: String, control: &MediaFileTransferControlFfi) -> Result<Option<AttachmentHandoffFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_open_message_draft_attachment_handoff(account_ref, revision.inner.clone(), attachment_id, control.inner.clone()).await?)
+        let inner = self.inner.clone();
+        let revision = revision.inner.clone();
+        let control = control.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_open_message_draft_attachment_handoff(account_ref, revision, attachment_id, control).await }).await?)
     }
     /// Returns an attached handle containing the initial snapshot. Take its snapshot once,
     /// then consume whole replacement updates; dispose the old handle on account switch.
     pub async fn open_presented_chat_list(&self, account_ref: String, include_archived: bool) -> Result<PresentedChatListSubscription, MarmotKitError> {
-        Ok(self.inner.__ffi_open_presented_chat_list(account_ref, include_archived).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_open_presented_chat_list(account_ref, include_archived).await }).await?.into())
     }
     /// Parse plaintext message content into the same Markdown AST returned on
     /// message and timeline records. Useful for draft previews and host-side
@@ -1930,7 +2114,8 @@ impl Marmot {
         self.inner.parse_markdown(text).into()
     }
     pub async fn pause_maintenance(&self, account_ref: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_pause_maintenance(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_pause_maintenance(account_ref).await }).await?)
     }
     /// Canonical creates or confirmed Adds whose Welcome is still owed, oldest first. The coarse
     /// size class is a best-effort diagnosis, never a terminal verdict. The
@@ -1938,10 +2123,12 @@ impl Marmot {
     /// causes. Coarse legacy retries may replace a specific cause with None
     /// (Unknown) while the same repair handle and debt remain.
     pub async fn pending_welcome_deliveries(&self, account_ref: String) -> Result<Vec<PendingWelcomeDeliveryFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_pending_welcome_deliveries(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_pending_welcome_deliveries(account_ref).await }).await?)
     }
     pub async fn periodic_maintenance_policy(&self, account_ref: String) -> Result<PeriodicMaintenancePolicyFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_periodic_maintenance_policy(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_periodic_maintenance_policy(account_ref).await }).await?)
     }
     /// Who voted for what in one poll: each voter's effective (latest valid)
     /// selection, using the same rules as the row's `PollProjectionFfi`, so all
@@ -1962,56 +2149,70 @@ impl Marmot {
     /// when no destination is configured. Also retries accounts whose
     /// automatic delivery is paused.
     pub async fn post_audit_log_tracker_update_v5(&self) -> Result<AuditLogTrackerUpdateResultV5Ffi, MarmotKitError> {
-        Ok(self.inner.__ffi_post_audit_log_tracker_update_v5().await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_post_audit_log_tracker_update_v5().await }).await?)
     }
     pub async fn prepared_group_image_status(&self, account_ref: String, upload_id: String) -> Result<PreparedGroupImageUploadFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_prepared_group_image_status(account_ref, upload_id).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_prepared_group_image_status(account_ref, upload_id).await }).await?)
     }
     pub async fn prepared_group_images(&self, account_ref: String) -> Result<Vec<PreparedGroupImageUploadFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_prepared_group_images(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_prepared_group_images(account_ref).await }).await?)
     }
     /// Local whole rows, including selected title/avatar. First use may await local preparation.
     pub async fn presented_chat_list(&self, account_ref: String, include_archived: bool) -> Result<PresentedChatListSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_presented_chat_list(account_ref, include_archived).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_presented_chat_list(account_ref, include_archived).await }).await?.into())
     }
     /// One complete row for creation/rebind; missing local groups return None.
     pub async fn presented_chat_list_row(&self, account_ref: String, group_id_hex: String) -> Result<Option<PresentedChatRowFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_presented_chat_list_row(account_ref, group_id_hex).await?.map(|v| v.into()))
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_presented_chat_list_row(account_ref, group_id_hex).await }).await?.map(|v| v.into()))
     }
     /// Resolve the current composition roster before Create is tapped. The
     /// result is aggregate-only; no package is reserved or consumed, and the
     /// later create call discovers routes and fetches packages again.
     pub async fn prewarm_group_member_key_packages(&self, account_ref: String, member_refs: Vec<String>) -> Result<MemberKeyPackagePrewarmSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_prewarm_group_member_key_packages(account_ref, member_refs).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_prewarm_group_member_key_packages(account_ref, member_refs).await }).await?)
     }
     /// Grant admin rights to `member_ref` (npub or hex). Requires the caller
     /// to be an admin; publishes a group state update.
     pub async fn promote_admin(&self, account_ref: String, group_id_hex: String, member_ref: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_promote_admin(account_ref, group_id_hex, member_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_promote_admin(account_ref, group_id_hex, member_ref).await }).await?)
     }
     pub async fn promote_admin_detailed(&self, account_ref: String, group_id_hex: String, member_ref: String) -> Result<GroupMutationResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_promote_admin_detailed(account_ref, group_id_hex, member_ref).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_promote_admin_detailed(account_ref, group_id_hex, member_ref).await }).await?.into())
     }
     pub async fn propose_onboarding_follows(&self, account_ref: String, follows: Vec<String>) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_propose_onboarding_follows(account_ref, follows).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_propose_onboarding_follows(account_ref, follows).await }).await?)
     }
     pub async fn propose_onboarding_profile(&self, account_ref: String, profile: UserProfileMetadataFfi) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_propose_onboarding_profile(account_ref, profile).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_propose_onboarding_profile(account_ref, profile).await }).await?)
     }
     pub async fn propose_onboarding_recommended_relays(&self, account_ref: String, step: OnboardingStepFfi) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_propose_onboarding_recommended_relays(account_ref, step).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_propose_onboarding_recommended_relays(account_ref, step).await }).await?)
     }
     /// Preview an exact, minimal relay-list repair without signing or publishing.
     /// A manual-review preview has no approvable action.
     pub async fn propose_onboarding_relay_repair(&self, account_ref: String, step: OnboardingStepFfi) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_propose_onboarding_relay_repair(account_ref, step).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_propose_onboarding_relay_repair(account_ref, step).await }).await?)
     }
     pub async fn propose_onboarding_relays(&self, account_ref: String, step: OnboardingStepFfi, read_relays: Vec<String>, write_relays: Vec<String>) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_propose_onboarding_relays(account_ref, step, read_relays, write_relays).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_propose_onboarding_relays(account_ref, step, read_relays, write_relays).await }).await?)
     }
     /// Publish a new fresh KeyPackage for `account_ref`.
     pub async fn publish_new_key_package(&self, account_ref: String) -> Result<u64, MarmotKitError> {
-        Ok(self.inner.__ffi_publish_new_key_package(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_publish_new_key_package(account_ref).await }).await?)
     }
     /// Publish (or re-publish) the NIP-65 and inbox relay lists for
     /// `account_ref`. Each call writes fresh replaceable events to the account
@@ -2022,7 +2223,8 @@ impl Marmot {
     /// `inbox_relays` (default empty) sets the kind-10050 inbox list
     /// separately; empty declares `default_relays` in both lists.
     pub async fn publish_relay_lists(&self, account_ref: String, default_relays: Vec<String>, bootstrap_relays: Vec<String>, inbox_relays: Vec<String>) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_publish_relay_lists(account_ref, default_relays, bootstrap_relays, inbox_relays).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_publish_relay_lists(account_ref, default_relays, bootstrap_relays, inbox_relays).await }).await?)
     }
     /// Publish Nostr kind:0 metadata with explicit caller-supplied relay
     /// overrides. Most app clients should use
@@ -2034,7 +2236,8 @@ impl Marmot {
     /// preserved unknown fields and any merge defaults). Public indexers also
     /// receive a best-effort copy of the same event.
     pub async fn publish_user_profile(&self, account_ref: String, profile: UserProfileMetadataFfi, default_relays: Vec<String>, bootstrap_relays: Vec<String>) -> Result<UserProfileMetadataFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_publish_user_profile(account_ref, profile, default_relays, bootstrap_relays).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_publish_user_profile(account_ref, profile, default_relays, bootstrap_relays).await }).await?)
     }
     /// Publish Nostr kind:0 metadata using one coherent snapshot of the
     /// selected account's MDK-owned relay configuration. Public indexers also
@@ -2047,7 +2250,8 @@ impl Marmot {
     /// network work starts. No preceding [`account_relay_lists`](Self::account_relay_lists)
     /// call is needed.
     pub async fn publish_user_profile_using_account_relays(&self, account_ref: String, profile: UserProfileMetadataFfi) -> Result<UserProfileMetadataFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_publish_user_profile_using_account_relays(account_ref, profile).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_publish_user_profile_using_account_relays(account_ref, profile).await }).await?)
     }
     pub fn push_registration(&self, account_ref: String) -> Result<Option<PushRegistrationFfi>, MarmotKitError> {
         Ok(self.inner.push_registration(account_ref)?)
@@ -2060,7 +2264,8 @@ impl Marmot {
     /// per-reason guidance, and offer
     /// [`Self::retry_hydrate_quarantined_group`].
     pub async fn quarantined_groups(&self, account_ref: String) -> Result<Vec<AppQuarantinedGroupFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_quarantined_groups(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_quarantined_groups(account_ref).await }).await?)
     }
     /// Random cosmetic display name from the shared wordlists.
     ///
@@ -2071,47 +2276,56 @@ impl Marmot {
     }
     /// React to `target_message_id` with `emoji` (an "add" reaction).
     pub async fn react_to_message(&self, account_ref: String, group_id_hex: String, target_message_id: String, emoji: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_react_to_message(account_ref, group_id_hex, target_message_id, emoji).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_react_to_message(account_ref, group_id_hex, target_message_id, emoji).await }).await?)
     }
     /// React with a custom emoji image: `attachments` become `imeta` tags on
     /// the kind-7 and `tags` name them (NIP-30 `emoji`). Preserve each upload's
     /// local `source_epoch_identity`; a changed branch requires a fresh upload.
     pub async fn react_with_media(&self, account_ref: String, group_id_hex: String, target_message_id: String, emoji: String, tags: Vec<Vec<String>>, attachments: Vec<MediaAttachmentReferenceFfi>) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_react_with_media(account_ref, group_id_hex, target_message_id, emoji, tags, attachments).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_react_with_media(account_ref, group_id_hex, target_message_id, emoji, tags, attachments).await }).await?)
     }
     /// Resolve one active custom-emoji reaction's matching encrypted artwork.
     /// This bounded local read starts no download. Use the returned original
     /// source slot with attachment acquisition and opaque local reads.
     pub async fn reaction_attachment(&self, account_ref: String, group_id_hex: String, reaction_message_id_hex: String) -> Result<Option<AttachmentEntryFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_reaction_attachment(account_ref, group_id_hex, reaction_message_id_hex).await?.map(|v| v.into()))
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_reaction_attachment(account_ref, group_id_hex, reaction_message_id_hex).await }).await?.map(|v| v.into()))
     }
     /// Read 1..=1048576 bytes at an offset from an opaque local asset reference.
     /// Unavailable is distinct from available/empty EOF. Every call rechecks
     /// source visibility, expiry and account/store identity. No network fallback.
     /// Hosts own decoding and must discard assembled bytes if a chunk is unavailable.
     pub async fn read_attachment_asset(&self, account_ref: String, reference: String, offset: u64, limit: u32) -> Result<AttachmentLocalBytesFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_read_attachment_asset(account_ref, reference, offset, limit).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_read_attachment_asset(account_ref, reference, offset, limit).await }).await?)
     }
     /// Local-only read, up to 16 references and a 1-byte..16-MiB aggregate byte budget.
     /// Results preserve input order; deferred entries can be retried in a later batch.
     pub async fn read_avatar_assets(&self, account_ref: String, references: Vec<String>, max_bytes: u64) -> Result<Vec<AvatarBytesFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_read_avatar_assets(account_ref, references, max_bytes).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_read_avatar_assets(account_ref, references, max_bytes).await }).await?)
     }
     /// An installed emoji's stored bytes, checked against their SHA-256.
     /// Local only: never touches the network. The read and the hash run off
     /// the caller's thread.
     pub async fn read_installed_custom_emoji(&self, account_ref: String, coordinate: String, shortcode: String) -> Result<InstalledCustomEmojiAssetFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_read_installed_custom_emoji(account_ref, coordinate, shortcode).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_read_installed_custom_emoji(account_ref, coordinate, shortcode).await }).await?)
     }
     /// Read 1..=1048576 bytes at an offset from one draft attachment, inline
     /// or file-backed, rejecting a changed selected draft. `None` means the
     /// draft holds no such attachment; an empty result is the end.
     pub async fn read_message_draft_attachment(&self, account_ref: String, revision: &MessageDraftRevisionFfi, attachment_id: String, offset: u64, limit: u32) -> Result<Option<Vec<u8>>, MarmotKitError> {
-        Ok(self.inner.__ffi_read_message_draft_attachment(account_ref, revision.inner.clone(), attachment_id, offset, limit).await?)
+        let inner = self.inner.clone();
+        let revision = revision.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_read_message_draft_attachment(account_ref, revision, attachment_id, offset, limit).await }).await?)
     }
     /// Attempt a configured relay connection and return its next observed state.
     pub async fn reconnect_relay(&self, account_ref: String, url: String) -> Result<RelayLivenessFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_reconnect_relay(account_ref, url).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_reconnect_relay(account_ref, url).await }).await?)
     }
     /// Record one approved host-app milestone.
     ///
@@ -2134,32 +2348,37 @@ impl Marmot {
     /// invalidate old UI callbacks first, acknowledge latest-only retention,
     /// then explicitly begin again and use the snapshot's recovery_epoch.
     pub async fn recover_onboarding(&self, account_ref: String, acknowledge_latest_only_evidence: bool) -> Result<String, MarmotKitError> {
-        Ok(self.inner.__ffi_recover_onboarding(account_ref, acknowledge_latest_only_evidence).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_recover_onboarding(account_ref, acknowledge_latest_only_evidence).await }).await?)
     }
     /// Fetch validated relay observations, then merge a fresh local snapshot.
     /// Empty `bootstrap_relays` remains network-enabled. On failure, keep the
     /// previously rendered local result.
     pub async fn refresh_account_key_packages(&self, account_ref: String, bootstrap_relays: Vec<String>) -> Result<Vec<AccountKeyPackageInventoryEntryFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_refresh_account_key_packages(account_ref, bootstrap_relays).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_refresh_account_key_packages(account_ref, bootstrap_relays).await }).await?)
     }
     /// Refresh at most 100 direct follows with bounded target lookups. Partial
     /// results persist as each target finishes and remain readable while this
     /// call runs. Repeated calls share an active refresh and completed refreshes
     /// have a 60-second cadence. Clean negatives expire after 15 minutes.
     pub async fn refresh_follow_availability(&self, account_ref: String) -> Result<FollowAvailabilityRefreshStatusFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_refresh_follow_availability(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_refresh_follow_availability(account_ref).await }).await?)
     }
     /// Fetch and cache an account's own Nostr kind:0 profile from `relays`.
     /// After this resolves, `user_profile` / `display_name` return the
     /// freshly-fetched metadata (name, picture, etc.) for that account.
     pub async fn refresh_profile(&self, account_id_hex: String, relays: Vec<String>) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_refresh_profile(account_id_hex, relays).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_refresh_profile(account_id_hex, relays).await }).await?)
     }
     /// Fetch an account's published NIP-65 and inbox relay lists from
     /// `relays`, updating the cache. An account with nothing published
     /// reports both kinds in `missing` rather than erroring.
     pub async fn refresh_user_relay_lists(&self, account_id_hex: String, relays: Vec<String>) -> Result<AccountRelayListsFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_refresh_user_relay_lists(account_id_hex, relays).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_refresh_user_relay_lists(account_id_hex, relays).await }).await?)
     }
     /// Re-register an external signer for an already-known external account.
     ///
@@ -2167,12 +2386,15 @@ impl Marmot {
     /// new account; it only installs the signer callback so runtime work can
     /// resume for the account.
     pub async fn register_external_signer(&self, account_ref: String, signer: DartExternalAccountSigner) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_register_external_signer(account_ref, std::sync::Arc::new(signer) as std::sync::Arc<dyn upstream::ExternalAccountSignerFfi>).await?)
+        let inner = self.inner.clone();
+        let signer = std::sync::Arc::new(signer) as std::sync::Arc<dyn upstream::ExternalAccountSignerFfi>;
+        Ok(crate::api::executor::run(async move { inner.__ffi_register_external_signer(account_ref, signer).await }).await?)
     }
     /// Live relay-plane connection health (connected / connecting /
     /// disconnected counts, etc.) for the relay diagnostics view.
     pub async fn relay_health(&self) -> RelayHealthFfi {
-        self.inner.__ffi_relay_health().await
+        let inner = self.inner.clone();
+        crate::api::executor::run(async move { inner.__ffi_relay_health().await }).await
     }
     /// Device-wide relay telemetry export settings. Export is opt-in and stays
     /// inert until `export_enabled` is true and runtime/default config supplies
@@ -2186,25 +2408,29 @@ impl Marmot {
     /// deleted returns `Io` and stays leased: retry the release. A release
     /// the host stops waiting for still runs to completion.
     pub async fn release_attachment_handoff(&self, lease: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_release_attachment_handoff(lease).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_release_attachment_handoff(lease).await }).await?)
     }
     /// Remove a local-signing account from this device. It keeps running when
     /// the call is cancelled, so the account is either removed or left intact.
     pub async fn remove_account(&self, account_ref: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_remove_account(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_remove_account(account_ref).await }).await?)
     }
     /// Removes retained attachments of messages received before
     /// `received_before` (Unix seconds), across the account or within one
     /// chat, as Remove does. Returns how many it removed.
     pub async fn remove_attachments_older_than(&self, account_ref: String, received_before: u64, group_id_hex: Option<String>) -> Result<u64, MarmotKitError> {
-        Ok(self.inner.__ffi_remove_attachments_older_than(account_ref, received_before, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_remove_attachments_older_than(account_ref, received_before, group_id_hex).await }).await?)
     }
     /// Removes every retained attachment in one chat, as `control_attachment`
     /// Remove does (shown as removed; download-again stays allowed), and
     /// returns how many it removed. Media-store space is freed before this
     /// returns; legacy database bodies free database pages.
     pub async fn remove_chat_attachments(&self, account_ref: String, group_id_hex: String) -> Result<u64, MarmotKitError> {
-        Ok(self.inner.__ffi_remove_chat_attachments(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_remove_chat_attachments(account_ref, group_id_hex).await }).await?)
     }
     /// Remove another of this account's devices, by its `slot_id_hex` from
     /// `linked_devices`, from the device group and every chat, and delete
@@ -2217,13 +2443,16 @@ impl Marmot {
     /// `device_link_pending` while the device's link may still fail, or
     /// `roster_unavailable`. Refresh on `LinkedDevicesChanged`.
     pub async fn remove_linked_device(&self, account_ref: String, slot_id_hex: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_remove_linked_device(account_ref, slot_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_remove_linked_device(account_ref, slot_id_hex).await }).await?)
     }
     pub async fn remove_members(&self, account_ref: String, group_id_hex: String, member_refs: Vec<String>) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_remove_members(account_ref, group_id_hex, member_refs).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_remove_members(account_ref, group_id_hex, member_refs).await }).await?)
     }
     pub async fn remove_members_detailed(&self, account_ref: String, group_id_hex: String, member_refs: Vec<String>) -> Result<GroupMutationResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_remove_members_detailed(account_ref, group_id_hex, member_refs).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_remove_members_detailed(account_ref, group_id_hex, member_refs).await }).await?.into())
     }
     /// How many chats this device is in still hold a device this account no
     /// longer has, because the chat doesn't take a same-account removal; a
@@ -2232,7 +2461,8 @@ impl Marmot {
     /// until this device trusts a device group, and always zero unless the host turns device groups on. Read it when showing the
     /// device list; it is not evented.
     pub async fn removed_device_leftover_chats(&self, account_ref: String) -> Result<u32, MarmotKitError> {
-        Ok(self.inner.__ffi_removed_device_leftover_chats(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_removed_device_leftover_chats(account_ref).await }).await?)
     }
     /// Rename one of this account's devices, this one included, by its
     /// `slot_id_hex` from `linked_devices`: one roster commit in the device
@@ -2245,27 +2475,32 @@ impl Marmot {
     /// on a later maintenance pass, unless another user edit of that device won;
     /// refresh on `LinkedDevicesChanged`.
     pub async fn rename_linked_device(&self, account_ref: String, slot_id_hex: String, label: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_rename_linked_device(account_ref, slot_id_hex, label).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_rename_linked_device(account_ref, slot_id_hex, label).await }).await?)
     }
     /// Replace the group's encrypted-media default blob endpoints as a full
     /// `marmot.group.encrypted-media.v1` component update. Requires the caller
     /// to be an admin.
     pub async fn replace_encrypted_media_blob_endpoints(&self, account_ref: String, group_id_hex: String, endpoints: Vec<AppBlobEndpointFfi>) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_replace_encrypted_media_blob_endpoints(account_ref, group_id_hex, endpoints).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_replace_encrypted_media_blob_endpoints(account_ref, group_id_hex, endpoints).await }).await?)
     }
     /// Send `text` as a reply that quotes `target_message_id`.
     pub async fn reply_to_message(&self, account_ref: String, group_id_hex: String, target_message_id: String, text: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_reply_to_message(account_ref, group_id_hex, target_message_id, text).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_reply_to_message(account_ref, group_id_hex, target_message_id, text).await }).await?)
     }
     /// Durably admit a reply, retaining exact token correlation across restart.
     pub async fn reply_to_message_with_client_token(&self, account_ref: String, group_id_hex: String, target_message_id: String, text: String, client_token: String) -> Result<LocalSendAcceptanceFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_reply_to_message_with_client_token(account_ref, group_id_hex, target_message_id, text, client_token).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_reply_to_message_with_client_token(account_ref, group_id_hex, target_message_id, text, client_token).await }).await?)
     }
     pub fn report_dismissals(&self, account_ref: String, group_id_hex: String, report_id: String, after: Option<String>, limit: u32) -> Result<ReportDismissalPageFfi, MarmotKitError> {
         Ok(self.inner.report_dismissals(account_ref, group_id_hex, report_id, after, limit)?)
     }
     pub async fn report_message(&self, account_ref: String, group_id_hex: String, message_id: String, reason: ReportReasonFfi, explanation: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_report_message(account_ref, group_id_hex, message_id, reason, explanation).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_report_message(account_ref, group_id_hex, message_id, reason, explanation).await }).await?)
     }
     pub fn reported_message(&self, account_ref: String, group_id_hex: String, message_id: String) -> Result<Option<TimelineMessageRecordFfi>, MarmotKitError> {
         Ok(self.inner.reported_message(account_ref, group_id_hex, message_id)?.map(|v| v.into()))
@@ -2273,22 +2508,26 @@ impl Marmot {
     /// Re-publish the latest cached KeyPackage when possible, otherwise
     /// publish a fresh one.
     pub async fn republish_key_package(&self, account_ref: String) -> Result<u64, MarmotKitError> {
-        Ok(self.inner.__ffi_republish_key_package(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_republish_key_package(account_ref).await }).await?)
     }
     /// Idempotent automatic demand for the current authoritative source slot.
     /// Queued work moves ahead of other automatic work, most recent call first.
     pub async fn request_automatic_attachment(&self, account_ref: String, group_id_hex: String, target: AttachmentLocalTargetFfi) -> Result<AutomaticAttachmentRequestFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_request_automatic_attachment(account_ref, group_id_hex, target).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_request_automatic_attachment(account_ref, group_id_hex, target).await }).await?)
     }
     /// Pass up to 16 opaque targets from visible screen metadata. Does not await HTTP.
     pub async fn request_avatar_assets(&self, account_ref: String, targets: Vec<String>) -> Result<Vec<AvatarAssetFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_request_avatar_assets(account_ref, targets).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_request_avatar_assets(account_ref, targets).await }).await?)
     }
     /// Idempotent explicit demand for the current source. Preserves active
     /// attempts, retry budgets and backoff; does not recover cancelled/removed
     /// or terminal work. Use control Retry or Download again for that intent.
     pub async fn request_explicit_attachment(&self, account_ref: String, group_id_hex: String, target: AttachmentLocalTargetFfi) -> Result<Option<String>, MarmotKitError> {
-        Ok(self.inner.__ffi_request_explicit_attachment(account_ref, group_id_hex, target).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_request_explicit_attachment(account_ref, group_id_hex, target).await }).await?)
     }
     /// User-controlled local device-group reset before fresh code pairing.
     /// Keeps credentials, slot and ordinary data; abandons old link-bound
@@ -2296,14 +2535,16 @@ impl Marmot {
     /// native work/pairing/Move can refuse indefinitely; cancellation after
     /// reset does not restore old trust.
     pub async fn reset_device_group_for_repair(&self, account_ref: String) -> Result<DeviceLinkSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_reset_device_group_for_repair(account_ref).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_reset_device_group_for_repair(account_ref).await }).await?.into())
     }
     /// Remove only the legacy ambiguous partial-account shape so a subsequent
     /// `login` with the same nsec can recreate it. The acknowledgement is
     /// required because old local state cannot prove that no KeyPackage was
     /// exposed before its stable slot was lost.
     pub async fn reset_incomplete_account_setup(&self, nsec: String, acknowledge_possible_key_package_orphan: bool) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_reset_incomplete_account_setup(nsec, acknowledge_possible_key_package_orphan).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_reset_incomplete_account_setup(nsec, acknowledge_possible_key_package_orphan).await }).await?)
     }
     /// Fetch one referenced event from relays when it is missing or stale,
     /// then return its local state. An event-ID preview never refetches once
@@ -2312,10 +2553,12 @@ impl Marmot {
     /// seconds of a finished fetch for the same reference return local state.
     /// A failed or empty fetch keeps prior content.
     pub async fn resolve_public_event_preview(&self, account_ref: String, reference: String) -> Result<PublicEventPreviewFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_resolve_public_event_preview(account_ref, reference).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_resolve_public_event_preview(account_ref, reference).await }).await?)
     }
     pub async fn resume_maintenance(&self, account_ref: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_resume_maintenance(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_resume_maintenance(account_ref).await }).await?)
     }
     /// Hostnames the relay plane will never dial or adopt.
     pub fn retired_relay_hosts(&self) -> Vec<String> {
@@ -2341,7 +2584,8 @@ impl Marmot {
     /// Returns the delivery summary; `published == 0` means nothing was pending
     /// or publishing is still failing.
     pub async fn retry_group_convergence(&self, account_ref: String, group_id_hex: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_retry_group_convergence(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_retry_group_convergence(account_ref, group_id_hex).await }).await?)
     }
     /// Re-attempt hydration of a single quarantined group (mdk#426).
     ///
@@ -2352,22 +2596,27 @@ impl Marmot {
     /// and stays quarantined. Errors with `UnknownGroup` if the id is not
     /// currently quarantined.
     pub async fn retry_hydrate_quarantined_group(&self, account_ref: String, group_id_hex: String) -> Result<bool, MarmotKitError> {
-        Ok(self.inner.__ffi_retry_hydrate_quarantined_group(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_retry_hydrate_quarantined_group(account_ref, group_id_hex).await }).await?)
     }
     pub async fn retry_onboarding_step(&self, account_ref: String, step: OnboardingStepFfi) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_retry_onboarding_step(account_ref, step).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_retry_onboarding_step(account_ref, step).await }).await?)
     }
     /// The subset of `group_ids` still in `view`. Same as
     /// `revalidate_chat_list_query_ids` with an unfiltered query.
     pub async fn revalidate_chat_list_ids(&self, account_ref: String, view: ChatListViewFfi, group_ids: Vec<String>) -> Result<Vec<String>, MarmotKitError> {
-        Ok(self.inner.__ffi_revalidate_chat_list_ids(account_ref, view, group_ids).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_revalidate_chat_list_ids(account_ref, view, group_ids).await }).await?)
     }
     /// The subset of `group_ids` still matching `query`, in the caller's order
     /// with duplicates dropped. Only removes; chats that matched since are never
     /// added. Call it right before a bulk action, then run the existing per-chat
     /// commands, which still check their own preconditions.
     pub async fn revalidate_chat_list_query_ids(&self, account_ref: String, query: ChatListViewQueryFfi, group_ids: Vec<String>) -> Result<Vec<String>, MarmotKitError> {
-        Ok(self.inner.__ffi_revalidate_chat_list_query_ids(account_ref, query.into(), group_ids).await?)
+        let inner = self.inner.clone();
+        let query = query.into();
+        Ok(crate::api::executor::run(async move { inner.__ffi_revalidate_chat_list_query_ids(account_ref, query, group_ids).await }).await?)
     }
     /// Export the active account's raw private key in canonical `nsec1...`
     /// bech32 form for an in-app key-backup display (mdk#543).
@@ -2389,20 +2638,24 @@ impl Marmot {
     /// epoch-stalled group. `publish_new_key_package` is the same
     /// operation under its legacy name.
     pub async fn rotate_key_package(&self, account_ref: String) -> Result<u64, MarmotKitError> {
-        Ok(self.inner.__ffi_rotate_key_package(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_rotate_key_package(account_ref).await }).await?)
     }
     /// Join the current background pass or try due admission once. Finished
     /// means its serialized settlement attempt ended, not successful publication.
     /// Host cancellation detaches this wait; worker stop closes it. The host
     /// bounds its OS-task lifetime. This neither forces work nor waits for future due work.
     pub async fn run_due_backup_pass(&self, account_ref: String) -> Result<BackgroundBackupOutcomeFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_run_due_backup_pass(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_run_due_backup_pass(account_ref).await }).await?)
     }
     pub async fn run_due_maintenance(&self, account_ref: String) -> Result<MaintenanceRunSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_run_due_maintenance(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_run_due_maintenance(account_ref).await }).await?)
     }
     pub async fn run_onboarding(&self, account_ref: String) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_run_onboarding(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_run_onboarding(account_ref).await }).await?)
     }
     /// Upsert a composer draft into the account's encrypted SQLCipher store.
     pub fn save_message_draft(&self, account_ref: String, group_id_hex: String, content: String, reply_to_message_id_hex: Option<String>, media_attachments: Vec<MessageDraftAttachmentFfi>) -> Result<MessageDraftFfi, MarmotKitError> {
@@ -2424,7 +2677,8 @@ impl Marmot {
         Ok(self.inner.save_message_draft_inputs_if_revision(account_ref, revision.inner.clone(), content, reply_to_message_id_hex, media_attachments.into_iter().map(|v| v.into()).collect())?.into())
     }
     pub async fn schedule_group_self_update(&self, account_ref: String, group_id_hex: String) -> Result<String, MarmotKitError> {
-        Ok(self.inner.__ffi_schedule_group_self_update(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_schedule_group_self_update(account_ref, group_id_hex).await }).await?)
     }
     /// Search public identities cached through any connected account, without
     /// network or group-membership work. Follow flags refer only to the selected
@@ -2445,14 +2699,16 @@ impl Marmot {
     /// also includes group co-members). Search never promotes strangers into
     /// the directory's live subscription set.
     pub async fn search_users(&self, account_id_hex: String, query: String, radius_start: u8, radius_end: u8) -> Result<UserSearchSubscription, MarmotKitError> {
-        Ok(self.inner.__ffi_search_users(account_id_hex, query, radius_start, radius_end).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_search_users(account_id_hex, query, radius_start, radius_end).await }).await?.into())
     }
     /// Securely scrub and prune expired disappearing-message plaintext for a
     /// group according to its active retention component. The media hash list
     /// identifies pruned encrypted-media blobs so host apps can purge their own
     /// decrypted-media disk caches keyed by ciphertext hash.
     pub async fn secure_delete_expired(&self, account_ref: String, group_id_hex: String) -> Result<SecureDeleteExpiredResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_secure_delete_expired(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_secure_delete_expired(account_ref, group_id_hex).await }).await?)
     }
     /// Descriptor-only selected draft with an opaque store/group-scoped revision.
     pub fn selected_message_draft(&self, account_ref: String, group_id_hex: String) -> Result<SelectedMessageDraftFfi, MarmotKitError> {
@@ -2460,10 +2716,12 @@ impl Marmot {
     }
     /// Step down as an admin of `group_id_hex` (demote the active account).
     pub async fn self_demote_admin(&self, account_ref: String, group_id_hex: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_self_demote_admin(account_ref, group_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_self_demote_admin(account_ref, group_id_hex).await }).await?)
     }
     pub async fn self_demote_admin_detailed(&self, account_ref: String, group_id_hex: String) -> Result<GroupMutationResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_self_demote_admin_detailed(account_ref, group_id_hex).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_self_demote_admin_detailed(account_ref, group_id_hex).await }).await?.into())
     }
     /// Send an app-defined event with an arbitrary non-reserved kind. `tags`
     /// and `content` pass through verbatim; kinds MDK owns (chat, reaction,
@@ -2472,72 +2730,88 @@ impl Marmot {
     /// events. Custom events appear in the timeline as standalone rows and can
     /// be fetched via [`Marmot::messages`] with a `kinds` filter.
     pub async fn send_custom_event(&self, account_ref: String, group_id_hex: String, kind: u64, tags: Vec<Vec<String>>, content: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_send_custom_event(account_ref, group_id_hex, kind, tags, content).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_send_custom_event(account_ref, group_id_hex, kind, tags, content).await }).await?)
     }
     /// Durably admit an app-defined event under [`Marmot::send_custom_event`]'s
     /// rules, such as an answer or a control for an agent (kind 1202). The
     /// same token after a restart returns the same event and sends nothing.
     pub async fn send_custom_event_with_client_token(&self, account_ref: String, group_id_hex: String, kind: u64, tags: Vec<Vec<String>>, content: String, client_token: String) -> Result<LocalSendAcceptanceFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_send_custom_event_with_client_token(account_ref, group_id_hex, kind, tags, content, client_token).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_send_custom_event_with_client_token(account_ref, group_id_hex, kind, tags, content, client_token).await }).await?)
     }
     /// Send already-uploaded encrypted media attachments as a kind-9 chat
     /// carrying ordered NIP-92 `imeta` tags. Preserve each upload's local
     /// `source_epoch_identity`; references without provenance need a fresh upload.
     pub async fn send_media_attachments(&self, account_ref: String, group_id_hex: String, attachments: Vec<MediaAttachmentReferenceFfi>, caption: Option<String>) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_send_media_attachments(account_ref, group_id_hex, attachments, caption).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_send_media_attachments(account_ref, group_id_hex, attachments, caption).await }).await?)
     }
     /// Backward-compatible single-attachment send helper. Prefer
     /// `send_media_attachments` for new callers so one chat can carry ordered
     /// mixed media attachments.
     pub async fn send_media_reference(&self, account_ref: String, group_id_hex: String, reference: MediaAttachmentReferenceFfi, caption: Option<String>) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_send_media_reference(account_ref, group_id_hex, reference, caption).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_send_media_reference(account_ref, group_id_hex, reference, caption).await }).await?)
     }
     /// Submit exactly the selected draft revision. Prepared media must match its descriptors.
     /// Clears only on durable acceptance; do not clear again in the host after delivery.
     pub async fn send_message_draft(&self, account_ref: String, revision: &MessageDraftRevisionFfi, attachments: Vec<MediaAttachmentReferenceFfi>) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_send_message_draft(account_ref, revision.inner.clone(), attachments).await?)
+        let inner = self.inner.clone();
+        let revision = revision.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_send_message_draft(account_ref, revision, attachments).await }).await?)
     }
     /// Atomically consume this draft revision and admit its token-bound message.
     pub async fn send_message_draft_with_client_token(&self, account_ref: String, revision: &MessageDraftRevisionFfi, attachments: Vec<MediaAttachmentReferenceFfi>, client_token: String) -> Result<LocalSendAcceptanceFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_send_message_draft_with_client_token(account_ref, revision.inner.clone(), attachments, client_token).await?)
+        let inner = self.inner.clone();
+        let revision = revision.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_send_message_draft_with_client_token(account_ref, revision, attachments, client_token).await }).await?)
     }
     /// Admit an immutable ordinary-media snapshot and consume only its unchanged captured draft.
     /// Keep the original token/revision for live retries; recover ownership by token after restart.
     pub async fn send_prepared_media_with_client_token(&self, account_ref: String, group_id_hex: String, attachments: Vec<MediaAttachmentReferenceFfi>, caption: Option<String>, client_token: String, consuming_draft: Option<RustAutoOpaque<MessageDraftRevisionFfi>>) -> Result<LocalSendAcceptanceFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_send_prepared_media_with_client_token(account_ref, group_id_hex, attachments, caption, client_token, match consuming_draft { Some(v) => Some(v.read().await.inner.clone()), None => None }).await?)
+        let inner = self.inner.clone();
+        let consuming_draft = match consuming_draft { Some(v) => Some(v.read().await.inner.clone()), None => None };
+        Ok(crate::api::executor::run(async move { inner.__ffi_send_prepared_media_with_client_token(account_ref, group_id_hex, attachments, caption, client_token, consuming_draft).await }).await?)
     }
     /// Send a Sonar sticker as a kind-9 message carrying the immutable
     /// coordinate/shortcode/plaintext-hash reference. Native storage must
     /// currently authorize the exact reference before the send is accepted.
     pub async fn send_sticker(&self, account_ref: String, group_id_hex: String, sticker_ref: StickerRefFfi) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_send_sticker(account_ref, group_id_hex, sticker_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_send_sticker(account_ref, group_id_hex, sticker_ref).await }).await?)
     }
     /// `send_media_attachments` plus application tags on the same kind-9
     /// event, e.g. NIP-30 `emoji` tags pointing at these attachments.
     /// Preserve each upload's local `source_epoch_identity`.
     pub async fn send_tagged_media(&self, account_ref: String, group_id_hex: String, attachments: Vec<MediaAttachmentReferenceFfi>, caption: Option<String>, tags: Vec<Vec<String>>) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_send_tagged_media(account_ref, group_id_hex, attachments, caption, tags).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_send_tagged_media(account_ref, group_id_hex, attachments, caption, tags).await }).await?)
     }
     /// Send a sticker with reply (`e`), NIP-22 (`E`, `K`, `P`), or effect tags.
     /// Rejects `imeta` and extra `sticker` tags; native sticker authorization still applies.
     pub async fn send_tagged_sticker(&self, account_ref: String, group_id_hex: String, sticker_ref: StickerRefFfi, message_tags: Vec<Vec<String>>) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_send_tagged_sticker(account_ref, group_id_hex, sticker_ref, message_tags).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_send_tagged_sticker(account_ref, group_id_hex, sticker_ref, message_tags).await }).await?)
     }
     /// `send_text` plus application tags on the same kind-9, e.g. NIP-30
     /// `["emoji", shortcode, url]`. At most 64 tags and 16 KiB of values;
     /// `imeta` rows are rejected (use `send_tagged_media` for attachments).
     pub async fn send_tagged_text(&self, account_ref: String, group_id_hex: String, text: String, tags: Vec<Vec<String>>) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_send_tagged_text(account_ref, group_id_hex, text, tags).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_send_tagged_text(account_ref, group_id_hex, text, tags).await }).await?)
     }
     /// Send a plain UTF-8 text message. Structured payloads (reactions,
     /// replies, deletes, media) go through dedicated methods.
     pub async fn send_text(&self, account_ref: String, group_id_hex: String, text: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_send_text(account_ref, group_id_hex, text).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_send_text(account_ref, group_id_hex, text).await }).await?)
     }
     /// Return after durable local admission, independently of relay publication.
     /// Use one opaque token per logical submission; timeline rows echo it locally.
     pub async fn send_text_with_client_token(&self, account_ref: String, group_id_hex: String, text: String, client_token: String) -> Result<LocalSendAcceptanceFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_send_text_with_client_token(account_ref, group_id_hex, text, client_token).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_send_text_with_client_token(account_ref, group_id_hex, text, client_token).await }).await?)
     }
     /// Send a NIP-22 thread message (kind 1111) answering
     /// `parent_message_id`: text, already-uploaded attachments (each with
@@ -2547,22 +2821,27 @@ impl Marmot {
     /// client without a thread view answers with `reply_to_message`, also
     /// when the target is a thread message.
     pub async fn send_thread_message(&self, account_ref: String, group_id_hex: String, parent_message_id: String, text: String, attachments: Vec<MediaAttachmentReferenceFfi>, tags: Vec<Vec<String>>) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_send_thread_message(account_ref, group_id_hex, parent_message_id, text, attachments, tags).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_send_thread_message(account_ref, group_id_hex, parent_message_id, text, attachments, tags).await }).await?)
     }
     /// Publish the new inbox list to the account relays and public indexers.
     pub async fn set_account_inbox_relays(&self, account_ref: String, relays: Vec<String>, bootstrap_relays: Vec<String>) -> Result<AccountRelayListsFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_set_account_inbox_relays(account_ref, relays, bootstrap_relays).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_set_account_inbox_relays(account_ref, relays, bootstrap_relays).await }).await?)
     }
     /// Publish the new NIP-65 list to the account relays and public indexers.
     pub async fn set_account_nip65_relays(&self, account_ref: String, relays: Vec<String>, bootstrap_relays: Vec<String>) -> Result<AccountRelayListsFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_set_account_nip65_relays(account_ref, relays, bootstrap_relays).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_set_account_nip65_relays(account_ref, relays, bootstrap_relays).await }).await?)
     }
     /// Apply a single-use generation; false means stale, foreign, or already used.
     pub async fn set_attachment_automatic_permission(&self, account_ref: String, generation: String, permission: AttachmentAutomaticPermissionFfi) -> Result<bool, MarmotKitError> {
-        Ok(self.inner.__ffi_set_attachment_automatic_permission(account_ref, generation, permission).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_set_attachment_automatic_permission(account_ref, generation, permission).await }).await?)
     }
     pub async fn set_attachment_download_policy(&self, account_ref: String, policy: AttachmentDownloadPolicyFfi) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_set_attachment_download_policy(account_ref, policy).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_set_attachment_download_policy(account_ref, policy).await }).await?)
     }
     /// Sets the account's "Keep media" setting, then removes every retained
     /// attachment older than the new window, and every unfinished automatic
@@ -2573,7 +2852,8 @@ impl Marmot {
     /// `Forever` removes nothing. While the runtime runs, the account worker
     /// keeps applying the window as attachments age.
     pub async fn set_attachment_keep_media(&self, account_ref: String, keep: AttachmentKeepMediaFfi) -> Result<u64, MarmotKitError> {
-        Ok(self.inner.__ffi_set_attachment_keep_media(account_ref, keep).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_set_attachment_keep_media(account_ref, keep).await }).await?)
     }
     /// Persist the local audit-log retention policy and return the stored
     /// value. `max_age_days` is clamped to 1-30 (the receiver accepts records
@@ -2591,7 +2871,8 @@ impl Marmot {
     /// running when the call is cancelled, so running sessions always follow
     /// the stored switch.
     pub async fn set_audit_log_settings(&self, settings: AuditLogSettingsFfi) -> Result<AuditLogSettingsFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_set_audit_log_settings(settings).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_set_audit_log_settings(settings).await }).await?)
     }
     /// Supply the non-persisted source metadata (system hardware model,
     /// platform, app version) recorded in each audit recorder opened after
@@ -2608,7 +2889,8 @@ impl Marmot {
     /// Compatibility wrapper for the runtime-wide report. Validates the
     /// existing active account first and never starts a worker.
     pub async fn set_backup_background_conditions(&self, account_ref: String, wifi: bool, charging: bool) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_set_backup_background_conditions(account_ref, wifi, charging).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_set_backup_background_conditions(account_ref, wifi, charging).await }).await?)
     }
     /// Set or clear a manual unread reminder without moving the durable
     /// timeline read marker backwards.
@@ -2629,19 +2911,23 @@ impl Marmot {
     /// it does not change membership or publish anything. The chats list
     /// filters archived groups unless `include_archived` is set.
     pub async fn set_group_archived(&self, account_ref: String, group_id_hex: String, archived: bool) -> Result<AppGroupRecordFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_set_group_archived(account_ref, group_id_hex, archived).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_set_group_archived(account_ref, group_id_hex, archived).await }).await?.into())
     }
     pub fn set_local_notifications_enabled(&self, account_ref: String, enabled: bool) -> Result<NotificationSettingsFfi, MarmotKitError> {
         Ok(self.inner.set_local_notifications_enabled(account_ref, enabled)?)
     }
     pub async fn set_native_push_enabled(&self, account_ref: String, enabled: bool) -> Result<NotificationSettingsFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_set_native_push_enabled(account_ref, enabled).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_set_native_push_enabled(account_ref, enabled).await }).await?)
     }
     pub async fn set_onboarding_discovery_relays(&self, account_ref: String, discovery_relays: Vec<String>) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_set_onboarding_discovery_relays(account_ref, discovery_relays).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_set_onboarding_discovery_relays(account_ref, discovery_relays).await }).await?)
     }
     pub async fn set_periodic_maintenance_policy(&self, account_ref: String, policy: PeriodicMaintenancePolicyFfi) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_set_periodic_maintenance_policy(account_ref, policy).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_set_periodic_maintenance_policy(account_ref, policy).await }).await?)
     }
     /// Atomically replace the order of the current pinned set. The input must
     /// contain every currently pinned group exactly once.
@@ -2649,7 +2935,8 @@ impl Marmot {
         Ok(self.inner.set_pinned_chat_order(account_ref, ordered_group_ids)?)
     }
     pub async fn set_product_analytics_activity(&self, activity: ProductAnalyticsActivityFfi) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_set_product_analytics_activity(activity).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_set_product_analytics_activity(activity).await }).await?)
     }
     pub fn set_product_analytics_runtime_config(&self, config: ProductAnalyticsRuntimeConfigFfi) -> Result<(), MarmotKitError> {
         Ok(self.inner.set_product_analytics_runtime_config(config)?)
@@ -2658,19 +2945,22 @@ impl Marmot {
     /// override, bearer token from the host app's build-time secret, and
     /// resource attributes from the platform shell.
     pub async fn set_relay_telemetry_runtime_config(&self, config: RelayTelemetryRuntimeConfigFfi) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_set_relay_telemetry_runtime_config(config).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_set_relay_telemetry_runtime_config(config).await }).await?)
     }
     /// Deprecated consent control. Use `set_usage_diagnostics_consent` instead.
     /// Enable requires a combined grant; disable revokes both exporters.
     /// This compatibility setter still updates the telemetry interval.
     pub async fn set_relay_telemetry_settings(&self, settings: RelayTelemetrySettingsFfi) -> Result<RelayTelemetrySettingsFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_set_relay_telemetry_settings(settings).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_set_relay_telemetry_settings(settings).await }).await?)
     }
     /// Report platform facts once per runtime, before workers exist and on
     /// changes. Same-runtime worker restarts retain them; a new runtime is closed.
     /// This starts no account worker. Admitted passes settle after false.
     pub async fn set_runtime_backup_background_conditions(&self, wifi: bool, charging: bool) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_set_runtime_backup_background_conditions(wifi, charging).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_set_runtime_backup_background_conditions(wifi, charging).await }).await?)
     }
     /// Enable or revoke bounded process-local capture. No database, upload or consent setting is changed.
     pub fn set_startup_diagnostics_enabled(&self, enabled: bool) -> Result<(), MarmotKitError> {
@@ -2687,7 +2977,8 @@ impl Marmot {
     /// SQLite connections stay open. Hosts whose process can be suspended
     /// should call [`Marmot::shutdown_and_close`] instead.
     pub async fn shutdown(&self) {
-        self.inner.__ffi_shutdown().await
+        let inner = self.inner.clone();
+        crate::api::executor::run(async move { inner.__ffi_shutdown().await }).await
     }
     /// Stop admitting runtime work, close every SQLite database and release the
     /// Marmot root's runtime lease, then make a bounded attempt at graceful
@@ -2718,7 +3009,8 @@ impl Marmot {
     /// every database is still attempted and left closed, so a failure is not
     /// a reason to retry or to keep the process alive.
     pub async fn shutdown_and_close(&self) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_shutdown_and_close().await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_shutdown_and_close().await }).await?)
     }
     /// Re-activate a non-destructively signed-out local account. This clears
     /// the durable signed-out marker and starts the account worker again; relay
@@ -2726,7 +3018,8 @@ impl Marmot {
     /// commands after sign-in. It keeps running when the call is cancelled, so
     /// a setup the sign-out paused always carries on.
     pub async fn sign_in_account(&self, account_ref: String) -> Result<AccountSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_sign_in_account(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_sign_in_account(account_ref).await }).await?)
     }
     /// Non-destructive sign-out: deactivate the account on this device and,
     /// when `delete_key_packages` is `true` (the default behavior in the UI),
@@ -2746,7 +3039,8 @@ impl Marmot {
     /// (mdk#477). It keeps running when the call is cancelled, so a withdrawn
     /// KeyPackage slot is always followed by local deactivation.
     pub async fn sign_out(&self, account_ref: String, delete_key_packages: bool) -> Result<SignOutOutcomeFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_sign_out(account_ref, delete_key_packages).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_sign_out(account_ref, delete_key_packages).await }).await?)
     }
     /// Destructive sign-out: leave every active MLS group (best-effort), delete
     /// this device's relay-published KeyPackage slot, then wipe all local state for
@@ -2764,7 +3058,8 @@ impl Marmot {
     /// that sees its `leaving` entry takes it out later, on its own time,
     /// whatever the host does.
     pub async fn sign_out_and_wipe(&self, account_ref: String) -> Result<WipeOutcomeFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_sign_out_and_wipe(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_sign_out_and_wipe(account_ref).await }).await?)
     }
     /// Copy a host file into the account's encrypted media store and append
     /// it to the draft `revision` selects, up to the encrypted-media blob
@@ -2781,13 +3076,17 @@ impl Marmot {
     /// `control` reports copied bytes and cancels; a cancelled copy leaves no
     /// file and no change to the draft.
     pub async fn stage_message_draft_attachment_file(&self, account_ref: String, revision: &MessageDraftRevisionFfi, request: MessageDraftAttachmentFileRequestFfi, control: &MediaFileTransferControlFfi) -> Result<SelectedMessageDraftFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_stage_message_draft_attachment_file(account_ref, revision.inner.clone(), request, control.inner.clone()).await?.into())
+        let inner = self.inner.clone();
+        let revision = revision.inner.clone();
+        let control = control.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_stage_message_draft_attachment_file(account_ref, revision, request, control).await }).await?.into())
     }
     /// Validate and durably encrypt a founding image without performing any
     /// network transfer. The opaque id survives process restart; keys,
     /// ciphertext, and the content hash stay inside MDK's SQLCipher database.
     pub async fn stage_prepared_group_image(&self, account_ref: String, plaintext: Vec<u8>, media_type: String) -> Result<PreparedGroupImageUploadFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_stage_prepared_group_image(account_ref, plaintext, media_type).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_stage_prepared_group_image(account_ref, plaintext, media_type).await }).await?)
     }
     /// Bring the runtime to local readiness.
     ///
@@ -2808,7 +3107,8 @@ impl Marmot {
     /// The binding signature and result type are unchanged; this local-ready
     /// completion point is the behavioral contract for this implementation.
     pub async fn start(&self) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_start().await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_start().await }).await?)
     }
     /// On a new device: ask a device of this account already signed in to
     /// link this one. With existing trust, this moves only this device;
@@ -2816,14 +3116,16 @@ impl Marmot {
     /// until the snapshot's `new_device` shows
     /// the code. Refresh on `DeviceLinkChanged`.
     pub async fn start_device_link(&self, account_ref: String) -> Result<DeviceLinkSnapshotFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_start_device_link(account_ref).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_start_device_link(account_ref).await }).await?.into())
     }
     /// Reuse a local direct conversation with this hex or npub peer, or create
     /// an unnamed group with both accounts as founding admins. Returns the
     /// canonical MLS group id as hex, not a Welcome delivery acknowledgement.
     /// Cancellation detaches the wait; retry reuses canonical local state.
     pub async fn start_direct_conversation(&self, account_ref: String, peer_account_id: String) -> Result<String, MarmotKitError> {
-        Ok(self.inner.__ffi_start_direct_conversation(account_ref, peer_account_id).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_start_direct_conversation(account_ref, peer_account_id).await }).await?)
     }
     /// `start_direct_conversation` with founding options for a new group. A
     /// nonzero retention value is written into the founding MLS state and
@@ -2832,7 +3134,8 @@ impl Marmot {
     /// duration requires the peer to support message retention, as
     /// `create_group_with_options` does; otherwise nothing is created.
     pub async fn start_direct_conversation_with_options(&self, account_ref: String, peer_account_id: String, options: DirectConversationOptionsFfi) -> Result<String, MarmotKitError> {
-        Ok(self.inner.__ffi_start_direct_conversation_with_options(account_ref, peer_account_id, options).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_start_direct_conversation_with_options(account_ref, peer_account_id, options).await }).await?)
     }
     /// Start this device without the devices its first check found ("No,
     /// start fresh"): each sign-in from before this device is answered Not
@@ -2840,13 +3143,15 @@ impl Marmot {
     /// no warning, so one of those devices can still link this one. Fails
     /// before the first check and once this device trusts a device group.
     pub async fn start_fresh(&self, account_ref: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_start_fresh(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_start_fresh(account_ref).await }).await?)
     }
     /// Whether this device started fresh and still has no device group, so
     /// the app can say that only chats it is invited to from now on are here.
     /// Always false unless the host turns device groups on.
     pub async fn started_fresh(&self, account_ref: String) -> Result<bool, MarmotKitError> {
-        Ok(self.inner.__ffi_started_fresh(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_started_fresh(account_ref).await }).await?)
     }
     /// Snapshot fixed native phases and migration progress without account/keystore/storage queries.
     pub fn startup_diagnostics_snapshot(&self) -> Result<NativeStartupSnapshotFfi, MarmotKitError> {
@@ -2872,30 +3177,37 @@ impl Marmot {
     /// Privately report a user to the configured moderation team (NIP-56 report,
     /// NIP-59 gift-wrapped). Additive to `report_message`, which is unchanged.
     pub async fn submit_moderation_report(&self, account_ref: String, reported_pubkey: String, reason: ReportReasonFfi, explanation: String, origin: ModerationReportOriginFfi) -> Result<ModerationReportOutcomeFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_submit_moderation_report(account_ref, reported_pubkey, reason, explanation, origin).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_submit_moderation_report(account_ref, reported_pubkey, reason, explanation, origin).await }).await?)
     }
     /// Durably admit a kind-9 reply with application tags. MDK owns the reply's `e` and `q` tags.
     pub async fn submit_tagged_reply(&self, account_ref: String, group_id_hex: String, target_message_id: String, text: String, tags: Vec<Vec<String>>, client_token: String) -> Result<LocalSendAcceptanceFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_submit_tagged_reply(account_ref, group_id_hex, target_message_id, text, tags, client_token).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_submit_tagged_reply(account_ref, group_id_hex, target_message_id, text, tags, client_token).await }).await?)
     }
     /// Durably admit an authorized pack sticker with context tags under [`Marmot::send_tagged_sticker`]'s rules.
     pub async fn submit_tagged_sticker(&self, account_ref: String, group_id_hex: String, sticker_ref: StickerRefFfi, tags: Vec<Vec<String>>, client_token: String) -> Result<LocalSendAcceptanceFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_submit_tagged_sticker(account_ref, group_id_hex, sticker_ref, tags, client_token).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_submit_tagged_sticker(account_ref, group_id_hex, sticker_ref, tags, client_token).await }).await?)
     }
     /// Durably admit kind-9 text with application tags under [`Marmot::send_tagged_text`]'s rules.
     pub async fn submit_tagged_text(&self, account_ref: String, group_id_hex: String, text: String, tags: Vec<Vec<String>>, client_token: String) -> Result<LocalSendAcceptanceFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_submit_tagged_text(account_ref, group_id_hex, text, tags, client_token).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_submit_tagged_text(account_ref, group_id_hex, text, tags, client_token).await }).await?)
     }
     /// Durably admit a NIP-22 thread message using [`Marmot::send_thread_message`]'s input rules.
     pub async fn submit_thread_message(&self, account_ref: String, group_id_hex: String, parent_message_id: String, text: String, attachments: Vec<MediaAttachmentReferenceFfi>, tags: Vec<Vec<String>>, client_token: String) -> Result<LocalSendAcceptanceFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_submit_thread_message(account_ref, group_id_hex, parent_message_id, text, attachments, tags, client_token).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_submit_thread_message(account_ref, group_id_hex, parent_message_id, text, attachments, tags, client_token).await }).await?)
     }
     /// Signed-in local/external accounts, independent of any list or active worker.
     pub async fn subscribe_account_attention(&self) -> Result<AccountAttentionSubscription, MarmotKitError> {
-        Ok(self.inner.__ffi_subscribe_account_attention().await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_subscribe_account_attention().await }).await?.into())
     }
     pub async fn subscribe_attachment_transfers(&self, account_ref: String, group_id_hex: String, targets: Vec<AttachmentLocalTargetFfi>) -> Result<AttachmentTransferSubscription, MarmotKitError> {
-        Ok(self.inner.__ffi_subscribe_attachment_transfers(account_ref, group_id_hex, targets).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_subscribe_attachment_transfers(account_ref, group_id_hex, targets).await }).await?.into())
     }
     pub fn subscribe_blocked_users(&self, account_ref: String) -> Result<BlockListSubscription, MarmotKitError> {
         Ok(self.inner.subscribe_blocked_users(account_ref)?.into())
@@ -2903,7 +3215,8 @@ impl Marmot {
     /// Per-account durable chat-list projection. Async for the same
     /// tokio-runtime reason as [`Marmot::subscribe_chats`].
     pub async fn subscribe_chat_list(&self, account_ref: String, include_archived: bool) -> Result<ChatListSubscription, MarmotKitError> {
-        Ok(self.inner.__ffi_subscribe_chat_list(account_ref, include_archived).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_subscribe_chat_list(account_ref, include_archived).await }).await?.into())
     }
     /// Per-account chats list. Emits whenever a group's projection changes.
     ///
@@ -2912,7 +3225,8 @@ impl Marmot {
     /// filter task. UniFFI only enters the tokio runtime for `async` exports,
     /// so this constructor must be awaited.
     pub async fn subscribe_chats(&self, account_ref: String, include_archived: bool) -> Result<ChatsSubscription, MarmotKitError> {
-        Ok(self.inner.__ffi_subscribe_chats(account_ref, include_archived).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_subscribe_chats(account_ref, include_archived).await }).await?.into())
     }
     /// Top-level event firehose. One subscription, every account, every event
     /// type. Useful for global diagnostics; specific UIs prefer the
@@ -2923,7 +3237,8 @@ impl Marmot {
     /// Member/profile/roster changes for one group. Async for the same
     /// tokio-runtime reason as [`Marmot::subscribe_chats`].
     pub async fn subscribe_group_state(&self, account_ref: String, group_id_hex: String) -> Result<GroupStateSubscription, MarmotKitError> {
-        Ok(self.inner.__ffi_subscribe_group_state(account_ref, group_id_hex).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_subscribe_group_state(account_ref, group_id_hex).await }).await?.into())
     }
     /// Messages for a specific group (when `group_id_hex` is `Some`) or
     /// every message across the account (when `None`). `limit` caps the initial
@@ -2932,37 +3247,44 @@ impl Marmot {
     /// app-defined custom kind); `None` or an empty list streams all kinds.
     /// Async for the same tokio-runtime reason as [`Marmot::subscribe_chats`].
     pub async fn subscribe_messages(&self, account_ref: String, group_id_hex: Option<String>, limit: Option<u32>, kinds: Option<Vec<u64>>) -> Result<MessagesSubscription, MarmotKitError> {
-        Ok(self.inner.__ffi_subscribe_messages(account_ref, group_id_hex, limit, kinds).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_subscribe_messages(account_ref, group_id_hex, limit, kinds).await }).await?.into())
     }
     pub async fn subscribe_notifications(&self) -> Result<NotificationsSubscription, MarmotKitError> {
-        Ok(self.inner.__ffi_subscribe_notifications().await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_subscribe_notifications().await }).await?.into())
     }
     pub fn subscribe_onboarding(&self, account_ref: String) -> Result<OnboardingSubscription, MarmotKitError> {
         Ok(self.inner.subscribe_onboarding(account_ref)?.into())
     }
     /// Watch complete account-scoped snapshots; slow readers may skip intermediate states.
     pub async fn subscribe_relay_liveness(&self, account_ref: String) -> Result<RelayLivenessSubscription, MarmotKitError> {
-        Ok(self.inner.__ffi_subscribe_relay_liveness(account_ref).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_subscribe_relay_liveness(account_ref).await }).await?.into())
     }
     /// Live materialized timeline updates for a group or account-wide tail.
     /// The snapshot and each update are full pages for the supplied query.
     pub async fn subscribe_timeline_messages(&self, account_ref: String, group_id_hex: Option<String>, limit: Option<u32>) -> Result<TimelineMessagesSubscription, MarmotKitError> {
-        Ok(self.inner.__ffi_subscribe_timeline_messages(account_ref, group_id_hex, limit).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_subscribe_timeline_messages(account_ref, group_id_hex, limit).await }).await?.into())
     }
     /// Run the engine-owned disappearing-message sweep for one account using
     /// the supplied Unix wall-clock time in milliseconds. Each group reports
     /// pruning, a fail-closed deferral, or a privacy-safe failure category.
     pub async fn sweep_expired_retention(&self, account_ref: String, now_ms: u64) -> Result<RetentionSweepReportFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_sweep_expired_retention(account_ref, now_ms).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_sweep_expired_retention(account_ref, now_ms).await }).await?)
     }
     /// Fetch the 60 newest kind-30030 sets from the account's relays. Text
     /// only: never fetches an image. A `search` that is an `npub` or hex
     /// public key narrows the fetch to that author.
     pub async fn sync_emoji_sets(&self, account_ref: String, search: Option<String>) -> Result<EmojiSetSyncResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_sync_emoji_sets(account_ref, search).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_sync_emoji_sets(account_ref, search).await }).await?)
     }
     pub async fn sync_sticker_packs(&self, account_ref: String) -> Result<StickerSyncResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_sync_sticker_packs(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_sync_sticker_packs(account_ref).await }).await?)
     }
     /// Consent-bound random OTLP identifier, stable until revocation. Requires
     /// a current combined grant; never use this value in product events.
@@ -3052,10 +3374,12 @@ impl Marmot {
     }
     /// Disable future account backups. Previously written archives remain.
     pub async fn turn_off_backups(&self, account_ref: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_turn_off_backups(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_turn_off_backups(account_ref).await }).await?)
     }
     pub async fn unblock_user(&self, account_ref: String, user_account_id_hex: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_unblock_user(account_ref, user_account_id_hex).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_unblock_user(account_ref, user_account_id_hex).await }).await?)
     }
     /// Unfollow `user_ref` while preserving every other entry in the account's
     /// current kind-3 contact list. Returns the complete updated list.
@@ -3064,19 +3388,23 @@ impl Marmot {
     /// `follow_user`, including `FollowListUnavailable` and
     /// `FollowListTooLarge`.
     pub async fn unfollow_user(&self, account_ref: String, user_ref: String) -> Result<Vec<String>, MarmotKitError> {
-        Ok(self.inner.__ffi_unfollow_user(account_ref, user_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_unfollow_user(account_ref, user_ref).await }).await?)
     }
     /// Remove an installed set and its stored bytes. Returns whether it was
     /// installed. Local only.
     pub async fn uninstall_emoji_set(&self, account_ref: String, coordinate: String) -> Result<bool, MarmotKitError> {
-        Ok(self.inner.__ffi_uninstall_emoji_set(account_ref, coordinate).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_uninstall_emoji_set(account_ref, coordinate).await }).await?)
     }
     pub async fn uninstall_sticker_pack(&self, account_ref: String, input: String) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_uninstall_sticker_pack(account_ref, input).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_uninstall_sticker_pack(account_ref, input).await }).await?)
     }
     /// Remove all of this account's active reactions from `target_message_id`.
     pub async fn unreact_from_message(&self, account_ref: String, group_id_hex: String, target_message_id: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_unreact_from_message(account_ref, group_id_hex, target_message_id).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_unreact_from_message(account_ref, group_id_hex, target_message_id).await }).await?)
     }
     /// Remove all of this account's active reactions whose content exactly matches
     /// `emoji`, preserving its other emoji and other accounts' reactions.
@@ -3084,7 +3412,8 @@ impl Marmot {
     /// Refresh authoritative state before treating that result as convergence;
     /// it does not establish that other devices have caught up.
     pub async fn unreact_from_message_matching(&self, account_ref: String, group_id_hex: String, target_message_id: String, emoji: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_unreact_from_message_matching(account_ref, group_id_hex, target_message_id, emoji).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_unreact_from_message_matching(account_ref, group_id_hex, target_message_id, emoji).await }).await?)
     }
     /// Sign-ins of this account that this device does not recognize, the
     /// earliest to appear first. For one that is `before_this_device`, ask
@@ -3092,7 +3421,8 @@ impl Marmot {
     /// Always empty unless the host turns device groups on. Refresh
     /// on `UnrecognizedSignInsChanged`.
     pub async fn unrecognized_sign_ins(&self, account_ref: String) -> Result<Vec<UnrecognizedSignInFfi>, MarmotKitError> {
-        Ok(self.inner.__ffi_unrecognized_sign_ins(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_unrecognized_sign_ins(account_ref).await }).await?)
     }
     /// Admin-only replacement of optional application-owned group state.
     /// Ids below the application range (0xf000), required components and data
@@ -3100,23 +3430,27 @@ impl Marmot {
     /// remove the component. State survives message expiry and is included in
     /// Welcomes, so it is re-encoded into every later commit; keep it small.
     pub async fn update_app_component(&self, account_ref: String, group_id_hex: String, component_id: u16, data: Vec<u8>) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_update_app_component(account_ref, group_id_hex, component_id, data).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_update_app_component(account_ref, group_id_hex, component_id, data).await }).await?)
     }
     /// Set (or clear, with `url = None`) the group's URL-based avatar
     /// (`marmot.group.avatar-url.v1`). The URL is validated (https-only, no
     /// localhost/private hosts) and normalized before it is committed.
     pub async fn update_group_avatar_url(&self, account_ref: String, group_id_hex: String, url: Option<String>, dim: Option<String>, thumbhash: Option<String>) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_update_group_avatar_url(account_ref, group_id_hex, url, dim, thumbhash).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_update_group_avatar_url(account_ref, group_id_hex, url, dim, thumbhash).await }).await?)
     }
     /// Encrypt and upload a group avatar to Blossom, then commit the
     /// `marmot.group.blossom.image.v1` component. `plaintext` must contain the
     /// decoded image bytes; use `clear_group_image` to remove an existing
     /// encrypted Blossom avatar.
     pub async fn update_group_image(&self, account_ref: String, group_id_hex: String, plaintext: Vec<u8>, media_type: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_update_group_image(account_ref, group_id_hex, plaintext, media_type).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_update_group_image(account_ref, group_id_hex, plaintext, media_type).await }).await?)
     }
     pub async fn update_group_profile(&self, account_ref: String, group_id_hex: String, name: Option<String>, description: Option<String>) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_update_group_profile(account_ref, group_id_hex, name, description).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_update_group_profile(account_ref, group_id_hex, name, description).await }).await?)
     }
     /// Patch a linked device's settings, including this device. None keeps a
     /// value from the current roster. Add-to-all permits the linked-device Add flow;
@@ -3127,14 +3461,16 @@ impl Marmot {
     /// while they settle. Other refusals match `rename_linked_device` without
     /// label validation. Refresh on `LinkedDevicesChanged`.
     pub async fn update_linked_device_settings(&self, account_ref: String, slot_id_hex: String, add_to_all_chats: Option<bool>, bring_history: Option<bool>, keep_while_inactive: Option<bool>) -> Result<(), MarmotKitError> {
-        Ok(self.inner.__ffi_update_linked_device_settings(account_ref, slot_id_hex, add_to_all_chats, bring_history, keep_while_inactive).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_update_linked_device_settings(account_ref, slot_id_hex, add_to_all_chats, bring_history, keep_while_inactive).await }).await?)
     }
     /// Set the per-group disappearing-message retention, wrapping the engine's
     /// `update_message_retention`. `disappearing_message_secs` of `0` disables
     /// expiry; any positive value is the retention window in seconds. Thin
     /// passthrough over the already-public engine API (mdk#571).
     pub async fn update_message_retention(&self, account_ref: String, group_id_hex: String, disappearing_message_secs: u64) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_update_message_retention(account_ref, group_id_hex, disappearing_message_secs).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_update_message_retention(account_ref, group_id_hex, disappearing_message_secs).await }).await?)
     }
     /// Encrypt plaintext attachments, upload the ciphertext blobs, and
     /// optionally send the resulting media references into the group. Each
@@ -3142,7 +3478,8 @@ impl Marmot {
     /// cannot hold beyond its reserve fails with `StorageFull` before anything
     /// is uploaded.
     pub async fn upload_media(&self, account_ref: String, group_id_hex: String, request: MediaUploadRequestFfi) -> Result<MediaUploadResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_upload_media(account_ref, group_id_hex, request).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_upload_media(account_ref, group_id_hex, request).await }).await?)
     }
     /// File-backed `upload_media`: each `source_path` is copied into the
     /// account's encrypted media store with bounded buffers before the first
@@ -3157,7 +3494,9 @@ impl Marmot {
     /// The resulting references and sent message are identical
     /// to `upload_media`'s.
     pub async fn upload_media_files(&self, account_ref: String, group_id_hex: String, request: MediaFileUploadRequestFfi, control: &MediaFileTransferControlFfi) -> Result<MediaUploadResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_upload_media_files(account_ref, group_id_hex, request, control.inner.clone()).await?)
+        let inner = self.inner.clone();
+        let control = control.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_upload_media_files(account_ref, group_id_hex, request, control).await }).await?)
     }
     /// File-backed `upload_media_with_client_token`. Every attachment is
     /// prepared and uploaded before durable admission. Cancellation observed
@@ -3165,12 +3504,15 @@ impl Marmot {
     /// admission starts it is not interruptible; follow `local_send_status`
     /// and timeline delivery updates for the outcome.
     pub async fn upload_media_files_with_client_token(&self, account_ref: String, group_id_hex: String, request: MediaFileUploadRequestFfi, control: &MediaFileTransferControlFfi, client_token: String) -> Result<MediaUploadSubmissionFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_upload_media_files_with_client_token(account_ref, group_id_hex, request, control.inner.clone(), client_token).await?)
+        let inner = self.inner.clone();
+        let control = control.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_upload_media_files_with_client_token(account_ref, group_id_hex, request, control, client_token).await }).await?)
     }
     /// Upload encrypted attachments, then admit a correlated message if send=true.
     /// Upload completion precedes durable message acceptance.
     pub async fn upload_media_with_client_token(&self, account_ref: String, group_id_hex: String, request: MediaUploadRequestFfi, client_token: String) -> Result<MediaUploadSubmissionFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_upload_media_with_client_token(account_ref, group_id_hex, request, client_token).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_upload_media_with_client_token(account_ref, group_id_hex, request, client_token).await }).await?)
     }
     /// `upload_media_files` for the draft attachments `attachment_ids` names
     /// (1..=64, in that order), read from the copies the draft holds. Upload
@@ -3179,22 +3521,28 @@ impl Marmot {
     /// current when the bodies are read. `blossom_server` overrides the
     /// group's endpoints. `control` reports progress and cancels.
     pub async fn upload_message_draft_attachments(&self, account_ref: String, revision: &MessageDraftRevisionFfi, attachment_ids: Vec<String>, blossom_server: Option<String>, control: &MediaFileTransferControlFfi) -> Result<MediaUploadResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_upload_message_draft_attachments(account_ref, revision.inner.clone(), attachment_ids, blossom_server, control.inner.clone()).await?)
+        let inner = self.inner.clone();
+        let revision = revision.inner.clone();
+        let control = control.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_upload_message_draft_attachments(account_ref, revision, attachment_ids, blossom_server, control).await }).await?)
     }
     /// Upload a staged founding image. A transfer failure is returned as an
     /// error after its failed status is durably recorded, and can be retried
     /// with the same id; an already uploaded id performs no duplicate HTTP
     /// transfer.
     pub async fn upload_prepared_group_image(&self, account_ref: String, upload_id: String) -> Result<PreparedGroupImageUploadFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_upload_prepared_group_image(account_ref, upload_id).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_upload_prepared_group_image(account_ref, upload_id).await }).await?)
     }
     /// Upload a public raster profile image to Blossom with the account's
     /// signer. The returned HTTPS URL can be published as kind:0 `picture`.
     pub async fn upload_profile_image(&self, account_ref: String, data: Vec<u8>, media_type: String, blossom_server: Option<String>) -> Result<String, MarmotKitError> {
-        Ok(self.inner.__ffi_upload_profile_image(account_ref, data, media_type, blossom_server).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_upload_profile_image(account_ref, data, media_type, blossom_server).await }).await?)
     }
     pub async fn upsert_push_registration(&self, account_ref: String, platform: PushPlatformFfi, raw_token: String, server_pubkey_hex: String, relay_hint: Option<String>) -> Result<PushRegistrationSyncResultFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_upsert_push_registration(account_ref, platform, raw_token, server_pubkey_hex, relay_hint).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_upsert_push_registration(account_ref, platform, raw_token, server_pubkey_hex, relay_hint).await }).await?)
     }
     pub fn usage_diagnostics_settings(&self) -> Result<UsageDiagnosticsSettingsFfi, MarmotKitError> {
         Ok(self.inner.usage_diagnostics_settings()?)
@@ -3205,7 +3553,8 @@ impl Marmot {
     /// Read the account's own kind-10030 emoji list and the sets it points
     /// to, as suggestions. Text only. MDK never publishes or edits this list.
     pub async fn user_emoji_list(&self, account_ref: String) -> Result<UserEmojiListFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_user_emoji_list(account_ref).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_user_emoji_list(account_ref).await }).await?)
     }
     /// Full cached Nostr kind:0 profile for an account id (name, display
     /// name, about, picture, nip05, lud16), if the runtime has one
@@ -3239,11 +3588,13 @@ impl Marmot {
     /// One initial snapshot and subsequent status/availability revision wakes.
     /// Closing this observer does not cancel the restore operation.
     pub async fn watch_backup_restore(&self, account_ref: String) -> Result<BackupRestoreSubscription, MarmotKitError> {
-        Ok(self.inner.__ffi_watch_backup_restore(account_ref).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_watch_backup_restore(account_ref).await }).await?.into())
     }
     /// Clear this account's selection for an accepted open poll.
     pub async fn withdraw_poll_vote(&self, account_ref: String, group_id_hex: String, poll_event_id: String) -> Result<SendSummaryFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_withdraw_poll_vote(account_ref, group_id_hex, poll_event_id).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_withdraw_poll_vote(account_ref, group_id_hex, poll_event_id).await }).await?)
     }
 }
 
@@ -3313,11 +3664,12 @@ impl From<Arc<upstream::MessagesSubscription>> for MessagesSubscription {
 
 impl MessagesSubscription {
     pub async fn next(&self) -> Option<MessageUpdateFfi> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => None,
-            v = self.inner.__ffi_next() => v.map(|v| v.into()),
+            v = crate::api::executor::run(async move { inner.__ffi_next().await }) => v.map(|v| v.into()),
         }
     }
     pub fn snapshot(&self) -> Vec<AppMessageRecordFfi> {
@@ -3345,7 +3697,8 @@ impl From<Arc<upstream::Nip46SessionFfi>> for Nip46SessionFfi {
 impl Nip46SessionFfi {
     /// Approve only the exact snapshot returned by review_permissions.
     pub async fn approve_permissions(&self, version: u32, grants: Vec<String>) -> Result<(), Nip46ErrorFfi> {
-        Ok(self.inner.__ffi_approve_permissions(version, grants).await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_approve_permissions(version, grants).await }).await?)
     }
     /// Permanently cancel this session and interrupt pending work.
     pub fn cancel(&self) {
@@ -3362,7 +3715,8 @@ impl Nip46SessionFfi {
     /// Pair or reconnect and verify the pinned account identity before nip46_login.
     /// This bounded, caller-cancellable call makes no account changes while unbound.
     pub async fn connect(&self) -> Result<String, Nip46ErrorFfi> {
-        Ok(self.inner.__ffi_connect().await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_connect().await }).await?)
     }
     /// Interrupt transport work while permitting a later explicit reconnect.
     pub fn disconnect(&self) {
@@ -3377,11 +3731,13 @@ impl Nip46SessionFfi {
     /// A vault deletion error stops signing but retains cleanup ownership;
     /// retry logout or account-level removal after the vault recovers.
     pub async fn logout(&self) -> Result<(), Nip46ErrorFfi> {
-        Ok(self.inner.__ffi_logout().await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_logout().await }).await?)
     }
     /// Start listening before displaying a client-initiated pairing URI.
     pub async fn pairing_offer(&self) -> Result<String, Nip46ErrorFfi> {
-        Ok(self.inner.__ffi_pairing_offer().await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_pairing_offer().await }).await?)
     }
     /// Return the currently required grants without approving them.
     pub fn permissions(&self) -> Nip46PermissionsFfi {
@@ -3389,7 +3745,8 @@ impl Nip46SessionFfi {
     }
     /// Check the remote signer through the shared transport.
     pub async fn ping(&self) -> Result<(), Nip46ErrorFfi> {
-        Ok(self.inner.__ffi_ping().await?)
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_ping().await }).await?)
     }
     /// Record the exact version and grants presented for user review.
     pub fn review_permissions(&self) -> Nip46PermissionsFfi {
@@ -3423,11 +3780,12 @@ impl From<Arc<upstream::NotificationsSubscription>> for NotificationsSubscriptio
 
 impl NotificationsSubscription {
     pub async fn next(&self) -> Option<NotificationUpdateFfi> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => None,
-            v = self.inner.__ffi_next() => v,
+            v = crate::api::executor::run(async move { inner.__ffi_next().await }) => v,
         }
     }
     /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
@@ -3451,11 +3809,12 @@ impl From<Arc<upstream::OnboardingSubscription>> for OnboardingSubscription {
 
 impl OnboardingSubscription {
     pub async fn next(&self) -> Option<OnboardingSnapshotFfi> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => None,
-            v = self.inner.__ffi_next() => v,
+            v = crate::api::executor::run(async move { inner.__ffi_next().await }) => v,
         }
     }
     pub fn snapshot(&self) -> OnboardingSnapshotFfi {
@@ -3484,11 +3843,12 @@ impl From<Arc<upstream::PresentedChatListSubscription>> for PresentedChatListSub
 
 impl PresentedChatListSubscription {
     pub async fn next(&self) -> Result<Option<PresentedChatListUpdateFfi>, MarmotKitError> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => Ok(None),
-            v = self.inner.__ffi_next() => Ok(v?.map(|v| v.into())),
+            v = crate::api::executor::run(async move { inner.__ffi_next().await }) => Ok(v?.map(|v| v.into())),
         }
     }
     /// Take the initial snapshot once, with generation and sequence zero.
@@ -3518,11 +3878,12 @@ impl From<Arc<upstream::RelayLivenessSubscription>> for RelayLivenessSubscriptio
 impl RelayLivenessSubscription {
     /// Receive the latest complete snapshot, or None after cancellation or runtime shutdown.
     pub async fn next(&self) -> Result<Option<Vec<RelayLivenessFfi>>, MarmotKitError> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => Ok(None),
-            v = self.inner.__ffi_next() => Ok(v?),
+            v = crate::api::executor::run(async move { inner.__ffi_next().await }) => Ok(v?),
         }
     }
     /// Take the initial snapshot once; subsequent calls return an empty list.
@@ -3581,19 +3942,21 @@ impl TimelineMessagesSubscription {
     /// pagination operates on — render it directly. Use
     /// [`next_update`](Self::next_update) instead to receive the raw delta.
     pub async fn next(&self) -> Option<TimelinePageFfi> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => None,
-            v = self.inner.__ffi_next() => v.map(|v| v.into()),
+            v = crate::api::executor::run(async move { inner.__ffi_next().await }) => v.map(|v| v.into()),
         }
     }
     pub async fn next_update(&self) -> Option<TimelineSubscriptionUpdateFfi> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => None,
-            v = self.inner.__ffi_next_update() => v.map(|v| v.into()),
+            v = crate::api::executor::run(async move { inner.__ffi_next_update().await }) => v.map(|v| v.into()),
         }
     }
     /// Extend the materialized window toward older history by up to `count`
@@ -3605,14 +3968,16 @@ impl TimelineMessagesSubscription {
     /// task can paginate without blocking (and this never blocks the UI thread,
     /// unlike the synchronous `Marmot::timeline_messages`).
     pub async fn paginate_backwards(&self, count: u32) -> Result<TimelinePageFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_paginate_backwards(count).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_paginate_backwards(count).await }).await?.into())
     }
     /// Extend the materialized window toward the live head by up to `count`
     /// messages and return the new window. Reaching the head re-anchors the
     /// window (`has_more_after` becomes false). Same windowing/threading
     /// guarantees as [`paginate_backwards`](Self::paginate_backwards).
     pub async fn paginate_forwards(&self, count: u32) -> Result<TimelinePageFfi, MarmotKitError> {
-        Ok(self.inner.__ffi_paginate_forwards(count).await?.into())
+        let inner = self.inner.clone();
+        Ok(crate::api::executor::run(async move { inner.__ffi_paginate_forwards(count).await }).await?.into())
     }
     pub fn snapshot(&self) -> Option<TimelinePageFfi> {
         self.inner.snapshot().map(|v| v.into())
@@ -3647,11 +4012,12 @@ impl UserSearchSubscription {
     /// either signal. Dropping this object stops the traversal at its next
     /// checkpoint.
     pub async fn next_update(&self) -> Option<UserSearchUpdateFfi> {
+        let inner = self.inner.clone();
         let mut cancelled = self.cancel.subscribe();
         tokio::select! {
             biased;
             _ = cancelled.wait_for(|c| *c) => None,
-            v = self.inner.__ffi_next_update() => v.map(|v| v.into()),
+            v = crate::api::executor::run(async move { inner.__ffi_next_update().await }) => v.map(|v| v.into()),
         }
     }
     /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.

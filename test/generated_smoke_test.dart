@@ -44,7 +44,10 @@ void main() {
   test('idle_subscription_cancel_releases_next', () async {
     final m = await open(root.path);
     final sub = await m.subscribeEvents();
-    final pending = sub.next();
+    var done = false;
+    final pending = sub.next()..whenComplete(() => done = true);
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    expect(done, isFalse, reason: 'next() on an idle subscription must wait');
     sub.cancel();
     expect(await pending.timeout(const Duration(milliseconds: 500)), isNull);
     // A receive started after cancel returns at once too.

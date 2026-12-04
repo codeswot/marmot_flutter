@@ -8,11 +8,16 @@ crate-type = ["cdylib", "staticlib"]
 
 [dependencies]
 flutter_rust_bridge = "=2.12.0"
-futures = "0.3"
+# thread-pool: api/executor.rs polls upstream futures outside any Tokio runtime (ruling R11).
+futures = { version = "0.3", features = ["thread-pool"] }
 futures-timer = "3"
 # Subscription cancel signal (watch) and select! in generated receive methods; version from upstream's lock.
-tokio = { version = "1.52.1", features = ["sync", "macros"] }
+tokio = { version = "1.52.1", features = ["macros", "sync"] }
 upstream = { package = "marmot-uniffi", git = "https://github.com/marmot-protocol/mdk", tag = "v0.20.0" }
+
+[dev-dependencies]
+# api/executor.rs tests stand in for frb's runtime-entered caller.
+tokio = { version = "1.52.1", features = ["rt"] }
 
 [features]
 # Host library without the bridge, read by tool/bridgegen (see justfile `generate`).

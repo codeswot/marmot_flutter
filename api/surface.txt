@@ -970,3 +970,5 @@ defaults-not-carried
   Marmot.login_external_signer(inbox_relays) = EmptySequence
   Marmot.login_recovering_incomplete_setup(inbox_relays) = EmptySequence
   Marmot.publish_relay_lists(inbox_relays) = EmptySequence
+dart-renamed
+  ProductPropertyKindFfi::Enum -> enum_

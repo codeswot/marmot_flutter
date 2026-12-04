@@ -32239,7 +32239,7 @@ impl SseDecode for crate::api::generated::types::AppGroupEncryptedMediaComponent
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_componentId = <u32>::sse_decode(deserializer);
         let mut var_component = <String>::sse_decode(deserializer);
-        let mut var_required_ = <bool>::sse_decode(deserializer);
+        let mut var_required = <bool>::sse_decode(deserializer);
         let mut var_version =
             <Option<crate::api::generated::types::EncryptedMediaVersionFfi>>::sse_decode(
                 deserializer,
@@ -32251,7 +32251,7 @@ impl SseDecode for crate::api::generated::types::AppGroupEncryptedMediaComponent
         return crate::api::generated::types::AppGroupEncryptedMediaComponentFfi {
             component_id: var_componentId,
             component: var_component,
-            required: var_required_,
+            required: var_required,
             version: var_version,
             media_format: var_mediaFormat,
             allowed_locator_kinds: var_allowedLocatorKinds,
@@ -33578,7 +33578,7 @@ impl SseDecode for crate::api::generated::types::AvatarBytesFfi {
             <crate::api::generated::types::AvatarAvailabilityFfi>::sse_decode(deserializer);
         let mut var_contentRevision = <u64>::sse_decode(deserializer);
         let mut var_byteCount = <u64>::sse_decode(deserializer);
-        let mut var_deferred_ = <bool>::sse_decode(deserializer);
+        let mut var_deferred = <bool>::sse_decode(deserializer);
         let mut var_bytes = <Vec<u8>>::sse_decode(deserializer);
         let mut var_mediaType = <Option<String>>::sse_decode(deserializer);
         let mut var_width = <u32>::sse_decode(deserializer);
@@ -33588,7 +33588,7 @@ impl SseDecode for crate::api::generated::types::AvatarBytesFfi {
             availability: var_availability,
             content_revision: var_contentRevision,
             byte_count: var_byteCount,
-            deferred: var_deferred_,
+            deferred: var_deferred,
             bytes: var_bytes,
             media_type: var_mediaType,
             width: var_width,
@@ -35346,12 +35346,12 @@ impl SseDecode for crate::api::generated::types::EmojiSetInstallProgressFfi {
 impl SseDecode for crate::api::generated::types::EmojiSetInstallResultFfi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_set_ = <crate::api::generated::types::EmojiSetFfi>::sse_decode(deserializer);
+        let mut var_set = <crate::api::generated::types::EmojiSetFfi>::sse_decode(deserializer);
         let mut var_installedCount = <u32>::sse_decode(deserializer);
         let mut var_skipped =
             <Vec<crate::api::generated::types::EmojiSkipFfi>>::sse_decode(deserializer);
         return crate::api::generated::types::EmojiSetInstallResultFfi {
-            set: var_set_,
+            set: var_set,
             installed_count: var_installedCount,
             skipped: var_skipped,
         };
@@ -38776,13 +38776,13 @@ impl SseDecode for crate::api::generated::types::MaintenanceRunSummaryFfi {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_published = <u32>::sse_decode(deserializer);
         let mut var_messageIds = <Vec<String>>::sse_decode(deserializer);
-        let mut var_deferred_ = <u32>::sse_decode(deserializer);
+        let mut var_deferred = <u32>::sse_decode(deserializer);
         let mut var_ambiguousExposure = <u32>::sse_decode(deserializer);
         let mut var_failures = <u32>::sse_decode(deserializer);
         return crate::api::generated::types::MaintenanceRunSummaryFfi {
             published: var_published,
             message_ids: var_messageIds,
-            deferred: var_deferred_,
+            deferred: var_deferred,
             ambiguous_exposure: var_ambiguousExposure,
             failures: var_failures,
         };
@@ -43202,14 +43202,14 @@ impl SseDecode for crate::api::generated::types::ProductAnalyticsRuntimeConfigFf
         let mut var_registry =
             <Vec<crate::api::generated::types::ProductEventSchemaFfi>>::sse_decode(deserializer);
         let mut var_allowLoopback = <bool>::sse_decode(deserializer);
-        let mut var_operator_ = <String>::sse_decode(deserializer);
+        let mut var_operator = <String>::sse_decode(deserializer);
         return crate::api::generated::types::ProductAnalyticsRuntimeConfigFfi {
             events_endpoint: var_eventsEndpoint,
             app_key: var_appKey,
             metadata: var_metadata,
             registry: var_registry,
             allow_loopback: var_allowLoopback,
-            operator: var_operator_,
+            operator: var_operator,
         };
     }
 }

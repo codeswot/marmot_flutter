@@ -1,5 +1,6 @@
 pub mod callbacks;
 pub mod generated;
+pub mod executor;
 use flutter_rust_bridge::frb;
 
 #[frb(init)]

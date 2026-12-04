@@ -12,6 +12,52 @@ pub struct Emitted {
     pub files: Vec<(&'static str, String)>,
     /// `Type.field = literal` for uniffi defaults frb cannot express; listed in api/surface.txt.
     pub defaults_not_carried: Vec<String>,
+    /// `Owner.name -> dart_name` for names frb must rename (Dart reserved words); listed in api/surface.txt.
+    pub dart_renamed: Vec<String>,
+}
+
+/// Dart built-in identifiers: legal Dart names, but frb appends `_` to them. An explicit
+/// `#[frb(name)]` keeps upstream's spelling (Kotlin and Swift say `export()`, `required`).
+const DART_BUILTIN: [&str; 22] = [
+    "abstract", "as", "covariant", "deferred", "dynamic", "export", "extension", "external", "factory", "get", "implements",
+    "import", "interface", "late", "library", "mixin", "operator", "part", "required", "set", "static", "typedef",
+];
+
+/// Dart reserved words: cannot be Dart names, so frb's `name_` stays and is listed.
+const DART_RESERVED: [&str; 33] = [
+    "assert", "break", "case", "catch", "class", "const", "continue", "default", "do", "else", "enum", "extends", "false",
+    "final", "finally", "for", "if", "in", "is", "new", "null", "rethrow", "return", "super", "switch", "this", "throw",
+    "true", "try", "var", "void", "while", "with",
+];
+
+/// What a name needs in Dart (lowerCamelCase of `name`; only single words can collide).
+pub(crate) enum DartName {
+    Plain,
+    /// Needs `#[frb(name = "...")]`.
+    Builtin(String),
+    /// frb renames it to `word_`.
+    Reserved(String),
+}
+
+pub(crate) fn dart_name(name: &str) -> DartName {
+    let mut c = name.chars();
+    let word: String = c.next().map(|f| f.to_lowercase().chain(c).collect()).unwrap_or_default();
+    if DART_BUILTIN.contains(&word.as_str()) {
+        DartName::Builtin(word)
+    } else if DART_RESERVED.contains(&word.as_str()) {
+        DartName::Reserved(word)
+    } else {
+        DartName::Plain
+    }
+}
+
+/// Writes the `#[frb(name)]` a field, method or function needs, or records frb's rename.
+pub(crate) fn name_attr(o: &mut String, indent: &str, at: &str, name: &str, renamed: &mut Vec<String>) {
+    match dart_name(name) {
+        DartName::Plain => {}
+        DartName::Builtin(w) => writeln!(o, "{indent}#[frb(name = \"{w}\")]").unwrap(),
+        DartName::Reserved(w) => renamed.push(format!("{at} -> {w}_")),
+    }
 }
 
 /// uniffi metadata records only the crate (`marmot_uniffi`) as a type's module path, but
@@ -133,9 +179,10 @@ fn default_attr(lit: &LiteralMetadata, t: &Type) -> Option<String> {
     }
 }
 
-fn fields(o: &mut String, owner: &str, fs: &[FieldMetadata], indent: &str, vis: &str, not_carried: &mut Vec<String>) -> Result<()> {
+fn fields(o: &mut String, owner: &str, fs: &[FieldMetadata], indent: &str, vis: &str, not_carried: &mut Vec<String>, renamed: &mut Vec<String>) -> Result<()> {
     for f in fs {
         docs(o, indent, &f.docstring);
+        name_attr(o, indent, &format!("{owner}.{}", f.name), &f.name, renamed);
         if let Some(lit) = &f.default {
             match default_attr(lit, &f.ty) {
                 Some(a) => writeln!(o, "{indent}#[frb(default = {a})]").unwrap(),
@@ -183,6 +230,7 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
 
     let mut o = header(tag);
     let mut not_carried = Vec::new();
+    let mut renamed = Vec::new();
     let mut opaque_used = BTreeSet::new();
     let mut adapters_used = BTreeSet::new();
     let mut body = String::new();
@@ -205,7 +253,7 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
                 writeln!(b, "\npub use {up};").unwrap();
                 docs(b, "", &r.docstring);
                 writeln!(b, "#[frb(mirror({}))]\npub struct _{} {{", r.name, r.name).unwrap();
-                fields(b, &r.name, &r.fields, "    ", "pub ", &mut not_carried)?;
+                fields(b, &r.name, &r.fields, "    ", "pub ", &mut not_carried, &mut renamed)?;
                 writeln!(b, "}}").unwrap();
             }
             TypeRule::Owned => {
@@ -213,7 +261,7 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
                 docs(b, "", &r.docstring);
                 // Without it frb turns a struct with an opaque field into an opaque handle itself.
                 writeln!(b, "#[frb(non_opaque)]\npub struct {} {{", r.name).unwrap();
-                fields(b, &r.name, &r.fields, "    ", "pub ", &mut not_carried)?;
+                fields(b, &r.name, &r.fields, "    ", "pub ", &mut not_carried, &mut renamed)?;
                 writeln!(b, "}}").unwrap();
                 let mut impl_from = |d: Dir, from: &str, to: &str| -> Result<()> {
                     writeln!(b, "\nimpl From<{from}> for {to} {{\n    fn from(v: {from}) -> Self {{\n        Self {{").unwrap();
@@ -248,11 +296,16 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
         }
         for v in &e.variants {
             docs(b, "    ", &v.docstring);
+            match dart_name(&v.name) {
+                DartName::Plain => {}
+                DartName::Builtin(w) => bail!("enum variant `{}::{}` is Dart's `{w}`: no frb rule to keep that name", e.name, v.name),
+                DartName::Reserved(w) => renamed.push(format!("{}::{} -> {w}_", e.name, v.name)),
+            }
             if v.fields.is_empty() {
                 writeln!(b, "    {},", v.name).unwrap();
             } else {
                 writeln!(b, "    {} {{", v.name).unwrap();
-                fields(b, &format!("{}::{}", e.name, v.name), &v.fields, "        ", "", &mut not_carried)?;
+                fields(b, &format!("{}::{}", e.name, v.name), &v.fields, "        ", "", &mut not_carried, &mut renamed)?;
                 writeln!(b, "    }},").unwrap();
             }
         }
@@ -299,7 +352,7 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
     o.push_str(&body);
 
     let modrs = format!("{}{UPSTREAM_NAMESPACE}pub mod functions;\npub mod objects;\npub mod types;\n", header(tag));
-    Ok(Emitted { files: vec![("mod.rs", modrs), ("types.rs", o)], defaults_not_carried: not_carried })
+    Ok(Emitted { files: vec![("mod.rs", modrs), ("types.rs", o)], defaults_not_carried: not_carried, dart_renamed: renamed })
 }
 
 /// Types holding (through fields) a callback: a Dart adapter cannot be rebuilt from an
