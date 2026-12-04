@@ -8,5 +8,6 @@ mod upstream {
     pub use ::upstream::subscriptions::*;
 }
 
+pub mod functions;
 pub mod objects;
 pub mod types;

@@ -2979,6 +2979,7 @@ dependencies = [
  "futures",
  "futures-timer",
  "marmot-uniffi",
+ "tokio",
 ]
 
 [[package]]

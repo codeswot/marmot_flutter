@@ -963,3 +963,10 @@ enum UnrecognizedSignInStateFfi { Prompt, NotNow, LinkedElsewhere, RejectedElsew
 enum UsageDiagnosticsDecisionFfi { AcceptanceRequired, Declined, Granted }
 defaults-not-carried
   AttachmentStorageUsageFfi.draft_bytes = UInt(0, Decimal, UInt64)
+  Marmot.create_identity(inbox_relays) = EmptySequence
+  Marmot.create_identity_with_initial_profile(inbox_relays) = EmptySequence
+  Marmot.create_identity_with_profile(inbox_relays) = EmptySequence
+  Marmot.login(inbox_relays) = EmptySequence
+  Marmot.login_external_signer(inbox_relays) = EmptySequence
+  Marmot.login_recovering_incomplete_setup(inbox_relays) = EmptySequence
+  Marmot.publish_relay_lists(inbox_relays) = EmptySequence

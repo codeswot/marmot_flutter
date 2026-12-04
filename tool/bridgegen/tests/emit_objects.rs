@@ -1,0 +1,144 @@
+use bridgegen::classify::{classify, TypeRule};
+use bridgegen::emit_objects::emit;
+use bridgegen::load::Surface;
+use std::collections::BTreeMap;
+use uniffi_meta::{
+    ConstructorMetadata, EnumMetadata, EnumShape, FieldMetadata, FnParamMetadata, MethodMetadata, ObjectImpl, ObjectMetadata, Type,
+    VariantMetadata,
+};
+
+const M: &str = "marmot_uniffi";
+
+fn object(name: &str, imp: ObjectImpl) -> ObjectMetadata {
+    ObjectMetadata { module_path: M.into(), name: name.into(), remote: false, imp, docstring: None }
+}
+fn obj_t(name: &str) -> Type {
+    Type::Object { module_path: M.into(), name: name.into(), imp: ObjectImpl::Struct }
+}
+fn enum_t(name: &str) -> Type {
+    Type::Enum { module_path: M.into(), name: name.into() }
+}
+fn opt(t: Type) -> Type {
+    Type::Optional { inner_type: Box::new(t) }
+}
+fn method(owner: &str, name: &str, is_async: bool, inputs: Vec<FnParamMetadata>, ret: Option<Type>, doc: Option<&str>) -> MethodMetadata {
+    MethodMetadata {
+        module_path: M.into(),
+        self_name: owner.into(),
+        name: name.into(),
+        is_async,
+        inputs,
+        return_type: ret,
+        throws: Some(enum_t("MarmotKitError")),
+        takes_self_by_arc: false,
+        checksum: None,
+        docstring: doc.map(Into::into),
+    }
+}
+
+/// Marmot + EventsSubscription with an Owned error and event, and upstream's two callback traits.
+fn fixture() -> (Surface, BTreeMap<String, TypeRule>) {
+    let owned = |name: &str| EnumMetadata {
+        module_path: M.into(),
+        name: name.into(),
+        shape: EnumShape::Enum,
+        remote: false,
+        variants: vec![VariantMetadata {
+            name: "Other".into(),
+            discr: None,
+            fields: vec![FieldMetadata { name: "message".into(), ty: Type::String, default: None, docstring: None }],
+            docstring: None,
+        }],
+        discr_type: None,
+        non_exhaustive: false,
+        docstring: None,
+    };
+    let s = Surface {
+        objects: vec![object("EventsSubscription", ObjectImpl::Struct), object("Marmot", ObjectImpl::Struct)],
+        callback_traits: vec![object("ExternalAccountSignerFfi", ObjectImpl::CallbackTrait), object("SecretStore", ObjectImpl::CallbackTrait)],
+        enums: vec![owned("MarmotEventFfi"), owned("MarmotKitError")],
+        methods: vec![
+            method("EventsSubscription", "next", true, vec![], Some(opt(enum_t("MarmotEventFfi"))), None),
+            method("Marmot", "list_accounts", false, vec![], Some(Type::Sequence { inner_type: Box::new(Type::String) }), None),
+            method("Marmot", "start", true, vec![], None, Some("Start the runtime.\n\nUses `<root>/db` & <root>.")),
+            method("Marmot", "subscribe_events", false, vec![], Some(obj_t("EventsSubscription")), None),
+        ],
+        constructors: vec![ConstructorMetadata {
+            module_path: M.into(),
+            self_name: "Marmot".into(),
+            name: "new_with_configuration".into(),
+            is_async: false,
+            inputs: vec![FnParamMetadata::simple("root_path", Type::String)],
+            throws: Some(enum_t("MarmotKitError")),
+            checksum: None,
+            docstring: None,
+        }],
+        ..Default::default()
+    };
+    let rules = classify(&s).unwrap();
+    (s, rules)
+}
+
+fn objects_rs() -> String {
+    let (s, rules) = fixture();
+    emit(&s, &rules, "v0.20.0").unwrap().files.into_iter().find(|(n, _)| *n == "objects.rs").unwrap().1
+}
+
+#[test]
+fn async_method_calls_ffi_wrapper() {
+    let o = objects_rs();
+    assert!(o.contains("pub async fn start(&self) -> Result<(), MarmotKitError>"), "{o}");
+    assert!(o.contains("self.inner.__ffi_start().await?"), "{o}");
+}
+
+#[test]
+fn sync_method_calls_direct() {
+    let o = objects_rs();
+    // R1: upstream-sync methods are still non-sync exports (no #[frb(sync)]).
+    assert!(o.contains("pub fn list_accounts(&self) -> Result<Vec<String>, MarmotKitError>"), "{o}");
+    assert!(o.contains("self.inner.list_accounts()?"), "{o}");
+    assert!(o.contains("pub fn new_with_configuration(root_path: String) -> Result<Marmot, MarmotKitError>"), "{o}");
+    assert!(o.contains("upstream::Marmot::new_with_configuration(root_path)?"), "{o}");
+    assert_eq!(o.matches("#[frb(sync)]").count(), 1, "only EventsSubscription.cancel is sync: {o}");
+}
+
+#[test]
+fn arc_return_wraps_opaque() {
+    let o = objects_rs();
+    assert!(o.contains("pub fn subscribe_events(&self) -> Result<EventsSubscription, MarmotKitError>"), "{o}");
+    assert!(o.contains("impl From<Arc<upstream::EventsSubscription>> for EventsSubscription"), "{o}");
+    assert!(o.contains("#[frb(opaque)]\npub struct Marmot {"), "{o}");
+}
+
+#[test]
+fn receive_method_selects_on_cancel() {
+    let o = objects_rs();
+    assert!(o.contains("#[frb(sync)]\n    pub fn cancel(&self)"), "{o}");
+    assert!(o.contains("tokio::select!"), "{o}");
+    assert!(o.contains("self.inner.__ffi_next()"), "{o}");
+    assert!(o.contains("wait_for(|c| *c)"), "{o}");
+}
+
+#[test]
+fn docs_are_copied() {
+    let o = objects_rs();
+    assert!(o.contains("    /// Start the runtime.\n    ///\n    /// Uses `<root>/db` & &lt;root&gt;.\n    pub async fn start"), "{o}");
+}
+
+#[test]
+fn non_string_map_key_in_signature_errors() {
+    let (mut s, rules) = fixture();
+    let map = Type::Map { key_type: Box::new(Type::UInt32), value_type: Box::new(Type::String) };
+    s.methods.push(method("Marmot", "counts", false, vec![], Some(map), None));
+    let e = format!("{:#}", emit(&s, &rules, "v0.20.0").err().unwrap());
+    assert!(e.contains("Marmot.counts") && e.contains("key"), "{e}");
+}
+
+#[test]
+fn dart_builtin_identifier_keeps_its_name() {
+    // frb would otherwise rename `export` to `export_`; Kotlin and Swift spell it `export`.
+    let (mut s, rules) = fixture();
+    s.methods.push(method("Marmot", "export", false, vec![], Some(Type::String), None));
+    let o = emit(&s, &rules, "v0.20.0").unwrap().files.into_iter().find(|(n, _)| *n == "objects.rs").unwrap().1;
+    assert!(o.contains("    #[frb(name = \"export\")]\n    pub fn export(&self)"), "{o}");
+}

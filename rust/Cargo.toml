@@ -10,6 +10,8 @@ crate-type = ["cdylib", "staticlib"]
 flutter_rust_bridge = "=2.12.0"
 futures = "0.3"
 futures-timer = "3"
+# Subscription cancel signal (watch) and select! in generated receive methods; version from upstream's lock.
+tokio = { version = "1.52.1", features = ["sync", "macros"] }
 upstream = { package = "marmot-uniffi", git = "https://github.com/marmot-protocol/mdk", tag = "v0.20.0" }
 
 [features]

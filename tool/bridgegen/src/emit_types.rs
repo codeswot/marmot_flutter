@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
 use uniffi_meta::{FieldMetadata, LiteralMetadata, ObjectImpl, Type};
 
-type Rules = BTreeMap<String, TypeRule>;
+pub(crate) type Rules = BTreeMap<String, TypeRule>;
 
 pub struct Emitted {
     /// (file name under the output dir, contents)
@@ -24,7 +24,7 @@ pub fn header(tag: &str) -> String {
 }
 
 /// Hand-written adapter (rust/src/api/callbacks.rs) for each upstream callback trait.
-fn adapter(name: &str) -> Result<&'static str> {
+pub(crate) fn adapter(name: &str) -> Result<&'static str> {
     Ok(match name {
         "SecretStore" => "DartSecretStore",
         "ExternalAccountSignerFfi" => "DartExternalAccountSigner",
@@ -32,7 +32,7 @@ fn adapter(name: &str) -> Result<&'static str> {
     })
 }
 
-fn rust_ty(t: &Type) -> Result<String> {
+pub(crate) fn rust_ty(t: &Type) -> Result<String> {
     Ok(match t {
         Type::UInt8 => "u8".into(),
         Type::Int8 => "i8".into(),
@@ -52,13 +52,18 @@ fn rust_ty(t: &Type) -> Result<String> {
         Type::Object { name, imp: ObjectImpl::CallbackTrait, .. } => adapter(name)?.into(),
         Type::Optional { inner_type } => format!("Option<{}>", rust_ty(inner_type)?),
         Type::Sequence { inner_type } => format!("Vec<{}>", rust_ty(inner_type)?),
-        Type::Map { value_type, .. } => format!("std::collections::HashMap<String, {}>", rust_ty(value_type)?),
+        Type::Map { key_type, value_type } => {
+            if **key_type != Type::String {
+                bail!("unsupported map key {key_type:?}: only String keys are bridged");
+            }
+            format!("std::collections::HashMap<String, {}>", rust_ty(value_type)?)
+        }
         other => bail!("unsupported field type {other:?}: no bridge rule"),
     })
 }
 
 #[derive(Clone, Copy, PartialEq)]
-enum Dir {
+pub(crate) enum Dir {
     /// upstream -> ours
     Up,
     /// ours -> upstream
@@ -66,11 +71,12 @@ enum Dir {
 }
 
 /// Expression converting `e` of type `t` in direction `d`; None when the value passes through unchanged.
-fn conv(e: &str, t: &Type, rules: &Rules, d: Dir) -> Result<Option<String>> {
+pub(crate) fn conv(e: &str, t: &Type, rules: &Rules, d: Dir) -> Result<Option<String>> {
     Ok(match t {
         Type::Record { name, .. } | Type::Enum { name, .. } => (rules.get(name) == Some(&TypeRule::Owned)).then(|| format!("{e}.into()")),
-        Type::Object { name, imp: ObjectImpl::Struct, .. } => Some(match d {
-            Dir::Up => format!("{name} {{ inner: {e} }}"),
+        // Up: `From<Arc<upstream X>>` in objects.rs (subscriptions also need their cancel signal).
+        Type::Object { imp: ObjectImpl::Struct, .. } => Some(match d {
+            Dir::Up => format!("{e}.into()"),
             Dir::Down => format!("{e}.inner"),
         }),
         Type::Object { name, imp: ObjectImpl::CallbackTrait, module_path } => match d {
@@ -84,7 +90,7 @@ fn conv(e: &str, t: &Type, rules: &Rules, d: Dir) -> Result<Option<String>> {
     })
 }
 
-fn conv_or(e: &str, t: &Type, rules: &Rules, d: Dir) -> Result<String> {
+pub(crate) fn conv_or(e: &str, t: &Type, rules: &Rules, d: Dir) -> Result<String> {
     Ok(conv(e, t, rules, d)?.unwrap_or_else(|| e.to_string()))
 }
 
@@ -292,16 +298,8 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
     }
     o.push_str(&body);
 
-    // ponytail: handle declarations only; Task 4's emit_objects owns objects.rs and adds the methods.
-    let mut objects = header(tag);
-    writeln!(objects, "use super::upstream;\nuse flutter_rust_bridge::frb;\nuse std::sync::Arc;").unwrap();
-    for x in s.objects.iter().filter(|x| opaque_used.contains(x.name.as_str())) {
-        writeln!(objects).unwrap();
-        docs(&mut objects, "", &x.docstring);
-        writeln!(objects, "#[frb(opaque)]\npub struct {} {{\n    pub(crate) inner: Arc<{}>,\n}}", x.name, upstream_path(&x.module_path, &x.name)).unwrap();
-    }
-    let modrs = format!("{}{UPSTREAM_NAMESPACE}pub mod objects;\npub mod types;\n", header(tag));
-    Ok(Emitted { files: vec![("mod.rs", modrs), ("objects.rs", objects), ("types.rs", o)], defaults_not_carried: not_carried })
+    let modrs = format!("{}{UPSTREAM_NAMESPACE}pub mod functions;\npub mod objects;\npub mod types;\n", header(tag));
+    Ok(Emitted { files: vec![("mod.rs", modrs), ("types.rs", o)], defaults_not_carried: not_carried })
 }
 
 /// Types holding (through fields) a callback: a Dart adapter cannot be rebuilt from an

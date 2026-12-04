@@ -1,5 +1,5 @@
 use anyhow::{bail, Context, Result};
-use bridgegen::{classify::classify, emit_types, load::load, surface::render};
+use bridgegen::{classify::classify, emit_objects, emit_types, load::load, surface::render};
 use camino::Utf8PathBuf;
 
 const MARMOT_VERSION: &str = include_str!("../../../MARMOT_VERSION");
@@ -32,7 +32,11 @@ fn main() -> Result<()> {
     let lib = lib.context("usage: bridgegen <library> [--surface FILE] [--rust-out DIR] [--dart-out DIR] [--check]")?;
     let tag = MARMOT_VERSION.lines().find_map(|l| l.strip_prefix("tag=")).context("MARMOT_VERSION has no tag=")?;
     let s = load(&lib)?;
-    let emitted = emit_types::emit(&s, &classify(&s)?, tag)?;
+    let rules = classify(&s)?;
+    let mut emitted = emit_types::emit(&s, &rules, tag)?;
+    let objects = emit_objects::emit(&s, &rules, tag)?;
+    emitted.files.extend(objects.files);
+    emitted.defaults_not_carried.extend(objects.defaults_not_carried);
     if let Some(dir) = rust_out {
         if !check {
             std::fs::create_dir_all(&dir)?;

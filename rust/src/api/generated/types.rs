@@ -34,8 +34,8 @@ impl From<upstream::AccountAttachmentPageFfi> for AccountAttachmentPageFfi {
     fn from(v: upstream::AccountAttachmentPageFfi) -> Self {
         Self {
             entries: v.entries.into_iter().map(|v| v.into()).collect(),
-            version: AccountAttachmentVersion { inner: v.version },
-            next_cursor: v.next_cursor.map(|v| AccountAttachmentCursor { inner: v }),
+            version: v.version.into(),
+            next_cursor: v.next_cursor.map(|v| v.into()),
             next_expiry: v.next_expiry,
         }
     }
@@ -786,8 +786,8 @@ impl From<upstream::AttachmentPageFfi> for AttachmentPageFfi {
     fn from(v: upstream::AttachmentPageFfi) -> Self {
         Self {
             entries: v.entries.into_iter().map(|v| v.into()).collect(),
-            version: AttachmentHistoryVersion { inner: v.version },
-            next_cursor: v.next_cursor.map(|v| AttachmentHistoryCursor { inner: v }),
+            version: v.version.into(),
+            next_cursor: v.next_cursor.map(|v| v.into()),
             has_more: v.has_more,
         }
     }
@@ -1404,7 +1404,7 @@ impl From<upstream::ChatStoragePageFfi> for ChatStoragePageFfi {
     fn from(v: upstream::ChatStoragePageFfi) -> Self {
         Self {
             chats: v.chats,
-            next_cursor: v.next_cursor.map(|v| ChatStorageCursor { inner: v }),
+            next_cursor: v.next_cursor.map(|v| v.into()),
         }
     }
 }
@@ -3481,7 +3481,7 @@ pub struct PresentedChatRowFfi {
 impl From<upstream::PresentedChatRowFfi> for PresentedChatRowFfi {
     fn from(v: upstream::PresentedChatRowFfi) -> Self {
         Self {
-            draft_version: v.draft_version.map(|v| ChatListDraftVersionFfi { inner: v }),
+            draft_version: v.draft_version.map(|v| v.into()),
             preview: v.preview.into(),
             actions: v.actions,
             row: v.row.into(),
@@ -3802,7 +3802,7 @@ impl From<upstream::RetainedAttachmentsPageFfi> for RetainedAttachmentsPageFfi {
     fn from(v: upstream::RetainedAttachmentsPageFfi) -> Self {
         Self {
             attachments: v.attachments,
-            next_cursor: v.next_cursor.map(|v| RetainedAttachmentsCursor { inner: v }),
+            next_cursor: v.next_cursor.map(|v| v.into()),
         }
     }
 }
@@ -3925,7 +3925,7 @@ pub struct SelectedMessageDraftFfi {
 impl From<upstream::SelectedMessageDraftFfi> for SelectedMessageDraftFfi {
     fn from(v: upstream::SelectedMessageDraftFfi) -> Self {
         Self {
-            revision: MessageDraftRevisionFfi { inner: v.revision },
+            revision: v.revision.into(),
             draft: v.draft,
         }
     }

@@ -4,28 +4,3990 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../../frb_generated.dart';
+import '../callbacks.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+import 'types.dart';
+
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<AccountAttachmentCursor>>
 abstract class AccountAttachmentCursor implements RustOpaqueInterface {}
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<AccountAttachmentVersion>>
-abstract class AccountAttachmentVersion implements RustOpaqueInterface {}
+abstract class AccountAttachmentVersion implements RustOpaqueInterface {
+  /// RestartRequired invalidates loaded rows; Additions leaves older-page cursors valid and offers refresh.
+  Future<AttachmentHistoryChangeFfi> changeSince({
+    required AccountAttachmentVersion previous,
+  });
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<AccountAttentionSubscription>>
+abstract class AccountAttentionSubscription implements RustOpaqueInterface {
+  /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
+  void cancel();
+
+  Future<AccountAttentionSnapshotFfi?> next();
+
+  /// Take the initial account set once. Unavailable entries never contain invented totals.
+  Future<AccountAttentionSnapshotFfi?> snapshot();
+}
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<AttachmentHistoryCursor>>
 abstract class AttachmentHistoryCursor implements RustOpaqueInterface {}
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<AttachmentHistoryVersion>>
-abstract class AttachmentHistoryVersion implements RustOpaqueInterface {}
+abstract class AttachmentHistoryVersion implements RustOpaqueInterface {
+  /// Compare current with an older version, including after the last page.
+  /// RestartRequired means discard all loaded rows before restarting at the head.
+  Future<AttachmentHistoryChangeFfi> changeSince({
+    required AttachmentHistoryVersion previous,
+  });
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<AttachmentTransferSubscription>>
+abstract class AttachmentTransferSubscription implements RustOpaqueInterface {
+  /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
+  void cancel();
+
+  /// Initial snapshot, then replacements: a transfer state change at once,
+  /// progress-only changes at most four per second. None means closed. Errors
+  /// terminate this observation; close/drop never cancels acquisition.
+  Future<AttachmentTransferSnapshotFfi?> next();
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<BackupRestoreSubscription>>
+abstract class BackupRestoreSubscription implements RustOpaqueInterface {
+  /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
+  void cancel();
+
+  Future<BackupRestoreStatusFfi?> next();
+
+  /// Initial snapshot exactly once. Query status after an uncertain RPC.
+  Future<BackupRestoreStatusFfi?> snapshot();
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<BlockListSubscription>>
+abstract class BlockListSubscription implements RustOpaqueInterface {
+  /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
+  void cancel();
+
+  Future<BlockListSnapshotFfi?> next();
+
+  Future<BlockListSnapshotFfi?> snapshot();
+}
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ChatListDraftVersionFfi>>
 abstract class ChatListDraftVersionFfi implements RustOpaqueInterface {}
 
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ChatListSubscription>>
+abstract class ChatListSubscription implements RustOpaqueInterface {
+  /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
+  void cancel();
+
+  /// Legacy row-only update stream.
+  ///
+  /// Atomic replacement snapshots are flattened into every visible row in
+  /// authoritative order so existing clients can observe changed pin fields.
+  /// This can yield many rows for one pin or archive operation and cannot
+  /// express the replacement boundary or removals. New clients that need
+  /// correct manual ordering and archive removals should use `next_update`.
+  ///
+  /// `next` and `next_update` consume the same stream and must not be mixed
+  /// for the lifetime of one subscription.
+  Future<ChatListRowFfi?> next();
+
+  /// Typed update stream, including atomic full-list replacement snapshots.
+  ///
+  /// Do not mix this with `next` on the same subscription: both consume the
+  /// same underlying stream, while `next` may also hold flattened snapshot
+  /// rows in its compatibility buffer.
+  Future<ChatListSubscriptionUpdateFfi?> nextUpdate();
+
+  Future<List<ChatListRowFfi>> snapshot();
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ChatListWindowSubscription>>
+abstract class ChatListWindowSubscription implements RustOpaqueInterface {
+  /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
+  void cancel();
+
+  /// One receiver per handle. Cancellation does not consume an update.
+  Future<ChatListWindowSnapshotFfi?> next();
+
+  /// 1–100 rows, at most 200 retained. Uses the installed snapshot's sequence.
+  /// This can run while next() waits; accepted commands survive caller cancellation.
+  Future<ChatListWindowSnapshotFfi> page({
+    required BigInt sequence,
+    required ChatListPageDirectionFfi direction,
+    required int count,
+  });
+
+  Future<ChatListWindowSnapshotFfi> returnToTop({required BigInt sequence});
+
+  /// Stable row identity, not pixel offset. A missing/outside anchor is rejected.
+  Future<ChatListWindowSnapshotFfi> setVisibleAnchor({
+    required BigInt sequence,
+    required String groupIdHex,
+  });
+
+  /// Take the initial complete replacement once, before driving next().
+  Future<ChatListWindowSnapshotFfi?> snapshot();
+}
+
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ChatStorageCursor>>
 abstract class ChatStorageCursor implements RustOpaqueInterface {}
 
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ChatsSubscription>>
+abstract class ChatsSubscription implements RustOpaqueInterface {
+  /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
+  void cancel();
+
+  Future<AppGroupRecordFfi?> next();
+
+  Future<List<AppGroupRecordFfi>> snapshot();
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ConversationWindowSubscription>>
+abstract class ConversationWindowSubscription implements RustOpaqueInterface {
+  /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
+  ///
+  /// Wake receivers/commands and release the retained runtime window. Idempotent.
+  /// Drop the native object too when finished. Previously returned snapshots stay valid.
+  void cancel();
+
+  /// Missing targets fail explicitly. Commands may run while next() waits.
+  Future<ConversationWindowSnapshotFfi> jumpToMessage({
+    required ConversationWindowRevisionFfi revision,
+    required String messageIdHex,
+    required int timeoutMs,
+  });
+
+  /// One receiver; cancellation leaves pending replacements available. Worker replacement
+  /// is terminal: reopen the conversation after Closed/None with a fresh generation.
+  Future<ConversationWindowSnapshotFfi?> next();
+
+  /// 1–200 rows, at most 200 retained; report a new visible anchor to page beyond
+  /// saturated context. Zero timeout uses 30 seconds. After timeout/cancellation an
+  /// accepted command may still complete through next(); refresh before retrying.
+  Future<ConversationWindowSnapshotFfi> page({
+    required ConversationWindowRevisionFfi revision,
+    required ConversationPageDirectionFfi direction,
+    required int count,
+    required int timeoutMs,
+  });
+
+  /// Resume following new arrivals. Retains the current row budget (up to 200).
+  Future<ConversationWindowSnapshotFfi> returnToLatest({
+    required ConversationWindowRevisionFfi revision,
+    required int timeoutMs,
+  });
+
+  /// Report a row in the installed replacement, not a pixel offset. No read acknowledgement.
+  Future<ConversationWindowSnapshotFfi> setVisibleAnchor({
+    required ConversationWindowRevisionFfi revision,
+    required String messageIdHex,
+    required int timeoutMs,
+  });
+
+  /// Take once before next(). Complete replacements include every visible identity.
+  Future<ConversationWindowSnapshotFfi?> snapshot();
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<EmojiSetInstallControlFfi>>
+abstract class EmojiSetInstallControlFfi implements RustOpaqueInterface {
+  Future<void> cancel();
+
+  Future<bool> isCancelled();
+
+  // HINT: Make it `#[frb(sync)]` to let it become the default constructor of Dart class.
+  static Future<EmojiSetInstallControlFfi> newInstance() => RustLib.instance.api
+      .crateApiGeneratedObjectsEmojiSetInstallControlFfiNew();
+
+  Future<EmojiSetInstallProgressFfi> progress();
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<EventsSubscription>>
+abstract class EventsSubscription implements RustOpaqueInterface {
+  /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
+  void cancel();
+
+  Future<MarmotEventFfi?> next();
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<GroupStateSubscription>>
+abstract class GroupStateSubscription implements RustOpaqueInterface {
+  /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
+  void cancel();
+
+  Future<AppGroupRecordFfi?> next();
+
+  Future<AppGroupRecordFfi?> snapshot();
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Marmot>>
+abstract class Marmot implements RustOpaqueInterface {
+  Future<AppGroupRecordFfi> acceptGroupInvite({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Read at most 100 indexed account candidates; filtered empty pages can still have a continuation.
+  /// Cursors are account-incarnation/query bound and must be discarded on runtime reconstruction or source mutation.
+  Future<AccountAttachmentPageReadFfi> accountAttachmentHistoryPage({
+    required String accountRef,
+    required AccountAttachmentQueryFfi query,
+    required int limit,
+    AccountAttachmentCursor? cursor,
+  });
+
+  /// Read the constant-work local change token without starting transfers or loading history.
+  Future<AccountAttachmentVersion> accountAttachmentHistoryVersion({
+    required String accountRef,
+  });
+
+  /// What turning on account-devices in the group waits on, so its own
+  /// devices can later add and remove each other there without an admin.
+  /// Ask before offering `enable_account_devices`, or to show any member
+  /// what the group waits on. `activation` is the group's reason for every
+  /// member (`NotAdmin` only once nothing else holds it back);
+  /// `own_account` says when this account's own devices hold it back; and
+  /// `blocking_accounts` names each blocking account, only for an active
+  /// admin. Never which of an account's devices, or how many.
+  Future<AccountDevicesReadinessFfi> accountDevicesActivation({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Return the complete locally cached kind-3 follow list for `account_ref`
+  /// as canonical lowercase public-key hex strings.
+  ///
+  /// This is a synchronous, network-free read intended for profile screens
+  /// and bulk membership checks. Follow/unfollow and directory refreshes
+  /// update the cache before returning.
+  Future<List<String>> accountFollows({required String accountRef});
+
+  /// Normalize a public-key reference (hex, `npub`, `nostr:npub`,
+  /// `nprofile`, `nostr:nprofile`, or a `marmot://profile/` link) to
+  /// canonical hex. `None` if it isn't a valid public identity
+  /// reference. nprofile relay hints are discarded. Duplicate type-0
+  /// TLV entries keep the first key. After wrapper normalization, the
+  /// nprofile fallback rejects encoded tokens longer than 1023 UTF-8
+  /// bytes; a valid 1023-byte token still decodes when wrapped. Used
+  /// to resolve a scanned or deep-linked mention back to the account
+  /// id the rest of the API expects.
+  Future<String?> accountIdHex({required String reference});
+
+  Future<List<String>> accountInboxRelays({required String accountRef});
+
+  /// Observed relay history for `account_ref`: current and superseded
+  /// kind-30443 events from one validated fetch window. Clients can pass a
+  /// superseded event id and its source relays to the existing deletion API.
+  Future<List<AccountKeyPackageRelayEventFfi>> accountKeyPackageRelayEvents({
+    required String accountRef,
+    required List<String> bootstrapRelays,
+  });
+
+  /// List the local and relay-discovered Marmot KeyPackage publications for
+  /// `account_ref`. Relay-backed rows are the current winner per addressable
+  /// slot in the validated fetch window.
+  Future<List<AccountKeyPackageFfi>> accountKeyPackages({
+    required String accountRef,
+    required List<String> bootstrapRelays,
+  });
+
+  Future<List<String>> accountNip65Relays({required String accountRef});
+
+  /// The account's recovery status: the groups whose history is still
+  /// being fetched, whether the inbox's is, and every notice as
+  /// `history_notices` lists them. Refresh on `RecoveryStatusChanged`.
+  /// The recovery runner supplies the catching-up groups and inbox.
+  Future<AccountRecoveryStatusFfi> accountRecoveryStatus({
+    required String accountRef,
+  });
+
+  /// The account's relay health from its held lists, the relay policy and
+  /// this process's inbox checks: one row per relay its inbox and NIP-65
+  /// lists name, and warnings about invitations sent through its published
+  /// inbox list. Local read; never dials. Re-read on `RelayHealthChanged`.
+  Future<AccountRelayHealthFfi> accountRelayHealth({
+    required String accountRef,
+  });
+
+  /// Per-account relay lists: the NIP-65 and inbox lists the account has
+  /// published, plus the configured default/bootstrap sets.
+  Future<AccountRelayListsFfi> accountRelayLists({required String accountRef});
+
+  /// Read configured relays and the account's current connection state without dialing.
+  Future<List<RelayLivenessFfi>> accountRelayLiveness({
+    required String accountRef,
+  });
+
+  /// Read setup readiness without performing network I/O.
+  Future<AccountSetupReadinessFfi> accountSetupReadiness({
+    required String accountRef,
+  });
+
+  /// Per-account unread aggregate for the account-switcher and application
+  /// badge (mdk#461, mdk#1460). Each entry is read from that account's
+  /// materialized chat-list projection, so this does not require switching
+  /// into, or loading a full session/timeline for, any account — non-active
+  /// (not-`running`) local-signing accounts are reported too. This legacy
+  /// getter omits accounts whose projection read fails.
+  /// `attention_only_conversations` counts each active pending invitation once
+  /// and accepted manual-only reminders, without overlapping message totals.
+  /// Archived chats and departed or departing groups contribute nothing.
+  Future<List<AccountUnreadFfi>> accountUnreadSummary();
+
+  /// Delete one of `group_changes_not_delivered` by its `commit_id_hex`
+  /// once the user has seen it (mdk#2332). Returns false, changing nothing,
+  /// when the group holds no such record. No network I/O.
+  Future<bool> acknowledgeChangeNotDelivered({
+    required String accountRef,
+    required String groupIdHex,
+    required String commitIdHex,
+  });
+
+  Future<bool> acknowledgeDisbandFailure({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// After a group change fails with `GroupCatchingUp`, record that the user
+  /// accepts the risk: this device may be behind its group, so the change can
+  /// split the group for everyone. Retry the change afterwards. Admits one
+  /// change attempt at the device's current epoch, consumed even if it
+  /// fails, and is not persisted. Returns false when the group is not
+  /// catching up.
+  Future<bool> acknowledgeGroupCatchingUp({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// After a group change fails with `GroupCommitUndelivered`, record that the
+  /// user accepts the risk: the group's changes have not reached every relay,
+  /// so members on those relays may not follow this change either. Retry the
+  /// change afterwards. Every relay refusal in the group is dismissed for
+  /// good, across restarts too. It also admits one change attempt, consumed
+  /// even if it fails and not persisted, while only the changes owed or
+  /// refused now gate. Returns false when no relay is owed or has refused a
+  /// change of yours.
+  Future<bool> acknowledgeGroupCommitUndelivered({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Record Continue anyway for the displayed notice, then resume setup.
+  Future<OnboardingSnapshotFfi> acknowledgeOnboardingSingleDevice({
+    required String accountRef,
+    required BigInt revision,
+  });
+
+  /// Acknowledge with the epoch and revision from the displayed device notice.
+  Future<OnboardingSnapshotFfi> acknowledgeOnboardingSingleDeviceInEpoch({
+    required String accountRef,
+    required BigInt revision,
+    required String recoveryEpoch,
+  });
+
+  /// Answer the unrecognized sign-in in `slot_id_hex`. `Reject` records it
+  /// in the device group's roster, now or once that is possible. `Dismiss`
+  /// only ends a prompt another device already answered.
+  Future<void> answerSignIn({
+    required String accountRef,
+    required String slotIdHex,
+    required SignInResponseFfi response,
+  });
+
+  /// Read the process-wide app-performance snapshot for debug/diagnostics
+  /// surfaces and on-demand support dumps.
+  ///
+  /// Read-only and privacy-safe by construction: cumulative counters and
+  /// fixed-bucket millisecond histograms per reviewed operation, with no
+  /// account, group, message, relay, URL, pubkey, payload, or key material.
+  Future<AppPerformanceSnapshotFfi> appPerformanceSnapshot();
+
+  Future<OnboardingSnapshotFfi> approveOnboardingRepair({
+    required String accountRef,
+    required BigInt revision,
+  });
+
+  /// Approve with the epoch and revision from the same displayed snapshot.
+  Future<OnboardingSnapshotFfi> approveOnboardingRepairInEpoch({
+    required String accountRef,
+    required BigInt revision,
+    required String recoveryEpoch,
+  });
+
+  Future<AttachmentDownloadPolicyFfi> attachmentDownloadPolicy({
+    required String accountRef,
+  });
+
+  /// Read 1..=100 attachment slots in canonical newest-first order. Rejected slots
+  /// consume the limit. Filter categories within returned pages; an empty filtered
+  /// page is not exhaustion while has_more is true. No downloads are started.
+  /// Keep cursors/versions in memory only and restart after runtime reconstruction.
+  Future<AttachmentPageReadFfi> attachmentHistoryPage({
+    required String accountRef,
+    required String groupIdHex,
+    required int limit,
+    AttachmentHistoryCursor? cursor,
+  });
+
+  /// Cheap local refresh signal, including for a fully loaded or empty library.
+  /// Compare against the baseline version captured when the current collection began: replacing
+  /// that baseline with a newer page can hide a destructive change to earlier rows.
+  Future<AttachmentHistoryVersion> attachmentHistoryVersion({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// The account's "Keep media" setting: `Forever` unless the user chose
+  /// a window. Needs no started runtime.
+  Future<AttachmentKeepMediaFfi> attachmentKeepMedia({
+    required String accountRef,
+  });
+
+  /// Local-only metadata for up to 64 original source slots in one group.
+  /// Results preserve input order/duplicates. No bytes are loaded, jobs queued,
+  /// downloads started or engine state hydrated. Requires no runtime start.
+  Future<List<AttachmentLocalAssetFfi>> attachmentLocalAssets({
+    required String accountRef,
+    required String groupIdHex,
+    required List<AttachmentLocalTargetFfi> targets,
+  });
+
+  /// Local durable body-removal journal, `limit` 1..=256. A missing or
+  /// invalidated cursor returns a captured high-water cursor and requires
+  /// full derivative-cache reconciliation before that cursor is persisted.
+  /// Otherwise evict each identity idempotently, persist `next_cursor`, and
+  /// continue while `has_more`. Historical states never authorize byte reads.
+  Future<AttachmentBodyRemovalPageFfi> attachmentRemovals({
+    required String accountRef,
+    String? cursor,
+    required int limit,
+  });
+
+  /// Chats by retained attachment bytes, largest first, `limit` (1..=256)
+  /// per page. Pass the page's `next_cursor` to continue.
+  Future<ChatStoragePageFfi> attachmentStorageByChat({
+    required String accountRef,
+    required int limit,
+    ChatStorageCursor? cursor,
+  });
+
+  /// Account-wide attachment storage across both body layouts: media-store
+  /// bytes (a shared file counted once), legacy database bytes, the
+  /// retained attachment count, and the database's size and free pages.
+  /// Reads no bodies; needs no started runtime.
+  Future<AttachmentStorageUsageFfi> attachmentStorageUsage({
+    required String accountRef,
+  });
+
+  Future<AttachmentTransferSnapshotFfi> attachmentTransferSnapshot({
+    required String accountRef,
+    required String groupIdHex,
+    required List<AttachmentLocalTargetFfi> targets,
+  });
+
+  /// Per-account v5 OTLP audit delivery status: last success, last typed
+  /// failure (with the receiver's HTTP status when it answered), whether
+  /// automatic delivery is paused, and the last measured backlog. Reads
+  /// local status only; it never dials. Resume a paused account by changing
+  /// the configuration or calling `post_audit_log_tracker_update_v5`.
+  Future<List<AuditDeliveryStatusV5Ffi>> auditDeliveryStatusV5();
+
+  /// Local JSONL audit log files, including historical v4 files until
+  /// retention expires them.
+  Future<List<AuditLogFileFfi>> auditLogFiles();
+
+  /// Local audit-log retention policy: maximum age and per-account size
+  /// budget. Defaults to 30 days and 256 MiB.
+  Future<AuditLogRetentionFfi> auditLogRetention();
+
+  /// Local forensic audit-log recording settings. Recording is opt-in and only
+  /// applies to account sessions opened after the setting is enabled.
+  Future<AuditLogSettingsFfi> auditLogSettings();
+
+  /// Private words-again hints for this CURRENT chat; metadata never creates membership.
+  Future<List<BackupHistoryAvailabilityFfi>> backupHistoryAvailability({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Read aggregate progress; Complete is eligible work settled, not global completeness.
+  Future<BackupRestoreStatusFfi> backupRestoreStatus({
+    required String accountRef,
+  });
+
+  /// Current selected account settings, not confirmation or publication history.
+  Future<BackupSettingsFfi> backupSettings({required String accountRef});
+
+  /// Revoke automatic permission before evaluating new host network policy.
+  Future<String> beginAttachmentPermissionUpdate({required String accountRef});
+
+  /// Start one manual history-only restore. Words move immediately into the
+  /// redacted core guard; managed/generated input copies remain host-owned.
+  /// This never changes the current recovery key or joins/re-adds a chat.
+  Future<BackupRestoreStatusFfi> beginBackupRestore({
+    required String accountRef,
+    required String words,
+  });
+
+  Future<OnboardingSnapshotFfi> beginExternalSignerOnboarding({
+    required String publicKey,
+    required DartExternalAccountSigner signer,
+    required OnboardingOptionsFfi options,
+  });
+
+  /// Persist the identity and return before any network preflight or publication.
+  Future<OnboardingSnapshotFfi> beginOnboarding({
+    required String nsec,
+    required OnboardingOptionsFfi options,
+  });
+
+  /// Generate new backup recovery words for one confirmation flow. Show once;
+  /// never persist/log them. This is separate from restoring with old words.
+  Future<RecoveryWordsFfi> beginRecoveryWords({required String accountRef});
+
+  Future<void> blockUser({
+    required String accountRef,
+    required String userAccountIdHex,
+  });
+
+  /// Build one outbound encrypted-media `imeta` tag without publishing it.
+  ///
+  /// The account worker derives the target group's actual media profile and
+  /// rejects a V1 reference for a V2 group (or a V2 reference for a legacy
+  /// V1 group).
+  Future<MessageTagFfi> buildMediaImetaTag({
+    required String accountRef,
+    required String groupIdHex,
+    required MediaAttachmentReferenceFfi reference,
+  });
+
+  /// Bounded local cached-identity page for many account IDs.
+  ///
+  /// This is a cache read, not a network refresh. The page is order-stable
+  /// and returns one row per input, including duplicates. Invalid IDs become
+  /// rows with `account_id_hex = None` rather than failing the page.
+  /// `profile` is the only signal that remotely cached kind:0 metadata is
+  /// available; a local-only `resolved_name` must not be treated as remote
+  /// identity. Maximum page size is 100 account IDs.
+  Future<List<CachedIdentityProjectionFfi>> cachedIdentityProjections({
+    required List<String> accountIdHexes,
+  });
+
+  /// Network-free cached previews for first-frame rendering: one result per
+  /// reference, in input order, duplicates included. Accepts at most 16
+  /// references (`note`, `nevent`, `naddr` or hex event ID, with or without
+  /// `nostr:`). A cold call may open the account's encrypted cache, so warm
+  /// it off the UI thread. Author profiles come from
+  /// `cached_identity_projections`.
+  Future<List<PublicEventPreviewFfi>> cachedPublicEventPreviews({
+    required String accountRef,
+    required List<String> references,
+  });
+
+  /// Cancel only the named operation. A stale valid token returns false;
+  /// malformed tokens are InvalidHex. Committed history remains.
+  Future<bool> cancelBackupRestore({
+    required String accountRef,
+    required String operation,
+  });
+
+  /// On the new device: cancel the link.
+  Future<DeviceLinkSnapshotFfi> cancelDeviceLink({required String accountRef});
+
+  /// Cancel only the operation returned by the refresh status API. Returns
+  /// false when that operation already finished or a newer one replaced it.
+  Future<bool> cancelFollowAvailability({
+    required String accountRef,
+    required BigInt operationId,
+  });
+
+  /// Cancel this account's blocked leave, on this device only. Offer it
+  /// while `GroupManagementStateFfi::can_cancel_leave` holds: the leave is
+  /// blocked because this account is the group's last active admin. The
+  /// chat reads as joined again, and the account can send. Any other state
+  /// returns `MarmotKitError::LeaveNotBlocked`. With device groups on,
+  /// the account's other devices keep their own blocked leaves.
+  Future<void> cancelLeave({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Cancel the current interactive onboarding attempt at any step, including
+  /// approved or ready checkpoints. The identity stays signed out. Already
+  /// journaled evidence is retained in the latest cancellation checkpoint;
+  /// later cancellations replace it even if publication remains uncertain. A later explicit `begin_*_onboarding` starts a new attempt.
+  /// Hosts should invalidate the UI attempt, ignore the old subscription, and
+  /// await this call before beginning again. Open Chats stays host-owned.
+  Future<void> cancelOnboarding({required String accountRef});
+
+  Future<OnboardingSnapshotFfi> cancelOnboardingRepair({
+    required String accountRef,
+  });
+
+  /// Forget the pending confirmation flow; never changes current backups.
+  Future<void> cancelRecoveryWords({required String accountRef});
+
+  /// Replace this account's selection; accepted open polls remain votable after reclassification.
+  Future<SendSummaryFfi> castPollVote({
+    required String accountRef,
+    required String groupIdHex,
+    required String pollEventId,
+    required List<String> optionIds,
+  });
+
+  Future<void> catchUpAccounts();
+
+  /// The held chats whose history from another of this account's devices
+  /// is arriving or has arrived: `Receiving` while a delivery waits to be
+  /// imported, with `retrying` once an attempt to get its bundle failed,
+  /// then `Imported` with the device it came from and when. Facts only: an
+  /// empty history sends nothing, and an expired delivery leaves nothing.
+  /// Empty while device groups are off. Refresh on
+  /// `ChatHistoryImportsChanged`, which also fires when a source device is
+  /// renamed or removed.
+  Future<List<ChatHistoryImportFfi>> chatHistoryImports({
+    required String accountRef,
+  });
+
+  /// Durable chat-list rows for fast app launch. Rows include the group
+  /// title/avatar, last kind-9 preview, unread count, and read anchors.
+  Future<List<ChatListRowFfi>> chatList({
+    required String accountRef,
+    required bool includeArchived,
+  });
+
+  /// Select all: every chat ID in `view`. Same as `chat_list_query_ids` with
+  /// an unfiltered query.
+  Future<List<String>> chatListIds({
+    required String accountRef,
+    required ChatListViewFfi view,
+  });
+
+  /// Select all: every chat ID `query` matches, in display order, including
+  /// chats beyond any open window; the count is the list length. Fails with
+  /// `ChatPresentationNotReady`, never a partial list, while base rows, the
+  /// presentation a `Text` node reads, or the retained deletions and edits a
+  /// `MessageText` node reads are still being prepared; retry later. Unlike
+  /// a window, this accepts `MessageText`.
+  Future<List<String>> chatListQueryIds({
+    required String accountRef,
+    required ChatListViewQueryFfi query,
+  });
+
+  /// Read one hydrated chat-list row for a known group.
+  ///
+  /// Delegates to the runtime's keyed `chat_list_row` read. A well-formed
+  /// group id with no local projection — including a group that belongs to
+  /// another account, a group that is not yet projected, or a quarantined
+  /// group without a chat-list row — returns `None`. Unknown accounts,
+  /// malformed group ids, and storage failures keep the same typed errors as
+  /// the other chat-list commands.
+  Future<ChatListRowFfi?> chatListRow({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Read the current MDK timed/indefinite mute state for one chat.
+  Future<ChatNotificationSettingsFfi> chatNotificationSettings({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// The chats this device is in that can't take any device of this
+  /// account, linked or not, each with its reason: they don't require
+  /// `marmot.group.account-devices.v1` (`activation` says what turning it
+  /// on waits on there), name no relays a sibling Welcome can carry, or
+  /// already hold this account's limit of 20 leaves (mdk#2628 item 3.5c,
+  /// mdk#3858). Once a link this device approved is made, the new device
+  /// is added to this device's other chats when its "add to all my chats"
+  /// setting is on, for a week after the link, and both devices' link
+  /// progress counts these as `closed`. A chat that can take this
+  /// account's devices but whose requirements the new device's
+  /// KeyPackages don't meet is passed over and not listed, so an empty
+  /// list does not mean the new device reaches every chat. A chat admin
+  /// can turn the component on; removing a device frees its leaves.
+  /// Empty until this device trusts a device group, and always empty unless the host turns device groups on. Read it when
+  /// showing the device list; it is not evented.
+  Future<List<ChatClosedToLinkedDevicesFfi>> chatsClosedToLinkedDevices({
+    required String accountRef,
+  });
+
+  /// Check whether the account's inbox relays serve its inbox, and return
+  /// the account's relay health after it. The account's worker runs it: one
+  /// bounded read per allowed inbox relay (at most 16, 15 seconds each) on
+  /// a connection of its own, answered with the signer the worker holds; a
+  /// remote or host signer may be asked to sign a relay's authentication
+  /// challenge. A relay the policy refuses is never dialed. Refused at once
+  /// with `RelayCheckRunning` while a check of the account runs; without a
+  /// running account worker it fails as the account not being active and
+  /// dials nothing. A check no relay answered changes nothing. The returned
+  /// health is the answer; `RelayHealthChanged` follows a changed answer
+  /// from the worker.
+  Future<AccountRelayHealthFfi> checkAccountRelays({
+    required String accountRef,
+  });
+
+  /// Check the account's KeyPackage slots for new sign-ins now and return
+  /// the list after the check. A read that reached no relay fails.
+  Future<List<UnrecognizedSignInFfi>> checkSignIns({
+    required String accountRef,
+  });
+
+  /// Classify relay URLs using the same policy enforced at the dial boundary.
+  ///
+  /// Results preserve input order and cardinality so clients can batch the
+  /// NIP-65 and inbox lists and associate every decision with its source URL.
+  Future<List<RelayEndpointClassificationFfi>> classifyRelayEndpoints({
+    required List<String> endpoints,
+  });
+
+  Future<void> clearAvatarCache({required String accountRef});
+
+  /// Clear either a finite or indefinite MDK chat mute.
+  Future<ChatNotificationSettingsFfi> clearChatMuted({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Clear the group's encrypted Blossom avatar by committing the absent
+  /// `marmot.group.blossom.image.v1` component state.
+  Future<SendSummaryFfi> clearGroupImage({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  Future<SelectedMessageDraftFfi> clearMessageDraftIfRevision({
+    required String accountRef,
+    required MessageDraftRevisionFfi revision,
+  });
+
+  Future<PushRegistrationShareOutcomeFfi> clearPushRegistration({
+    required String accountRef,
+  });
+
+  Future<BackgroundNotificationCollectionFfi> collectNotificationsAfterWake({
+    required int maxWaitMs,
+    required NotificationWakeSourceFfi source,
+  });
+
+  /// The account's open compromise warning on this device: each item the
+  /// user has not seen here, the earliest gathered first. Empty when no
+  /// warning is open. An item means someone holding the account's signing
+  /// key, or a session with its remote signer, published where the
+  /// account's devices did not. The app writes the wording, and never says
+  /// the account's devices stopped them. Always empty unless the host turns device groups on. Refresh on `CompromiseWarningChanged`.
+  Future<List<CompromiseWarningItemFfi>> compromiseWarning({
+    required String accountRef,
+  });
+
+  /// Install (`Some`) or clear (`None`) the moderation-report destination at runtime.
+  /// An invalid config is rejected whole and leaves reporting unconfigured.
+  Future<void> configureModerationReporting({
+    ModerationReportConfigFfi? config,
+  });
+
+  /// On the new device: the user says both screens show the same emoji.
+  Future<DeviceLinkSnapshotFfi> confirmDeviceLinkMatch({
+    required String accountRef,
+  });
+
+  /// Call only after explicit user consent to replace the active copy. Show
+  /// the offer's authenticated inviter and pass its exact id and state token.
+  Future<GroupRecoveryStatusFfi> confirmGroupRejoin({
+    required String accountRef,
+    required String welcomeIdHex,
+    required String localStateToken,
+  });
+
+  /// Confirm the two words at MDK's positions, in order. A busy/error result
+  /// keeps the core confirmation flow; hosts clear their managed input copies.
+  Future<void> confirmRecoveryWords({
+    required String accountRef,
+    required List<String> answers,
+  });
+
+  Future<ContentReportPageFfi> contentReports({
+    required String accountRef,
+    required String groupIdHex,
+    String? messageId,
+    String? after,
+    required int limit,
+  });
+
+  Future<OnboardingSnapshotFfi> continueOnboardingWithout({
+    required String accountRef,
+    required OnboardingStepFfi step,
+  });
+
+  /// Cancel durably, retry explicitly, or remove local bytes. Returns false for
+  /// obsolete references or ineligible operations; cancellation preserves ready bytes.
+  Future<bool> controlAttachment({
+    required String accountRef,
+    required String reference,
+    required AttachmentControlFfi control,
+  });
+
+  /// Create a new MLS group with `name` and the given members. Members are
+  /// referenced by `npub` or hex account id. Returns ordered member outcomes
+  /// and an optional canonical group id. A nonempty roster with no eligible
+  /// account creates nothing; an empty roster creates a creator-only group.
+  /// Selection is not Welcome delivery. `WelcomeDeliveryPending` is a delivery-failure signal, not an
+  /// acknowledgement. Hosts should subscribe before creation and/or query
+  /// `pending_welcome_deliveries` afterward before presenting invitation
+  /// success.
+  Future<GroupCreationResultFfi> createGroup({
+    required String accountRef,
+    required String name,
+    required List<String> memberRefs,
+    String? description,
+  });
+
+  /// Return member outcomes and, when created, the exact durable chat-list
+  /// row available to subscriptions and queries at the response boundary.
+  Future<DetailedGroupCreationResultFfi> createGroupDetailed({
+    required String accountRef,
+    required String name,
+    required List<String> memberRefs,
+    String? description,
+  });
+
+  /// Create a group with an optional initial avatar. MDK prefers an
+  /// encrypted Blossom image and uses `source_url` only when the founding
+  /// members do not all support that component but do support URL avatars.
+  Future<GroupCreationResultFfi> createGroupWithInitialImage({
+    required String accountRef,
+    required String name,
+    required List<String> memberRefs,
+    String? description,
+    InitialGroupImageFfi? initialImage,
+  });
+
+  Future<DetailedGroupCreationResultFfi> createGroupWithInitialImageDetailed({
+    required String accountRef,
+    required String name,
+    required List<String> memberRefs,
+    String? description,
+    InitialGroupImageFfi? initialImage,
+  });
+
+  /// Create a group with forward-compatible founding options. A nonzero
+  /// retention value is written into the founding MLS state and Welcome;
+  /// it does not emit a follow-up retention commit or publication.
+  Future<GroupCreationResultFfi> createGroupWithOptions({
+    required String accountRef,
+    required String name,
+    required List<String> memberRefs,
+    required CreateGroupOptionsFfi options,
+  });
+
+  /// Return member outcomes and the optional canonical group with its exact
+  /// durable chat-list row, using the supplied founding options.
+  Future<DetailedGroupCreationResultFfi> createGroupWithOptionsDetailed({
+    required String accountRef,
+    required String name,
+    required List<String> memberRefs,
+    required CreateGroupOptionsFfi options,
+  });
+
+  /// Fast founding-image create path. `upload_id` must already be uploaded;
+  /// the image component is present in epoch-zero metadata and no Blossom
+  /// request occurs on this call. Reusing a consumed id returns its original
+  /// canonical group and retained member report rather than creating a duplicate.
+  /// `CreatedGroupMemberReportUnavailable` identifies a canonical group whose
+  /// original report was not retained; use that group instead of recreating it.
+  Future<GroupCreationResultFfi> createGroupWithPreparedInitialImage({
+    required String accountRef,
+    required String name,
+    required List<String> memberRefs,
+    String? description,
+    required String uploadId,
+  });
+
+  /// Compatibility entry point for creating a brand-new Nostr identity.
+  /// This retains the historical terminal-success contract: relay lists and
+  /// the initial KeyPackage are published when it returns. New callers may
+  /// use `create_identity_with_profile` for the earlier local-ready boundary
+  /// and an explicit readiness state. Public indexers receive best-effort
+  /// copies of both relay lists and kind-0 metadata; KeyPackages remain on
+  /// the advertised write relays.
+  ///
+  /// `inbox_relays` (default empty) sets the kind-10050 inbox list
+  /// separately; empty declares `default_relays` in both lists.
+  Future<AccountSummaryFfi> createIdentity({
+    required List<String> defaultRelays,
+    required List<String> bootstrapRelays,
+    required List<String> inboxRelays,
+  });
+
+  /// Create a generated identity whose first public kind-0 is `profile`,
+  /// returning at durable local readiness like `create_identity_with_profile`.
+  /// Use this when onboarding collects a name: publishing it afterwards with
+  /// `publish_user_profile` would first expose the key-derived default to
+  /// contacts. The returned profile is the stamped one that setup publishes.
+  ///
+  /// `inbox_relays` (default empty) sets the kind-10050 inbox list
+  /// separately; empty declares `default_relays` in both lists.
+  Future<IdentityCreationResultFfi> createIdentityWithInitialProfile({
+    required UserProfileMetadataFfi profile,
+    required List<String> defaultRelays,
+    required List<String> bootstrapRelays,
+    required List<String> inboxRelays,
+  });
+
+  /// Create a generated identity and return at durable local readiness with
+  /// the exact locally persisted default profile. `readiness` remains the
+  /// authority for whether relay publication has completed; `LocalReady`
+  /// must not be presented as invite-receivable. Account setup copies both
+  /// relay lists and the default kind-0 profile to public indexers.
+  ///
+  /// `inbox_relays` (default empty) sets the kind-10050 inbox list
+  /// separately; empty declares `default_relays` in both lists.
+  Future<IdentityCreationResultFfi> createIdentityWithProfile({
+    required List<String> defaultRelays,
+    required List<String> bootstrapRelays,
+    required List<String> inboxRelays,
+  });
+
+  /// Create an encrypted NIP-88 poll in a direct or group conversation. Option ids use
+  /// `"0"` through `"9"`.
+  Future<SendSummaryFfi> createPoll({
+    required String accountRef,
+    required String groupIdHex,
+    required String question,
+    required List<String> options,
+    required PollTypeFfi pollType,
+    BigInt? endsAt,
+  });
+
+  /// Create a poll with reply (`e`), NIP-22 (`E`, `K`, `P`), or effect tags.
+  /// Rejects `imeta`, `option`, `polltype`, `endsAt`, and `response` context tags.
+  /// Generated poll tags plus context tags must total at most 32.
+  Future<SendSummaryFfi> createTaggedPoll({
+    required String accountRef,
+    required String groupIdHex,
+    required String question,
+    required List<String> options,
+    required PollTypeFfi pollType,
+    BigInt? endsAt,
+    required List<List<String>> messageTags,
+  });
+
+  /// On a device already signed in: Not now.
+  Future<DeviceLinkSnapshotFfi> declineDeviceLink({
+    required String accountRef,
+    required String promptId,
+  });
+
+  Future<GroupInviteDeclineResultFfi> declineGroupInvite({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  Future<void> declineGroupRejoin({
+    required String accountRef,
+    required String welcomeIdHex,
+  });
+
+  /// Deterministic cosmetic display name for a canonical hex account id.
+  ///
+  /// The seed is hashed as supplied UTF-8 text and is not normalized.
+  /// Decode a scanned reference with [`Self::account_id_hex`] first.
+  /// This does not start networking or mutate a profile.
+  Future<String> defaultProfilePseudonym({required String accountIdHex});
+
+  /// Publish a NIP-09 deletion for a KeyPackage event.
+  Future<BigInt> deleteAccountKeyPackage({
+    required String accountRef,
+    required String eventIdHex,
+    required List<String> relays,
+  });
+
+  /// Delete one local JSONL audit log file (e.g. behind a "clear audit log"
+  /// button).
+  ///
+  /// When forensic audit logging is on and a session for the file's account
+  /// is live, the recorder rotates to a fresh file and keeps recording, so
+  /// the result's `still_recording` is `true`. When audit logging is off, or
+  /// no session is recording this file, it is simply removed and
+  /// `still_recording` is `false`. Pass a `path` from `audit_log_files()`.
+  Future<AuditLogDeleteResultFfi> deleteAuditLogFile({required String path});
+
+  /// Delete this group's local app data without performing an MLS leave. The
+  /// caller should cancel any active UI subscriptions for the group before
+  /// invoking the wipe. The runtime removes the active transport route, then
+  /// transactionally drops the chat-list/account projection, plaintext app
+  /// events, timeline rows, push-token rows, and cached encrypted-media epoch
+  /// secrets. MLS/OpenMLS group state is left
+  /// intact; a future fresh group delivery can recreate a local chat row.
+  /// Returns true if any local rows or a live route were removed.
+  Future<bool> deleteGroupLocal({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Mark `target_message_id` deleted for the whole group. This is a
+  /// tombstone — the original stays in everyone's store; clients render a
+  /// "message deleted" placeholder.
+  Future<SendSummaryFfi> deleteMessage({
+    required String accountRef,
+    required String groupIdHex,
+    required String targetMessageId,
+  });
+
+  /// Delete a saved composer draft. This is a no-op when no draft exists.
+  Future<void> deleteMessageDraft({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Revoke `member_ref`'s admin rights.
+  Future<SendSummaryFfi> demoteAdmin({
+    required String accountRef,
+    required String groupIdHex,
+    required String memberRef,
+  });
+
+  Future<GroupMutationResultFfi> demoteAdminDetailed({
+    required String accountRef,
+    required String groupIdHex,
+    required String memberRef,
+  });
+
+  /// Linking as this device shows it now: its own new-device link, if
+  /// any, and the prompts for sign-ins it can link. Re-read on
+  /// `DeviceLinkChanged`.
+  Future<DeviceLinkSnapshotFfi> deviceLinkSnapshot({
+    required String accountRef,
+  });
+
+  /// Durably accept an irreversible disband request. Completion is observed
+  /// through normal group state updates after bounded convergence.
+  Future<DisbandRequestFfi> disbandGroup({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Remove a failed own send from this device without publishing anything.
+  /// Use it, not `delete_message`, for a message whose timeline row reports
+  /// `invalidation_status == "local_publish_failed"`: a delete would tell
+  /// the group about a message nobody received. `StillSending` means the
+  /// group has a send the engine may still publish, so nothing changed;
+  /// `NotFailedSend` means the row is not a failed own send. On `Discarded`,
+  /// timeline subscribers receive the row's removal with reason `Cleared`.
+  Future<DiscardFailedSendResultFfi> discardFailedSend({
+    required String accountRef,
+    required String groupIdHex,
+    required String messageIdHex,
+  });
+
+  /// Dismiss the compromise warning on this device: everything it gathers
+  /// now is seen here, and it stays closed until something new arrives.
+  /// Other devices' warnings are unchanged.
+  Future<void> dismissCompromiseWarning({required String accountRef});
+
+  /// Dismiss one old-sibling recognition hint from `snapshot.moves`.
+  /// Local presentation only; never links or rejects that slot.
+  Future<DeviceLinkSnapshotFfi> dismissDeviceGroupMoveSibling({
+    required String accountRef,
+    required String moveId,
+    required String slotIdHex,
+  });
+
+  /// Dismiss one notice once the user accepts that this history may be
+  /// incomplete. Durable, and recorded as its own outcome, never as
+  /// recovered history. Returns false for a stale id; `InvalidHex` for a
+  /// malformed one.
+  Future<bool> dismissHistoryNotice({
+    required String accountRef,
+    required String noticeId,
+  });
+
+  Future<SendSummaryFfi> dismissReports({
+    required String accountRef,
+    required String groupIdHex,
+    required List<String> reportIds,
+    required String explanation,
+  });
+
+  /// Best-effort cached display name for an account id. Returns the Nostr
+  /// kind:0 display_name/name when the runtime has projected one, or the
+  /// local account label if the id refers to one of our own accounts.
+  /// `None` when nothing is known yet — call `refresh_directory` to fetch.
+  Future<String?> displayName({required String accountIdHex});
+
+  Future<String?> downloadAttachmentAgain({
+    required String accountRef,
+    required String groupIdHex,
+    required AttachmentLocalTargetFfi target,
+  });
+
+  /// Fetch and decrypt the group's encrypted Blossom avatar
+  /// (`marmot.group.blossom.image.v1`) into raw image bytes (PNG/JPEG/…).
+  /// Errors when the group has no Blossom image set. Presence and the
+  /// content hash (for caching) are on `AppGroupRecordFfi::image_hash_hex`;
+  /// when the group also carries a URL avatar, the URL takes precedence
+  /// for rendering.
+  Future<Uint8List> downloadGroupBlossomImage({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Fetch an encrypted media blob and decrypt it using the group's
+  /// encrypted media component secret.
+  ///
+  /// Failures are typed by class: `MediaAttachmentRejected` when the supplied
+  /// reference is structurally invalid, `MediaUnfetchable` when it is valid
+  /// but no locator may be fetched under the group's current policy or this
+  /// client's host-safety rules (nothing was dialed), and
+  /// `MediaDownloadFailed` for transport, timeout, integrity, and decryption
+  /// failures after a locator was selected.
+  Future<MediaDownloadResultFfi> downloadMedia({
+    required String accountRef,
+    required String groupIdHex,
+    required MediaAttachmentReferenceFfi reference,
+  });
+
+  /// Fetch one untrusted kind:0 profile `picture` URL with MDK dial-safe
+  /// HTTPS policy, address pinning, and bounded streaming.
+  Future<Uint8List> downloadProfileImage({
+    required String url,
+    required BigInt maxBytes,
+  });
+
+  /// Durably queue an edit for a text or reply submitted with a client token.
+  /// The edit survives restart, targets the original's authoritative ID, and
+  /// is rejected if that original never reaches the engine's durable queue.
+  Future<LocalSendAcceptanceFfi> editLocalMessageWithClientToken({
+    required String accountRef,
+    required String groupIdHex,
+    required String originalClientToken,
+    required String content,
+    required String editClientToken,
+  });
+
+  /// Edit `target_message_id` by publishing a kind-1009 event that
+  /// references it and carries the replacement plaintext in `content`.
+  /// Recipients honour the edit only when its authenticated author matches
+  /// the target's author; MDK ignores mismatched edits. It returns
+  /// `InvalidEditTarget`, publishing nothing, unless the target is an
+  /// available chat message this account sent. Competing edits resolve by
+  /// `created_at`, then the larger event id.
+  ///
+  /// MDK overlays accepted edits on the target timeline row and selected list
+  /// preview, without changing its identity, activity order or unread state.
+  /// Timeline rows carry compact edit metadata; `message_edit_history` returns
+  /// accepted versions separately. Raw kind-1009 events remain in `messages`.
+  Future<SendSummaryFfi> editMessage({
+    required String accountRef,
+    required String groupIdHex,
+    required String targetMessageId,
+    required String content,
+  });
+
+  /// Read one stored set by coordinate or `naddr`. Local only; the read
+  /// runs off the caller's thread.
+  Future<EmojiSetFfi?> emojiSet({
+    required String accountRef,
+    required String coordinate,
+  });
+
+  /// Read stored emoji sets, or only installed ones in install order.
+  /// `search` matches title, description, author (hex or `npub`) and
+  /// shortcodes. Local only; the read runs off the caller's thread.
+  Future<List<EmojiSetFfi>> emojiSets({
+    required String accountRef,
+    required bool installedOnly,
+    String? search,
+    int? limit,
+  });
+
+  /// Turn on account-devices in one admin Commit now. While device groups
+  /// are on, an admin's device also turns it on by itself once the group is
+  /// eligible, after a random delay of up to 15 minutes; it can never be
+  /// turned off. Refused with
+  /// `AccountDevicesActivationRefused` unless `account_devices_activation`
+  /// would answer `Eligible`.
+  Future<GroupMutationResultFfi> enableAccountDevices({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Install lifecycle-v1 and require it in one admin Commit.
+  Future<GroupMutationResultFfi> enableGroupDisbanding({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Look up the reusable existing direct conversation with `peer_account_id`.
+  ///
+  /// `peer_account_id` accepts hex or `npub`. The read is keyed by this
+  /// account plus that peer and returns at most one typed result. It does
+  /// not transfer the complete chat list or require the host to page
+  /// membership.
+  ///
+  /// A match is reusable when it is a Direct conversation (empty name and
+  /// roster size 2), the local account is still an active member, lifecycle
+  /// is not terminal, the group is not disbanding or leaving, and the
+  /// current roster is exactly this account and the peer. Pending invites
+  /// and archived rows remain reusable so hosts do not create a duplicate.
+  /// When several reusable matches exist, selection follows durable
+  /// chat-list activity order.
+  ///
+  /// Well-formed unknown peers, self lookups, and non-reusable historical
+  /// groups return `None`. Malformed peer ids and unknown accounts keep the
+  /// same typed errors as the other identity commands. After an account
+  /// upgrade that introduces the peer index, this read returns
+  /// [`MarmotKitError::DirectConversationIndexNotReady`] until the one-time
+  /// backfill finishes; that is retryable and must not be treated as a miss.
+  Future<ExistingDirectConversationFfi?> existingDirectConversation({
+    required String accountRef,
+    required String peerAccountId,
+  });
+
+  /// Export the active account's private key as a password-encrypted NIP-49
+  /// `ncryptsec1...` bech32 backup string (mdk#544).
+  ///
+  /// SENSITIVE: the passphrase is accepted as an owned FFI string and zeroed
+  /// on return by the Rust boundary. This cannot wipe the caller's original
+  /// host-language string, which remains a separate host-side responsibility
+  /// and should be kept transient. The encrypted export is logged to the
+  /// per-account audit log, but unlike `reveal_nsec` it does not downgrade the
+  /// account's NIP-49 KEY_SECURITY_BYTE because raw plaintext key material is
+  /// not returned to the host app.
+  Future<String> exportEncryptedSecretKey({
+    required String accountRef,
+    required String passphrase,
+  });
+
+  /// Fetch one set from a pasted coordinate or `naddr` (up to 8 of its
+  /// relay hints are tried). Text only.
+  Future<EmojiSetFfi> fetchEmojiSet({
+    required String accountRef,
+    required String input,
+  });
+
+  /// Download one emoji of a stored set for a preview. Reveals the user's
+  /// IP address to the image host the set author chose: call only after
+  /// the user opens the set. `expected_event_id_hex` is the version shown;
+  /// another stored version fails with `EmojiSetChanged` before any
+  /// download. Nothing is stored.
+  Future<EmojiSetAssetFfi> fetchEmojiSetAsset({
+    required String accountRef,
+    required String coordinate,
+    required String expectedEventIdHex,
+    required String shortcode,
+  });
+
+  /// Download a stored set's cover image (`image_url`) under the emoji
+  /// image limits. Reveals the user's IP address to the host the set
+  /// author chose: call only after the user opens the set, with the shown
+  /// version's `event_id_hex` (`EmojiSetChanged` otherwise, before any
+  /// download). A set without a cover fails with `EmojiSetNotFound`.
+  /// Nothing is stored.
+  Future<EmojiSetCoverFfi> fetchEmojiSetCover({
+    required String accountRef,
+    required String coordinate,
+    required String expectedEventIdHex,
+  });
+
+  Future<StickerAssetFfi> fetchStickerAsset({
+    required String accountRef,
+    required StickerRefFfi stickerRef,
+  });
+
+  Future<StickerPackFfi> fetchStickerPack({
+    required String accountRef,
+    required String input,
+  });
+
+  Future<void> flushProductAnalytics();
+
+  /// Network-free availability of the selected account's direct follows.
+  /// Results are keyset-paged by canonical account id, at most 100 rows.
+  /// `Ready` means a current compatible KeyPackage was selected; it never
+  /// proves installation of any particular client.
+  Future<FollowAvailabilityPageFfi> followAvailabilityPage({
+    required String accountRef,
+    String? after,
+    required int limit,
+  });
+
+  /// Current or last direct-follow refresh progress for this account.
+  Future<FollowAvailabilityRefreshStatusFfi> followAvailabilityStatus({
+    required String accountRef,
+  });
+
+  /// Follow `user_ref` while preserving every other entry in the account's
+  /// current kind-3 contact list. Returns the complete updated list.
+  ///
+  /// This fetches the current replaceable event from the account's known
+  /// outbox/default relays and appends one `p` tag; petnames, relay hints,
+  /// other tags and the content are republished unchanged. If no current
+  /// event can be established, it returns `FollowListUnavailable` rather
+  /// than risking a destructive replacement. If the list has 2,048 follows
+  /// or more, the most MDK reads from one list, it returns
+  /// `FollowListTooLarge` and publishes nothing.
+  Future<List<String>> followUser({
+    required String accountRef,
+    required String userRef,
+  });
+
+  /// Reset a group on this account-device, without sending an
+  /// MLS leave or disband. Erases local history and protocol state, cancels
+  /// group work, and rejects old welcomes. A valid Welcome whose authenticated
+  /// inner creation time is strictly newer than the reset's Unix-second
+  /// cutoff can join the same group with fresh state. Equal-second invitations
+  /// are rejected; receipt time and outer wrapper time do not establish freshness. Hosts
+  /// should close the group's UI subscriptions and clear their media caches.
+  /// Returns true when resetting, false when already awaiting a fresh Welcome.
+  Future<bool> forgetGroupLocal({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  Future<List<BlockedUserFfi>> getBlockedUsers({required String accountRef});
+
+  /// Read local committed application-owned state; None means absent.
+  /// Refresh on group events. Ids below the application range
+  /// (`APP_OWNED_APP_COMPONENT_ID_START`, 0xf000) are protocol space and
+  /// are rejected.
+  Future<GroupAppComponentFfi?> groupAppComponent({
+    required String accountRef,
+    required String groupIdHex,
+    required int componentId,
+  });
+
+  /// The group's changes of yours that were not applied, oldest first
+  /// (mdk#2332). Each one's call answered `CompletionUnknown` (or
+  /// `AcceptedPending`, queued) and MDK then gave its commit up: no relay
+  /// received it, none would take it, or every relay refused it. Nothing
+  /// reached members and MDK does not send it again. A record stays, across
+  /// restarts and later changes, until `acknowledge_change_not_delivered`
+  /// or the group's local state is removed; read it on start, since the
+  /// `GroupChangeNotDelivered` and `QueuedIntentRefused` events only
+  /// notify. Local read; no network I/O.
+  Future<List<GroupChangeNotDeliveredFfi>> groupChangesNotDelivered({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// The group's oldest change of yours that a group relay refused, until
+  /// acknowledged, or else the oldest one some group relays have not accepted
+  /// yet; `None` once no relay is owed a change of yours and every relay
+  /// refusal has been acknowledged. `refusedRelays` lists the relays that
+  /// refused it: MDK will not deliver it there, and members who read only
+  /// those relays may not have it. Group changes fail with
+  /// `GroupCommitUndelivered` at once on a refusal. With only owed relays,
+  /// `Some` means show "not delivered to every relay yet"; it does not mean
+  /// the next change fails: group changes fail only once `since` is two
+  /// minutes old, because a healthy relay cut off at the first
+  /// acknowledgement is retried after 30 seconds. No event announces
+  /// delivery completing; poll while showing it.
+  Future<GroupCommitDeliveryFfi?> groupCommitDelivery({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Group details and management state captured for conversation loading in
+  /// one worker command. The authoritative group record, roster, and MLS
+  /// state share one session/snapshot frontier; management state is derived
+  /// from those exact returned details without another await.
+  Future<GroupConversationSnapshotFfi> groupConversationSnapshot({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Group plus enriched member rows for detail screens, one per member
+  /// account.
+  Future<GroupDetailsFfi> groupDetails({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  Future<GroupMaintenanceStatusFfi> groupMaintenanceStatus({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Current caller permissions plus per-member action availability.
+  Future<GroupManagementStateFfi> groupManagementState({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Identifier-only rosters for a bounded page of groups.
+  ///
+  /// This is the chat-projection companion read: it is one worker command,
+  /// performs no profile enrichment, and fails the whole page if any group
+  /// is unknown or quarantined. Each row includes member account and admin
+  /// identifiers, each account once, so recipient-selection screens do not
+  /// need a per-group `group_roster` fanout.
+  Future<List<AppGroupMemberIdsFfi>> groupMemberIdsPage({
+    required String accountRef,
+    required List<String> groupIdsHex,
+  });
+
+  /// Membership roster for `group_id_hex`: one row per member account, with
+  /// how many of its devices are in the group.
+  Future<List<AppGroupMemberRecordFfi>> groupMembers({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Current MLS state (epoch, member count, required components) for the
+  /// conversation developer/debug view.
+  Future<AppGroupMlsStateFfi> groupMlsState({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// The group's own commit that has not confirmed yet, or `None`
+  /// (mdk#2332). While it is pending, group changes fail with
+  /// `GroupCommitPending`. `Sending` covers its first ten minutes, and any
+  /// time no relay may hold it; `Stuck` means some relay may hold it, none
+  /// has acknowledged it, and MDK keeps sending it without ever giving it
+  /// up. It ends by confirming, which no event announces, or by being given
+  /// up, which `group_changes_not_delivered` reports for a change of yours.
+  /// Poll while showing it. Local read; no network I/O.
+  Future<GroupPendingCommitFfi?> groupPendingCommit({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  Future<GroupPushDebugInfoFfi> groupPushDebugInfo({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Re-read on GroupStateUpdated; display uncertainty separately from whether
+  /// the user accepted the original invitation. `history_notice_ids` are this
+  /// group's "history may be incomplete" occurrences.
+  Future<GroupRecoveryStatusFfi> groupRecoveryStatus({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Lightweight membership roster projection for membership screens: one
+  /// entry per member account, and `member_count` counts accounts.
+  Future<GroupRosterFfi> groupRoster({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Durable, local "history may be incomplete" notices for the account,
+  /// oldest first. Refresh on `HistoryNoticesChanged`; group-scoped ones
+  /// also appear in that group's recovery status.
+  Future<List<HistoryNoticeFfi>> historyNotices({required String accountRef});
+
+  /// Validate a canonical Signal pack link, then refuse before any network
+  /// call. The pinned importer cannot be address-pinned, so this command
+  /// does not download, upload, or publish. External-signer rejection is
+  /// unchanged for a future pinned fetch.
+  Future<StickerImportResultFfi> importSignalStickerPack({
+    required String accountRef,
+    required String signalLink,
+    String? blossomServer,
+  });
+
+  /// Establish the unread baseline the first time a user opens a group.
+  /// Existing kind-9 history remains read; later remote kind-9 messages count
+  /// until marked visible via `mark_timeline_message_read`.
+  Future<ChatListRowFfi?> initializeChatReadState({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Download every emoji of the stored set version once, validate it and
+  /// store its bytes and SHA-256 under the account. Reveals the user's IP
+  /// address to each image host in the set: call only after the user taps
+  /// Install. `expected_event_id_hex` is the `event_id_hex` of the version
+  /// the user was shown (also when reinstalling for `update_available`):
+  /// if another version is stored the call fails with `EmojiSetChanged`
+  /// before any download, and with nothing stored it fails with
+  /// `EmojiSetNotFound` (fetch with `fetch_emoji_set` first). `control`
+  /// reports progress and cancels; a cancelled install fails with
+  /// `EmojiSetInstallCancelled` and stores nothing.
+  Future<EmojiSetInstallResultFfi> installEmojiSet({
+    required String accountRef,
+    required String coordinate,
+    required String expectedEventIdHex,
+    required EmojiSetInstallControlFfi control,
+  });
+
+  Future<StickerPackFfi> installStickerPack({
+    required String accountRef,
+    required String input,
+  });
+
+  /// Every installed emoji, in set install order then set order, for a
+  /// picker. Shortcode collisions between sets are flagged, not resolved.
+  /// Local only; the read runs off the caller's thread.
+  Future<List<InstalledCustomEmojiFfi>> installedCustomEmoji({
+    required String accountRef,
+  });
+
+  /// Whether each of this account's invites reached the invited account's
+  /// inbox relays (mdk#1706): one answer per group and invited account, for
+  /// `group_id_hex` or, when `None`, every group. `RelayAccepted` means a
+  /// relay stored the Welcome, not that the recipient received it or joined.
+  /// Read from durable records, so it answers after a restart and for a group
+  /// not loaded yet; `InviteDeliveryChanged` reports changes. Only invites
+  /// sent after this device upgraded are listed; an older Welcome stays in
+  /// `pending_welcome_deliveries`. Local read; no network I/O.
+  Future<List<InviteDeliveryFfi>> inviteDeliveries({
+    required String accountRef,
+    String? groupIdHex,
+  });
+
+  /// Invite eligible accounts from `member_refs` and report each account's
+  /// resolution outcome. A nonempty request with no eligible account creates
+  /// no operation or Commit. Empty requests and native membership-edit
+  /// refusals remain errors.
+  Future<InviteMembersResultFfi> inviteMembers({
+    required String accountRef,
+    required String groupIdHex,
+    required List<String> memberRefs,
+  });
+
+  /// Same as [`Self::invite_members`], returning the post-mutation group
+  /// snapshot.
+  Future<GroupInviteResultFfi> inviteMembersDetailed({
+    required String accountRef,
+    required String groupIdHex,
+    required List<String> memberRefs,
+  });
+
+  /// Same as [`Self::invite_members_with_initial_admins`], returning the
+  /// post-mutation group snapshot.
+  Future<GroupInviteResultFfi> inviteMembersDetailedWithInitialAdmins({
+    required String accountRef,
+    required String groupIdHex,
+    required List<String> memberRefs,
+    required List<String> initialAdminRefs,
+  });
+
+  /// Invite `member_refs` and grant admin to `initial_admin_refs` in the
+  /// same invite commit. Each initial admin must be requested as an invitee;
+  /// only selected accounts receive the grant. Inspect ordered member outcomes
+  /// even when the optional operation is present.
+  Future<InviteMembersResultFfi> inviteMembersWithInitialAdmins({
+    required String accountRef,
+    required String groupIdHex,
+    required List<String> memberRefs,
+    required List<String> initialAdminRefs,
+  });
+
+  /// Return whether `account_ref` currently follows `user_ref`, using the
+  /// same local cache as [`Self::account_follows`]. `user_ref` accepts npub,
+  /// hex, `nostr:npub…`, and Marmot profile links.
+  Future<bool> isFollowing({
+    required String accountRef,
+    required String userRef,
+  });
+
+  /// True once shutdown has started. Host apps can use this to avoid
+  /// launching more subscriptions or account work while they are moving to
+  /// the background.
+  Future<bool> isStopping();
+
+  Future<bool> isUserBlocked({
+    required String accountRef,
+    required String userAccountIdHex,
+  });
+
+  Future<KeyPackageMaintenanceStatusFfi?> keyPackageMaintenanceStatus({
+    required String accountRef,
+  });
+
+  /// Whether this device's KeyPackage refresh is overdue because its
+  /// device group can't take the announcement that must come first. While
+  /// it is, warn the user: after 30 days inviters stop treating this device
+  /// as fresh. Always false until this device trusts a device group, and unless the host turns device groups on. Refresh on
+  /// `KeyPackageRefreshOverdueChanged`.
+  Future<bool> keyPackageRefreshOverdue({required String accountRef});
+
+  /// Retained attachments, largest first, `limit` (1..=256) per page,
+  /// optionally within one chat. Pass the page's `next_cursor` to
+  /// continue.
+  Future<RetainedAttachmentsPageFfi> largestRetainedAttachments({
+    required String accountRef,
+    String? groupIdHex,
+    required int limit,
+    RetainedAttachmentsCursor? cursor,
+  });
+
+  Future<SendSummaryFfi> leaveGroup({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// On a device already signed in: Link device. `label` is the name the
+  /// user gave the new device, at most 64 bytes. Offer both settings on by
+  /// default: `add_to_all_chats` adds it to the chats this account's
+  /// devices are in, and `bring_history` brings it those chats' history.
+  Future<DeviceLinkSnapshotFfi> linkDevice({
+    required String accountRef,
+    required String promptId,
+    required String label,
+    required bool addToAllChats,
+    required bool bringHistory,
+  });
+
+  /// This account's own devices, from the roster of the device group this
+  /// device trusts: this device first, then by when each was linked. Empty
+  /// until this device trusts a device group, and always empty unless the host turns device groups on. Refresh on `LinkedDevicesChanged`.
+  Future<List<LinkedDeviceFfi>> linkedDevices({required String accountRef});
+
+  /// All accounts known to the runtime, in stable order. `running` is
+  /// `false` for accounts that haven't been brought up by the current
+  /// process yet.
+  Future<List<AccountSummaryFfi>> listAccounts();
+
+  /// Typed media references projected from group message history. Host apps
+  /// can pass a returned `reference` back to `download_media`.
+  ///
+  /// Only attachments the shared parser accepted are returned; a rejected
+  /// attachment still consumes its `attachment_index`, and its typed reason
+  /// is available on the message's timeline row `media` outcomes.
+  Future<List<MediaRecordFfi>> listMedia({
+    required String accountRef,
+    required String groupIdHex,
+    int? limit,
+  });
+
+  /// Local-storage KeyPackage inventory with typed durable provenance.
+  /// Does not wait for network startup or issue a directory query.
+  /// Synchronous SQLCipher I/O on the calling thread; keep it off a UI or
+  /// main thread.
+  Future<List<AccountKeyPackageInventoryEntryFfi>> localAccountKeyPackages({
+    required String accountRef,
+  });
+
+  /// Local-only status lookup, including after restart. Timeline subscriptions
+  /// remain the source of subsequent transport delivery and failure updates.
+  Future<LocalSendStatusFfi?> localSendStatus({
+    required String accountRef,
+    required String groupIdHex,
+    required String clientToken,
+  });
+
+  /// Log in with an existing identity. `identity` can be an `nsec` (private
+  /// key) for a local-signing account, or an `npub` to track a public
+  /// identity without local signing.
+  ///
+  /// `inbox_relays` (default empty) sets the kind-10050 inbox list
+  /// separately; empty declares `default_relays` in both lists.
+  ///
+  /// It keeps running when the call is cancelled, so an interrupted setup
+  /// still completes or rolls back.
+  Future<AccountSummaryFfi> login({
+    required String identity,
+    required List<String> defaultRelays,
+    required List<String> bootstrapRelays,
+    required List<String> inboxRelays,
+  });
+
+  /// Log in with an external account signer such as Amber/NIP-55.
+  ///
+  /// MDK stores only the account public key and device-local database
+  /// encryption material. All Nostr signing/decryption and MLS
+  /// account-identity proof signing are routed through `signer`; apps must
+  /// call this again after process restart before the external account can
+  /// publish, decrypt welcomes, or start its worker.
+  ///
+  /// `inbox_relays` (default empty) sets the kind-10050 inbox list
+  /// separately; empty declares `default_relays` in both lists.
+  ///
+  /// It keeps running when the call is cancelled, so an interrupted setup
+  /// still completes or rolls back. It can then still ask the signer to sign;
+  /// declining rolls the setup back.
+  Future<AccountSummaryFfi> loginExternalSigner({
+    required String publicKey,
+    required DartExternalAccountSigner signer,
+    required List<String> defaultRelays,
+    required List<String> bootstrapRelays,
+    required List<String> inboxRelays,
+  });
+
+  /// Consent-gated one-call recovery for installations stranded before MDK
+  /// had durable account-setup journals. This validates the same nsec,
+  /// removes only the recognized ambiguous partial shape, preserves an
+  /// existing account-id Keychain credential, and immediately retries login.
+  ///
+  /// `inbox_relays` (default empty) sets the kind-10050 inbox list
+  /// separately; empty declares `default_relays` in both lists.
+  ///
+  /// It keeps running when the call is cancelled, so an interrupted setup
+  /// still completes or rolls back.
+  Future<AccountSummaryFfi> loginRecoveringIncompleteSetup({
+    required String nsec,
+    required List<String> defaultRelays,
+    required List<String> bootstrapRelays,
+    required bool acknowledgePossibleKeyPackageOrphan,
+    required List<String> inboxRelays,
+  });
+
+  /// Mark a kind-9 timeline message visible/read. Own kind-9 messages can
+  /// advance the marker too, which clears any earlier unread messages.
+  Future<ChatListRowFfi?> markTimelineMessageRead({
+    required String accountRef,
+    required String groupIdHex,
+    required String messageIdHex,
+  });
+
+  /// The saved composer draft for an account and MLS group, if one exists.
+  Future<MessageDraftFfi?> messageDraft({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Read only the requested local attachment, rejecting a changed selected draft.
+  /// A file-backed attachment is `InvalidMessageDraft`: read it with
+  /// `read_message_draft_attachment`.
+  Future<Uint8List?> messageDraftAttachmentIfRevision({
+    required String accountRef,
+    required MessageDraftRevisionFfi revision,
+    required String attachmentId,
+  });
+
+  /// Metadata-only saved composer drafts for an account, newest-updated
+  /// first. Attachment plaintext is intentionally omitted from this list;
+  /// call `messageDraft` when restoring one selected composer. Hosts must
+  /// delete empty or sent drafts; deleting a group also removes its draft.
+  Future<List<MessageDraftSummaryFfi>> messageDrafts({
+    required String accountRef,
+  });
+
+  /// Accepted edit versions, oldest first within a latest-first page (1..=100).
+  /// Supply both cursor fields from the first version to load older versions.
+  /// Run this synchronous details query off the UI thread; screens already carry effective content.
+  Future<TimelineEditHistoryPageFfi> messageEditHistory({
+    required String accountRef,
+    required String groupIdHex,
+    required String targetMessageIdHex,
+    BigInt? beforeEditedAt,
+    String? beforeMessageIdHex,
+    required int limit,
+  });
+
+  /// Complete effective reaction participants for one account/group/message.
+  ///
+  /// Unlike a conversation window's bounded reactor preview, this includes
+  /// every distinct sender/emoji pair, selecting the latest event per pair.
+  /// The local materialized read applies block visibility;
+  /// missing, hidden, retention-pruned, deleted or invalidated targets return an empty list.
+  /// Results are ordered by timestamp, sender and emoji in one snapshot.
+  /// Re-read on conversation updates; no network request is made. This
+  /// synchronous read must run off the UI thread. Use matching generated
+  /// bindings and native libraries; returned records are owned by the caller.
+  Future<List<TimelineUserReactionFfi>> messageReactions({
+    required String accountRef,
+    required String groupIdHex,
+    required String messageIdHex,
+  });
+
+  /// Initial history fetch for a group (or, when `group_id_hex` is None,
+  /// the account-wide tail). Used to populate the conversation view before
+  /// the subscription stream takes over.
+  ///
+  /// `kinds` restricts to the listed inner app-event kinds (e.g. an
+  /// app-defined custom kind); `None` or an empty list returns all kinds.
+  Future<List<AppMessageRecordFfi>> messages({
+    required String accountRef,
+    String? groupIdHex,
+    int? limit,
+    Uint64List? kinds,
+  });
+
+  /// True when a valid moderation-report destination is installed.
+  Future<bool> moderationReportingAvailable();
+
+  // HINT: Make it `#[frb(sync)]` to let it become the default constructor of Dart class.
+  /// Open the Marmot app at `root_path`, configured with the given default
+  /// relay URLs and `deployment`. Account secrets (Nostr private keys) are
+  /// stored in the platform keyring (Keychain on Apple platforms, Android's
+  /// native keyring on Android) under the deployment's keychain service —
+  /// not in a plaintext file. Fallible because initializing the platform
+  /// secret store can fail or another process may own the same root
+  /// ([`MarmotKitError::RuntimeBusy`]). Root ownership is nonblocking and
+  /// remains held until the final `Marmot`/runtime handle is dropped, even
+  /// after [`Marmot::shutdown`]. Call [`Marmot::start`] before subscribing
+  /// to events.
+  static Future<Marmot> newInstance({
+    required String rootPath,
+    required List<String> relayUrls,
+    required MarmotDeploymentFfi deployment,
+  }) => RustLib.instance.api.crateApiGeneratedObjectsMarmotNew(
+    rootPath: rootPath,
+    relayUrls: relayUrls,
+    deployment: deployment,
+  );
+
+  /// Open with an optional public client label for new KeyPackage publications.
+  /// Existing constructors remain untagged. Whitespace-only labels, and labels
+  /// longer than 64 bytes once trimmed, are omitted rather than truncated.
+  /// Hosts must supply this on every foreground/background runtime construction.
+  static Future<Marmot> newWithClientName({
+    required String rootPath,
+    required List<String> relayUrls,
+    String? clientName,
+    required CursorPersistenceFfi cursorPersistence,
+    DartSecretStore? secretStore,
+    required MarmotDeploymentFfi deployment,
+  }) => RustLib.instance.api.crateApiGeneratedObjectsMarmotNewWithClientName(
+    rootPath: rootPath,
+    relayUrls: relayUrls,
+    clientName: clientName,
+    cursorPersistence: cursorPersistence,
+    secretStore: secretStore,
+    deployment: deployment,
+  );
+
+  /// Open with any combination of runtime options, including the required
+  /// deployment. The other constructors are wrappers around this entry
+  /// point and take the deployment as their last argument.
+  static Future<Marmot> newWithConfiguration({
+    required String rootPath,
+    required List<String> relayUrls,
+    required MarmotOptions options,
+  }) => RustLib.instance.api.crateApiGeneratedObjectsMarmotNewWithConfiguration(
+    rootPath: rootPath,
+    relayUrls: relayUrls,
+    options: options,
+  );
+
+  /// Open the Marmot app with an explicit durable transport-cursor policy.
+  /// Identical to [`Marmot::new`] except for the policy; `new` itself is
+  /// [`CursorPersistenceFfi::Advance`].
+  ///
+  /// Wake-collection processes — the iOS NSE constructing one `Marmot` per
+  /// push around [`Marmot::collect_notifications_after_wake`], and the
+  /// notification reply/mark-read action paths — construct with
+  /// [`CursorPersistenceFfi::Frozen`]: the pass still ingests, decrypts, and
+  /// projects everything, but a sub-second drain on cold sockets can never
+  /// ratchet the durable `since` floor past events it did not receive (the
+  /// wake-collection trigger). Foreground app processes keep [`Marmot::new`].
+  static Future<Marmot> newWithCursorPersistence({
+    required String rootPath,
+    required List<String> relayUrls,
+    required CursorPersistenceFfi cursorPersistence,
+    required MarmotDeploymentFfi deployment,
+  }) => RustLib.instance.api
+      .crateApiGeneratedObjectsMarmotNewWithCursorPersistence(
+        rootPath: rootPath,
+        relayUrls: relayUrls,
+        cursorPersistence: cursorPersistence,
+        deployment: deployment,
+      );
+
+  /// The same open as [`Marmot::new_with_configuration`]: every constructor
+  /// now opens with multi-device on (device linking, the device roster,
+  /// linked devices, backups and admin step-down on Leave). Kept so
+  /// existing hosts keep compiling.
+  static Future<Marmot> newWithExperimentalDeviceGroups({
+    required String rootPath,
+    required List<String> relayUrls,
+    required MarmotOptions options,
+  }) => RustLib.instance.api
+      .crateApiGeneratedObjectsMarmotNewWithExperimentalDeviceGroups(
+        rootPath: rootPath,
+        relayUrls: relayUrls,
+        options: options,
+      );
+
+  /// Open with an explicit relay policy and optional host-owned key storage.
+  /// Existing constructors retain their public-only relay policy.
+  static Future<Marmot> newWithOptions({
+    required String rootPath,
+    required List<String> relayUrls,
+    required RelayPolicyFfi relayPolicy,
+    DartSecretStore? secretStore,
+    required MarmotDeploymentFfi deployment,
+  }) => RustLib.instance.api.crateApiGeneratedObjectsMarmotNewWithOptions(
+    rootPath: rootPath,
+    relayUrls: relayUrls,
+    relayPolicy: relayPolicy,
+    secretStore: secretStore,
+    deployment: deployment,
+  );
+
+  /// Open the Marmot app with host-supplied account-secret storage instead
+  /// of the platform keychain. Identical to [`Marmot::new`] except that
+  /// every read, write, and removal of an account signing key goes through
+  /// `secret_store`.
+  ///
+  /// For hosts that already own an encrypted store: a desktop client with a
+  /// password-sealed vault, an iOS host that wants its own Keychain
+  /// access-control flags, an Android host layering policy over the
+  /// Keystore. The key crosses the boundary as secret-key hex, so the store
+  /// is responsible for protecting it at rest.
+  ///
+  /// `secret_store` is called from runtime worker threads and may be called
+  /// concurrently; implementations must be thread-safe.
+  static Future<Marmot> newWithSecretStore({
+    required String rootPath,
+    required List<String> relayUrls,
+    required DartSecretStore secretStore,
+    required MarmotDeploymentFfi deployment,
+  }) => RustLib.instance.api.crateApiGeneratedObjectsMarmotNewWithSecretStore(
+    rootPath: rootPath,
+    relayUrls: relayUrls,
+    secretStore: secretStore,
+    deployment: deployment,
+  );
+
+  /// Log in with an already-verified Ready session and persist its credentials.
+  /// Await successful connect first. Other states are rejected without connecting,
+  /// discovering relays, or creating an account. Admitted adoption is runtime-owned;
+  /// dropping this wait does not cancel it.
+  Future<AccountSummaryFfi> nip46Login({
+    required Nip46SessionFfi session,
+    required List<String> defaultRelays,
+    required List<String> bootstrapRelays,
+    required List<String> inboxRelays,
+  });
+
+  /// Create an offline session; review and approve permissions before pairing.
+  Future<Nip46SessionFfi> nip46New({required String configJson});
+
+  /// Attach an imported session to its existing account and persist verified credentials.
+  Future<void> nip46Register({
+    required String accountRef,
+    required Nip46SessionFfi session,
+  });
+
+  /// Remove the account-scoped signer credentials and detach the shared session.
+  /// It keeps running when the call is cancelled, so the account worker always
+  /// stops using the removed signer.
+  Future<void> nip46Remove({required String accountRef});
+
+  /// Restore an account's MDK-owned session without a host descriptor or signer callback.
+  Future<Nip46SessionFfi> nip46Resume({required String accountRef});
+
+  /// Normalize a member reference for group-management UI. Accepts hex,
+  /// `npub`, `nostr:npub...`, `nprofile`, `nostr:nprofile...`, and
+  /// `marmot://profile/...` references. nprofile relay hints are
+  /// discarded and never used for routing or membership authorization.
+  /// Duplicate type-0 TLV entries keep the first key. After wrapper
+  /// normalization, the nprofile fallback rejects encoded tokens longer
+  /// than 1023 UTF-8 bytes; a valid 1023-byte token still decodes when
+  /// wrapped.
+  Future<MemberRefFfi> normalizeMemberRef({required String memberRef});
+
+  Future<NotificationSettingsFfi> notificationSettings({
+    required String accountRef,
+  });
+
+  /// Interrupt retry backoff for durable outbound work after the host has
+  /// observed usable connectivity. This is a scheduling signal only; it does
+  /// not recreate application events or weaken exact-replay guarantees.
+  Future<void> notifyConnectivityRestored();
+
+  /// Convert a hex account id (Nostr public key) into its `npub…` bech32
+  /// form for display. `None` if the hex isn't a valid public key.
+  Future<String?> npub({required String accountIdHex});
+
+  /// Whether an unreadable or exhausted checkpoint needs explicit recovery.
+  Future<bool> onboardingRecoveryRequired({required String accountRef});
+
+  Future<OnboardingSnapshotFfi?> onboardingSnapshot({
+    required String accountRef,
+  });
+
+  /// Write a plaintext copy of one retained attachment for an OS surface
+  /// that needs a real file (package installer, share sheet, "open with",
+  /// Quick Look) and lend it under a lease. `None` means the attachment is
+  /// not held locally, as `attachment_local_assets` reports it. The copy
+  /// stays until `release_attachment_handoff`, account removal, or the
+  /// account worker's next start in a new process; removing the attachment
+  /// does not revoke it. `control` reports copied bytes and cancels the
+  /// copy. `StorageFull` when the disk cannot hold the copy beyond the
+  /// reserve. No network or download is started.
+  ///
+  /// Cancel a handoff only through `control`, which always leaves no copy
+  /// and no lease. Do not cancel the awaiting coroutine or task: if that
+  /// happens just as the call completes, the result can be dropped before
+  /// the host sees the lease, and the copy then stays until the account
+  /// worker's next start in a new process, which deletes it.
+  Future<AttachmentHandoffFfi?> openAttachmentHandoff({
+    required String accountRef,
+    required String groupIdHex,
+    required AttachmentLocalTargetFfi target,
+    required MediaFileTransferControlFfi control,
+  });
+
+  /// A live window over every chat `query` matches. The filter runs in SQL
+  /// before paging, so chats beyond the window still count. A chat enters or
+  /// leaves the window as soon as a fact its filter tests changes. None
+  /// defaults to 50 rows; explicit sizes must be 1–100. An invalid query fails
+  /// with `InvalidChatListQuery`, a malformed group ID with `InvalidHex`. A
+  /// window does not accept a `MessageText` node (`MessageTextInWindow`);
+  /// use `chat_list_query_ids`.
+  Future<ChatListWindowSubscription> openChatListQueryWindow({
+    required String accountRef,
+    required ChatListViewQueryFfi query,
+    int? initialRows,
+  });
+
+  /// Bind to one account/view. None defaults to 50; explicit sizes must be 1–100.
+  /// Same as `open_chat_list_query_window` with an unfiltered query.
+  Future<ChatListWindowSubscription> openChatListWindow({
+    required String accountRef,
+    required ChatListViewFfi view,
+    int? initialRows,
+  });
+
+  /// Open first unread/latest or an explicit message. No implicit mark-read.
+  /// Zero timeout uses 30 seconds; timeout/cancellation abandons the opening.
+  /// Mode Message requires a message id; other modes reject one. None rows uses 50.
+  Future<ConversationWindowSubscription> openConversationWindow({
+    required String accountRef,
+    required String groupIdHex,
+    required ConversationOpenModeFfi mode,
+    String? messageIdHex,
+    int? initialRows,
+    required int timeoutMs,
+  });
+
+  /// `open_attachment_handoff` for a draft attachment: a plaintext copy
+  /// for an OS surface that needs a real file (thumbnails, playback),
+  /// released with `release_attachment_handoff`. The revision is checked
+  /// once, before the copy. `None` means the draft holds no such
+  /// attachment. Cancel only through `control`, as for
+  /// `open_attachment_handoff`.
+  Future<AttachmentHandoffFfi?> openMessageDraftAttachmentHandoff({
+    required String accountRef,
+    required MessageDraftRevisionFfi revision,
+    required String attachmentId,
+    required MediaFileTransferControlFfi control,
+  });
+
+  /// Returns an attached handle containing the initial snapshot. Take its snapshot once,
+  /// then consume whole replacement updates; dispose the old handle on account switch.
+  Future<PresentedChatListSubscription> openPresentedChatList({
+    required String accountRef,
+    required bool includeArchived,
+  });
+
+  /// Parse plaintext message content into the same Markdown AST returned on
+  /// message and timeline records. Useful for draft previews and host-side
+  /// fallback rendering.
+  Future<MarkdownDocumentFfi> parseMarkdown({required String text});
+
+  Future<void> pauseMaintenance({required String accountRef});
+
+  /// Canonical creates or confirmed Adds whose Welcome is still owed, oldest first. The coarse
+  /// size class is a best-effort diagnosis, never a terminal verdict. The
+  /// pending notice is once per process/Welcome; re-read this query for later
+  /// causes. Coarse legacy retries may replace a specific cause with None
+  /// (Unknown) while the same repair handle and debt remain.
+  Future<List<PendingWelcomeDeliveryFfi>> pendingWelcomeDeliveries({
+    required String accountRef,
+  });
+
+  Future<PeriodicMaintenancePolicyFfi> periodicMaintenancePolicy({
+    required String accountRef,
+  });
+
+  /// Who voted for what in one poll: each voter's effective (latest valid)
+  /// selection, using the same rules as the row's `PollProjectionFfi`, so all
+  /// pages together hold `participants` entries that sum to each option's
+  /// `votes`. Polls in this profile are not anonymous: every member can
+  /// already read each response and its sender. Blocked voters stay listed
+  /// because the tally still counts them; mark them with the account's block
+  /// list. Hidden, deleted, missing, or non-poll rows return an empty page.
+  /// Votes are ordered by `(voted_at, voter_account_id_hex)`; pass both
+  /// cursor fields from the last vote to read the next page (limit 1..=100).
+  /// Re-read from the start when the poll row is reprojected. Run this
+  /// synchronous details query off the UI thread.
+  Future<PollVotePageFfi> pollVotes({
+    required String accountRef,
+    required String groupIdHex,
+    required String pollEventId,
+    BigInt? afterVotedAt,
+    String? afterVoterAccountIdHex,
+    required int limit,
+  });
+
+  /// Run one manual v5 OTLP delivery pass now. Safe to call
+  /// unconditionally: `enabled` reports the audit switch and `v5` is `None`
+  /// when no destination is configured. Also retries accounts whose
+  /// automatic delivery is paused.
+  Future<AuditLogTrackerUpdateResultV5Ffi> postAuditLogTrackerUpdateV5();
+
+  Future<PreparedGroupImageUploadFfi> preparedGroupImageStatus({
+    required String accountRef,
+    required String uploadId,
+  });
+
+  Future<List<PreparedGroupImageUploadFfi>> preparedGroupImages({
+    required String accountRef,
+  });
+
+  /// Local whole rows, including selected title/avatar. First use may await local preparation.
+  Future<PresentedChatListSnapshotFfi> presentedChatList({
+    required String accountRef,
+    required bool includeArchived,
+  });
+
+  /// One complete row for creation/rebind; missing local groups return None.
+  Future<PresentedChatRowFfi?> presentedChatListRow({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Resolve the current composition roster before Create is tapped. The
+  /// result is aggregate-only; no package is reserved or consumed, and the
+  /// later create call discovers routes and fetches packages again.
+  Future<MemberKeyPackagePrewarmSummaryFfi> prewarmGroupMemberKeyPackages({
+    required String accountRef,
+    required List<String> memberRefs,
+  });
+
+  /// Grant admin rights to `member_ref` (npub or hex). Requires the caller
+  /// to be an admin; publishes a group state update.
+  Future<SendSummaryFfi> promoteAdmin({
+    required String accountRef,
+    required String groupIdHex,
+    required String memberRef,
+  });
+
+  Future<GroupMutationResultFfi> promoteAdminDetailed({
+    required String accountRef,
+    required String groupIdHex,
+    required String memberRef,
+  });
+
+  Future<OnboardingSnapshotFfi> proposeOnboardingFollows({
+    required String accountRef,
+    required List<String> follows,
+  });
+
+  Future<OnboardingSnapshotFfi> proposeOnboardingProfile({
+    required String accountRef,
+    required UserProfileMetadataFfi profile,
+  });
+
+  Future<OnboardingSnapshotFfi> proposeOnboardingRecommendedRelays({
+    required String accountRef,
+    required OnboardingStepFfi step,
+  });
+
+  /// Preview an exact, minimal relay-list repair without signing or publishing.
+  /// A manual-review preview has no approvable action.
+  Future<OnboardingSnapshotFfi> proposeOnboardingRelayRepair({
+    required String accountRef,
+    required OnboardingStepFfi step,
+  });
+
+  Future<OnboardingSnapshotFfi> proposeOnboardingRelays({
+    required String accountRef,
+    required OnboardingStepFfi step,
+    required List<String> readRelays,
+    required List<String> writeRelays,
+  });
+
+  /// Publish a new fresh KeyPackage for `account_ref`.
+  Future<BigInt> publishNewKeyPackage({required String accountRef});
+
+  /// Publish (or re-publish) the NIP-65 and inbox relay lists for
+  /// `account_ref`. Each call writes fresh replaceable events to the account
+  /// relays and schedules public indexer copies when eligible, so call when
+  /// the relay lists need publication rather than on every launch. Indexers
+  /// are not advertised as account relays.
+  ///
+  /// `inbox_relays` (default empty) sets the kind-10050 inbox list
+  /// separately; empty declares `default_relays` in both lists.
+  Future<void> publishRelayLists({
+    required String accountRef,
+    required List<String> defaultRelays,
+    required List<String> bootstrapRelays,
+    required List<String> inboxRelays,
+  });
+
+  /// Publish Nostr kind:0 metadata with explicit caller-supplied relay
+  /// overrides. Most app clients should use
+  /// [`publish_user_profile_using_account_relays`](Self::publish_user_profile_using_account_relays)
+  /// so relay selection remains owned by MDK. This override remains for
+  /// diagnostics, tests, and specialized clients.
+  ///
+  /// The returned metadata is what marmot-app actually published (including
+  /// preserved unknown fields and any merge defaults). Public indexers also
+  /// receive a best-effort copy of the same event.
+  Future<UserProfileMetadataFfi> publishUserProfile({
+    required String accountRef,
+    required UserProfileMetadataFfi profile,
+    required List<String> defaultRelays,
+    required List<String> bootstrapRelays,
+  });
+
+  /// Publish Nostr kind:0 metadata using one coherent snapshot of the
+  /// selected account's MDK-owned relay configuration. Public indexers also
+  /// receive a best-effort copy of the same event.
+  ///
+  /// Published NIP-65 write relays are preferred. When that list is empty,
+  /// remembered bootstrap relays are used; when bootstrap relays are absent,
+  /// the account's default/publish list is the fallback. Invalid, unsafe, and
+  /// retired endpoints are removed by the relay safety policy before any
+  /// network work starts. No preceding [`account_relay_lists`](Self::account_relay_lists)
+  /// call is needed.
+  Future<UserProfileMetadataFfi> publishUserProfileUsingAccountRelays({
+    required String accountRef,
+    required UserProfileMetadataFfi profile,
+  });
+
+  Future<PushRegistrationFfi?> pushRegistration({required String accountRef});
+
+  /// Stored groups that failed session-open hydration and were skipped so the
+  /// rest of the account could open (mdk#151 / #417). These groups are
+  /// not in the live roster and otherwise vanish from the account with no
+  /// explanation; surface them in a per-group recovery flow (mdk#426)
+  /// distinct from healthy and archived groups, using `reason` to pick the
+  /// per-reason guidance, and offer
+  /// [`Self::retry_hydrate_quarantined_group`].
+  Future<List<AppQuarantinedGroupFfi>> quarantinedGroups({
+    required String accountRef,
+  });
+
+  /// Random cosmetic display name from the shared wordlists.
+  ///
+  /// This does not generate a signing key, create an account, or
+  /// promise uniqueness or anonymity.
+  Future<String> randomProfilePseudonym();
+
+  /// React to `target_message_id` with `emoji` (an "add" reaction).
+  Future<SendSummaryFfi> reactToMessage({
+    required String accountRef,
+    required String groupIdHex,
+    required String targetMessageId,
+    required String emoji,
+  });
+
+  /// React with a custom emoji image: `attachments` become `imeta` tags on
+  /// the kind-7 and `tags` name them (NIP-30 `emoji`). Preserve each upload's
+  /// local `source_epoch_identity`; a changed branch requires a fresh upload.
+  Future<SendSummaryFfi> reactWithMedia({
+    required String accountRef,
+    required String groupIdHex,
+    required String targetMessageId,
+    required String emoji,
+    required List<List<String>> tags,
+    required List<MediaAttachmentReferenceFfi> attachments,
+  });
+
+  /// Resolve one active custom-emoji reaction's matching encrypted artwork.
+  /// This bounded local read starts no download. Use the returned original
+  /// source slot with attachment acquisition and opaque local reads.
+  Future<AttachmentEntryFfi?> reactionAttachment({
+    required String accountRef,
+    required String groupIdHex,
+    required String reactionMessageIdHex,
+  });
+
+  /// Read 1..=1048576 bytes at an offset from an opaque local asset reference.
+  /// Unavailable is distinct from available/empty EOF. Every call rechecks
+  /// source visibility, expiry and account/store identity. No network fallback.
+  /// Hosts own decoding and must discard assembled bytes if a chunk is unavailable.
+  Future<AttachmentLocalBytesFfi> readAttachmentAsset({
+    required String accountRef,
+    required String reference,
+    required BigInt offset,
+    required int limit,
+  });
+
+  /// Local-only read, up to 16 references and a 1-byte..16-MiB aggregate byte budget.
+  /// Results preserve input order; deferred entries can be retried in a later batch.
+  Future<List<AvatarBytesFfi>> readAvatarAssets({
+    required String accountRef,
+    required List<String> references,
+    required BigInt maxBytes,
+  });
+
+  /// An installed emoji's stored bytes, checked against their SHA-256.
+  /// Local only: never touches the network. The read and the hash run off
+  /// the caller's thread.
+  Future<InstalledCustomEmojiAssetFfi> readInstalledCustomEmoji({
+    required String accountRef,
+    required String coordinate,
+    required String shortcode,
+  });
+
+  /// Read 1..=1048576 bytes at an offset from one draft attachment, inline
+  /// or file-backed, rejecting a changed selected draft. `None` means the
+  /// draft holds no such attachment; an empty result is the end.
+  Future<Uint8List?> readMessageDraftAttachment({
+    required String accountRef,
+    required MessageDraftRevisionFfi revision,
+    required String attachmentId,
+    required BigInt offset,
+    required int limit,
+  });
+
+  /// Attempt a configured relay connection and return its next observed state.
+  Future<RelayLivenessFfi> reconnectRelay({
+    required String accountRef,
+    required String url,
+  });
+
+  /// Record one approved host-app milestone.
+  ///
+  /// The operation is a closed enum and the exported metrics carry no
+  /// caller-supplied labels.
+  Future<void> recordHostPerformance({
+    required HostPerformanceOperationFfi operation,
+    required BigInt durationMs,
+    required HostPerformanceOutcomeFfi outcome,
+  });
+
+  /// Record an app-defined timing in the consent-gated product event pipeline.
+  /// Register `name` with `elapsed: DurationBucket` and `outcome: Enum` choices
+  /// `success`/`failure` in the product analytics config. Milliseconds are
+  /// bucketed before recording; this does not add an OTLP performance metric.
+  Future<ProductRecordResultFfi> recordHostTiming({
+    required String name,
+    required BigInt durationMs,
+    required HostPerformanceOutcomeFfi outcome,
+  });
+
+  Future<ProductRecordResultFfi> recordProductEvent({
+    required ProductEventFfi event,
+  });
+
+  /// Preserve opaque evidence, sign out, and retire the old attempt. Hosts
+  /// invalidate old UI callbacks first, acknowledge latest-only retention,
+  /// then explicitly begin again and use the snapshot's recovery_epoch.
+  Future<String> recoverOnboarding({
+    required String accountRef,
+    required bool acknowledgeLatestOnlyEvidence,
+  });
+
+  /// Fetch validated relay observations, then merge a fresh local snapshot.
+  /// Empty `bootstrap_relays` remains network-enabled. On failure, keep the
+  /// previously rendered local result.
+  Future<List<AccountKeyPackageInventoryEntryFfi>> refreshAccountKeyPackages({
+    required String accountRef,
+    required List<String> bootstrapRelays,
+  });
+
+  /// Refresh at most 100 direct follows with bounded target lookups. Partial
+  /// results persist as each target finishes and remain readable while this
+  /// call runs. Repeated calls share an active refresh and completed refreshes
+  /// have a 60-second cadence. Clean negatives expire after 15 minutes.
+  Future<FollowAvailabilityRefreshStatusFfi> refreshFollowAvailability({
+    required String accountRef,
+  });
+
+  /// Fetch and cache an account's own Nostr kind:0 profile from `relays`.
+  /// After this resolves, `user_profile` / `display_name` return the
+  /// freshly-fetched metadata (name, picture, etc.) for that account.
+  Future<void> refreshProfile({
+    required String accountIdHex,
+    required List<String> relays,
+  });
+
+  /// Fetch an account's published NIP-65 and inbox relay lists from
+  /// `relays`, updating the cache. An account with nothing published
+  /// reports both kinds in `missing` rather than erroring.
+  Future<AccountRelayListsFfi> refreshUserRelayLists({
+    required String accountIdHex,
+    required List<String> relays,
+  });
+
+  /// Re-register an external signer for an already-known external account.
+  ///
+  /// This is the restore path after app/process restart. It does not create a
+  /// new account; it only installs the signer callback so runtime work can
+  /// resume for the account.
+  Future<void> registerExternalSigner({
+    required String accountRef,
+    required DartExternalAccountSigner signer,
+  });
+
+  /// Live relay-plane connection health (connected / connecting /
+  /// disconnected counts, etc.) for the relay diagnostics view.
+  Future<RelayHealthFfi> relayHealth();
+
+  /// Device-wide relay telemetry export settings. Export is opt-in and stays
+  /// inert until `export_enabled` is true and runtime/default config supplies
+  /// a valid OTLP endpoint, bearer token, and resource attributes.
+  Future<RelayTelemetrySettingsFfi> relayTelemetrySettings();
+
+  /// Delete a handoff copy once the OS surface is done with it. An unknown
+  /// or already released lease is not an error. A malformed lease returns
+  /// `InvalidMediaReference`, which no retry fixes. A copy that cannot be
+  /// deleted returns `Io` and stays leased: retry the release. A release
+  /// the host stops waiting for still runs to completion.
+  Future<void> releaseAttachmentHandoff({required String lease});
+
+  /// Remove a local-signing account from this device. It keeps running when
+  /// the call is cancelled, so the account is either removed or left intact.
+  Future<void> removeAccount({required String accountRef});
+
+  /// Removes retained attachments of messages received before
+  /// `received_before` (Unix seconds), across the account or within one
+  /// chat, as Remove does. Returns how many it removed.
+  Future<BigInt> removeAttachmentsOlderThan({
+    required String accountRef,
+    required BigInt receivedBefore,
+    String? groupIdHex,
+  });
+
+  /// Removes every retained attachment in one chat, as `control_attachment`
+  /// Remove does (shown as removed; download-again stays allowed), and
+  /// returns how many it removed. Media-store space is freed before this
+  /// returns; legacy database bodies free database pages.
+  Future<BigInt> removeChatAttachments({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Remove another of this account's devices, by its `slot_id_hex` from
+  /// `linked_devices`, from the device group and every chat, and delete
+  /// its KeyPackage slot so inviters stop adding it. The decision is
+  /// recorded at once and carried out as the device group allows;
+  /// `linked_devices` shows the device with `removal_pending` until the
+  /// device group takes it. Refused with `DeviceGroupRefused`:
+  /// `roster_unsupported` (device groups unavailable for this client), `no_device_group`,
+  /// `unknown_device`, `this_device` (sign out instead),
+  /// `device_link_pending` while the device's link may still fail, or
+  /// `roster_unavailable`. Refresh on `LinkedDevicesChanged`.
+  Future<void> removeLinkedDevice({
+    required String accountRef,
+    required String slotIdHex,
+  });
+
+  Future<SendSummaryFfi> removeMembers({
+    required String accountRef,
+    required String groupIdHex,
+    required List<String> memberRefs,
+  });
+
+  Future<GroupMutationResultFfi> removeMembersDetailed({
+    required String accountRef,
+    required String groupIdHex,
+    required List<String> memberRefs,
+  });
+
+  /// How many chats this device is in still hold a device this account no
+  /// longer has, because the chat doesn't take a same-account removal; a
+  /// chat admin can remove it. The device is one this account removed, or
+  /// one its device group stopped listing, as after a failed link. Zero
+  /// until this device trusts a device group, and always zero unless the host turns device groups on. Read it when showing the
+  /// device list; it is not evented.
+  Future<int> removedDeviceLeftoverChats({required String accountRef});
+
+  /// Rename one of this account's devices, this one included, by its
+  /// `slot_id_hex` from `linked_devices`: one roster commit in the device
+  /// group. Any device may rename any device. The label is at most 64
+  /// bytes of UTF-8; empty clears it. Refused with `DeviceGroupRefused`:
+  /// `roster_unsupported` (device groups unavailable for this client), `label_too_long`,
+  /// `no_device_group`, `unknown_device`, `roster_unavailable`, or
+  /// `device_group_busy` while the device group has an earlier change in
+  /// flight (retry later). A rename whose commit loses a fork is made again
+  /// on a later maintenance pass, unless another user edit of that device won;
+  /// refresh on `LinkedDevicesChanged`.
+  Future<void> renameLinkedDevice({
+    required String accountRef,
+    required String slotIdHex,
+    required String label,
+  });
+
+  /// Replace the group's encrypted-media default blob endpoints as a full
+  /// `marmot.group.encrypted-media.v1` component update. Requires the caller
+  /// to be an admin.
+  Future<SendSummaryFfi> replaceEncryptedMediaBlobEndpoints({
+    required String accountRef,
+    required String groupIdHex,
+    required List<AppBlobEndpointFfi> endpoints,
+  });
+
+  /// Send `text` as a reply that quotes `target_message_id`.
+  Future<SendSummaryFfi> replyToMessage({
+    required String accountRef,
+    required String groupIdHex,
+    required String targetMessageId,
+    required String text,
+  });
+
+  /// Durably admit a reply, retaining exact token correlation across restart.
+  Future<LocalSendAcceptanceFfi> replyToMessageWithClientToken({
+    required String accountRef,
+    required String groupIdHex,
+    required String targetMessageId,
+    required String text,
+    required String clientToken,
+  });
+
+  Future<ReportDismissalPageFfi> reportDismissals({
+    required String accountRef,
+    required String groupIdHex,
+    required String reportId,
+    String? after,
+    required int limit,
+  });
+
+  Future<SendSummaryFfi> reportMessage({
+    required String accountRef,
+    required String groupIdHex,
+    required String messageId,
+    required ReportReasonFfi reason,
+    required String explanation,
+  });
+
+  Future<TimelineMessageRecordFfi?> reportedMessage({
+    required String accountRef,
+    required String groupIdHex,
+    required String messageId,
+  });
+
+  /// Re-publish the latest cached KeyPackage when possible, otherwise
+  /// publish a fresh one.
+  Future<BigInt> republishKeyPackage({required String accountRef});
+
+  /// Idempotent automatic demand for the current authoritative source slot.
+  /// Queued work moves ahead of other automatic work, most recent call first.
+  Future<AutomaticAttachmentRequestFfi> requestAutomaticAttachment({
+    required String accountRef,
+    required String groupIdHex,
+    required AttachmentLocalTargetFfi target,
+  });
+
+  /// Pass up to 16 opaque targets from visible screen metadata. Does not await HTTP.
+  Future<List<AvatarAssetFfi>> requestAvatarAssets({
+    required String accountRef,
+    required List<String> targets,
+  });
+
+  /// Idempotent explicit demand for the current source. Preserves active
+  /// attempts, retry budgets and backoff; does not recover cancelled/removed
+  /// or terminal work. Use control Retry or Download again for that intent.
+  Future<String?> requestExplicitAttachment({
+    required String accountRef,
+    required String groupIdHex,
+    required AttachmentLocalTargetFfi target,
+  });
+
+  /// User-controlled local device-group reset before fresh code pairing.
+  /// Keeps credentials, slot and ordinary data; abandons old link-bound
+  /// preparation, not shared state/security sync. No membership repair/removal. Busy
+  /// native work/pairing/Move can refuse indefinitely; cancellation after
+  /// reset does not restore old trust.
+  Future<DeviceLinkSnapshotFfi> resetDeviceGroupForRepair({
+    required String accountRef,
+  });
+
+  /// Remove only the legacy ambiguous partial-account shape so a subsequent
+  /// `login` with the same nsec can recreate it. The acknowledgement is
+  /// required because old local state cannot prove that no KeyPackage was
+  /// exposed before its stable slot was lost.
+  Future<void> resetIncompleteAccountSetup({
+    required String nsec,
+    required bool acknowledgePossibleKeyPackageOrphan,
+  });
+
+  /// Fetch one referenced event from relays when it is missing or stale,
+  /// then return its local state. An event-ID preview never refetches once
+  /// every relay answered the fetch that cached it; otherwise, and for
+  /// `naddr` previews, it refetches after 30 minutes. Calls within 30
+  /// seconds of a finished fetch for the same reference return local state.
+  /// A failed or empty fetch keeps prior content.
+  Future<PublicEventPreviewFfi> resolvePublicEventPreview({
+    required String accountRef,
+    required String reference,
+  });
+
+  Future<void> resumeMaintenance({required String accountRef});
+
+  /// Hostnames the relay plane will never dial or adopt.
+  Future<List<String>> retiredRelayHosts();
+
+  /// Re-attempt publishing a group's pending (committed-but-undelivered)
+  /// commit(s) without minting a new event.
+  ///
+  /// An own send commits and projects locally *before* it publishes, so a
+  /// message sent while offline (or when the relay was unreachable) lands in
+  /// the timeline with `source_message_id_hex == null` — committed, not yet
+  /// delivered. Re-sending the same text mints a fresh commit, so it is the
+  /// wrong tool here: it can duplicate the bubble or reuse a same-second event id.
+  /// This drives the existing pending commit to the
+  /// relays via convergence instead, so the original timeline row flips to
+  /// delivered (`source_message_id_hex == Some(..)`) on success and no new
+  /// event is created.
+  ///
+  /// (A resend after a send that *failed* is still safe and still supported:
+  /// the send path re-records that row and clears its `local_publish_failed`
+  /// retraction. This call is for sends that are pending, not failed.)
+  ///
+  /// Returns the delivery summary; `published == 0` means nothing was pending
+  /// or publishing is still failing.
+  Future<SendSummaryFfi> retryGroupConvergence({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Re-attempt hydration of a single quarantined group (mdk#426).
+  ///
+  /// Non-destructive, user-initiated recovery for a transiently-bad group
+  /// (e.g. a partial DB restore that has since completed). Returns `true` if
+  /// the group recovered and is now a live chat (it leaves the quarantine
+  /// list and reappears in the chat list), `false` if it is still unhealthy
+  /// and stays quarantined. Errors with `UnknownGroup` if the id is not
+  /// currently quarantined.
+  Future<bool> retryHydrateQuarantinedGroup({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  Future<OnboardingSnapshotFfi> retryOnboardingStep({
+    required String accountRef,
+    required OnboardingStepFfi step,
+  });
+
+  /// The subset of `group_ids` still in `view`. Same as
+  /// `revalidate_chat_list_query_ids` with an unfiltered query.
+  Future<List<String>> revalidateChatListIds({
+    required String accountRef,
+    required ChatListViewFfi view,
+    required List<String> groupIds,
+  });
+
+  /// The subset of `group_ids` still matching `query`, in the caller's order
+  /// with duplicates dropped. Only removes; chats that matched since are never
+  /// added. Call it right before a bulk action, then run the existing per-chat
+  /// commands, which still check their own preconditions.
+  Future<List<String>> revalidateChatListQueryIds({
+    required String accountRef,
+    required ChatListViewQueryFfi query,
+    required List<String> groupIds,
+  });
+
+  /// Export the active account's raw private key in canonical `nsec1...`
+  /// bech32 form for an in-app key-backup display (mdk#543).
+  ///
+  /// SENSITIVE: revealing the raw key is logged to the per-account audit log
+  /// and permanently marks the account's NIP-49 KEY_SECURITY_BYTE as 0x00
+  /// ("handled insecurely"). The returned string is computed on demand and is
+  /// never cached by the engine. The Rust runtime keeps the nsec in
+  /// `Zeroizing<String>` until this UniFFI return boundary. UniFFI can lower
+  /// only a plain `String`, so the final clone here is the intentional point
+  /// where Rust's zeroizing guarantee stops; the caller should display the
+  /// host-owned string transiently and drop it. Refuses unknown / public-only
+  /// / cross-account refs via the existing keystore validation.
+  Future<String> revealNsec({required String accountRef});
+
+  /// Rotate the account's KeyPackage: mint and publish a fresh one,
+  /// superseding the current slot. This is the sanctioned repair for an
+  /// epoch-stalled group. `publish_new_key_package` is the same
+  /// operation under its legacy name.
+  Future<BigInt> rotateKeyPackage({required String accountRef});
+
+  /// Join the current background pass or try due admission once. Finished
+  /// means its serialized settlement attempt ended, not successful publication.
+  /// Host cancellation detaches this wait; worker stop closes it. The host
+  /// bounds its OS-task lifetime. This neither forces work nor waits for future due work.
+  Future<BackgroundBackupOutcomeFfi> runDueBackupPass({
+    required String accountRef,
+  });
+
+  Future<MaintenanceRunSummaryFfi> runDueMaintenance({
+    required String accountRef,
+  });
+
+  Future<OnboardingSnapshotFfi> runOnboarding({required String accountRef});
+
+  /// Upsert a composer draft into the account's encrypted SQLCipher store.
+  Future<MessageDraftFfi> saveMessageDraft({
+    required String accountRef,
+    required String groupIdHex,
+    required String content,
+    String? replyToMessageIdHex,
+    required List<MessageDraftAttachmentFfi> mediaAttachments,
+  });
+
+  Future<SelectedMessageDraftFfi> saveMessageDraftIfRevision({
+    required String accountRef,
+    required MessageDraftRevisionFfi revision,
+    required String content,
+    String? replyToMessageIdHex,
+    required List<MessageDraftAttachmentFfi> mediaAttachments,
+  });
+
+  /// `save_message_draft_if_revision` for drafts with file-backed
+  /// attachments: each input is a new inline body, an attachment the draft
+  /// already holds, kept by id, or the id of one to remove. Saving text
+  /// never copies a retained body. Every attachment the save does not name
+  /// stays, after the named ones in their stored order, so a save never
+  /// drops one the host did not know about. `Removed` deletes one and its
+  /// file; `Inline` with a held id replaces its body and releases a file it
+  /// had. Retaining an id the draft does not hold is
+  /// `InvalidMessageDraft`; removing one changes nothing.
+  Future<SelectedMessageDraftFfi> saveMessageDraftInputsIfRevision({
+    required String accountRef,
+    required MessageDraftRevisionFfi revision,
+    required String content,
+    String? replyToMessageIdHex,
+    required List<MessageDraftAttachmentInputFfi> mediaAttachments,
+  });
+
+  Future<String> scheduleGroupSelfUpdate({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Search public identities cached through any connected account, without
+  /// network or group-membership work. Follow flags refer only to the selected
+  /// searcher. Call off the UI thread; zero limit returns no rows.
+  Future<List<UserDirectorySearchResultFfi>> searchCachedUsers({
+    required String accountIdHex,
+    required String query,
+    required int limit,
+  });
+
+  /// Stream cached public identities across accounts, then independent provider
+  /// and graph results. The radius window bounds known social distances;
+  /// cached/provider identities without a known distance remain discoverable.
+  /// Those identities can recur when paging radii: deduplicate by account id
+  /// across pages as well as within each subscription.
+  ///
+  /// Returns without waiting for group membership. Consume until completion,
+  /// inserting `new_results` and replacing `updated_results` by account id.
+  /// Release the subscription on query/account changes to cancel its work.
+  /// Direct-follow labels use `is_followed_by_searcher`, not radius 1 (which
+  /// also includes group co-members). Search never promotes strangers into
+  /// the directory's live subscription set.
+  Future<UserSearchSubscription> searchUsers({
+    required String accountIdHex,
+    required String query,
+    required int radiusStart,
+    required int radiusEnd,
+  });
+
+  /// Securely scrub and prune expired disappearing-message plaintext for a
+  /// group according to its active retention component. The media hash list
+  /// identifies pruned encrypted-media blobs so host apps can purge their own
+  /// decrypted-media disk caches keyed by ciphertext hash.
+  Future<SecureDeleteExpiredResultFfi> secureDeleteExpired({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Descriptor-only selected draft with an opaque store/group-scoped revision.
+  Future<SelectedMessageDraftFfi> selectedMessageDraft({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Step down as an admin of `group_id_hex` (demote the active account).
+  Future<SendSummaryFfi> selfDemoteAdmin({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  Future<GroupMutationResultFfi> selfDemoteAdminDetailed({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Send an app-defined event with an arbitrary non-reserved kind. `tags`
+  /// and `content` pass through verbatim; kinds MDK owns (chat, reaction,
+  /// edit, delete, agent, group system, push token, device group: 457, 458, 459,
+  /// 460, 461, 473, 475, 476) are rejected so an app cannot forge protocol
+  /// events. Custom events appear in the timeline as standalone rows and can
+  /// be fetched via [`Marmot::messages`] with a `kinds` filter.
+  Future<SendSummaryFfi> sendCustomEvent({
+    required String accountRef,
+    required String groupIdHex,
+    required BigInt kind,
+    required List<List<String>> tags,
+    required String content,
+  });
+
+  /// Durably admit an app-defined event under [`Marmot::send_custom_event`]'s
+  /// rules, such as an answer or a control for an agent (kind 1202). The
+  /// same token after a restart returns the same event and sends nothing.
+  Future<LocalSendAcceptanceFfi> sendCustomEventWithClientToken({
+    required String accountRef,
+    required String groupIdHex,
+    required BigInt kind,
+    required List<List<String>> tags,
+    required String content,
+    required String clientToken,
+  });
+
+  /// Send already-uploaded encrypted media attachments as a kind-9 chat
+  /// carrying ordered NIP-92 `imeta` tags. Preserve each upload's local
+  /// `source_epoch_identity`; references without provenance need a fresh upload.
+  Future<SendSummaryFfi> sendMediaAttachments({
+    required String accountRef,
+    required String groupIdHex,
+    required List<MediaAttachmentReferenceFfi> attachments,
+    String? caption,
+  });
+
+  /// Backward-compatible single-attachment send helper. Prefer
+  /// `send_media_attachments` for new callers so one chat can carry ordered
+  /// mixed media attachments.
+  Future<SendSummaryFfi> sendMediaReference({
+    required String accountRef,
+    required String groupIdHex,
+    required MediaAttachmentReferenceFfi reference,
+    String? caption,
+  });
+
+  /// Submit exactly the selected draft revision. Prepared media must match its descriptors.
+  /// Clears only on durable acceptance; do not clear again in the host after delivery.
+  Future<SendSummaryFfi> sendMessageDraft({
+    required String accountRef,
+    required MessageDraftRevisionFfi revision,
+    required List<MediaAttachmentReferenceFfi> attachments,
+  });
+
+  /// Atomically consume this draft revision and admit its token-bound message.
+  Future<LocalSendAcceptanceFfi> sendMessageDraftWithClientToken({
+    required String accountRef,
+    required MessageDraftRevisionFfi revision,
+    required List<MediaAttachmentReferenceFfi> attachments,
+    required String clientToken,
+  });
+
+  /// Admit an immutable ordinary-media snapshot and consume only its unchanged captured draft.
+  /// Keep the original token/revision for live retries; recover ownership by token after restart.
+  Future<LocalSendAcceptanceFfi> sendPreparedMediaWithClientToken({
+    required String accountRef,
+    required String groupIdHex,
+    required List<MediaAttachmentReferenceFfi> attachments,
+    String? caption,
+    required String clientToken,
+    MessageDraftRevisionFfi? consumingDraft,
+  });
+
+  /// Send a Sonar sticker as a kind-9 message carrying the immutable
+  /// coordinate/shortcode/plaintext-hash reference. Native storage must
+  /// currently authorize the exact reference before the send is accepted.
+  Future<SendSummaryFfi> sendSticker({
+    required String accountRef,
+    required String groupIdHex,
+    required StickerRefFfi stickerRef,
+  });
+
+  /// `send_media_attachments` plus application tags on the same kind-9
+  /// event, e.g. NIP-30 `emoji` tags pointing at these attachments.
+  /// Preserve each upload's local `source_epoch_identity`.
+  Future<SendSummaryFfi> sendTaggedMedia({
+    required String accountRef,
+    required String groupIdHex,
+    required List<MediaAttachmentReferenceFfi> attachments,
+    String? caption,
+    required List<List<String>> tags,
+  });
+
+  /// Send a sticker with reply (`e`), NIP-22 (`E`, `K`, `P`), or effect tags.
+  /// Rejects `imeta` and extra `sticker` tags; native sticker authorization still applies.
+  Future<SendSummaryFfi> sendTaggedSticker({
+    required String accountRef,
+    required String groupIdHex,
+    required StickerRefFfi stickerRef,
+    required List<List<String>> messageTags,
+  });
+
+  /// `send_text` plus application tags on the same kind-9, e.g. NIP-30
+  /// `["emoji", shortcode, url]`. At most 64 tags and 16 KiB of values;
+  /// `imeta` rows are rejected (use `send_tagged_media` for attachments).
+  Future<SendSummaryFfi> sendTaggedText({
+    required String accountRef,
+    required String groupIdHex,
+    required String text,
+    required List<List<String>> tags,
+  });
+
+  /// Send a plain UTF-8 text message. Structured payloads (reactions,
+  /// replies, deletes, media) go through dedicated methods.
+  Future<SendSummaryFfi> sendText({
+    required String accountRef,
+    required String groupIdHex,
+    required String text,
+  });
+
+  /// Return after durable local admission, independently of relay publication.
+  /// Use one opaque token per logical submission; timeline rows echo it locally.
+  Future<LocalSendAcceptanceFfi> sendTextWithClientToken({
+    required String accountRef,
+    required String groupIdHex,
+    required String text,
+    required String clientToken,
+  });
+
+  /// Send a NIP-22 thread message (kind 1111) answering
+  /// `parent_message_id`: text, already-uploaded attachments (each with
+  /// its upload's `source_epoch_identity`), or both, plus application tags
+  /// such as NIP-30 `emoji`. MDK builds the thread's `E`/`K`/`P` and
+  /// `e`/`k` tags from the parent's row and refuses them in `tags`. A
+  /// client without a thread view answers with `reply_to_message`, also
+  /// when the target is a thread message.
+  Future<SendSummaryFfi> sendThreadMessage({
+    required String accountRef,
+    required String groupIdHex,
+    required String parentMessageId,
+    required String text,
+    required List<MediaAttachmentReferenceFfi> attachments,
+    required List<List<String>> tags,
+  });
+
+  /// Publish the new inbox list to the account relays and public indexers.
+  Future<AccountRelayListsFfi> setAccountInboxRelays({
+    required String accountRef,
+    required List<String> relays,
+    required List<String> bootstrapRelays,
+  });
+
+  /// Publish the new NIP-65 list to the account relays and public indexers.
+  Future<AccountRelayListsFfi> setAccountNip65Relays({
+    required String accountRef,
+    required List<String> relays,
+    required List<String> bootstrapRelays,
+  });
+
+  /// Apply a single-use generation; false means stale, foreign, or already used.
+  Future<bool> setAttachmentAutomaticPermission({
+    required String accountRef,
+    required String generation,
+    required AttachmentAutomaticPermissionFfi permission,
+  });
+
+  Future<void> setAttachmentDownloadPolicy({
+    required String accountRef,
+    required AttachmentDownloadPolicyFfi policy,
+  });
+
+  /// Sets the account's "Keep media" setting, then removes every retained
+  /// attachment older than the new window, and every unfinished automatic
+  /// download past it, and returns how many it removed. Age is the later of
+  /// the message's received time and the user's last explicit download of
+  /// that attachment. They show as `CleanedBySetting` (download again
+  /// allowed), and media-store space is freed before this returns.
+  /// `Forever` removes nothing. While the runtime runs, the account worker
+  /// keeps applying the window as attachments age.
+  Future<BigInt> setAttachmentKeepMedia({
+    required String accountRef,
+    required AttachmentKeepMediaFfi keep,
+  });
+
+  /// Persist the local audit-log retention policy and return the stored
+  /// value. `max_age_days` is clamped to 1-30 (the receiver accepts records
+  /// up to 30 days old) and `max_bytes_per_account` to at least 16 MiB. The
+  /// running app sweeps under the new policy shortly after.
+  Future<AuditLogRetentionFfi> setAuditLogRetention({
+    required AuditLogRetentionFfi retention,
+  });
+
+  /// Persist local forensic audit-log recording settings and return the stored
+  /// value.
+  ///
+  /// Async because toggling the switch is applied to any already-running
+  /// account sessions in place: enabling starts a live recorder, disabling
+  /// stops it and closes the file — no session reopen required. It keeps
+  /// running when the call is cancelled, so running sessions always follow
+  /// the stored switch.
+  Future<AuditLogSettingsFfi> setAuditLogSettings({
+    required AuditLogSettingsFfi settings,
+  });
+
+  /// Supply the non-persisted source metadata (system hardware model,
+  /// platform, app version) recorded in each audit recorder opened after
+  /// this call, and return the stored, trimmed value. Call it at startup,
+  /// before account sessions open; running recorders keep their source.
+  Future<AuditLogSourceFfi> setAuditLogSource({
+    required AuditLogSourceFfi source,
+  });
+
+  /// Configure the v5 audit OTLP destination in memory. The token is
+  /// write-only; disabling clears it. This does not enable recording.
+  Future<AuditOtlpConfigV5Ffi> setAuditOtlpConfigV5({
+    required AuditOtlpConfigV5Ffi config,
+  });
+
+  /// Compatibility wrapper for the runtime-wide report. Validates the
+  /// existing active account first and never starts a worker.
+  Future<void> setBackupBackgroundConditions({
+    required String accountRef,
+    required bool wifi,
+    required bool charging,
+  });
+
+  /// Set or clear a manual unread reminder without moving the durable
+  /// timeline read marker backwards.
+  Future<ChatListRowFfi?> setChatManuallyUnread({
+    required String accountRef,
+    required String groupIdHex,
+    required bool manuallyUnread,
+  });
+
+  /// Mute one chat until an absolute Unix epoch millisecond timestamp, or
+  /// indefinitely when `muted_until_ms` is `None`.
+  Future<ChatNotificationSettingsFfi> setChatMuted({
+    required String accountRef,
+    required String groupIdHex,
+    PlatformInt64? mutedUntilMs,
+  });
+
+  /// Pin or unpin one local chat. Newly pinned chats enter at the top of the
+  /// manually ordered pinned section.
+  Future<ChatPinStateFfi> setChatPinned({
+    required String accountRef,
+    required String groupIdHex,
+    required bool pinned,
+  });
+
+  /// Flag a group archived (or restore it). Local-only projection state —
+  /// it does not change membership or publish anything. The chats list
+  /// filters archived groups unless `include_archived` is set.
+  Future<AppGroupRecordFfi> setGroupArchived({
+    required String accountRef,
+    required String groupIdHex,
+    required bool archived,
+  });
+
+  Future<NotificationSettingsFfi> setLocalNotificationsEnabled({
+    required String accountRef,
+    required bool enabled,
+  });
+
+  Future<NotificationSettingsFfi> setNativePushEnabled({
+    required String accountRef,
+    required bool enabled,
+  });
+
+  Future<OnboardingSnapshotFfi> setOnboardingDiscoveryRelays({
+    required String accountRef,
+    required List<String> discoveryRelays,
+  });
+
+  Future<void> setPeriodicMaintenancePolicy({
+    required String accountRef,
+    required PeriodicMaintenancePolicyFfi policy,
+  });
+
+  /// Atomically replace the order of the current pinned set. The input must
+  /// contain every currently pinned group exactly once.
+  Future<ChatPinStateFfi> setPinnedChatOrder({
+    required String accountRef,
+    required List<String> orderedGroupIds,
+  });
+
+  Future<void> setProductAnalyticsActivity({
+    required ProductAnalyticsActivityFfi activity,
+  });
+
+  Future<void> setProductAnalyticsRuntimeConfig({
+    required ProductAnalyticsRuntimeConfigFfi config,
+  });
+
+  /// Supply non-persisted OTLP runtime metadata: optional metrics URL
+  /// override, bearer token from the host app's build-time secret, and
+  /// resource attributes from the platform shell.
+  Future<void> setRelayTelemetryRuntimeConfig({
+    required RelayTelemetryRuntimeConfigFfi config,
+  });
+
+  /// Deprecated consent control. Use `set_usage_diagnostics_consent` instead.
+  /// Enable requires a combined grant; disable revokes both exporters.
+  /// This compatibility setter still updates the telemetry interval.
+  Future<RelayTelemetrySettingsFfi> setRelayTelemetrySettings({
+    required RelayTelemetrySettingsFfi settings,
+  });
+
+  /// Report platform facts once per runtime, before workers exist and on
+  /// changes. Same-runtime worker restarts retain them; a new runtime is closed.
+  /// This starts no account worker. Admitted passes settle after false.
+  Future<void> setRuntimeBackupBackgroundConditions({
+    required bool wifi,
+    required bool charging,
+  });
+
+  /// Enable or revoke bounded process-local capture. No database, upload or consent setting is changed.
+  Future<void> setStartupDiagnosticsEnabled({required bool enabled});
+
+  Future<UsageDiagnosticsSettingsFfi> setUsageDiagnosticsConsent({
+    required bool enabled,
+  });
+
+  /// Tear the runtime down. Drops all subscriptions; long-lived
+  /// [`EventsSubscription`] / [`ChatsSubscription`] / etc. instances on the
+  /// host side will see their `next()` return `None` shortly after.
+  ///
+  /// This stops work but does **not** release the store's file locks — the
+  /// SQLite connections stay open. Hosts whose process can be suspended
+  /// should call [`Marmot::shutdown_and_close`] instead.
+  Future<void> shutdown();
+
+  /// Stop admitting runtime work, close every SQLite database and release the
+  /// Marmot root's runtime lease, then make a bounded attempt at graceful
+  /// worker cleanup.
+  ///
+  /// Await this before letting the process be suspended. When it returns,
+  /// nothing this process owns holds a file lock inside the Marmot root —
+  /// which is the fact iOS actually checks: a process suspended while holding
+  /// a lock in a shared App Group container is killed with `0xdead10cc`, and
+  /// a WAL connection holds one on its `-shm` sidecar for its entire
+  /// lifetime. [`Marmot::shutdown`] cannot deliver that on its own; it stops
+  /// workers, but the databases are shared behind `Arc`s that no host can
+  /// observe or await going away.
+  ///
+  /// **Terminal: this handle is finished.** Every subsequent call that
+  /// touches storage fails with [`MarmotKitError::StorageClosed`] rather than
+  /// reopening the databases, because reopening would re-lock the container
+  /// this method just cleared. Construct a new `Marmot` on resume — which is
+  /// what a foregrounding app does anyway.
+  ///
+  /// Storage closure runs in a runtime-owned task, so cancelling the host
+  /// future cannot cancel it. Safe to call twice or concurrently, and safe to
+  /// call with or without a preceding [`Marmot::shutdown`]. Graceful cleanup
+  /// has a fixed budget; the close itself waits only for an already-admitted
+  /// database open or SQLite statement. Begin this call early enough to cover
+  /// that close before the host's suspension assertion expires.
+  /// An error means at least one database reported a problem while closing;
+  /// every database is still attempted and left closed, so a failure is not
+  /// a reason to retry or to keep the process alive.
+  Future<void> shutdownAndClose();
+
+  /// Re-activate a non-destructively signed-out local account. This clears
+  /// the durable signed-out marker and starts the account worker again; relay
+  /// list/key-package repair can still be driven by the existing publish
+  /// commands after sign-in. It keeps running when the call is cancelled, so
+  /// a setup the sign-out paused always carries on.
+  Future<AccountSummaryFfi> signInAccount({required String accountRef});
+
+  /// Non-destructive sign-out: deactivate the account on this device and,
+  /// when `delete_key_packages` is `true` (the default behavior in the UI),
+  /// publish one kind:5 deletion for this device's KeyPackage slot so
+  /// nobody can add this device to a new group while it is signed out. The
+  /// account's other devices keep their KeyPackages.
+  ///
+  /// Unlike [`sign_out_and_wipe`](Self::sign_out_and_wipe) /
+  /// [`remove_account`](Self::remove_account), this keeps ALL local state on
+  /// device — the SQLCipher session database (MLS state + projections), cached
+  /// media/secrets, the SQL account record, and the secret-store nsec — so the
+  /// same identity can be signed back in from the account picker with its
+  /// groups, message history, and drafts intact. The account ref stays valid
+  /// after this returns. The returned `SignOutOutcomeFfi` surfaces per-relay
+  /// KeyPackage cleanup failures. These are the final best-effort results for
+  /// this call; the runtime does not persist a remote-deletion retry queue
+  /// (mdk#477). It keeps running when the call is cancelled, so a withdrawn
+  /// KeyPackage slot is always followed by local deactivation.
+  Future<SignOutOutcomeFfi> signOut({
+    required String accountRef,
+    required bool deleteKeyPackages,
+  });
+
+  /// Destructive sign-out: leave every active MLS group (best-effort), delete
+  /// this device's relay-published KeyPackage slot, then wipe all local state for
+  /// this account (MLS state DB, cached media/secrets, SQL account row, and
+  /// the secret-store nsec). After this returns the account ref is no longer
+  /// valid for any further FFI call. The returned `WipeOutcomeFfi` reports
+  /// each stage independently so the app can show progress and a
+  /// partial-failure sheet (mdk#478). In a device group, it first asks the
+  /// account's other devices to take it out, which can take about 30
+  /// seconds, and leaves them the chats they can take it out of
+  /// (mdk#2628). In a chat its account administers with another account
+  /// and no other of its devices is in, it steps the account down first,
+  /// then waits up to about 30 seconds for its removal (mdk#2818). It
+  /// keeps running when the call is cancelled. A sibling
+  /// that sees its `leaving` entry takes it out later, on its own time,
+  /// whatever the host does.
+  Future<WipeOutcomeFfi> signOutAndWipe({required String accountRef});
+
+  /// Copy a host file into the account's encrypted media store and append
+  /// it to the draft `revision` selects, up to the encrypted-media blob
+  /// limit; returns the new selected draft. The host may delete its file
+  /// once this returns. Text saves while the file copies keep it, but the
+  /// host's next save with an older revision conflicts and must reload; a
+  /// draft cleared, deleted or sent during the copy discards it with
+  /// `MessageDraftRevisionConflict`.
+  /// Refused before copying: a file over the blob limit, a draft it would
+  /// take past 64 attachments or one upload batch, an id already in the
+  /// draft, and a copy the disk cannot hold beyond its reserve
+  /// (`StorageFull`). The media type is stored in its canonical form, as
+  /// the upload describes it; one that has none is refused before copying.
+  /// `control` reports copied bytes and cancels; a cancelled copy leaves no
+  /// file and no change to the draft.
+  Future<SelectedMessageDraftFfi> stageMessageDraftAttachmentFile({
+    required String accountRef,
+    required MessageDraftRevisionFfi revision,
+    required MessageDraftAttachmentFileRequestFfi request,
+    required MediaFileTransferControlFfi control,
+  });
+
+  /// Validate and durably encrypt a founding image without performing any
+  /// network transfer. The opaque id survives process restart; keys,
+  /// ciphertext, and the content hash stay inside MDK's SQLCipher database.
+  Future<PreparedGroupImageUploadFfi> stagePreparedGroupImage({
+    required String accountRef,
+    required List<int> plaintext,
+    required String mediaType,
+  });
+
+  /// Bring the runtime to local readiness.
+  ///
+  /// On success, persisted account state is seeded and worker-routed local
+  /// reads are available: group reads issued before a group's background
+  /// hydration completes wait for exactly that group. Relay activation,
+  /// group-subscription registration, shared-directory synchronization,
+  /// remaining group hydration, and initial catch-up continue
+  /// asynchronously. Hosts should render local projections immediately and
+  /// represent network progress separately.
+  ///
+  /// Ready is NOT "safe to send without waiting" (mdk#1161): mutations
+  /// issued before the initial catch-up completes are queued and replayed
+  /// in arrival order after it, so first-send latency can still cover
+  /// remaining hydration plus catch-up even when the target group is
+  /// already readable.
+  ///
+  /// The binding signature and result type are unchanged; this local-ready
+  /// completion point is the behavioral contract for this implementation.
+  Future<void> start();
+
+  /// On a new device: ask a device of this account already signed in to
+  /// link this one. With existing trust, this moves only this device;
+  /// `snapshot.moves` distinguishes Joining from Made. Show "waiting"
+  /// until the snapshot's `new_device` shows
+  /// the code. Refresh on `DeviceLinkChanged`.
+  Future<DeviceLinkSnapshotFfi> startDeviceLink({required String accountRef});
+
+  /// Reuse a local direct conversation with this hex or npub peer, or create
+  /// an unnamed group with both accounts as founding admins. Returns the
+  /// canonical MLS group id as hex, not a Welcome delivery acknowledgement.
+  /// Cancellation detaches the wait; retry reuses canonical local state.
+  Future<String> startDirectConversation({
+    required String accountRef,
+    required String peerAccountId,
+  });
+
+  /// `start_direct_conversation` with founding options for a new group. A
+  /// nonzero retention value is written into the founding MLS state and
+  /// Welcome. Reuse and retry return the existing conversation with its
+  /// founding duration and roles, whatever duration they propose. A nonzero
+  /// duration requires the peer to support message retention, as
+  /// `create_group_with_options` does; otherwise nothing is created.
+  Future<String> startDirectConversationWithOptions({
+    required String accountRef,
+    required String peerAccountId,
+    required DirectConversationOptionsFfi options,
+  });
+
+  /// Start this device without the devices its first check found ("No,
+  /// start fresh"): each sign-in from before this device is answered Not
+  /// now, now and when one is listed later. It rejects nothing and raises
+  /// no warning, so one of those devices can still link this one. Fails
+  /// before the first check and once this device trusts a device group.
+  Future<void> startFresh({required String accountRef});
+
+  /// Whether this device started fresh and still has no device group, so
+  /// the app can say that only chats it is invited to from now on are here.
+  /// Always false unless the host turns device groups on.
+  Future<bool> startedFresh({required String accountRef});
+
+  /// Snapshot fixed native phases and migration progress without account/keystore/storage queries.
+  Future<NativeStartupSnapshotFfi> startupDiagnosticsSnapshot();
+
+  Future<StickerPackFfi?> stickerPack({
+    required String accountRef,
+    required String input,
+  });
+
+  /// Build a canonical pack share link from local relay hints without network I/O.
+  Future<String> stickerPackShareLink({
+    required String accountRef,
+    required String coordinate,
+  });
+
+  /// Read the encrypted native sticker projection. Call off the UI thread.
+  Future<List<StickerPackFfi>> stickerPacks({
+    required String accountRef,
+    required bool installedOnly,
+    String? search,
+    int? limit,
+  });
+
+  /// True once [`Marmot::shutdown_and_close`] has closed the store. A host
+  /// can check this to confirm it is safe to be suspended, or to notice it is
+  /// holding a spent handle and needs a fresh one.
+  Future<bool> storageIsClosed();
+
+  /// Privately report a user to the configured moderation team (NIP-56 report,
+  /// NIP-59 gift-wrapped). Additive to `report_message`, which is unchanged.
+  Future<ModerationReportOutcomeFfi> submitModerationReport({
+    required String accountRef,
+    required String reportedPubkey,
+    required ReportReasonFfi reason,
+    required String explanation,
+    required ModerationReportOriginFfi origin,
+  });
+
+  /// Durably admit a kind-9 reply with application tags. MDK owns the reply's `e` and `q` tags.
+  Future<LocalSendAcceptanceFfi> submitTaggedReply({
+    required String accountRef,
+    required String groupIdHex,
+    required String targetMessageId,
+    required String text,
+    required List<List<String>> tags,
+    required String clientToken,
+  });
+
+  /// Durably admit an authorized pack sticker with context tags under [`Marmot::send_tagged_sticker`]'s rules.
+  Future<LocalSendAcceptanceFfi> submitTaggedSticker({
+    required String accountRef,
+    required String groupIdHex,
+    required StickerRefFfi stickerRef,
+    required List<List<String>> tags,
+    required String clientToken,
+  });
+
+  /// Durably admit kind-9 text with application tags under [`Marmot::send_tagged_text`]'s rules.
+  Future<LocalSendAcceptanceFfi> submitTaggedText({
+    required String accountRef,
+    required String groupIdHex,
+    required String text,
+    required List<List<String>> tags,
+    required String clientToken,
+  });
+
+  /// Durably admit a NIP-22 thread message using [`Marmot::send_thread_message`]'s input rules.
+  Future<LocalSendAcceptanceFfi> submitThreadMessage({
+    required String accountRef,
+    required String groupIdHex,
+    required String parentMessageId,
+    required String text,
+    required List<MediaAttachmentReferenceFfi> attachments,
+    required List<List<String>> tags,
+    required String clientToken,
+  });
+
+  /// Signed-in local/external accounts, independent of any list or active worker.
+  Future<AccountAttentionSubscription> subscribeAccountAttention();
+
+  Future<AttachmentTransferSubscription> subscribeAttachmentTransfers({
+    required String accountRef,
+    required String groupIdHex,
+    required List<AttachmentLocalTargetFfi> targets,
+  });
+
+  Future<BlockListSubscription> subscribeBlockedUsers({
+    required String accountRef,
+  });
+
+  /// Per-account durable chat-list projection. Async for the same
+  /// tokio-runtime reason as [`Marmot::subscribe_chats`].
+  Future<ChatListSubscription> subscribeChatList({
+    required String accountRef,
+    required bool includeArchived,
+  });
+
+  /// Per-account chats list. Emits whenever a group's projection changes.
+  ///
+  /// `async` because marmot-app's `subscribe_chats` is itself async (the
+  /// initial snapshot is loaded off-thread) and also spawns a background
+  /// filter task. UniFFI only enters the tokio runtime for `async` exports,
+  /// so this constructor must be awaited.
+  Future<ChatsSubscription> subscribeChats({
+    required String accountRef,
+    required bool includeArchived,
+  });
+
+  /// Top-level event firehose. One subscription, every account, every event
+  /// type. Useful for global diagnostics; specific UIs prefer the
+  /// per-account chats/messages/group-state subscriptions below.
+  Future<EventsSubscription> subscribeEvents();
+
+  /// Member/profile/roster changes for one group. Async for the same
+  /// tokio-runtime reason as [`Marmot::subscribe_chats`].
+  Future<GroupStateSubscription> subscribeGroupState({
+    required String accountRef,
+    required String groupIdHex,
+  });
+
+  /// Messages for a specific group (when `group_id_hex` is `Some`) or
+  /// every message across the account (when `None`). `limit` caps the initial
+  /// snapshot to the latest N rows; live updates continue after the snapshot.
+  /// `kinds` restricts to the listed inner app-event kinds (e.g. an
+  /// app-defined custom kind); `None` or an empty list streams all kinds.
+  /// Async for the same tokio-runtime reason as [`Marmot::subscribe_chats`].
+  Future<MessagesSubscription> subscribeMessages({
+    required String accountRef,
+    String? groupIdHex,
+    int? limit,
+    Uint64List? kinds,
+  });
+
+  Future<NotificationsSubscription> subscribeNotifications();
+
+  Future<OnboardingSubscription> subscribeOnboarding({
+    required String accountRef,
+  });
+
+  /// Watch complete account-scoped snapshots; slow readers may skip intermediate states.
+  Future<RelayLivenessSubscription> subscribeRelayLiveness({
+    required String accountRef,
+  });
+
+  /// Live materialized timeline updates for a group or account-wide tail.
+  /// The snapshot and each update are full pages for the supplied query.
+  Future<TimelineMessagesSubscription> subscribeTimelineMessages({
+    required String accountRef,
+    String? groupIdHex,
+    int? limit,
+  });
+
+  /// Run the engine-owned disappearing-message sweep for one account using
+  /// the supplied Unix wall-clock time in milliseconds. Each group reports
+  /// pruning, a fail-closed deferral, or a privacy-safe failure category.
+  Future<RetentionSweepReportFfi> sweepExpiredRetention({
+    required String accountRef,
+    required BigInt nowMs,
+  });
+
+  /// Fetch the 60 newest kind-30030 sets from the account's relays. Text
+  /// only: never fetches an image. A `search` that is an `npub` or hex
+  /// public key narrows the fetch to that author.
+  Future<EmojiSetSyncResultFfi> syncEmojiSets({
+    required String accountRef,
+    String? search,
+  });
+
+  Future<StickerSyncResultFfi> syncStickerPacks({required String accountRef});
+
+  /// Consent-bound random OTLP identifier, stable until revocation. Requires
+  /// a current combined grant; never use this value in product events.
+  Future<String> telemetryInstallId();
+
+  /// Materialized conversation timeline for a group or account-wide tail.
+  ///
+  /// This is the app-facing aggregated view: kind-9 chat/reply/media rows,
+  /// reaction summaries, delete tombstones, and pagination flags. Raw
+  /// kind-7/kind-5 events remain available through `messages(...)` for
+  /// diagnostics.
+  ///
+  /// Pages always return `messages` in ascending display order, including
+  /// when selecting the latest tail or paging backwards. With no cursor,
+  /// the query selects the last `limit` matching rows (default 50, cap 200).
+  /// `before` selects the nearest preceding rows; `after` selects the nearest
+  /// following rows. Both boundaries are exclusive in MarmotKit.
+  ///
+  /// To load older rows, copy the first row's `timeline_at` and `message_id_hex`
+  /// into `before` and `before_message_id`. To load newer rows, copy the last
+  /// row into `after` and `after_message_id`. Each pair is required together;
+  /// supplying both directions is an error. Keep the query scope and filters.
+  ///
+  /// Group queries use canonical display order unless `search_wall_clock` is
+  /// true: epoch boundaries precede their authenticated application rows,
+  /// even when timestamps run backwards between epochs. Storage resolves the
+  /// cursor row's canonical key by message id; do not sort by `timeline_at`
+  /// or manufacture a timestamp-only cursor. A cursor row no longer retained
+  /// causes an error; restart without a cursor. Account-wide and wall-clock
+  /// queries order by `(timeline_at, message_id_hex)`. Equal timestamps still
+  /// require the id tie-breaker. Account-wide `search_wall_clock` queries add
+  /// `group_id_hex` as the final tie-breaker and require that row's group in
+  /// `cursor_group_id` when paging.
+  ///
+  /// `has_more_before` reports overflow toward older matching rows for an
+  /// initial or Before query; `has_more_after` reports overflow toward newer
+  /// matching rows for an After query. The initial tail has no more after.
+  /// Before queries set `has_more_after = true`; After queries set
+  /// `has_more_before = true`, even for empty pages. These cursor-side flags
+  /// describe navigation context, not a separate existence check. Flags refer
+  /// to locally stored matching rows, not remote history completeness.
+  ///
+  /// This supported lower-level read is **synchronous**; run it off the UI
+  /// thread. Complete chat screens start from
+  /// [`open_conversation_window`](Self::open_conversation_window).
+  /// Custom live timelines can use
+  /// [`subscribe_timeline_messages`](Self::subscribe_timeline_messages) with
+  /// [`paginate_backwards`](crate::subscriptions::TimelineMessagesSubscription::paginate_backwards)
+  /// and [`paginate_forwards`](crate::subscriptions::TimelineMessagesSubscription::paginate_forwards),
+  /// which own a bounded replacement window and run off the caller thread.
+  ///
+  /// # Example
+  ///
+  /// Initial tail, then an older page and the page following it. Each result
+  /// stays in display order; the boundary row is not repeated.
+  ///
+  /// ```no_run
+  /// # use marmot_uniffi::{Marmot, MarmotKitError, TimelineMessageQueryFfi};
+  /// # fn pages(kit: &Marmot, account: String, group: String) -> Result<(), MarmotKitError> {
+  /// let query = TimelineMessageQueryFfi {
+  /// group_id_hex: Some(group),
+  /// limit: Some(50),
+  /// ..Default::default()
+  /// };
+  /// let initial = kit.timeline_messages(account.clone(), query.clone())?;
+  /// if !initial.has_more_before {
+  /// return Ok(());
+  /// }
+  /// let Some(first) = initial.messages.first() else { return Ok(()); };
+  /// let older = kit.timeline_messages(account.clone(), TimelineMessageQueryFfi {
+  /// before: Some(first.timeline_at),
+  /// before_message_id: Some(first.message_id_hex.clone()),
+  /// ..query.clone()
+  /// })?;
+  /// let Some(last) = older.messages.last() else { return Ok(()); };
+  /// let newer = kit.timeline_messages(account, TimelineMessageQueryFfi {
+  /// after: Some(last.timeline_at),
+  /// after_message_id: Some(last.message_id_hex.clone()),
+  /// ..query
+  /// })?;
+  /// # Ok(())
+  /// # }
+  /// ```
+  Future<TimelinePageFfi> timelineMessages({
+    required String accountRef,
+    required TimelineMessageQueryFfi query,
+  });
+
+  /// Disable future account backups. Previously written archives remain.
+  Future<void> turnOffBackups({required String accountRef});
+
+  Future<void> unblockUser({
+    required String accountRef,
+    required String userAccountIdHex,
+  });
+
+  /// Unfollow `user_ref` while preserving every other entry in the account's
+  /// current kind-3 contact list. Returns the complete updated list.
+  ///
+  /// Removes only `user_ref`'s `p` tags and otherwise behaves as
+  /// `follow_user`, including `FollowListUnavailable` and
+  /// `FollowListTooLarge`.
+  Future<List<String>> unfollowUser({
+    required String accountRef,
+    required String userRef,
+  });
+
+  /// Remove an installed set and its stored bytes. Returns whether it was
+  /// installed. Local only.
+  Future<bool> uninstallEmojiSet({
+    required String accountRef,
+    required String coordinate,
+  });
+
+  Future<void> uninstallStickerPack({
+    required String accountRef,
+    required String input,
+  });
+
+  /// Remove all of this account's active reactions from `target_message_id`.
+  Future<SendSummaryFfi> unreactFromMessage({
+    required String accountRef,
+    required String groupIdHex,
+    required String targetMessageId,
+  });
+
+  /// Remove all of this account's active reactions whose content exactly matches
+  /// `emoji`, preserving its other emoji and other accounts' reactions.
+  /// Returns `ReactionNotFound` when the local projection has no matching event.
+  /// Refresh authoritative state before treating that result as convergence;
+  /// it does not establish that other devices have caught up.
+  Future<SendSummaryFfi> unreactFromMessageMatching({
+    required String accountRef,
+    required String groupIdHex,
+    required String targetMessageId,
+    required String emoji,
+  });
+
+  /// Sign-ins of this account that this device does not recognize, the
+  /// earliest to appear first. For one that is `before_this_device`, ask
+  /// whether the user still has it; for any other, ask whether it was them.
+  /// Always empty unless the host turns device groups on. Refresh
+  /// on `UnrecognizedSignInsChanged`.
+  Future<List<UnrecognizedSignInFfi>> unrecognizedSignIns({
+    required String accountRef,
+  });
+
+  /// Admin-only replacement of optional application-owned group state.
+  /// Ids below the application range (0xf000), required components and data
+  /// over `APP_COMPONENT_DATA_MAX_LEN` are rejected. Empty bytes do not
+  /// remove the component. State survives message expiry and is included in
+  /// Welcomes, so it is re-encoded into every later commit; keep it small.
+  Future<SendSummaryFfi> updateAppComponent({
+    required String accountRef,
+    required String groupIdHex,
+    required int componentId,
+    required List<int> data,
+  });
+
+  /// Set (or clear, with `url = None`) the group's URL-based avatar
+  /// (`marmot.group.avatar-url.v1`). The URL is validated (https-only, no
+  /// localhost/private hosts) and normalized before it is committed.
+  Future<SendSummaryFfi> updateGroupAvatarUrl({
+    required String accountRef,
+    required String groupIdHex,
+    String? url,
+    String? dim,
+    String? thumbhash,
+  });
+
+  /// Encrypt and upload a group avatar to Blossom, then commit the
+  /// `marmot.group.blossom.image.v1` component. `plaintext` must contain the
+  /// decoded image bytes; use `clear_group_image` to remove an existing
+  /// encrypted Blossom avatar.
+  Future<SendSummaryFfi> updateGroupImage({
+    required String accountRef,
+    required String groupIdHex,
+    required List<int> plaintext,
+    required String mediaType,
+  });
+
+  Future<SendSummaryFfi> updateGroupProfile({
+    required String accountRef,
+    required String groupIdHex,
+    String? name,
+    String? description,
+  });
+
+  /// Patch a linked device's settings, including this device. None keeps a
+  /// value from the current roster. Add-to-all permits the linked-device Add flow;
+  /// off does not leave chats. History affects future sibling Adds and
+  /// transfers still owed, without backfill of chats already joined. Keep
+  /// prevents automatic inactivity removal, not explicit removal or sign-out.
+  /// Earlier lost edits recover first; `device_group_busy` asks for a retry
+  /// while they settle. Other refusals match `rename_linked_device` without
+  /// label validation. Refresh on `LinkedDevicesChanged`.
+  Future<void> updateLinkedDeviceSettings({
+    required String accountRef,
+    required String slotIdHex,
+    bool? addToAllChats,
+    bool? bringHistory,
+    bool? keepWhileInactive,
+  });
+
+  /// Set the per-group disappearing-message retention, wrapping the engine's
+  /// `update_message_retention`. `disappearing_message_secs` of `0` disables
+  /// expiry; any positive value is the retention window in seconds. Thin
+  /// passthrough over the already-public engine API (mdk#571).
+  Future<SendSummaryFfi> updateMessageRetention({
+    required String accountRef,
+    required String groupIdHex,
+    required BigInt disappearingMessageSecs,
+  });
+
+  /// Encrypt plaintext attachments, upload the ciphertext blobs, and
+  /// optionally send the resulting media references into the group. Each
+  /// body is first kept in the account's encrypted media store; one the disk
+  /// cannot hold beyond its reserve fails with `StorageFull` before anything
+  /// is uploaded.
+  Future<MediaUploadResultFfi> uploadMedia({
+    required String accountRef,
+    required String groupIdHex,
+    required MediaUploadRequestFfi request,
+  });
+
+  /// File-backed `upload_media`: each `source_path` is copied into the
+  /// account's encrypted media store with bounded buffers before the first
+  /// upload, so large attachments never cross the FFI as byte arrays, and
+  /// the ciphertext streams from that copy without being written to disk.
+  /// A source the disk cannot hold beyond its reserve fails with
+  /// `StorageFull` before anything is uploaded. Ordered server fallback
+  /// re-sends the identical ciphertext. `control`
+  /// reports progress and cancels preparation, transfer and fallback; a
+  /// cancellation observed before message admission starts returns an error
+  /// and nothing is published. Admission is not interruptible once started.
+  /// The resulting references and sent message are identical
+  /// to `upload_media`'s.
+  Future<MediaUploadResultFfi> uploadMediaFiles({
+    required String accountRef,
+    required String groupIdHex,
+    required MediaFileUploadRequestFfi request,
+    required MediaFileTransferControlFfi control,
+  });
+
+  /// File-backed `upload_media_with_client_token`. Every attachment is
+  /// prepared and uploaded before durable admission. Cancellation observed
+  /// before admission starts returns an error and admits nothing. Once
+  /// admission starts it is not interruptible; follow `local_send_status`
+  /// and timeline delivery updates for the outcome.
+  Future<MediaUploadSubmissionFfi> uploadMediaFilesWithClientToken({
+    required String accountRef,
+    required String groupIdHex,
+    required MediaFileUploadRequestFfi request,
+    required MediaFileTransferControlFfi control,
+    required String clientToken,
+  });
+
+  /// Upload encrypted attachments, then admit a correlated message if send=true.
+  /// Upload completion precedes durable message acceptance.
+  Future<MediaUploadSubmissionFfi> uploadMediaWithClientToken({
+    required String accountRef,
+    required String groupIdHex,
+    required MediaUploadRequestFfi request,
+    required String clientToken,
+  });
+
+  /// `upload_media_files` for the draft attachments `attachment_ids` names
+  /// (1..=64, in that order), read from the copies the draft holds. Upload
+  /// only: send the returned references, in order, with
+  /// `send_message_draft` and the same revision. `revision` must be
+  /// current when the bodies are read. `blossom_server` overrides the
+  /// group's endpoints. `control` reports progress and cancels.
+  Future<MediaUploadResultFfi> uploadMessageDraftAttachments({
+    required String accountRef,
+    required MessageDraftRevisionFfi revision,
+    required List<String> attachmentIds,
+    String? blossomServer,
+    required MediaFileTransferControlFfi control,
+  });
+
+  /// Upload a staged founding image. A transfer failure is returned as an
+  /// error after its failed status is durably recorded, and can be retried
+  /// with the same id; an already uploaded id performs no duplicate HTTP
+  /// transfer.
+  Future<PreparedGroupImageUploadFfi> uploadPreparedGroupImage({
+    required String accountRef,
+    required String uploadId,
+  });
+
+  /// Upload a public raster profile image to Blossom with the account's
+  /// signer. The returned HTTPS URL can be published as kind:0 `picture`.
+  Future<String> uploadProfileImage({
+    required String accountRef,
+    required List<int> data,
+    required String mediaType,
+    String? blossomServer,
+  });
+
+  Future<PushRegistrationSyncResultFfi> upsertPushRegistration({
+    required String accountRef,
+    required PushPlatformFfi platform,
+    required String rawToken,
+    required String serverPubkeyHex,
+    String? relayHint,
+  });
+
+  Future<UsageDiagnosticsSettingsFfi> usageDiagnosticsSettings();
+
+  Future<UsageDiagnosticsStatusFfi> usageDiagnosticsStatus();
+
+  /// Read the account's own kind-10030 emoji list and the sets it points
+  /// to, as suggestions. Text only. MDK never publishes or edits this list.
+  Future<UserEmojiListFfi> userEmojiList({required String accountRef});
+
+  /// Full cached Nostr kind:0 profile for an account id (name, display
+  /// name, about, picture, nip05, lud16), if the runtime has one
+  /// projected. The local account's own profile is cached immediately
+  /// after `publish_user_profile` from the submitted value, without
+  /// reparsing it. Other accounts' profiles populate via
+  /// `refresh_profile` / `refresh_directory` and are sanitized on ingest:
+  /// `about` keeps normalized LF line breaks, and every other known
+  /// string stays single-line. Tab and other controls (NUL, ESC, BEL,
+  /// DEL, C1) are removed. A cached bio flattened by an older build stays
+  /// until a newer event replaces it; an equal timestamp does not.
+  /// Returns `None` when nothing is cached yet.
+  Future<UserProfileMetadataFfi?> userProfile({required String accountIdHex});
+
+  /// Cached Nostr kind:0 `website` metadata for an account id, when it is a
+  /// string. The generic profile record intentionally exposes the fields the
+  /// host can publish; this read-only accessor preserves arbitrary kind:0
+  /// metadata while still making the standard website field available to
+  /// profile presentation surfaces.
+  Future<String?> userProfileWebsite({required String accountIdHex});
+
+  /// Cached NIP-65 and inbox relay lists for any account id — no network.
+  /// An account with nothing cached yet returns an empty status with both
+  /// kinds in `missing` rather than erroring; call
+  /// `refresh_user_relay_lists` to fetch.
+  Future<AccountRelayListsFfi> userRelayLists({required String accountIdHex});
+
+  /// One initial snapshot and subsequent status/availability revision wakes.
+  /// Closing this observer does not cancel the restore operation.
+  Future<BackupRestoreSubscription> watchBackupRestore({
+    required String accountRef,
+  });
+
+  /// Clear this account's selection for an accepted open poll.
+  Future<SendSummaryFfi> withdrawPollVote({
+    required String accountRef,
+    required String groupIdHex,
+    required String pollEventId,
+  });
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MediaFileTransferControlFfi>>
+abstract class MediaFileTransferControlFfi implements RustOpaqueInterface {
+  Future<void> cancel();
+
+  Future<bool> isCancelled();
+
+  // HINT: Make it `#[frb(sync)]` to let it become the default constructor of Dart class.
+  static Future<MediaFileTransferControlFfi> newInstance() => RustLib
+      .instance
+      .api
+      .crateApiGeneratedObjectsMediaFileTransferControlFfiNew();
+
+  Future<BigInt> processedBytes();
+}
+
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MessageDraftRevisionFfi>>
-abstract class MessageDraftRevisionFfi implements RustOpaqueInterface {}
+abstract class MessageDraftRevisionFfi implements RustOpaqueInterface {
+  /// Compare opaque chat-list draft metadata without exposing revision internals.
+  /// False for a newer version or another account store/group.
+  Future<bool> includesChatListVersion({
+    required ChatListDraftVersionFfi version,
+  });
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MessagesSubscription>>
+abstract class MessagesSubscription implements RustOpaqueInterface {
+  /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
+  void cancel();
+
+  Future<MessageUpdateFfi?> next();
+
+  Future<List<AppMessageRecordFfi>> snapshot();
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Nip46SessionFfi>>
+abstract class Nip46SessionFfi implements RustOpaqueInterface {
+  /// Approve only the exact snapshot returned by review_permissions.
+  Future<void> approvePermissions({
+    required int version,
+    required List<String> grants,
+  });
+
+  /// Permanently cancel this session and interrupt pending work.
+  Future<void> cancel();
+
+  /// Cancel one matching request without cancelling another session or request.
+  Future<void> cancelRequest({required String requestId});
+
+  /// Acknowledge one matching authentication challenge; the RPC still awaits its response.
+  Future<void> completeAuth({required String requestId});
+
+  /// Pair or reconnect and verify the pinned account identity before nip46_login.
+  /// This bounded, caller-cancellable call makes no account changes while unbound.
+  Future<String> connect();
+
+  /// Interrupt transport work while permitting a later explicit reconnect.
+  Future<void> disconnect();
+
+  /// Export secret credentials for an optional encrypted-vault backup.
+  Future<String> export();
+
+  /// Attempt bounded remote logout and erase local communication credentials.
+  /// A vault deletion error stops signing but retains cleanup ownership;
+  /// retry logout or account-level removal after the vault recovers.
+  Future<void> logout();
+
+  /// Start listening before displaying a client-initiated pairing URI.
+  Future<String> pairingOffer();
+
+  /// Return the currently required grants without approving them.
+  Future<Nip46PermissionsFfi> permissions();
+
+  /// Check the remote signer through the shared transport.
+  Future<void> ping();
+
+  /// Record the exact version and grants presented for user review.
+  Future<Nip46PermissionsFfi> reviewPermissions();
+
+  /// Read the compatibility JSON status without network access.
+  Future<String> stateJson();
+
+  /// Read typed local status without network access.
+  Future<Nip46StatusFfi> status();
+
+  /// Return the credential-bearing pairing URI after permission approval.
+  Future<String> uri();
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NotificationsSubscription>>
+abstract class NotificationsSubscription implements RustOpaqueInterface {
+  /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
+  void cancel();
+
+  Future<NotificationUpdateFfi?> next();
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<OnboardingSubscription>>
+abstract class OnboardingSubscription implements RustOpaqueInterface {
+  /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
+  void cancel();
+
+  Future<OnboardingSnapshotFfi?> next();
+
+  Future<OnboardingSnapshotFfi> snapshot();
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PresentedChatListSubscription>>
+abstract class PresentedChatListSubscription implements RustOpaqueInterface {
+  /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
+  void cancel();
+
+  Future<PresentedChatListUpdateFfi?> next();
+
+  /// Take the initial snapshot once, with generation and sequence zero.
+  Future<PresentedChatListUpdateFfi?> snapshot();
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<RelayLivenessSubscription>>
+abstract class RelayLivenessSubscription implements RustOpaqueInterface {
+  /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
+  ///
+  /// End pending and future receives without changing the account's connections.
+  void cancel();
+
+  /// Receive the latest complete snapshot, or None after cancellation or runtime shutdown.
+  Future<List<RelayLivenessFfi>?> next();
+
+  /// Take the initial snapshot once; subsequent calls return an empty list.
+  Future<List<RelayLivenessFfi>> snapshot();
+}
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<RetainedAttachmentsCursor>>
 abstract class RetainedAttachmentsCursor implements RustOpaqueInterface {}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<TimelineMessagesSubscription>>
+abstract class TimelineMessagesSubscription implements RustOpaqueInterface {
+  /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
+  void cancel();
+
+  /// Await the next live update and return the resulting authoritative window.
+  /// Windowing (ordering, dedup, head-anchoring while scrolled back, and the
+  /// cap) is owned by the runtime, so this returns exactly the bounded window
+  /// pagination operates on — render it directly. Use
+  /// [`next_update`](Self::next_update) instead to receive the raw delta.
+  Future<TimelinePageFfi?> next();
+
+  Future<TimelineSubscriptionUpdateFfi?> nextUpdate();
+
+  /// Extend the materialized window toward older history by up to `count`
+  /// messages and return the new window. The returned page is already sorted,
+  /// deduplicated, capped, and carries correct `has_more_before` /
+  /// `has_more_after` flags — render it directly; no client-side merging or
+  /// windowing is required. The store read runs off the caller thread and uses
+  /// a different lock than `next()`, so a host driving `next()` on a background
+  /// task can paginate without blocking (and this never blocks the UI thread,
+  /// unlike the synchronous `Marmot::timeline_messages`).
+  Future<TimelinePageFfi> paginateBackwards({required int count});
+
+  /// Extend the materialized window toward the live head by up to `count`
+  /// messages and return the new window. Reaching the head re-anchors the
+  /// window (`has_more_after` becomes false). Same windowing/threading
+  /// guarantees as [`paginate_backwards`](Self::paginate_backwards).
+  Future<TimelinePageFfi> paginateForwards({required int count});
+
+  Future<TimelinePageFfi?> snapshot();
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<UserSearchSubscription>>
+abstract class UserSearchSubscription implements RustOpaqueInterface {
+  /// Ends pending and later `next`/`next_update` calls with `null`. Idempotent.
+  void cancel();
+
+  /// Await the next step of the search, or `None` once it is over.
+  ///
+  /// `None` follows the `SearchCompleted` trigger, so a host can loop until
+  /// either signal. Dropping this object stops the traversal at its next
+  /// checkpoint.
+  Future<UserSearchUpdateFfi?> nextUpdate();
+}

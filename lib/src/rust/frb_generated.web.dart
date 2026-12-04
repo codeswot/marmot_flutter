@@ -7,6 +7,9 @@
 // ignore_for_file: argument_type_not_assignable
 
 import 'api/callbacks.dart';
+import 'api/generated/functions.dart';
+import 'api/generated/objects.dart';
+import 'api/generated/types.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'frb_generated.dart';
@@ -21,6 +24,62 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   });
 
   CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_AccountAttachmentCursorPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_AccountAttachmentVersionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentVersion;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_AccountAttentionSubscriptionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttentionSubscription;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_AttachmentHistoryCursorPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_AttachmentHistoryVersionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryVersion;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_AttachmentTransferSubscriptionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentTransferSubscription;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_BackupRestoreSubscriptionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBackupRestoreSubscription;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_BlockListSubscriptionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBlockListSubscription;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_ChatListDraftVersionFfiPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_ChatListSubscriptionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListSubscription;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_ChatListWindowSubscriptionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListWindowSubscription;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_ChatStorageCursorPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_ChatsSubscriptionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatsSubscription;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_ConversationWindowSubscriptionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription;
+
+  CrossPlatformFinalizerArg
   get rust_arc_decrement_strong_count_DartExternalAccountSignerPtr => wire
       .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartExternalAccountSigner;
 
@@ -28,8 +87,182 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   get rust_arc_decrement_strong_count_DartSecretStorePtr => wire
       .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore;
 
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_EmojiSetInstallControlFfiPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEmojiSetInstallControlFfi;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_EventsSubscriptionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEventsSubscription;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_GroupStateSubscriptionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupStateSubscription;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_MarmotPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMarmot;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_MediaFileTransferControlFfiPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaFileTransferControlFfi;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_MessageDraftRevisionFfiPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_MessagesSubscriptionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessagesSubscription;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_Nip46SessionFfiPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNip46SessionFfi;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_NotificationsSubscriptionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationsSubscription;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_OnboardingSubscriptionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOnboardingSubscription;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_PresentedChatListSubscriptionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPresentedChatListSubscription;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_RelayLivenessSubscriptionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRelayLivenessSubscription;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_RetainedAttachmentsCursorPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_TimelineMessagesSubscriptionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTimelineMessagesSubscription;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_UserSearchSubscriptionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUserSearchSubscription;
+
   @protected
   AnyhowException dco_decode_AnyhowException(dynamic raw);
+
+  @protected
+  AccountAttachmentCursor
+  dco_decode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentHistoryCursor
+  dco_decode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    dynamic raw,
+  );
+
+  @protected
+  ChatStorageCursor
+  dco_decode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    dynamic raw,
+  );
+
+  @protected
+  MessageDraftRevisionFfi
+  dco_decode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    dynamic raw,
+  );
+
+  @protected
+  RetainedAttachmentsCursor
+  dco_decode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    dynamic raw,
+  );
+
+  @protected
+  AccountAttachmentCursor
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    dynamic raw,
+  );
+
+  @protected
+  AccountAttachmentVersion
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentVersion(
+    dynamic raw,
+  );
+
+  @protected
+  AccountAttentionSubscription
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttentionSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentHistoryCursor
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentHistoryVersion
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryVersion(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentTransferSubscription
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentTransferSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  BackupRestoreSubscription
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBackupRestoreSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  BlockListSubscription
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBlockListSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListDraftVersionFfi
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListSubscription
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListWindowSubscription
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListWindowSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  ChatStorageCursor
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    dynamic raw,
+  );
+
+  @protected
+  ChatsSubscription
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatsSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  ConversationWindowSubscription
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
+    dynamic raw,
+  );
 
   @protected
   DartExternalAccountSigner
@@ -40,6 +273,246 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   DartSecretStore
   dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
+    dynamic raw,
+  );
+
+  @protected
+  EmojiSetInstallControlFfi
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEmojiSetInstallControlFfi(
+    dynamic raw,
+  );
+
+  @protected
+  EventsSubscription
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEventsSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  GroupStateSubscription
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupStateSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  Marmot
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMarmot(
+    dynamic raw,
+  );
+
+  @protected
+  MediaFileTransferControlFfi
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaFileTransferControlFfi(
+    dynamic raw,
+  );
+
+  @protected
+  MessageDraftRevisionFfi
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    dynamic raw,
+  );
+
+  @protected
+  MessagesSubscription
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessagesSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  Nip46SessionFfi
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNip46SessionFfi(
+    dynamic raw,
+  );
+
+  @protected
+  NotificationsSubscription
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationsSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingSubscription
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOnboardingSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  PresentedChatListSubscription
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPresentedChatListSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  RelayLivenessSubscription
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRelayLivenessSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  RetainedAttachmentsCursor
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    dynamic raw,
+  );
+
+  @protected
+  TimelineMessagesSubscription
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTimelineMessagesSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  UserSearchSubscription
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUserSearchSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  AccountAttachmentVersion
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentVersion(
+    dynamic raw,
+  );
+
+  @protected
+  AccountAttentionSubscription
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttentionSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentHistoryVersion
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryVersion(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentTransferSubscription
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentTransferSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  BackupRestoreSubscription
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBackupRestoreSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  BlockListSubscription
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBlockListSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListDraftVersionFfi
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListSubscription
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListWindowSubscription
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListWindowSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  ChatsSubscription
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatsSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  ConversationWindowSubscription
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  EmojiSetInstallControlFfi
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEmojiSetInstallControlFfi(
+    dynamic raw,
+  );
+
+  @protected
+  EventsSubscription
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEventsSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  GroupStateSubscription
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupStateSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  Marmot
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMarmot(
+    dynamic raw,
+  );
+
+  @protected
+  MediaFileTransferControlFfi
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaFileTransferControlFfi(
+    dynamic raw,
+  );
+
+  @protected
+  MessageDraftRevisionFfi
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    dynamic raw,
+  );
+
+  @protected
+  MessagesSubscription
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessagesSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  Nip46SessionFfi
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNip46SessionFfi(
+    dynamic raw,
+  );
+
+  @protected
+  NotificationsSubscription
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationsSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingSubscription
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOnboardingSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  PresentedChatListSubscription
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPresentedChatListSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  RelayLivenessSubscription
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRelayLivenessSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  TimelineMessagesSubscription
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTimelineMessagesSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  UserSearchSubscription
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUserSearchSubscription(
     dynamic raw,
   );
 
@@ -69,6 +542,90 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Object dco_decode_DartOpaque(dynamic raw);
 
   @protected
+  AccountAttachmentCursor
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    dynamic raw,
+  );
+
+  @protected
+  AccountAttachmentVersion
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentVersion(
+    dynamic raw,
+  );
+
+  @protected
+  AccountAttentionSubscription
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttentionSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentHistoryCursor
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentHistoryVersion
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryVersion(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentTransferSubscription
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentTransferSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  BackupRestoreSubscription
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBackupRestoreSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  BlockListSubscription
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBlockListSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListDraftVersionFfi
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListSubscription
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListWindowSubscription
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListWindowSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  ChatStorageCursor
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    dynamic raw,
+  );
+
+  @protected
+  ChatsSubscription
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatsSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  ConversationWindowSubscription
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
+    dynamic raw,
+  );
+
+  @protected
   DartExternalAccountSigner
   dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartExternalAccountSigner(
     dynamic raw,
@@ -81,16 +638,3178 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  EmojiSetInstallControlFfi
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEmojiSetInstallControlFfi(
+    dynamic raw,
+  );
+
+  @protected
+  EventsSubscription
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEventsSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  GroupStateSubscription
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupStateSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  Marmot
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMarmot(
+    dynamic raw,
+  );
+
+  @protected
+  MediaFileTransferControlFfi
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaFileTransferControlFfi(
+    dynamic raw,
+  );
+
+  @protected
+  MessageDraftRevisionFfi
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    dynamic raw,
+  );
+
+  @protected
+  MessagesSubscription
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessagesSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  Nip46SessionFfi
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNip46SessionFfi(
+    dynamic raw,
+  );
+
+  @protected
+  NotificationsSubscription
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationsSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingSubscription
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOnboardingSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  PresentedChatListSubscription
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPresentedChatListSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  RelayLivenessSubscription
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRelayLivenessSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  RetainedAttachmentsCursor
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    dynamic raw,
+  );
+
+  @protected
+  TimelineMessagesSubscription
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTimelineMessagesSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  UserSearchSubscription
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUserSearchSubscription(
+    dynamic raw,
+  );
+
+  @protected
   String dco_decode_String(dynamic raw);
+
+  @protected
+  AccountAttachmentEntryFfi dco_decode_account_attachment_entry_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AccountAttachmentPageFfi dco_decode_account_attachment_page_ffi(dynamic raw);
+
+  @protected
+  AccountAttachmentPageReadFfi dco_decode_account_attachment_page_read_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AccountAttachmentQueryFfi dco_decode_account_attachment_query_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AccountAttentionEntryFfi dco_decode_account_attention_entry_ffi(dynamic raw);
+
+  @protected
+  AccountAttentionSnapshotFfi dco_decode_account_attention_snapshot_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AccountAttentionStateFfi dco_decode_account_attention_state_ffi(dynamic raw);
+
+  @protected
+  AccountAttentionTotalFfi dco_decode_account_attention_total_ffi(dynamic raw);
+
+  @protected
+  AccountAttentionUnavailableFfi dco_decode_account_attention_unavailable_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AccountDevicesActivationFfi dco_decode_account_devices_activation_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AccountDevicesBlockFfi dco_decode_account_devices_block_ffi(dynamic raw);
+
+  @protected
+  AccountDevicesBlockerFfi dco_decode_account_devices_blocker_ffi(dynamic raw);
+
+  @protected
+  AccountDevicesReadinessFfi dco_decode_account_devices_readiness_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AccountKeyPackageFfi dco_decode_account_key_package_ffi(dynamic raw);
+
+  @protected
+  AccountKeyPackageInventoryEntryFfi
+  dco_decode_account_key_package_inventory_entry_ffi(dynamic raw);
+
+  @protected
+  AccountKeyPackageLocalStateFfi dco_decode_account_key_package_local_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AccountKeyPackageRelayEventFfi dco_decode_account_key_package_relay_event_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AccountRecoveryStatusFfi dco_decode_account_recovery_status_ffi(dynamic raw);
+
+  @protected
+  AccountRelayHealthFfi dco_decode_account_relay_health_ffi(dynamic raw);
+
+  @protected
+  AccountRelayListsFfi dco_decode_account_relay_lists_ffi(dynamic raw);
+
+  @protected
+  AccountRelayWarningFfi dco_decode_account_relay_warning_ffi(dynamic raw);
+
+  @protected
+  AccountSetupReadinessFfi dco_decode_account_setup_readiness_ffi(dynamic raw);
+
+  @protected
+  AccountSummaryFfi dco_decode_account_summary_ffi(dynamic raw);
+
+  @protected
+  AccountUnreadFfi dco_decode_account_unread_ffi(dynamic raw);
+
+  @protected
+  AgentItemFfi dco_decode_agent_item_ffi(dynamic raw);
+
+  @protected
+  AgentItemStateFfi dco_decode_agent_item_state_ffi(dynamic raw);
+
+  @protected
+  AppBlobEndpointFfi dco_decode_app_blob_endpoint_ffi(dynamic raw);
+
+  @protected
+  AppGroupEncryptedMediaComponentFfi
+  dco_decode_app_group_encrypted_media_component_ffi(dynamic raw);
+
+  @protected
+  AppGroupHydrationQuarantineReasonFfi
+  dco_decode_app_group_hydration_quarantine_reason_ffi(dynamic raw);
+
+  @protected
+  AppGroupMemberIdsFfi dco_decode_app_group_member_ids_ffi(dynamic raw);
+
+  @protected
+  AppGroupMemberRecordFfi dco_decode_app_group_member_record_ffi(dynamic raw);
+
+  @protected
+  AppGroupMlsStateFfi dco_decode_app_group_mls_state_ffi(dynamic raw);
+
+  @protected
+  AppGroupRecordFfi dco_decode_app_group_record_ffi(dynamic raw);
+
+  @protected
+  AppMessageRecordFfi dco_decode_app_message_record_ffi(dynamic raw);
+
+  @protected
+  AppPerformanceOperationSnapshotFfi
+  dco_decode_app_performance_operation_snapshot_ffi(dynamic raw);
+
+  @protected
+  AppPerformanceSnapshotFfi dco_decode_app_performance_snapshot_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AppProtocolProfileFfi dco_decode_app_protocol_profile_ffi(dynamic raw);
+
+  @protected
+  AppQuarantinedGroupFfi dco_decode_app_quarantined_group_ffi(dynamic raw);
+
+  @protected
+  AttachmentAcquisitionModeFfi dco_decode_attachment_acquisition_mode_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentAutomaticPermissionFfi
+  dco_decode_attachment_automatic_permission_ffi(dynamic raw);
+
+  @protected
+  AttachmentBodyRemovalFfi dco_decode_attachment_body_removal_ffi(dynamic raw);
+
+  @protected
+  AttachmentBodyRemovalPageFfi dco_decode_attachment_body_removal_page_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentBodyRemovalStateFfi dco_decode_attachment_body_removal_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentCategoryFfi dco_decode_attachment_category_ffi(dynamic raw);
+
+  @protected
+  AttachmentControlFfi dco_decode_attachment_control_ffi(dynamic raw);
+
+  @protected
+  AttachmentDownloadPolicyFfi dco_decode_attachment_download_policy_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentEntryFfi dco_decode_attachment_entry_ffi(dynamic raw);
+
+  @protected
+  AttachmentHandoffFfi dco_decode_attachment_handoff_ffi(dynamic raw);
+
+  @protected
+  AttachmentHistoryChangeFfi dco_decode_attachment_history_change_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentKeepMediaFfi dco_decode_attachment_keep_media_ffi(dynamic raw);
+
+  @protected
+  AttachmentLocalAssetFfi dco_decode_attachment_local_asset_ffi(dynamic raw);
+
+  @protected
+  AttachmentLocalBytesFfi dco_decode_attachment_local_bytes_ffi(dynamic raw);
+
+  @protected
+  AttachmentLocalTargetFfi dco_decode_attachment_local_target_ffi(dynamic raw);
+
+  @protected
+  AttachmentMigrationStateFfi dco_decode_attachment_migration_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentPageFfi dco_decode_attachment_page_ffi(dynamic raw);
+
+  @protected
+  AttachmentPageReadFfi dco_decode_attachment_page_read_ffi(dynamic raw);
+
+  @protected
+  AttachmentRoleFfi dco_decode_attachment_role_ffi(dynamic raw);
+
+  @protected
+  AttachmentStorageUsageFfi dco_decode_attachment_storage_usage_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentTransferSnapshotFfi dco_decode_attachment_transfer_snapshot_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentTransferStateFfi dco_decode_attachment_transfer_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentTransferStatusFfi dco_decode_attachment_transfer_status_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AuditDeliveryBacklogV5Ffi dco_decode_audit_delivery_backlog_v_5_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AuditDeliveryFailureKindV5Ffi dco_decode_audit_delivery_failure_kind_v_5_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AuditDeliveryFailureV5Ffi dco_decode_audit_delivery_failure_v_5_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AuditDeliveryStatusV5Ffi dco_decode_audit_delivery_status_v_5_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AuditLogDeleteResultFfi dco_decode_audit_log_delete_result_ffi(dynamic raw);
+
+  @protected
+  AuditLogFileFfi dco_decode_audit_log_file_ffi(dynamic raw);
+
+  @protected
+  AuditLogRetentionFfi dco_decode_audit_log_retention_ffi(dynamic raw);
+
+  @protected
+  AuditLogSettingsFfi dco_decode_audit_log_settings_ffi(dynamic raw);
+
+  @protected
+  AuditLogSourceFfi dco_decode_audit_log_source_ffi(dynamic raw);
+
+  @protected
+  AuditLogTrackerUpdateResultV5Ffi
+  dco_decode_audit_log_tracker_update_result_v_5_ffi(dynamic raw);
+
+  @protected
+  AuditOtlpConfigV5Ffi dco_decode_audit_otlp_config_v_5_ffi(dynamic raw);
+
+  @protected
+  AuditOtlpTrackerResultV5Ffi dco_decode_audit_otlp_tracker_result_v_5_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AutomaticAttachmentRequestFfi dco_decode_automatic_attachment_request_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AvatarAcquisitionStateFfi dco_decode_avatar_acquisition_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AvatarAssetFfi dco_decode_avatar_asset_ffi(dynamic raw);
+
+  @protected
+  AvatarAvailabilityFfi dco_decode_avatar_availability_ffi(dynamic raw);
+
+  @protected
+  AvatarBytesFfi dco_decode_avatar_bytes_ffi(dynamic raw);
+
+  @protected
+  BackgroundBackupOutcomeFfi dco_decode_background_backup_outcome_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  BackgroundNotificationCollectionFfi
+  dco_decode_background_notification_collection_ffi(dynamic raw);
+
+  @protected
+  BackupHistoryAvailabilityFfi dco_decode_backup_history_availability_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  BackupHistorySourceFfi dco_decode_backup_history_source_ffi(dynamic raw);
+
+  @protected
+  BackupRestorePhaseFfi dco_decode_backup_restore_phase_ffi(dynamic raw);
+
+  @protected
+  BackupRestoreStatusFfi dco_decode_backup_restore_status_ffi(dynamic raw);
+
+  @protected
+  BackupSettingsFfi dco_decode_backup_settings_ffi(dynamic raw);
+
+  @protected
+  BlockListSnapshotFfi dco_decode_block_list_snapshot_ffi(dynamic raw);
+
+  @protected
+  BlockedUserFfi dco_decode_blocked_user_ffi(dynamic raw);
+
+  @protected
+  bool dco_decode_bool(dynamic raw);
+
+  @protected
+  AccountAttachmentCursor
+  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentHistoryCursor
+  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListDraftVersionFfi
+  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    dynamic raw,
+  );
+
+  @protected
+  ChatStorageCursor
+  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    dynamic raw,
+  );
+
+  @protected
+  DartSecretStore
+  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
+    dynamic raw,
+  );
+
+  @protected
+  RetainedAttachmentsCursor
+  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    dynamic raw,
+  );
+
+  @protected
+  AccountAttachmentPageFfi dco_decode_box_autoadd_account_attachment_page_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AccountAttachmentQueryFfi dco_decode_box_autoadd_account_attachment_query_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AccountAttentionSnapshotFfi
+  dco_decode_box_autoadd_account_attention_snapshot_ffi(dynamic raw);
+
+  @protected
+  AccountAttentionTotalFfi dco_decode_box_autoadd_account_attention_total_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AccountDevicesBlockFfi dco_decode_box_autoadd_account_devices_block_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AgentItemFfi dco_decode_box_autoadd_agent_item_ffi(dynamic raw);
+
+  @protected
+  AppGroupRecordFfi dco_decode_box_autoadd_app_group_record_ffi(dynamic raw);
+
+  @protected
+  AttachmentAcquisitionModeFfi
+  dco_decode_box_autoadd_attachment_acquisition_mode_ffi(dynamic raw);
+
+  @protected
+  AttachmentAutomaticPermissionFfi
+  dco_decode_box_autoadd_attachment_automatic_permission_ffi(dynamic raw);
+
+  @protected
+  AttachmentDownloadPolicyFfi
+  dco_decode_box_autoadd_attachment_download_policy_ffi(dynamic raw);
+
+  @protected
+  AttachmentEntryFfi dco_decode_box_autoadd_attachment_entry_ffi(dynamic raw);
+
+  @protected
+  AttachmentHandoffFfi dco_decode_box_autoadd_attachment_handoff_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentLocalTargetFfi dco_decode_box_autoadd_attachment_local_target_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentPageFfi dco_decode_box_autoadd_attachment_page_ffi(dynamic raw);
+
+  @protected
+  AttachmentTransferSnapshotFfi
+  dco_decode_box_autoadd_attachment_transfer_snapshot_ffi(dynamic raw);
+
+  @protected
+  AuditDeliveryBacklogV5Ffi
+  dco_decode_box_autoadd_audit_delivery_backlog_v_5_ffi(dynamic raw);
+
+  @protected
+  AuditDeliveryFailureV5Ffi
+  dco_decode_box_autoadd_audit_delivery_failure_v_5_ffi(dynamic raw);
+
+  @protected
+  AuditLogRetentionFfi dco_decode_box_autoadd_audit_log_retention_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AuditLogSettingsFfi dco_decode_box_autoadd_audit_log_settings_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AuditLogSourceFfi dco_decode_box_autoadd_audit_log_source_ffi(dynamic raw);
+
+  @protected
+  AuditOtlpConfigV5Ffi dco_decode_box_autoadd_audit_otlp_config_v_5_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AuditOtlpTrackerResultV5Ffi
+  dco_decode_box_autoadd_audit_otlp_tracker_result_v_5_ffi(dynamic raw);
+
+  @protected
+  AvatarAcquisitionStateFfi dco_decode_box_autoadd_avatar_acquisition_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AvatarAssetFfi dco_decode_box_autoadd_avatar_asset_ffi(dynamic raw);
+
+  @protected
+  BackupHistorySourceFfi dco_decode_box_autoadd_backup_history_source_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  BackupRestoreStatusFfi dco_decode_box_autoadd_backup_restore_status_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  BlockListSnapshotFfi dco_decode_box_autoadd_block_list_snapshot_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  bool dco_decode_box_autoadd_bool(dynamic raw);
+
+  @protected
+  ChatListAttachmentKindFfi
+  dco_decode_box_autoadd_chat_list_attachment_kind_ffi(dynamic raw);
+
+  @protected
+  ChatListAvatarFfi dco_decode_box_autoadd_chat_list_avatar_ffi(dynamic raw);
+
+  @protected
+  ChatListDraftPreviewFfi dco_decode_box_autoadd_chat_list_draft_preview_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListMessagePreviewFfi
+  dco_decode_box_autoadd_chat_list_message_preview_ffi(dynamic raw);
+
+  @protected
+  ChatListRowFfi dco_decode_box_autoadd_chat_list_row_ffi(dynamic raw);
+
+  @protected
+  ChatListSubscriptionUpdateFfi
+  dco_decode_box_autoadd_chat_list_subscription_update_ffi(dynamic raw);
+
+  @protected
+  ChatListViewQueryFfi dco_decode_box_autoadd_chat_list_view_query_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListWindowSnapshotFfi
+  dco_decode_box_autoadd_chat_list_window_snapshot_ffi(dynamic raw);
+
+  @protected
+  ConversationSystemReferencesFfi
+  dco_decode_box_autoadd_conversation_system_references_ffi(dynamic raw);
+
+  @protected
+  ConversationWindowRevisionFfi
+  dco_decode_box_autoadd_conversation_window_revision_ffi(dynamic raw);
+
+  @protected
+  ConversationWindowSnapshotFfi
+  dco_decode_box_autoadd_conversation_window_snapshot_ffi(dynamic raw);
+
+  @protected
+  CreateGroupOptionsFfi dco_decode_box_autoadd_create_group_options_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  CreatedGroupFfi dco_decode_box_autoadd_created_group_ffi(dynamic raw);
+
+  @protected
+  CursorPersistenceFfi dco_decode_box_autoadd_cursor_persistence_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  DirectConversationOptionsFfi
+  dco_decode_box_autoadd_direct_conversation_options_ffi(dynamic raw);
+
+  @protected
+  DisbandRequestFfi dco_decode_box_autoadd_disband_request_ffi(dynamic raw);
+
+  @protected
+  EmojiSetFfi dco_decode_box_autoadd_emoji_set_ffi(dynamic raw);
+
+  @protected
+  EncryptedMediaVersionFfi dco_decode_box_autoadd_encrypted_media_version_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  EventSizeClassFfi dco_decode_box_autoadd_event_size_class_ffi(dynamic raw);
+
+  @protected
+  ExistingDirectConversationFfi
+  dco_decode_box_autoadd_existing_direct_conversation_ffi(dynamic raw);
+
+  @protected
+  double dco_decode_box_autoadd_f_64(dynamic raw);
+
+  @protected
+  GroupAppComponentFfi dco_decode_box_autoadd_group_app_component_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  GroupCommitDeliveryFfi dco_decode_box_autoadd_group_commit_delivery_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  GroupEventKindFfi dco_decode_box_autoadd_group_event_kind_ffi(dynamic raw);
+
+  @protected
+  GroupPendingCommitFfi dco_decode_box_autoadd_group_pending_commit_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  GroupSystemEventFfi dco_decode_box_autoadd_group_system_event_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  HistoryImportProvenanceFfi
+  dco_decode_box_autoadd_history_import_provenance_ffi(dynamic raw);
+
+  @protected
+  HistoryImportSourceFfi dco_decode_box_autoadd_history_import_source_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw);
+
+  @protected
+  InitialGroupImageFfi dco_decode_box_autoadd_initial_group_image_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  InstalledEmojiSetStateFfi
+  dco_decode_box_autoadd_installed_emoji_set_state_ffi(dynamic raw);
+
+  @protected
+  InviteDeliveryFfi dco_decode_box_autoadd_invite_delivery_ffi(dynamic raw);
+
+  @protected
+  InviteDeliveryProblemFfi dco_decode_box_autoadd_invite_delivery_problem_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  KeyPackageMaintenanceStatusFfi
+  dco_decode_box_autoadd_key_package_maintenance_status_ffi(dynamic raw);
+
+  @protected
+  LocalSendAcceptanceFfi dco_decode_box_autoadd_local_send_acceptance_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  LocalSendStatusFfi dco_decode_box_autoadd_local_send_status_ffi(dynamic raw);
+
+  @protected
+  MarkdownListKindFfi dco_decode_box_autoadd_markdown_list_kind_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  MarkdownNostrEntityFfi dco_decode_box_autoadd_markdown_nostr_entity_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  MarmotDeploymentFfi dco_decode_box_autoadd_marmot_deployment_ffi(dynamic raw);
+
+  @protected
+  MarmotEventFfi dco_decode_box_autoadd_marmot_event_ffi(dynamic raw);
+
+  @protected
+  MarmotOptions dco_decode_box_autoadd_marmot_options(dynamic raw);
+
+  @protected
+  MediaAttachmentReferenceFfi
+  dco_decode_box_autoadd_media_attachment_reference_ffi(dynamic raw);
+
+  @protected
+  MediaAttachmentRejectionFfi
+  dco_decode_box_autoadd_media_attachment_rejection_ffi(dynamic raw);
+
+  @protected
+  MediaFileUploadRequestFfi
+  dco_decode_box_autoadd_media_file_upload_request_ffi(dynamic raw);
+
+  @protected
+  MediaUploadRequestFfi dco_decode_box_autoadd_media_upload_request_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  MessageDraftAttachmentFfi dco_decode_box_autoadd_message_draft_attachment_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  MessageDraftAttachmentFileRequestFfi
+  dco_decode_box_autoadd_message_draft_attachment_file_request_ffi(dynamic raw);
+
+  @protected
+  MessageDraftFfi dco_decode_box_autoadd_message_draft_ffi(dynamic raw);
+
+  @protected
+  MessageTagFfi dco_decode_box_autoadd_message_tag_ffi(dynamic raw);
+
+  @protected
+  MessageUpdateFfi dco_decode_box_autoadd_message_update_ffi(dynamic raw);
+
+  @protected
+  ModerationReportConfigFfi dco_decode_box_autoadd_moderation_report_config_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  NewDeviceLinkStateFfi dco_decode_box_autoadd_new_device_link_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  Nip46ErrorFfi dco_decode_box_autoadd_nip_46_error_ffi(dynamic raw);
+
+  @protected
+  NotificationUpdateFfi dco_decode_box_autoadd_notification_update_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingCreatedInboxListFfi
+  dco_decode_box_autoadd_onboarding_created_inbox_list_ffi(dynamic raw);
+
+  @protected
+  OnboardingOptionsFfi dco_decode_box_autoadd_onboarding_options_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingRelayRepairFfi dco_decode_box_autoadd_onboarding_relay_repair_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingRepairProposalFfi
+  dco_decode_box_autoadd_onboarding_repair_proposal_ffi(dynamic raw);
+
+  @protected
+  OnboardingSingleDeviceNoticeFfi
+  dco_decode_box_autoadd_onboarding_single_device_notice_ffi(dynamic raw);
+
+  @protected
+  OnboardingSnapshotFfi dco_decode_box_autoadd_onboarding_snapshot_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OpenRankingProviderFfi dco_decode_box_autoadd_open_ranking_provider_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OversizedArtifactFfi dco_decode_box_autoadd_oversized_artifact_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  PollProjectionFfi dco_decode_box_autoadd_poll_projection_ffi(dynamic raw);
+
+  @protected
+  PresentedChatListUpdateFfi
+  dco_decode_box_autoadd_presented_chat_list_update_ffi(dynamic raw);
+
+  @protected
+  PresentedChatRowFfi dco_decode_box_autoadd_presented_chat_row_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ProductAnalyticsRuntimeConfigFfi
+  dco_decode_box_autoadd_product_analytics_runtime_config_ffi(dynamic raw);
+
+  @protected
+  ProductEventFfi dco_decode_box_autoadd_product_event_ffi(dynamic raw);
+
+  @protected
+  PushRegistrationFfi dco_decode_box_autoadd_push_registration_ffi(dynamic raw);
+
+  @protected
+  RelayHealthFaultFfi dco_decode_box_autoadd_relay_health_fault_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  RelayPolicyFfi dco_decode_box_autoadd_relay_policy_ffi(dynamic raw);
+
+  @protected
+  RelayTelemetryResourceFfi dco_decode_box_autoadd_relay_telemetry_resource_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  RelayTelemetryRuntimeConfigFfi
+  dco_decode_box_autoadd_relay_telemetry_runtime_config_ffi(dynamic raw);
+
+  @protected
+  RelayTelemetrySettingsFfi dco_decode_box_autoadd_relay_telemetry_settings_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  RelayWarningSeverityFfi dco_decode_box_autoadd_relay_warning_severity_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  RuntimeMessageReceivedFfi dco_decode_box_autoadd_runtime_message_received_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  RuntimeProjectionUpdateFfi
+  dco_decode_box_autoadd_runtime_projection_update_ffi(dynamic raw);
+
+  @protected
+  SelectedMessageDraftContentFfi
+  dco_decode_box_autoadd_selected_message_draft_content_ffi(dynamic raw);
+
+  @protected
+  SendSummaryFfi dco_decode_box_autoadd_send_summary_ffi(dynamic raw);
+
+  @protected
+  StickerFfi dco_decode_box_autoadd_sticker_ffi(dynamic raw);
+
+  @protected
+  StickerPackFfi dco_decode_box_autoadd_sticker_pack_ffi(dynamic raw);
+
+  @protected
+  StickerRefFfi dco_decode_box_autoadd_sticker_ref_ffi(dynamic raw);
+
+  @protected
+  TimelineEditSummaryFfi dco_decode_box_autoadd_timeline_edit_summary_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  TimelineMessageQueryFfi dco_decode_box_autoadd_timeline_message_query_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  TimelineMessageRecordFfi dco_decode_box_autoadd_timeline_message_record_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  TimelinePageFfi dco_decode_box_autoadd_timeline_page_ffi(dynamic raw);
+
+  @protected
+  TimelineReplyPreviewFfi dco_decode_box_autoadd_timeline_reply_preview_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  TimelineSubscriptionUpdateFfi
+  dco_decode_box_autoadd_timeline_subscription_update_ffi(dynamic raw);
+
+  @protected
+  TimelineThreadRefFfi dco_decode_box_autoadd_timeline_thread_ref_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  int dco_decode_box_autoadd_u_16(dynamic raw);
+
+  @protected
+  int dco_decode_box_autoadd_u_32(dynamic raw);
+
+  @protected
+  BigInt dco_decode_box_autoadd_u_64(dynamic raw);
+
+  @protected
+  UserProfileMetadataFfi dco_decode_box_autoadd_user_profile_metadata_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  UserSearchUpdateFfi dco_decode_box_autoadd_user_search_update_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  CachedIdentityProjectionFfi dco_decode_cached_identity_projection_ffi(
+    dynamic raw,
+  );
 
   @protected
   CallbackResult dco_decode_callback_result(dynamic raw);
 
   @protected
+  ChatAttachmentUsageFfi dco_decode_chat_attachment_usage_ffi(dynamic raw);
+
+  @protected
+  ChatClosedToLinkedDevicesFfi dco_decode_chat_closed_to_linked_devices_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ChatClosedToLinkedDevicesReasonFfi
+  dco_decode_chat_closed_to_linked_devices_reason_ffi(dynamic raw);
+
+  @protected
+  ChatConversationKindFfi dco_decode_chat_conversation_kind_ffi(dynamic raw);
+
+  @protected
+  ChatHistoryImportFfi dco_decode_chat_history_import_ffi(dynamic raw);
+
+  @protected
+  ChatHistoryImportStateFfi dco_decode_chat_history_import_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListAnchorOutcomeFfi dco_decode_chat_list_anchor_outcome_ffi(dynamic raw);
+
+  @protected
+  ChatListAttachmentKindFfi dco_decode_chat_list_attachment_kind_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListAvatarFfi dco_decode_chat_list_avatar_ffi(dynamic raw);
+
+  @protected
+  ChatListConditionFfi dco_decode_chat_list_condition_ffi(dynamic raw);
+
+  @protected
+  ChatListDraftPreviewFfi dco_decode_chat_list_draft_preview_ffi(dynamic raw);
+
+  @protected
+  ChatListFilterNodeFfi dco_decode_chat_list_filter_node_ffi(dynamic raw);
+
+  @protected
+  ChatListMessageDeliveryStateFfi
+  dco_decode_chat_list_message_delivery_state_ffi(dynamic raw);
+
+  @protected
+  ChatListMessagePreviewFfi dco_decode_chat_list_message_preview_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListPageDirectionFfi dco_decode_chat_list_page_direction_ffi(dynamic raw);
+
+  @protected
+  ChatListQueryErrorFfi dco_decode_chat_list_query_error_ffi(dynamic raw);
+
+  @protected
+  ChatListRowActionsFfi dco_decode_chat_list_row_actions_ffi(dynamic raw);
+
+  @protected
+  ChatListRowFfi dco_decode_chat_list_row_ffi(dynamic raw);
+
+  @protected
+  ChatListSubscriptionUpdateFfi dco_decode_chat_list_subscription_update_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListUpdateTriggerFfi dco_decode_chat_list_update_trigger_ffi(dynamic raw);
+
+  @protected
+  ChatListViewFfi dco_decode_chat_list_view_ffi(dynamic raw);
+
+  @protected
+  ChatListViewQueryFfi dco_decode_chat_list_view_query_ffi(dynamic raw);
+
+  @protected
+  ChatListWindowSnapshotFfi dco_decode_chat_list_window_snapshot_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ChatNotificationSettingsFfi dco_decode_chat_notification_settings_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ChatPinStateFfi dco_decode_chat_pin_state_ffi(dynamic raw);
+
+  @protected
+  ChatStoragePageFfi dco_decode_chat_storage_page_ffi(dynamic raw);
+
+  @protected
+  CompromiseWarningItemFfi dco_decode_compromise_warning_item_ffi(dynamic raw);
+
+  @protected
+  CompromiseWarningReasonFfi dco_decode_compromise_warning_reason_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ContentReportFfi dco_decode_content_report_ffi(dynamic raw);
+
+  @protected
+  ContentReportPageFfi dco_decode_content_report_page_ffi(dynamic raw);
+
+  @protected
+  ConversationAnchorKindFfi dco_decode_conversation_anchor_kind_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ConversationAnchorOutcomeFfi dco_decode_conversation_anchor_outcome_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ConversationCapabilitiesFfi dco_decode_conversation_capabilities_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ConversationHeaderFfi dco_decode_conversation_header_ffi(dynamic raw);
+
+  @protected
+  ConversationIdentityFfi dco_decode_conversation_identity_ffi(dynamic raw);
+
+  @protected
+  ConversationMessageFfi dco_decode_conversation_message_ffi(dynamic raw);
+
+  @protected
+  ConversationMessageReferencesFfi
+  dco_decode_conversation_message_references_ffi(dynamic raw);
+
+  @protected
+  ConversationOpenModeFfi dco_decode_conversation_open_mode_ffi(dynamic raw);
+
+  @protected
+  ConversationOpenReadStateFfi dco_decode_conversation_open_read_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ConversationPageDirectionFfi dco_decode_conversation_page_direction_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ConversationParticipationFfi dco_decode_conversation_participation_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ConversationPresentationFfi dco_decode_conversation_presentation_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ConversationReactionFfi dco_decode_conversation_reaction_ffi(dynamic raw);
+
+  @protected
+  ConversationReactionsFfi dco_decode_conversation_reactions_ffi(dynamic raw);
+
+  @protected
+  ConversationSystemReferencesFfi dco_decode_conversation_system_references_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ConversationWindowRevisionFfi dco_decode_conversation_window_revision_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ConversationWindowSnapshotFfi dco_decode_conversation_window_snapshot_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  CreateGroupOptionsFfi dco_decode_create_group_options_ffi(dynamic raw);
+
+  @protected
+  CreatedGroupFfi dco_decode_created_group_ffi(dynamic raw);
+
+  @protected
+  CursorPersistenceFfi dco_decode_cursor_persistence_ffi(dynamic raw);
+
+  @protected
+  DeletionSourceFfi dco_decode_deletion_source_ffi(dynamic raw);
+
+  @protected
+  DetailedGroupCreationResultFfi dco_decode_detailed_group_creation_result_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  DeviceGroupMoveSiblingFfi dco_decode_device_group_move_sibling_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  DeviceGroupMoveStateFfi dco_decode_device_group_move_state_ffi(dynamic raw);
+
+  @protected
+  DeviceGroupMoveViewFfi dco_decode_device_group_move_view_ffi(dynamic raw);
+
+  @protected
+  DeviceLinkEmojiFfi dco_decode_device_link_emoji_ffi(dynamic raw);
+
+  @protected
+  DeviceLinkEndReasonFfi dco_decode_device_link_end_reason_ffi(dynamic raw);
+
+  @protected
+  DeviceLinkPromptFfi dco_decode_device_link_prompt_ffi(dynamic raw);
+
+  @protected
+  DeviceLinkPromptStateFfi dco_decode_device_link_prompt_state_ffi(dynamic raw);
+
+  @protected
+  DeviceLinkSnapshotFfi dco_decode_device_link_snapshot_ffi(dynamic raw);
+
+  @protected
+  DiagnosticsExporterStatusFfi dco_decode_diagnostics_exporter_status_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  DirectConversationOptionsFfi dco_decode_direct_conversation_options_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  DisbandFailureReasonFfi dco_decode_disband_failure_reason_ffi(dynamic raw);
+
+  @protected
+  DisbandRequestFfi dco_decode_disband_request_ffi(dynamic raw);
+
+  @protected
+  DiscardFailedSendOutcomeFfi dco_decode_discard_failed_send_outcome_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  DiscardFailedSendResultFfi dco_decode_discard_failed_send_result_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  DurationHistogramBucketFfi dco_decode_duration_histogram_bucket_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  DurationHistogramSnapshotFfi dco_decode_duration_histogram_snapshot_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  EmojiSetAssetFfi dco_decode_emoji_set_asset_ffi(dynamic raw);
+
+  @protected
+  EmojiSetCoverFfi dco_decode_emoji_set_cover_ffi(dynamic raw);
+
+  @protected
+  EmojiSetEmojiFfi dco_decode_emoji_set_emoji_ffi(dynamic raw);
+
+  @protected
+  EmojiSetFfi dco_decode_emoji_set_ffi(dynamic raw);
+
+  @protected
+  EmojiSetInstallProgressFfi dco_decode_emoji_set_install_progress_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  EmojiSetInstallResultFfi dco_decode_emoji_set_install_result_ffi(dynamic raw);
+
+  @protected
+  EmojiSetSyncResultFfi dco_decode_emoji_set_sync_result_ffi(dynamic raw);
+
+  @protected
+  EmojiSkipFfi dco_decode_emoji_skip_ffi(dynamic raw);
+
+  @protected
+  EmojiSkipReasonFfi dco_decode_emoji_skip_reason_ffi(dynamic raw);
+
+  @protected
+  EncryptedMediaVersionFfi dco_decode_encrypted_media_version_ffi(dynamic raw);
+
+  @protected
+  EventSizeClassFfi dco_decode_event_size_class_ffi(dynamic raw);
+
+  @protected
+  ExistingDirectConversationFfi dco_decode_existing_direct_conversation_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  double dco_decode_f_64(dynamic raw);
+
+  @protected
+  FollowAvailabilityFfi dco_decode_follow_availability_ffi(dynamic raw);
+
+  @protected
+  FollowAvailabilityPageFfi dco_decode_follow_availability_page_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  FollowAvailabilityRefreshPhaseFfi
+  dco_decode_follow_availability_refresh_phase_ffi(dynamic raw);
+
+  @protected
+  FollowAvailabilityRefreshStatusFfi
+  dco_decode_follow_availability_refresh_status_ffi(dynamic raw);
+
+  @protected
+  FollowAvailabilitySourceFfi dco_decode_follow_availability_source_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  FollowAvailabilityStateFfi dco_decode_follow_availability_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  GroupAppComponentFfi dco_decode_group_app_component_ffi(dynamic raw);
+
+  @protected
+  GroupChangeNotDeliveredFfi dco_decode_group_change_not_delivered_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  GroupCommitDeliveryFfi dco_decode_group_commit_delivery_ffi(dynamic raw);
+
+  @protected
+  GroupCommitRefusalCauseFfi dco_decode_group_commit_refusal_cause_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  GroupCommitRefusedRelayFfi dco_decode_group_commit_refused_relay_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  GroupConversationSnapshotFfi dco_decode_group_conversation_snapshot_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  GroupCreationResultFfi dco_decode_group_creation_result_ffi(dynamic raw);
+
+  @protected
+  GroupDetailsFfi dco_decode_group_details_ffi(dynamic raw);
+
+  @protected
+  GroupEventKindFfi dco_decode_group_event_kind_ffi(dynamic raw);
+
+  @protected
+  GroupEvolutionPhaseFfi dco_decode_group_evolution_phase_ffi(dynamic raw);
+
+  @protected
+  GroupEvolutionStatusFfi dco_decode_group_evolution_status_ffi(dynamic raw);
+
+  @protected
+  GroupInviteDeclineResultFfi dco_decode_group_invite_decline_result_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  GroupInviteResultFfi dco_decode_group_invite_result_ffi(dynamic raw);
+
+  @protected
+  GroupLeaveFailureFfi dco_decode_group_leave_failure_ffi(dynamic raw);
+
+  @protected
+  GroupLifecycleStateFfi dco_decode_group_lifecycle_state_ffi(dynamic raw);
+
+  @protected
+  GroupMaintenanceStatusFfi dco_decode_group_maintenance_status_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  GroupManagementStateFfi dco_decode_group_management_state_ffi(dynamic raw);
+
+  @protected
+  GroupMemberActionStateFfi dco_decode_group_member_action_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  GroupMemberDetailsFfi dco_decode_group_member_details_ffi(dynamic raw);
+
+  @protected
+  GroupMutationResultFfi dco_decode_group_mutation_result_ffi(dynamic raw);
+
+  @protected
+  GroupPendingCommitFfi dco_decode_group_pending_commit_ffi(dynamic raw);
+
+  @protected
+  GroupPendingCommitStateFfi dco_decode_group_pending_commit_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  GroupPushDebugInfoFfi dco_decode_group_push_debug_info_ffi(dynamic raw);
+
+  @protected
+  GroupPushTokenDebugEntryFfi dco_decode_group_push_token_debug_entry_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  GroupRecoveryStatusFfi dco_decode_group_recovery_status_ffi(dynamic raw);
+
+  @protected
+  GroupRejoinInvitationFfi dco_decode_group_rejoin_invitation_ffi(dynamic raw);
+
+  @protected
+  GroupRosterFfi dco_decode_group_roster_ffi(dynamic raw);
+
+  @protected
+  GroupSystemEventFfi dco_decode_group_system_event_ffi(dynamic raw);
+
+  @protected
+  GroupSystemEventProvenanceFfi dco_decode_group_system_event_provenance_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  HistoryImportProvenanceFfi dco_decode_history_import_provenance_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  HistoryImportSourceFfi dco_decode_history_import_source_ffi(dynamic raw);
+
+  @protected
+  HistoryNoticeCauseFfi dco_decode_history_notice_cause_ffi(dynamic raw);
+
+  @protected
+  HistoryNoticeFfi dco_decode_history_notice_ffi(dynamic raw);
+
+  @protected
+  HostPerformanceOperationFfi dco_decode_host_performance_operation_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  HostPerformanceOutcomeFfi dco_decode_host_performance_outcome_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  int dco_decode_i_32(dynamic raw);
+
+  @protected
+  PlatformInt64 dco_decode_i_64(dynamic raw);
+
+  @protected
+  IdentityCreationResultFfi dco_decode_identity_creation_result_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  InitialGroupImageFfi dco_decode_initial_group_image_ffi(dynamic raw);
+
+  @protected
+  InstalledCustomEmojiAssetFfi dco_decode_installed_custom_emoji_asset_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  InstalledCustomEmojiFfi dco_decode_installed_custom_emoji_ffi(dynamic raw);
+
+  @protected
+  InstalledEmojiSetStateFfi dco_decode_installed_emoji_set_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  InviteCancelReasonFfi dco_decode_invite_cancel_reason_ffi(dynamic raw);
+
+  @protected
+  InviteDeliveryFfi dco_decode_invite_delivery_ffi(dynamic raw);
+
+  @protected
+  InviteDeliveryProblemFfi dco_decode_invite_delivery_problem_ffi(dynamic raw);
+
+  @protected
+  InviteDeliveryStateFfi dco_decode_invite_delivery_state_ffi(dynamic raw);
+
+  @protected
+  InviteDeviceDeliveryFfi dco_decode_invite_device_delivery_ffi(dynamic raw);
+
+  @protected
+  InviteMembersResultFfi dco_decode_invite_members_result_ffi(dynamic raw);
+
+  @protected
+  InviteRelayCountsFfi dco_decode_invite_relay_counts_ffi(dynamic raw);
+
+  @protected
   PlatformInt64 dco_decode_isize(dynamic raw);
 
   @protected
+  KeyPackageMaintenanceStatusFfi dco_decode_key_package_maintenance_status_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  LinkChatProgressFfi dco_decode_link_chat_progress_ffi(dynamic raw);
+
+  @protected
+  LinkedDeviceFfi dco_decode_linked_device_ffi(dynamic raw);
+
+  @protected
+  LinkedDeviceStatusFfi dco_decode_linked_device_status_ffi(dynamic raw);
+
+  @protected
+  List<String> dco_decode_list_String(dynamic raw);
+
+  @protected
+  List<AccountAttachmentEntryFfi> dco_decode_list_account_attachment_entry_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<AccountAttentionEntryFfi> dco_decode_list_account_attention_entry_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<AccountDevicesBlockerFfi> dco_decode_list_account_devices_blocker_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<AccountKeyPackageFfi> dco_decode_list_account_key_package_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<AccountKeyPackageInventoryEntryFfi>
+  dco_decode_list_account_key_package_inventory_entry_ffi(dynamic raw);
+
+  @protected
+  List<AccountKeyPackageRelayEventFfi>
+  dco_decode_list_account_key_package_relay_event_ffi(dynamic raw);
+
+  @protected
+  List<AccountRelayWarningFfi> dco_decode_list_account_relay_warning_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<AccountSummaryFfi> dco_decode_list_account_summary_ffi(dynamic raw);
+
+  @protected
+  List<AccountUnreadFfi> dco_decode_list_account_unread_ffi(dynamic raw);
+
+  @protected
+  List<AppBlobEndpointFfi> dco_decode_list_app_blob_endpoint_ffi(dynamic raw);
+
+  @protected
+  List<AppGroupMemberIdsFfi> dco_decode_list_app_group_member_ids_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<AppGroupMemberRecordFfi> dco_decode_list_app_group_member_record_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<AppGroupRecordFfi> dco_decode_list_app_group_record_ffi(dynamic raw);
+
+  @protected
+  List<AppMessageRecordFfi> dco_decode_list_app_message_record_ffi(dynamic raw);
+
+  @protected
+  List<AppQuarantinedGroupFfi> dco_decode_list_app_quarantined_group_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<AttachmentBodyRemovalFfi> dco_decode_list_attachment_body_removal_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<AttachmentEntryFfi> dco_decode_list_attachment_entry_ffi(dynamic raw);
+
+  @protected
+  List<AttachmentLocalAssetFfi> dco_decode_list_attachment_local_asset_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<AttachmentLocalTargetFfi> dco_decode_list_attachment_local_target_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<AttachmentTransferStatusFfi>
+  dco_decode_list_attachment_transfer_status_ffi(dynamic raw);
+
+  @protected
+  List<AuditDeliveryStatusV5Ffi> dco_decode_list_audit_delivery_status_v_5_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<AuditLogFileFfi> dco_decode_list_audit_log_file_ffi(dynamic raw);
+
+  @protected
+  List<AvatarAssetFfi> dco_decode_list_avatar_asset_ffi(dynamic raw);
+
+  @protected
+  List<AvatarBytesFfi> dco_decode_list_avatar_bytes_ffi(dynamic raw);
+
+  @protected
+  List<BackupHistoryAvailabilityFfi>
+  dco_decode_list_backup_history_availability_ffi(dynamic raw);
+
+  @protected
+  List<BlockedUserFfi> dco_decode_list_blocked_user_ffi(dynamic raw);
+
+  @protected
+  List<CachedIdentityProjectionFfi>
+  dco_decode_list_cached_identity_projection_ffi(dynamic raw);
+
+  @protected
+  List<ChatAttachmentUsageFfi> dco_decode_list_chat_attachment_usage_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<ChatClosedToLinkedDevicesFfi>
+  dco_decode_list_chat_closed_to_linked_devices_ffi(dynamic raw);
+
+  @protected
+  List<ChatHistoryImportFfi> dco_decode_list_chat_history_import_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<ChatListFilterNodeFfi> dco_decode_list_chat_list_filter_node_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<ChatListRowFfi> dco_decode_list_chat_list_row_ffi(dynamic raw);
+
+  @protected
+  List<CompromiseWarningItemFfi> dco_decode_list_compromise_warning_item_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<ContentReportFfi> dco_decode_list_content_report_ffi(dynamic raw);
+
+  @protected
+  List<ConversationIdentityFfi> dco_decode_list_conversation_identity_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<ConversationMessageFfi> dco_decode_list_conversation_message_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<ConversationReactionFfi> dco_decode_list_conversation_reaction_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<DeviceGroupMoveSiblingFfi> dco_decode_list_device_group_move_sibling_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<DeviceGroupMoveViewFfi> dco_decode_list_device_group_move_view_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<DeviceLinkEmojiFfi> dco_decode_list_device_link_emoji_ffi(dynamic raw);
+
+  @protected
+  List<DeviceLinkPromptFfi> dco_decode_list_device_link_prompt_ffi(dynamic raw);
+
+  @protected
+  List<DurationHistogramBucketFfi>
+  dco_decode_list_duration_histogram_bucket_ffi(dynamic raw);
+
+  @protected
+  List<EmojiSetEmojiFfi> dco_decode_list_emoji_set_emoji_ffi(dynamic raw);
+
+  @protected
+  List<EmojiSetFfi> dco_decode_list_emoji_set_ffi(dynamic raw);
+
+  @protected
+  List<EmojiSkipFfi> dco_decode_list_emoji_skip_ffi(dynamic raw);
+
+  @protected
+  List<FollowAvailabilityFfi> dco_decode_list_follow_availability_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<GroupChangeNotDeliveredFfi>
+  dco_decode_list_group_change_not_delivered_ffi(dynamic raw);
+
+  @protected
+  List<GroupCommitRefusedRelayFfi>
+  dco_decode_list_group_commit_refused_relay_ffi(dynamic raw);
+
+  @protected
+  List<GroupEvolutionStatusFfi> dco_decode_list_group_evolution_status_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<GroupLeaveFailureFfi> dco_decode_list_group_leave_failure_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<GroupMemberActionStateFfi> dco_decode_list_group_member_action_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<GroupMemberDetailsFfi> dco_decode_list_group_member_details_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<GroupPushTokenDebugEntryFfi>
+  dco_decode_list_group_push_token_debug_entry_ffi(dynamic raw);
+
+  @protected
+  List<GroupRejoinInvitationFfi> dco_decode_list_group_rejoin_invitation_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<HistoryNoticeFfi> dco_decode_list_history_notice_ffi(dynamic raw);
+
+  @protected
+  List<InstalledCustomEmojiFfi> dco_decode_list_installed_custom_emoji_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<InviteDeliveryFfi> dco_decode_list_invite_delivery_ffi(dynamic raw);
+
+  @protected
+  List<InviteDeviceDeliveryFfi> dco_decode_list_invite_device_delivery_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<LinkChatProgressFfi> dco_decode_list_link_chat_progress_ffi(dynamic raw);
+
+  @protected
+  List<LinkedDeviceFfi> dco_decode_list_linked_device_ffi(dynamic raw);
+
+  @protected
+  List<List<String>> dco_decode_list_list_String(dynamic raw);
+
+  @protected
+  List<List<MarkdownTableCellFfi>> dco_decode_list_list_markdown_table_cell_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<MaintenanceObligationFfi> dco_decode_list_maintenance_obligation_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<MarkdownAlignmentFfi> dco_decode_list_markdown_alignment_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<MarkdownBlockFfi> dco_decode_list_markdown_block_ffi(dynamic raw);
+
+  @protected
+  List<MarkdownInlineFfi> dco_decode_list_markdown_inline_ffi(dynamic raw);
+
+  @protected
+  List<MarkdownListItemFfi> dco_decode_list_markdown_list_item_ffi(dynamic raw);
+
+  @protected
+  List<MarkdownTableCellFfi> dco_decode_list_markdown_table_cell_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<MediaAttachmentOutcomeFfi> dco_decode_list_media_attachment_outcome_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<MediaAttachmentReferenceFfi>
+  dco_decode_list_media_attachment_reference_ffi(dynamic raw);
+
+  @protected
+  List<MediaFileUploadAttachmentRequestFfi>
+  dco_decode_list_media_file_upload_attachment_request_ffi(dynamic raw);
+
+  @protected
+  List<MediaLocatorFfi> dco_decode_list_media_locator_ffi(dynamic raw);
+
+  @protected
+  List<MediaRecordFfi> dco_decode_list_media_record_ffi(dynamic raw);
+
+  @protected
+  List<MediaUploadAttachmentRequestFfi>
+  dco_decode_list_media_upload_attachment_request_ffi(dynamic raw);
+
+  @protected
+  List<MediaUploadAttachmentResultFfi>
+  dco_decode_list_media_upload_attachment_result_ffi(dynamic raw);
+
+  @protected
+  List<MemberResolutionOutcomeFfi>
+  dco_decode_list_member_resolution_outcome_ffi(dynamic raw);
+
+  @protected
+  List<MessageDraftAttachmentFfi> dco_decode_list_message_draft_attachment_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<MessageDraftAttachmentInputFfi>
+  dco_decode_list_message_draft_attachment_input_ffi(dynamic raw);
+
+  @protected
+  List<MessageDraftAttachmentSummaryFfi>
+  dco_decode_list_message_draft_attachment_summary_ffi(dynamic raw);
+
+  @protected
+  List<MessageDraftSummaryFfi> dco_decode_list_message_draft_summary_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<MessageTagFfi> dco_decode_list_message_tag_ffi(dynamic raw);
+
+  @protected
+  List<MissingRelayListKindFfi> dco_decode_list_missing_relay_list_kind_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<NativeStartupObservationFfi>
+  dco_decode_list_native_startup_observation_ffi(dynamic raw);
+
+  @protected
+  List<NotificationUpdateFfi> dco_decode_list_notification_update_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<OnboardingActionFfi> dco_decode_list_onboarding_action_ffi(dynamic raw);
+
+  @protected
+  List<OnboardingDevicePackageFfi>
+  dco_decode_list_onboarding_device_package_ffi(dynamic raw);
+
+  @protected
+  List<OnboardingFindingFfi> dco_decode_list_onboarding_finding_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<OnboardingRelayTagChangeFfi>
+  dco_decode_list_onboarding_relay_tag_change_ffi(dynamic raw);
+
+  @protected
+  List<OnboardingRelayTagFfi> dco_decode_list_onboarding_relay_tag_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<OnboardingStepStateFfi> dco_decode_list_onboarding_step_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<PendingWelcomeDeliveryFfi> dco_decode_list_pending_welcome_delivery_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<PollOptionResultFfi> dco_decode_list_poll_option_result_ffi(dynamic raw);
+
+  @protected
+  List<PollVoteFfi> dco_decode_list_poll_vote_ffi(dynamic raw);
+
+  @protected
+  List<PreparedGroupImageUploadFfi>
+  dco_decode_list_prepared_group_image_upload_ffi(dynamic raw);
+
+  @protected
+  List<PresentedChatRowFfi> dco_decode_list_presented_chat_row_ffi(dynamic raw);
+
+  @protected
+  Float64List dco_decode_list_prim_f_64_strict(dynamic raw);
+
+  @protected
+  Uint16List dco_decode_list_prim_u_16_strict(dynamic raw);
+
+  @protected
+  Uint32List dco_decode_list_prim_u_32_strict(dynamic raw);
+
+  @protected
+  Uint64List dco_decode_list_prim_u_64_strict(dynamic raw);
+
+  @protected
+  List<int> dco_decode_list_prim_u_8_loose(dynamic raw);
+
+  @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
+
+  @protected
+  List<ProductEventPropertyFfi> dco_decode_list_product_event_property_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<ProductEventSchemaFfi> dco_decode_list_product_event_schema_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<ProductPropertySchemaFfi> dco_decode_list_product_property_schema_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<PublicEventPreviewFfi> dco_decode_list_public_event_preview_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<RelayEndpointClassificationFfi>
+  dco_decode_list_relay_endpoint_classification_ffi(dynamic raw);
+
+  @protected
+  List<RelayEventLimitFfi> dco_decode_list_relay_event_limit_ffi(dynamic raw);
+
+  @protected
+  List<RelayFailureFfi> dco_decode_list_relay_failure_ffi(dynamic raw);
+
+  @protected
+  List<RelayHealthRowFfi> dco_decode_list_relay_health_row_ffi(dynamic raw);
+
+  @protected
+  List<RelayLivenessFfi> dco_decode_list_relay_liveness_ffi(dynamic raw);
+
+  @protected
+  List<RelayRepairActionFfi> dco_decode_list_relay_repair_action_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<RelayRoleFfi> dco_decode_list_relay_role_ffi(dynamic raw);
+
+  @protected
+  List<ReportDismissalFfi> dco_decode_list_report_dismissal_ffi(dynamic raw);
+
+  @protected
+  List<RetainedAttachmentSummaryFfi>
+  dco_decode_list_retained_attachment_summary_ffi(dynamic raw);
+
+  @protected
+  List<RetentionSweepGroupOutcomeFfi>
+  dco_decode_list_retention_sweep_group_outcome_ffi(dynamic raw);
+
+  @protected
+  List<RuntimePerformanceSnapshotFfi>
+  dco_decode_list_runtime_performance_snapshot_ffi(dynamic raw);
+
+  @protected
+  List<SelectedMessageDraftAttachmentFfi>
+  dco_decode_list_selected_message_draft_attachment_ffi(dynamic raw);
+
+  @protected
+  List<StickerFfi> dco_decode_list_sticker_ffi(dynamic raw);
+
+  @protected
+  List<StickerPackFfi> dco_decode_list_sticker_pack_ffi(dynamic raw);
+
+  @protected
+  List<TimelineEditVersionFfi> dco_decode_list_timeline_edit_version_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<TimelineMessageChangeFfi> dco_decode_list_timeline_message_change_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<TimelineMessageRecordFfi> dco_decode_list_timeline_message_record_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<TimelineReactionEmojiFfi> dco_decode_list_timeline_reaction_emoji_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<TimelineUserReactionFfi> dco_decode_list_timeline_user_reaction_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<TransportFanoutStatusFfi> dco_decode_list_transport_fanout_status_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<UnrecognizedSignInFfi> dco_decode_list_unrecognized_sign_in_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<UserDirectorySearchResultFfi>
+  dco_decode_list_user_directory_search_result_ffi(dynamic raw);
+
+  @protected
+  LocalCleanupReportFfi dco_decode_local_cleanup_report_ffi(dynamic raw);
+
+  @protected
+  LocalPushRegistrationDebugFfi dco_decode_local_push_registration_debug_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  LocalSendAcceptanceFfi dco_decode_local_send_acceptance_ffi(dynamic raw);
+
+  @protected
+  LocalSendStatusFfi dco_decode_local_send_status_ffi(dynamic raw);
+
+  @protected
+  MaintenanceObligationFfi dco_decode_maintenance_obligation_ffi(dynamic raw);
+
+  @protected
+  MaintenancePhaseFfi dco_decode_maintenance_phase_ffi(dynamic raw);
+
+  @protected
+  MaintenanceRunSummaryFfi dco_decode_maintenance_run_summary_ffi(dynamic raw);
+
+  @protected
+  MaintenanceTriggerFfi dco_decode_maintenance_trigger_ffi(dynamic raw);
+
+  @protected
+  MarkdownAlignmentFfi dco_decode_markdown_alignment_ffi(dynamic raw);
+
+  @protected
+  MarkdownAutolinkKindFfi dco_decode_markdown_autolink_kind_ffi(dynamic raw);
+
+  @protected
+  MarkdownBlockFfi dco_decode_markdown_block_ffi(dynamic raw);
+
+  @protected
+  MarkdownCodeBlockKindFfi dco_decode_markdown_code_block_kind_ffi(dynamic raw);
+
+  @protected
+  MarkdownDocumentFfi dco_decode_markdown_document_ffi(dynamic raw);
+
+  @protected
+  MarkdownInlineFfi dco_decode_markdown_inline_ffi(dynamic raw);
+
+  @protected
+  MarkdownLinkDestinationKindFfi dco_decode_markdown_link_destination_kind_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  MarkdownListItemFfi dco_decode_markdown_list_item_ffi(dynamic raw);
+
+  @protected
+  MarkdownListKindFfi dco_decode_markdown_list_kind_ffi(dynamic raw);
+
+  @protected
+  MarkdownNostrEntityFfi dco_decode_markdown_nostr_entity_ffi(dynamic raw);
+
+  @protected
+  MarkdownNostrHrpFfi dco_decode_markdown_nostr_hrp_ffi(dynamic raw);
+
+  @protected
+  MarkdownTableCellFfi dco_decode_markdown_table_cell_ffi(dynamic raw);
+
+  @protected
+  MarkdownTimestampStyleFfi dco_decode_markdown_timestamp_style_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  MarmotDeploymentFfi dco_decode_marmot_deployment_ffi(dynamic raw);
+
+  @protected
+  MarmotEventFfi dco_decode_marmot_event_ffi(dynamic raw);
+
+  @protected
+  MarmotKitError dco_decode_marmot_kit_error(dynamic raw);
+
+  @protected
+  MarmotOptions dco_decode_marmot_options(dynamic raw);
+
+  @protected
+  MatchQualityFfi dco_decode_match_quality_ffi(dynamic raw);
+
+  @protected
+  MatchedFieldFfi dco_decode_matched_field_ffi(dynamic raw);
+
+  @protected
+  MediaAttachmentOutcomeFfi dco_decode_media_attachment_outcome_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  MediaAttachmentReferenceFfi dco_decode_media_attachment_reference_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  MediaAttachmentRejectionFfi dco_decode_media_attachment_rejection_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  MediaAttachmentRejectionKindFfi
+  dco_decode_media_attachment_rejection_kind_ffi(dynamic raw);
+
+  @protected
+  MediaDownloadResultFfi dco_decode_media_download_result_ffi(dynamic raw);
+
+  @protected
+  MediaFileUploadAttachmentRequestFfi
+  dco_decode_media_file_upload_attachment_request_ffi(dynamic raw);
+
+  @protected
+  MediaFileUploadRequestFfi dco_decode_media_file_upload_request_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  MediaLocatorFfi dco_decode_media_locator_ffi(dynamic raw);
+
+  @protected
+  MediaRecordFfi dco_decode_media_record_ffi(dynamic raw);
+
+  @protected
+  MediaUploadAttachmentRequestFfi
+  dco_decode_media_upload_attachment_request_ffi(dynamic raw);
+
+  @protected
+  MediaUploadAttachmentResultFfi dco_decode_media_upload_attachment_result_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  MediaUploadRequestFfi dco_decode_media_upload_request_ffi(dynamic raw);
+
+  @protected
+  MediaUploadResultFfi dco_decode_media_upload_result_ffi(dynamic raw);
+
+  @protected
+  MediaUploadSubmissionFfi dco_decode_media_upload_submission_ffi(dynamic raw);
+
+  @protected
+  MemberKeyPackagePrewarmSummaryFfi
+  dco_decode_member_key_package_prewarm_summary_ffi(dynamic raw);
+
+  @protected
+  MemberRefFfi dco_decode_member_ref_ffi(dynamic raw);
+
+  @protected
+  MemberResolutionOutcomeFfi dco_decode_member_resolution_outcome_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  MemberResolutionStatusFfi dco_decode_member_resolution_status_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  MessageDraftAttachmentFfi dco_decode_message_draft_attachment_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  MessageDraftAttachmentFileRequestFfi
+  dco_decode_message_draft_attachment_file_request_ffi(dynamic raw);
+
+  @protected
+  MessageDraftAttachmentInputFfi dco_decode_message_draft_attachment_input_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  MessageDraftAttachmentSummaryFfi
+  dco_decode_message_draft_attachment_summary_ffi(dynamic raw);
+
+  @protected
+  MessageDraftFfi dco_decode_message_draft_ffi(dynamic raw);
+
+  @protected
+  MessageDraftSummaryFfi dco_decode_message_draft_summary_ffi(dynamic raw);
+
+  @protected
+  MessageTagFfi dco_decode_message_tag_ffi(dynamic raw);
+
+  @protected
+  MessageUpdateFfi dco_decode_message_update_ffi(dynamic raw);
+
+  @protected
+  MissingKeyPackageReasonFfi dco_decode_missing_key_package_reason_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  MissingRelayListKindFfi dco_decode_missing_relay_list_kind_ffi(dynamic raw);
+
+  @protected
+  ModerationReportConfigFfi dco_decode_moderation_report_config_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ModerationReportOriginFfi dco_decode_moderation_report_origin_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ModerationReportOutcomeFfi dco_decode_moderation_report_outcome_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  NativeStartupObservationFfi dco_decode_native_startup_observation_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  NativeStartupOutcomeFfi dco_decode_native_startup_outcome_ffi(dynamic raw);
+
+  @protected
+  NativeStartupSnapshotFfi dco_decode_native_startup_snapshot_ffi(dynamic raw);
+
+  @protected
+  NativeStartupStageFfi dco_decode_native_startup_stage_ffi(dynamic raw);
+
+  @protected
+  NewDeviceLinkStateFfi dco_decode_new_device_link_state_ffi(dynamic raw);
+
+  @protected
+  Nip46ErrorFfi dco_decode_nip_46_error_ffi(dynamic raw);
+
+  @protected
+  Nip46PermissionsFfi dco_decode_nip_46_permissions_ffi(dynamic raw);
+
+  @protected
+  Nip46StateFfi dco_decode_nip_46_state_ffi(dynamic raw);
+
+  @protected
+  Nip46StatusFfi dco_decode_nip_46_status_ffi(dynamic raw);
+
+  @protected
+  NotificationCollectionStatusFfi dco_decode_notification_collection_status_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  NotificationSettingsFfi dco_decode_notification_settings_ffi(dynamic raw);
+
+  @protected
+  NotificationTrafficClassFfi dco_decode_notification_traffic_class_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  NotificationTriggerFfi dco_decode_notification_trigger_ffi(dynamic raw);
+
+  @protected
+  NotificationUpdateFfi dco_decode_notification_update_ffi(dynamic raw);
+
+  @protected
+  NotificationUserFfi dco_decode_notification_user_ffi(dynamic raw);
+
+  @protected
+  NotificationWakeSourceFfi dco_decode_notification_wake_source_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingActionFfi dco_decode_onboarding_action_ffi(dynamic raw);
+
+  @protected
+  OnboardingCheckOutcomeFfi dco_decode_onboarding_check_outcome_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingCheckPurposeFfi dco_decode_onboarding_check_purpose_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingCreatedInboxListFfi dco_decode_onboarding_created_inbox_list_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingDeviceDiscoveryFfi dco_decode_onboarding_device_discovery_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingDevicePackageFfi dco_decode_onboarding_device_package_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingFindingContextFfi dco_decode_onboarding_finding_context_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingFindingFfi dco_decode_onboarding_finding_ffi(dynamic raw);
+
+  @protected
+  OnboardingIssueFfi dco_decode_onboarding_issue_ffi(dynamic raw);
+
+  @protected
+  OnboardingOptionsFfi dco_decode_onboarding_options_ffi(dynamic raw);
+
+  @protected
+  OnboardingRelayCapabilityFfi dco_decode_onboarding_relay_capability_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingRelayRemovalReasonFfi
+  dco_decode_onboarding_relay_removal_reason_ffi(dynamic raw);
+
+  @protected
+  OnboardingRelayRepairFfi dco_decode_onboarding_relay_repair_ffi(dynamic raw);
+
+  @protected
+  OnboardingRelayRepairModeFfi dco_decode_onboarding_relay_repair_mode_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingRelayTagChangeFfi dco_decode_onboarding_relay_tag_change_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingRelayTagDispositionFfi
+  dco_decode_onboarding_relay_tag_disposition_ffi(dynamic raw);
+
+  @protected
+  OnboardingRelayTagFfi dco_decode_onboarding_relay_tag_ffi(dynamic raw);
+
+  @protected
+  OnboardingRelayTagRoleFfi dco_decode_onboarding_relay_tag_role_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingRepairProposalFfi dco_decode_onboarding_repair_proposal_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingSingleDeviceNoticeFfi
+  dco_decode_onboarding_single_device_notice_ffi(dynamic raw);
+
+  @protected
+  OnboardingSnapshotFfi dco_decode_onboarding_snapshot_ffi(dynamic raw);
+
+  @protected
+  OnboardingStatusFfi dco_decode_onboarding_status_ffi(dynamic raw);
+
+  @protected
+  OnboardingStepFfi dco_decode_onboarding_step_ffi(dynamic raw);
+
+  @protected
+  OnboardingStepStateFfi dco_decode_onboarding_step_state_ffi(dynamic raw);
+
+  @protected
+  OpenRankingProviderFfi dco_decode_open_ranking_provider_ffi(dynamic raw);
+
+  @protected
+  AccountAttachmentCursor?
+  dco_decode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentHistoryCursor?
+  dco_decode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    dynamic raw,
+  );
+
+  @protected
+  ChatStorageCursor?
+  dco_decode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    dynamic raw,
+  );
+
+  @protected
+  MessageDraftRevisionFfi?
+  dco_decode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    dynamic raw,
+  );
+
+  @protected
+  RetainedAttachmentsCursor?
+  dco_decode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    dynamic raw,
+  );
+
+  @protected
+  String? dco_decode_opt_String(dynamic raw);
+
+  @protected
+  AccountAttachmentCursor?
+  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentHistoryCursor?
+  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListDraftVersionFfi?
+  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    dynamic raw,
+  );
+
+  @protected
+  ChatStorageCursor?
+  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    dynamic raw,
+  );
+
+  @protected
+  DartSecretStore?
+  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
+    dynamic raw,
+  );
+
+  @protected
+  RetainedAttachmentsCursor?
+  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    dynamic raw,
+  );
+
+  @protected
+  AccountAttentionSnapshotFfi?
+  dco_decode_opt_box_autoadd_account_attention_snapshot_ffi(dynamic raw);
+
+  @protected
+  AccountDevicesBlockFfi? dco_decode_opt_box_autoadd_account_devices_block_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AgentItemFfi? dco_decode_opt_box_autoadd_agent_item_ffi(dynamic raw);
+
+  @protected
+  AppGroupRecordFfi? dco_decode_opt_box_autoadd_app_group_record_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentAcquisitionModeFfi?
+  dco_decode_opt_box_autoadd_attachment_acquisition_mode_ffi(dynamic raw);
+
+  @protected
+  AttachmentEntryFfi? dco_decode_opt_box_autoadd_attachment_entry_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentHandoffFfi? dco_decode_opt_box_autoadd_attachment_handoff_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AttachmentTransferSnapshotFfi?
+  dco_decode_opt_box_autoadd_attachment_transfer_snapshot_ffi(dynamic raw);
+
+  @protected
+  AuditDeliveryBacklogV5Ffi?
+  dco_decode_opt_box_autoadd_audit_delivery_backlog_v_5_ffi(dynamic raw);
+
+  @protected
+  AuditDeliveryFailureV5Ffi?
+  dco_decode_opt_box_autoadd_audit_delivery_failure_v_5_ffi(dynamic raw);
+
+  @protected
+  AuditOtlpTrackerResultV5Ffi?
+  dco_decode_opt_box_autoadd_audit_otlp_tracker_result_v_5_ffi(dynamic raw);
+
+  @protected
+  AvatarAcquisitionStateFfi?
+  dco_decode_opt_box_autoadd_avatar_acquisition_state_ffi(dynamic raw);
+
+  @protected
+  AvatarAssetFfi? dco_decode_opt_box_autoadd_avatar_asset_ffi(dynamic raw);
+
+  @protected
+  BackupRestoreStatusFfi? dco_decode_opt_box_autoadd_backup_restore_status_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  BlockListSnapshotFfi? dco_decode_opt_box_autoadd_block_list_snapshot_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  bool? dco_decode_opt_box_autoadd_bool(dynamic raw);
+
+  @protected
+  ChatListAttachmentKindFfi?
+  dco_decode_opt_box_autoadd_chat_list_attachment_kind_ffi(dynamic raw);
+
+  @protected
+  ChatListAvatarFfi? dco_decode_opt_box_autoadd_chat_list_avatar_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ChatListMessagePreviewFfi?
+  dco_decode_opt_box_autoadd_chat_list_message_preview_ffi(dynamic raw);
+
+  @protected
+  ChatListRowFfi? dco_decode_opt_box_autoadd_chat_list_row_ffi(dynamic raw);
+
+  @protected
+  ChatListSubscriptionUpdateFfi?
+  dco_decode_opt_box_autoadd_chat_list_subscription_update_ffi(dynamic raw);
+
+  @protected
+  ChatListWindowSnapshotFfi?
+  dco_decode_opt_box_autoadd_chat_list_window_snapshot_ffi(dynamic raw);
+
+  @protected
+  ConversationSystemReferencesFfi?
+  dco_decode_opt_box_autoadd_conversation_system_references_ffi(dynamic raw);
+
+  @protected
+  ConversationWindowSnapshotFfi?
+  dco_decode_opt_box_autoadd_conversation_window_snapshot_ffi(dynamic raw);
+
+  @protected
+  CreatedGroupFfi? dco_decode_opt_box_autoadd_created_group_ffi(dynamic raw);
+
+  @protected
+  CursorPersistenceFfi? dco_decode_opt_box_autoadd_cursor_persistence_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  DisbandRequestFfi? dco_decode_opt_box_autoadd_disband_request_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  EmojiSetFfi? dco_decode_opt_box_autoadd_emoji_set_ffi(dynamic raw);
+
+  @protected
+  EncryptedMediaVersionFfi?
+  dco_decode_opt_box_autoadd_encrypted_media_version_ffi(dynamic raw);
+
+  @protected
+  EventSizeClassFfi? dco_decode_opt_box_autoadd_event_size_class_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ExistingDirectConversationFfi?
+  dco_decode_opt_box_autoadd_existing_direct_conversation_ffi(dynamic raw);
+
+  @protected
+  double? dco_decode_opt_box_autoadd_f_64(dynamic raw);
+
+  @protected
+  GroupAppComponentFfi? dco_decode_opt_box_autoadd_group_app_component_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  GroupCommitDeliveryFfi? dco_decode_opt_box_autoadd_group_commit_delivery_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  GroupPendingCommitFfi? dco_decode_opt_box_autoadd_group_pending_commit_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  GroupSystemEventFfi? dco_decode_opt_box_autoadd_group_system_event_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  HistoryImportProvenanceFfi?
+  dco_decode_opt_box_autoadd_history_import_provenance_ffi(dynamic raw);
+
+  @protected
+  HistoryImportSourceFfi? dco_decode_opt_box_autoadd_history_import_source_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw);
+
+  @protected
+  InitialGroupImageFfi? dco_decode_opt_box_autoadd_initial_group_image_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  InstalledEmojiSetStateFfi?
+  dco_decode_opt_box_autoadd_installed_emoji_set_state_ffi(dynamic raw);
+
+  @protected
+  InviteDeliveryProblemFfi?
+  dco_decode_opt_box_autoadd_invite_delivery_problem_ffi(dynamic raw);
+
+  @protected
+  KeyPackageMaintenanceStatusFfi?
+  dco_decode_opt_box_autoadd_key_package_maintenance_status_ffi(dynamic raw);
+
+  @protected
+  LocalSendAcceptanceFfi? dco_decode_opt_box_autoadd_local_send_acceptance_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  LocalSendStatusFfi? dco_decode_opt_box_autoadd_local_send_status_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  MarmotEventFfi? dco_decode_opt_box_autoadd_marmot_event_ffi(dynamic raw);
+
+  @protected
+  MessageDraftFfi? dco_decode_opt_box_autoadd_message_draft_ffi(dynamic raw);
+
+  @protected
+  MessageUpdateFfi? dco_decode_opt_box_autoadd_message_update_ffi(dynamic raw);
+
+  @protected
+  ModerationReportConfigFfi?
+  dco_decode_opt_box_autoadd_moderation_report_config_ffi(dynamic raw);
+
+  @protected
+  NewDeviceLinkStateFfi? dco_decode_opt_box_autoadd_new_device_link_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  Nip46ErrorFfi? dco_decode_opt_box_autoadd_nip_46_error_ffi(dynamic raw);
+
+  @protected
+  NotificationUpdateFfi? dco_decode_opt_box_autoadd_notification_update_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OnboardingCreatedInboxListFfi?
+  dco_decode_opt_box_autoadd_onboarding_created_inbox_list_ffi(dynamic raw);
+
+  @protected
+  OnboardingRelayRepairFfi?
+  dco_decode_opt_box_autoadd_onboarding_relay_repair_ffi(dynamic raw);
+
+  @protected
+  OnboardingRepairProposalFfi?
+  dco_decode_opt_box_autoadd_onboarding_repair_proposal_ffi(dynamic raw);
+
+  @protected
+  OnboardingSingleDeviceNoticeFfi?
+  dco_decode_opt_box_autoadd_onboarding_single_device_notice_ffi(dynamic raw);
+
+  @protected
+  OnboardingSnapshotFfi? dco_decode_opt_box_autoadd_onboarding_snapshot_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OpenRankingProviderFfi? dco_decode_opt_box_autoadd_open_ranking_provider_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  OversizedArtifactFfi? dco_decode_opt_box_autoadd_oversized_artifact_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  PollProjectionFfi? dco_decode_opt_box_autoadd_poll_projection_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  PresentedChatListUpdateFfi?
+  dco_decode_opt_box_autoadd_presented_chat_list_update_ffi(dynamic raw);
+
+  @protected
+  PresentedChatRowFfi? dco_decode_opt_box_autoadd_presented_chat_row_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  PushRegistrationFfi? dco_decode_opt_box_autoadd_push_registration_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  RelayHealthFaultFfi? dco_decode_opt_box_autoadd_relay_health_fault_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  RelayPolicyFfi? dco_decode_opt_box_autoadd_relay_policy_ffi(dynamic raw);
+
+  @protected
+  RelayTelemetryResourceFfi?
+  dco_decode_opt_box_autoadd_relay_telemetry_resource_ffi(dynamic raw);
+
+  @protected
+  RelayWarningSeverityFfi?
+  dco_decode_opt_box_autoadd_relay_warning_severity_ffi(dynamic raw);
+
+  @protected
+  SelectedMessageDraftContentFfi?
+  dco_decode_opt_box_autoadd_selected_message_draft_content_ffi(dynamic raw);
+
+  @protected
+  SendSummaryFfi? dco_decode_opt_box_autoadd_send_summary_ffi(dynamic raw);
+
+  @protected
+  StickerFfi? dco_decode_opt_box_autoadd_sticker_ffi(dynamic raw);
+
+  @protected
+  StickerPackFfi? dco_decode_opt_box_autoadd_sticker_pack_ffi(dynamic raw);
+
+  @protected
+  StickerRefFfi? dco_decode_opt_box_autoadd_sticker_ref_ffi(dynamic raw);
+
+  @protected
+  TimelineEditSummaryFfi? dco_decode_opt_box_autoadd_timeline_edit_summary_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  TimelineMessageRecordFfi?
+  dco_decode_opt_box_autoadd_timeline_message_record_ffi(dynamic raw);
+
+  @protected
+  TimelinePageFfi? dco_decode_opt_box_autoadd_timeline_page_ffi(dynamic raw);
+
+  @protected
+  TimelineReplyPreviewFfi?
+  dco_decode_opt_box_autoadd_timeline_reply_preview_ffi(dynamic raw);
+
+  @protected
+  TimelineSubscriptionUpdateFfi?
+  dco_decode_opt_box_autoadd_timeline_subscription_update_ffi(dynamic raw);
+
+  @protected
+  TimelineThreadRefFfi? dco_decode_opt_box_autoadd_timeline_thread_ref_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  int? dco_decode_opt_box_autoadd_u_16(dynamic raw);
+
+  @protected
+  int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
+
+  @protected
+  BigInt? dco_decode_opt_box_autoadd_u_64(dynamic raw);
+
+  @protected
+  UserProfileMetadataFfi? dco_decode_opt_box_autoadd_user_profile_metadata_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  UserSearchUpdateFfi? dco_decode_opt_box_autoadd_user_search_update_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<String>? dco_decode_opt_list_String(dynamic raw);
+
+  @protected
+  Uint64List? dco_decode_opt_list_prim_u_64_strict(dynamic raw);
+
+  @protected
+  Uint8List? dco_decode_opt_list_prim_u_8_strict(dynamic raw);
+
+  @protected
+  List<RelayLivenessFfi>? dco_decode_opt_list_relay_liveness_ffi(dynamic raw);
+
+  @protected
+  OversizedArtifactFfi dco_decode_oversized_artifact_ffi(dynamic raw);
+
+  @protected
+  PendingWelcomeDeliveryFfi dco_decode_pending_welcome_delivery_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  PeriodicMaintenancePolicyFfi dco_decode_periodic_maintenance_policy_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  PollOptionResultFfi dco_decode_poll_option_result_ffi(dynamic raw);
+
+  @protected
+  PollProjectionFfi dco_decode_poll_projection_ffi(dynamic raw);
+
+  @protected
+  PollTypeFfi dco_decode_poll_type_ffi(dynamic raw);
+
+  @protected
+  PollVoteFfi dco_decode_poll_vote_ffi(dynamic raw);
+
+  @protected
+  PollVotePageFfi dco_decode_poll_vote_page_ffi(dynamic raw);
+
+  @protected
+  PreparedGroupImageUploadFfi dco_decode_prepared_group_image_upload_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  PreparedGroupImageUploadStateFfi
+  dco_decode_prepared_group_image_upload_state_ffi(dynamic raw);
+
+  @protected
+  PresentationResolutionFfi dco_decode_presentation_resolution_ffi(dynamic raw);
+
+  @protected
+  PresentationSourceFfi dco_decode_presentation_source_ffi(dynamic raw);
+
+  @protected
+  PresentationTextFfi dco_decode_presentation_text_ffi(dynamic raw);
+
+  @protected
+  PresentationVersionFfi dco_decode_presentation_version_ffi(dynamic raw);
+
+  @protected
+  PresentedChatListSnapshotFfi dco_decode_presented_chat_list_snapshot_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  PresentedChatListUpdateFfi dco_decode_presented_chat_list_update_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  PresentedChatRowFfi dco_decode_presented_chat_row_ffi(dynamic raw);
+
+  @protected
+  ProductAnalyticsActivityFfi dco_decode_product_analytics_activity_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ProductAnalyticsMetadataFfi dco_decode_product_analytics_metadata_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ProductAnalyticsRuntimeConfigFfi
+  dco_decode_product_analytics_runtime_config_ffi(dynamic raw);
+
+  @protected
+  ProductEventFfi dco_decode_product_event_ffi(dynamic raw);
+
+  @protected
+  ProductEventModeFfi dco_decode_product_event_mode_ffi(dynamic raw);
+
+  @protected
+  ProductEventPropertyFfi dco_decode_product_event_property_ffi(dynamic raw);
+
+  @protected
+  ProductEventSchemaFfi dco_decode_product_event_schema_ffi(dynamic raw);
+
+  @protected
+  ProductPropertyKindFfi dco_decode_product_property_kind_ffi(dynamic raw);
+
+  @protected
+  ProductPropertySchemaFfi dco_decode_product_property_schema_ffi(dynamic raw);
+
+  @protected
+  ProductRecordResultFfi dco_decode_product_record_result_ffi(dynamic raw);
+
+  @protected
+  PublicEventPreviewFfi dco_decode_public_event_preview_ffi(dynamic raw);
+
+  @protected
+  PublicEventPreviewStateFfi dco_decode_public_event_preview_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  PushPlatformFfi dco_decode_push_platform_ffi(dynamic raw);
+
+  @protected
+  PushRegistrationFfi dco_decode_push_registration_ffi(dynamic raw);
+
+  @protected
+  PushRegistrationShareOutcomeFfi
+  dco_decode_push_registration_share_outcome_ffi(dynamic raw);
+
+  @protected
+  PushRegistrationShareStatusFfi dco_decode_push_registration_share_status_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  PushRegistrationSyncResultFfi dco_decode_push_registration_sync_result_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  ReceivedMessageFfi dco_decode_received_message_ffi(dynamic raw);
+
+  @protected
+  RecoveryWordsFfi dco_decode_recovery_words_ffi(dynamic raw);
+
+  @protected
+  RelayEndpointClassificationFfi dco_decode_relay_endpoint_classification_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  RelayEndpointPolicyFfi dco_decode_relay_endpoint_policy_ffi(dynamic raw);
+
+  @protected
+  RelayEventLimitFfi dco_decode_relay_event_limit_ffi(dynamic raw);
+
+  @protected
+  RelayFailureFfi dco_decode_relay_failure_ffi(dynamic raw);
+
+  @protected
+  RelayHealthFaultFfi dco_decode_relay_health_fault_ffi(dynamic raw);
+
+  @protected
+  RelayHealthFfi dco_decode_relay_health_ffi(dynamic raw);
+
+  @protected
+  RelayHealthRowFfi dco_decode_relay_health_row_ffi(dynamic raw);
+
+  @protected
+  RelayHealthStateFfi dco_decode_relay_health_state_ffi(dynamic raw);
+
+  @protected
+  RelayListFfi dco_decode_relay_list_ffi(dynamic raw);
+
+  @protected
+  RelayListPresenceFfi dco_decode_relay_list_presence_ffi(dynamic raw);
+
+  @protected
+  RelayLivenessFfi dco_decode_relay_liveness_ffi(dynamic raw);
+
+  @protected
+  RelayPolicyFfi dco_decode_relay_policy_ffi(dynamic raw);
+
+  @protected
+  RelayRepairActionFfi dco_decode_relay_repair_action_ffi(dynamic raw);
+
+  @protected
+  RelayRoleFfi dco_decode_relay_role_ffi(dynamic raw);
+
+  @protected
+  RelayStatusFfi dco_decode_relay_status_ffi(dynamic raw);
+
+  @protected
+  RelayTelemetryResourceFfi dco_decode_relay_telemetry_resource_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  RelayTelemetryRuntimeConfigFfi dco_decode_relay_telemetry_runtime_config_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  RelayTelemetrySettingsFfi dco_decode_relay_telemetry_settings_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  RelayWarningKindFfi dco_decode_relay_warning_kind_ffi(dynamic raw);
+
+  @protected
+  RelayWarningSeverityFfi dco_decode_relay_warning_severity_ffi(dynamic raw);
+
+  @protected
+  ReportDismissalFfi dco_decode_report_dismissal_ffi(dynamic raw);
+
+  @protected
+  ReportDismissalPageFfi dco_decode_report_dismissal_page_ffi(dynamic raw);
+
+  @protected
+  ReportReasonFfi dco_decode_report_reason_ffi(dynamic raw);
+
+  @protected
+  RetainedAttachmentSummaryFfi dco_decode_retained_attachment_summary_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  RetainedAttachmentsPageFfi dco_decode_retained_attachments_page_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  RetentionSweepGroupOutcomeFfi dco_decode_retention_sweep_group_outcome_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  RetentionSweepReportFfi dco_decode_retention_sweep_report_ffi(dynamic raw);
+
+  @protected
+  RetentionSweepStatusFfi dco_decode_retention_sweep_status_ffi(dynamic raw);
+
+  @protected
+  RuntimeMessageReceivedFfi dco_decode_runtime_message_received_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  RuntimePerformanceSnapshotFfi dco_decode_runtime_performance_snapshot_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  RuntimeProjectionUpdateFfi dco_decode_runtime_projection_update_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  SearchUpdateTriggerFfi dco_decode_search_update_trigger_ffi(dynamic raw);
+
+  @protected
+  SecureDeleteExpiredResultFfi dco_decode_secure_delete_expired_result_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  SelectedAvatarFfi dco_decode_selected_avatar_ffi(dynamic raw);
+
+  @protected
+  SelectedChatPreviewFfi dco_decode_selected_chat_preview_ffi(dynamic raw);
+
+  @protected
+  SelectedMessageDraftAttachmentFfi
+  dco_decode_selected_message_draft_attachment_ffi(dynamic raw);
+
+  @protected
+  SelectedMessageDraftContentFfi dco_decode_selected_message_draft_content_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  SelectedMessageDraftFfi dco_decode_selected_message_draft_ffi(dynamic raw);
+
+  @protected
+  SelfMembershipFfi dco_decode_self_membership_ffi(dynamic raw);
+
+  @protected
+  SendAcceptDispositionFfi dco_decode_send_accept_disposition_ffi(dynamic raw);
+
+  @protected
+  SendMaintenanceDispositionFfi dco_decode_send_maintenance_disposition_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  SendSummaryFfi dco_decode_send_summary_ffi(dynamic raw);
+
+  @protected
+  SignInResponseFfi dco_decode_sign_in_response_ffi(dynamic raw);
+
+  @protected
+  SignOutOutcomeFfi dco_decode_sign_out_outcome_ffi(dynamic raw);
+
+  @protected
+  StickerAssetFfi dco_decode_sticker_asset_ffi(dynamic raw);
+
+  @protected
+  StickerFfi dco_decode_sticker_ffi(dynamic raw);
+
+  @protected
+  StickerImportResultFfi dco_decode_sticker_import_result_ffi(dynamic raw);
+
+  @protected
+  StickerPackFfi dco_decode_sticker_pack_ffi(dynamic raw);
+
+  @protected
+  StickerRefFfi dco_decode_sticker_ref_ffi(dynamic raw);
+
+  @protected
+  StickerSyncResultFfi dco_decode_sticker_sync_result_ffi(dynamic raw);
+
+  @protected
+  TimelineEditHistoryPageFfi dco_decode_timeline_edit_history_page_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  TimelineEditSummaryFfi dco_decode_timeline_edit_summary_ffi(dynamic raw);
+
+  @protected
+  TimelineEditVersionFfi dco_decode_timeline_edit_version_ffi(dynamic raw);
+
+  @protected
+  TimelineMessageChangeFfi dco_decode_timeline_message_change_ffi(dynamic raw);
+
+  @protected
+  TimelineMessageQueryFfi dco_decode_timeline_message_query_ffi(dynamic raw);
+
+  @protected
+  TimelineMessageRecordFfi dco_decode_timeline_message_record_ffi(dynamic raw);
+
+  @protected
+  TimelinePageFfi dco_decode_timeline_page_ffi(dynamic raw);
+
+  @protected
+  TimelineProjectionUpdateFfi dco_decode_timeline_projection_update_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  TimelineReactionEmojiFfi dco_decode_timeline_reaction_emoji_ffi(dynamic raw);
+
+  @protected
+  TimelineReactionSummaryFfi dco_decode_timeline_reaction_summary_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  TimelineRemoveReasonFfi dco_decode_timeline_remove_reason_ffi(dynamic raw);
+
+  @protected
+  TimelineReplyPreviewFfi dco_decode_timeline_reply_preview_ffi(dynamic raw);
+
+  @protected
+  TimelineSubscriptionUpdateFfi dco_decode_timeline_subscription_update_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  TimelineThreadRefFfi dco_decode_timeline_thread_ref_ffi(dynamic raw);
+
+  @protected
+  TimelineUpdateTriggerFfi dco_decode_timeline_update_trigger_ffi(dynamic raw);
+
+  @protected
+  TimelineUserReactionFfi dco_decode_timeline_user_reaction_ffi(dynamic raw);
+
+  @protected
+  TransportFanoutStatusFfi dco_decode_transport_fanout_status_ffi(dynamic raw);
+
+  @protected
+  int dco_decode_u_16(dynamic raw);
+
+  @protected
+  int dco_decode_u_32(dynamic raw);
+
+  @protected
+  BigInt dco_decode_u_64(dynamic raw);
 
   @protected
   int dco_decode_u_8(dynamic raw);
@@ -99,10 +3818,164 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void dco_decode_unit(dynamic raw);
 
   @protected
+  UnrecognizedSignInFfi dco_decode_unrecognized_sign_in_ffi(dynamic raw);
+
+  @protected
+  UnrecognizedSignInStateFfi dco_decode_unrecognized_sign_in_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  UsageDiagnosticsDecisionFfi dco_decode_usage_diagnostics_decision_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  UsageDiagnosticsSettingsFfi dco_decode_usage_diagnostics_settings_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  UsageDiagnosticsStatusFfi dco_decode_usage_diagnostics_status_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  UserDirectorySearchResultFfi dco_decode_user_directory_search_result_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  UserEmojiListFfi dco_decode_user_emoji_list_ffi(dynamic raw);
+
+  @protected
+  UserProfileMetadataFfi dco_decode_user_profile_metadata_ffi(dynamic raw);
+
+  @protected
+  UserSearchUpdateFfi dco_decode_user_search_update_ffi(dynamic raw);
+
+  @protected
   BigInt dco_decode_usize(dynamic raw);
 
   @protected
+  WipeOutcomeFfi dco_decode_wipe_outcome_ffi(dynamic raw);
+
+  @protected
   AnyhowException sse_decode_AnyhowException(SseDeserializer deserializer);
+
+  @protected
+  AccountAttachmentCursor
+  sse_decode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentHistoryCursor
+  sse_decode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatStorageCursor
+  sse_decode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessageDraftRevisionFfi
+  sse_decode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RetainedAttachmentsCursor
+  sse_decode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttachmentCursor
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttachmentVersion
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentVersion(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttentionSubscription
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttentionSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentHistoryCursor
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentHistoryVersion
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryVersion(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentTransferSubscription
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentTransferSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BackupRestoreSubscription
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBackupRestoreSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BlockListSubscription
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBlockListSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListDraftVersionFfi
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListSubscription
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListWindowSubscription
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListWindowSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatStorageCursor
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatsSubscription
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatsSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationWindowSubscription
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
+    SseDeserializer deserializer,
+  );
 
   @protected
   DartExternalAccountSigner
@@ -117,7 +3990,331 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  EmojiSetInstallControlFfi
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEmojiSetInstallControlFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EventsSubscription
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEventsSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupStateSubscription
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupStateSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Marmot
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMarmot(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MediaFileTransferControlFfi
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaFileTransferControlFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessageDraftRevisionFfi
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessagesSubscription
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessagesSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Nip46SessionFfi
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNip46SessionFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NotificationsSubscription
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationsSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingSubscription
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOnboardingSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PresentedChatListSubscription
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPresentedChatListSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayLivenessSubscription
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRelayLivenessSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RetainedAttachmentsCursor
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineMessagesSubscription
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTimelineMessagesSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  UserSearchSubscription
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUserSearchSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttachmentVersion
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentVersion(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttentionSubscription
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttentionSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentHistoryVersion
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryVersion(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentTransferSubscription
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentTransferSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BackupRestoreSubscription
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBackupRestoreSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BlockListSubscription
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBlockListSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListDraftVersionFfi
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListSubscription
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListWindowSubscription
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListWindowSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatsSubscription
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatsSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationWindowSubscription
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EmojiSetInstallControlFfi
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEmojiSetInstallControlFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EventsSubscription
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEventsSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupStateSubscription
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupStateSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Marmot
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMarmot(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MediaFileTransferControlFfi
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaFileTransferControlFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessageDraftRevisionFfi
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessagesSubscription
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessagesSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Nip46SessionFfi
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNip46SessionFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NotificationsSubscription
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationsSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingSubscription
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOnboardingSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PresentedChatListSubscription
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPresentedChatListSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayLivenessSubscription
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRelayLivenessSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineMessagesSubscription
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTimelineMessagesSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  UserSearchSubscription
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUserSearchSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   Object sse_decode_DartOpaque(SseDeserializer deserializer);
+
+  @protected
+  AccountAttachmentCursor
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttachmentVersion
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentVersion(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttentionSubscription
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttentionSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentHistoryCursor
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentHistoryVersion
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryVersion(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentTransferSubscription
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentTransferSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BackupRestoreSubscription
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBackupRestoreSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BlockListSubscription
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBlockListSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListDraftVersionFfi
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListSubscription
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListWindowSubscription
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListWindowSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatStorageCursor
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatsSubscription
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatsSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationWindowSubscription
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
+    SseDeserializer deserializer,
+  );
 
   @protected
   DartExternalAccountSigner
@@ -132,16 +4329,3950 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  EmojiSetInstallControlFfi
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEmojiSetInstallControlFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EventsSubscription
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEventsSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupStateSubscription
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupStateSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Marmot
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMarmot(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MediaFileTransferControlFfi
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaFileTransferControlFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessageDraftRevisionFfi
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessagesSubscription
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessagesSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Nip46SessionFfi
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNip46SessionFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NotificationsSubscription
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationsSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingSubscription
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOnboardingSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PresentedChatListSubscription
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPresentedChatListSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayLivenessSubscription
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRelayLivenessSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RetainedAttachmentsCursor
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineMessagesSubscription
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTimelineMessagesSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  UserSearchSubscription
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUserSearchSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   String sse_decode_String(SseDeserializer deserializer);
+
+  @protected
+  AccountAttachmentEntryFfi sse_decode_account_attachment_entry_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttachmentPageFfi sse_decode_account_attachment_page_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttachmentPageReadFfi sse_decode_account_attachment_page_read_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttachmentQueryFfi sse_decode_account_attachment_query_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttentionEntryFfi sse_decode_account_attention_entry_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttentionSnapshotFfi sse_decode_account_attention_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttentionStateFfi sse_decode_account_attention_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttentionTotalFfi sse_decode_account_attention_total_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttentionUnavailableFfi sse_decode_account_attention_unavailable_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountDevicesActivationFfi sse_decode_account_devices_activation_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountDevicesBlockFfi sse_decode_account_devices_block_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountDevicesBlockerFfi sse_decode_account_devices_blocker_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountDevicesReadinessFfi sse_decode_account_devices_readiness_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountKeyPackageFfi sse_decode_account_key_package_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountKeyPackageInventoryEntryFfi
+  sse_decode_account_key_package_inventory_entry_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountKeyPackageLocalStateFfi sse_decode_account_key_package_local_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountKeyPackageRelayEventFfi sse_decode_account_key_package_relay_event_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountRecoveryStatusFfi sse_decode_account_recovery_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountRelayHealthFfi sse_decode_account_relay_health_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountRelayListsFfi sse_decode_account_relay_lists_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountRelayWarningFfi sse_decode_account_relay_warning_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountSetupReadinessFfi sse_decode_account_setup_readiness_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountSummaryFfi sse_decode_account_summary_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountUnreadFfi sse_decode_account_unread_ffi(SseDeserializer deserializer);
+
+  @protected
+  AgentItemFfi sse_decode_agent_item_ffi(SseDeserializer deserializer);
+
+  @protected
+  AgentItemStateFfi sse_decode_agent_item_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppBlobEndpointFfi sse_decode_app_blob_endpoint_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppGroupEncryptedMediaComponentFfi
+  sse_decode_app_group_encrypted_media_component_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppGroupHydrationQuarantineReasonFfi
+  sse_decode_app_group_hydration_quarantine_reason_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppGroupMemberIdsFfi sse_decode_app_group_member_ids_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppGroupMemberRecordFfi sse_decode_app_group_member_record_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppGroupMlsStateFfi sse_decode_app_group_mls_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppGroupRecordFfi sse_decode_app_group_record_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppMessageRecordFfi sse_decode_app_message_record_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppPerformanceOperationSnapshotFfi
+  sse_decode_app_performance_operation_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppPerformanceSnapshotFfi sse_decode_app_performance_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppProtocolProfileFfi sse_decode_app_protocol_profile_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppQuarantinedGroupFfi sse_decode_app_quarantined_group_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentAcquisitionModeFfi sse_decode_attachment_acquisition_mode_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentAutomaticPermissionFfi
+  sse_decode_attachment_automatic_permission_ffi(SseDeserializer deserializer);
+
+  @protected
+  AttachmentBodyRemovalFfi sse_decode_attachment_body_removal_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentBodyRemovalPageFfi sse_decode_attachment_body_removal_page_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentBodyRemovalStateFfi sse_decode_attachment_body_removal_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentCategoryFfi sse_decode_attachment_category_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentControlFfi sse_decode_attachment_control_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentDownloadPolicyFfi sse_decode_attachment_download_policy_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentEntryFfi sse_decode_attachment_entry_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentHandoffFfi sse_decode_attachment_handoff_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentHistoryChangeFfi sse_decode_attachment_history_change_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentKeepMediaFfi sse_decode_attachment_keep_media_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentLocalAssetFfi sse_decode_attachment_local_asset_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentLocalBytesFfi sse_decode_attachment_local_bytes_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentLocalTargetFfi sse_decode_attachment_local_target_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentMigrationStateFfi sse_decode_attachment_migration_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentPageFfi sse_decode_attachment_page_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentPageReadFfi sse_decode_attachment_page_read_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentRoleFfi sse_decode_attachment_role_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentStorageUsageFfi sse_decode_attachment_storage_usage_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentTransferSnapshotFfi sse_decode_attachment_transfer_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentTransferStateFfi sse_decode_attachment_transfer_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentTransferStatusFfi sse_decode_attachment_transfer_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditDeliveryBacklogV5Ffi sse_decode_audit_delivery_backlog_v_5_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditDeliveryFailureKindV5Ffi sse_decode_audit_delivery_failure_kind_v_5_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditDeliveryFailureV5Ffi sse_decode_audit_delivery_failure_v_5_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditDeliveryStatusV5Ffi sse_decode_audit_delivery_status_v_5_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditLogDeleteResultFfi sse_decode_audit_log_delete_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditLogFileFfi sse_decode_audit_log_file_ffi(SseDeserializer deserializer);
+
+  @protected
+  AuditLogRetentionFfi sse_decode_audit_log_retention_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditLogSettingsFfi sse_decode_audit_log_settings_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditLogSourceFfi sse_decode_audit_log_source_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditLogTrackerUpdateResultV5Ffi
+  sse_decode_audit_log_tracker_update_result_v_5_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditOtlpConfigV5Ffi sse_decode_audit_otlp_config_v_5_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditOtlpTrackerResultV5Ffi sse_decode_audit_otlp_tracker_result_v_5_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AutomaticAttachmentRequestFfi sse_decode_automatic_attachment_request_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AvatarAcquisitionStateFfi sse_decode_avatar_acquisition_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AvatarAssetFfi sse_decode_avatar_asset_ffi(SseDeserializer deserializer);
+
+  @protected
+  AvatarAvailabilityFfi sse_decode_avatar_availability_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AvatarBytesFfi sse_decode_avatar_bytes_ffi(SseDeserializer deserializer);
+
+  @protected
+  BackgroundBackupOutcomeFfi sse_decode_background_backup_outcome_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BackgroundNotificationCollectionFfi
+  sse_decode_background_notification_collection_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BackupHistoryAvailabilityFfi sse_decode_backup_history_availability_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BackupHistorySourceFfi sse_decode_backup_history_source_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BackupRestorePhaseFfi sse_decode_backup_restore_phase_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BackupRestoreStatusFfi sse_decode_backup_restore_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BackupSettingsFfi sse_decode_backup_settings_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BlockListSnapshotFfi sse_decode_block_list_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BlockedUserFfi sse_decode_blocked_user_ffi(SseDeserializer deserializer);
+
+  @protected
+  bool sse_decode_bool(SseDeserializer deserializer);
+
+  @protected
+  AccountAttachmentCursor
+  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentHistoryCursor
+  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListDraftVersionFfi
+  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatStorageCursor
+  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DartSecretStore
+  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RetainedAttachmentsCursor
+  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttachmentPageFfi sse_decode_box_autoadd_account_attachment_page_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttachmentQueryFfi sse_decode_box_autoadd_account_attachment_query_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttentionSnapshotFfi
+  sse_decode_box_autoadd_account_attention_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttentionTotalFfi sse_decode_box_autoadd_account_attention_total_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountDevicesBlockFfi sse_decode_box_autoadd_account_devices_block_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AgentItemFfi sse_decode_box_autoadd_agent_item_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppGroupRecordFfi sse_decode_box_autoadd_app_group_record_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentAcquisitionModeFfi
+  sse_decode_box_autoadd_attachment_acquisition_mode_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentAutomaticPermissionFfi
+  sse_decode_box_autoadd_attachment_automatic_permission_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentDownloadPolicyFfi
+  sse_decode_box_autoadd_attachment_download_policy_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentEntryFfi sse_decode_box_autoadd_attachment_entry_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentHandoffFfi sse_decode_box_autoadd_attachment_handoff_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentLocalTargetFfi sse_decode_box_autoadd_attachment_local_target_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentPageFfi sse_decode_box_autoadd_attachment_page_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentTransferSnapshotFfi
+  sse_decode_box_autoadd_attachment_transfer_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditDeliveryBacklogV5Ffi
+  sse_decode_box_autoadd_audit_delivery_backlog_v_5_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditDeliveryFailureV5Ffi
+  sse_decode_box_autoadd_audit_delivery_failure_v_5_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditLogRetentionFfi sse_decode_box_autoadd_audit_log_retention_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditLogSettingsFfi sse_decode_box_autoadd_audit_log_settings_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditLogSourceFfi sse_decode_box_autoadd_audit_log_source_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditOtlpConfigV5Ffi sse_decode_box_autoadd_audit_otlp_config_v_5_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditOtlpTrackerResultV5Ffi
+  sse_decode_box_autoadd_audit_otlp_tracker_result_v_5_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AvatarAcquisitionStateFfi sse_decode_box_autoadd_avatar_acquisition_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AvatarAssetFfi sse_decode_box_autoadd_avatar_asset_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BackupHistorySourceFfi sse_decode_box_autoadd_backup_history_source_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BackupRestoreStatusFfi sse_decode_box_autoadd_backup_restore_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BlockListSnapshotFfi sse_decode_box_autoadd_block_list_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  bool sse_decode_box_autoadd_bool(SseDeserializer deserializer);
+
+  @protected
+  ChatListAttachmentKindFfi
+  sse_decode_box_autoadd_chat_list_attachment_kind_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListAvatarFfi sse_decode_box_autoadd_chat_list_avatar_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListDraftPreviewFfi sse_decode_box_autoadd_chat_list_draft_preview_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListMessagePreviewFfi
+  sse_decode_box_autoadd_chat_list_message_preview_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListRowFfi sse_decode_box_autoadd_chat_list_row_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListSubscriptionUpdateFfi
+  sse_decode_box_autoadd_chat_list_subscription_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListViewQueryFfi sse_decode_box_autoadd_chat_list_view_query_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListWindowSnapshotFfi
+  sse_decode_box_autoadd_chat_list_window_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationSystemReferencesFfi
+  sse_decode_box_autoadd_conversation_system_references_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationWindowRevisionFfi
+  sse_decode_box_autoadd_conversation_window_revision_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationWindowSnapshotFfi
+  sse_decode_box_autoadd_conversation_window_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CreateGroupOptionsFfi sse_decode_box_autoadd_create_group_options_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CreatedGroupFfi sse_decode_box_autoadd_created_group_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CursorPersistenceFfi sse_decode_box_autoadd_cursor_persistence_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DirectConversationOptionsFfi
+  sse_decode_box_autoadd_direct_conversation_options_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DisbandRequestFfi sse_decode_box_autoadd_disband_request_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EmojiSetFfi sse_decode_box_autoadd_emoji_set_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EncryptedMediaVersionFfi sse_decode_box_autoadd_encrypted_media_version_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EventSizeClassFfi sse_decode_box_autoadd_event_size_class_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ExistingDirectConversationFfi
+  sse_decode_box_autoadd_existing_direct_conversation_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  double sse_decode_box_autoadd_f_64(SseDeserializer deserializer);
+
+  @protected
+  GroupAppComponentFfi sse_decode_box_autoadd_group_app_component_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupCommitDeliveryFfi sse_decode_box_autoadd_group_commit_delivery_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupEventKindFfi sse_decode_box_autoadd_group_event_kind_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupPendingCommitFfi sse_decode_box_autoadd_group_pending_commit_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupSystemEventFfi sse_decode_box_autoadd_group_system_event_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  HistoryImportProvenanceFfi
+  sse_decode_box_autoadd_history_import_provenance_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  HistoryImportSourceFfi sse_decode_box_autoadd_history_import_source_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer);
+
+  @protected
+  InitialGroupImageFfi sse_decode_box_autoadd_initial_group_image_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  InstalledEmojiSetStateFfi
+  sse_decode_box_autoadd_installed_emoji_set_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  InviteDeliveryFfi sse_decode_box_autoadd_invite_delivery_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  InviteDeliveryProblemFfi sse_decode_box_autoadd_invite_delivery_problem_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  KeyPackageMaintenanceStatusFfi
+  sse_decode_box_autoadd_key_package_maintenance_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  LocalSendAcceptanceFfi sse_decode_box_autoadd_local_send_acceptance_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  LocalSendStatusFfi sse_decode_box_autoadd_local_send_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarkdownListKindFfi sse_decode_box_autoadd_markdown_list_kind_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarkdownNostrEntityFfi sse_decode_box_autoadd_markdown_nostr_entity_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarmotDeploymentFfi sse_decode_box_autoadd_marmot_deployment_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarmotEventFfi sse_decode_box_autoadd_marmot_event_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarmotOptions sse_decode_box_autoadd_marmot_options(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MediaAttachmentReferenceFfi
+  sse_decode_box_autoadd_media_attachment_reference_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MediaAttachmentRejectionFfi
+  sse_decode_box_autoadd_media_attachment_rejection_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MediaFileUploadRequestFfi
+  sse_decode_box_autoadd_media_file_upload_request_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MediaUploadRequestFfi sse_decode_box_autoadd_media_upload_request_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessageDraftAttachmentFfi sse_decode_box_autoadd_message_draft_attachment_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessageDraftAttachmentFileRequestFfi
+  sse_decode_box_autoadd_message_draft_attachment_file_request_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessageDraftFfi sse_decode_box_autoadd_message_draft_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessageTagFfi sse_decode_box_autoadd_message_tag_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessageUpdateFfi sse_decode_box_autoadd_message_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ModerationReportConfigFfi sse_decode_box_autoadd_moderation_report_config_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NewDeviceLinkStateFfi sse_decode_box_autoadd_new_device_link_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Nip46ErrorFfi sse_decode_box_autoadd_nip_46_error_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NotificationUpdateFfi sse_decode_box_autoadd_notification_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingCreatedInboxListFfi
+  sse_decode_box_autoadd_onboarding_created_inbox_list_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingOptionsFfi sse_decode_box_autoadd_onboarding_options_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingRelayRepairFfi sse_decode_box_autoadd_onboarding_relay_repair_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingRepairProposalFfi
+  sse_decode_box_autoadd_onboarding_repair_proposal_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingSingleDeviceNoticeFfi
+  sse_decode_box_autoadd_onboarding_single_device_notice_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingSnapshotFfi sse_decode_box_autoadd_onboarding_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OpenRankingProviderFfi sse_decode_box_autoadd_open_ranking_provider_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OversizedArtifactFfi sse_decode_box_autoadd_oversized_artifact_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PollProjectionFfi sse_decode_box_autoadd_poll_projection_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PresentedChatListUpdateFfi
+  sse_decode_box_autoadd_presented_chat_list_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PresentedChatRowFfi sse_decode_box_autoadd_presented_chat_row_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProductAnalyticsRuntimeConfigFfi
+  sse_decode_box_autoadd_product_analytics_runtime_config_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProductEventFfi sse_decode_box_autoadd_product_event_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PushRegistrationFfi sse_decode_box_autoadd_push_registration_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayHealthFaultFfi sse_decode_box_autoadd_relay_health_fault_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayPolicyFfi sse_decode_box_autoadd_relay_policy_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayTelemetryResourceFfi sse_decode_box_autoadd_relay_telemetry_resource_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayTelemetryRuntimeConfigFfi
+  sse_decode_box_autoadd_relay_telemetry_runtime_config_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayTelemetrySettingsFfi sse_decode_box_autoadd_relay_telemetry_settings_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayWarningSeverityFfi sse_decode_box_autoadd_relay_warning_severity_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RuntimeMessageReceivedFfi sse_decode_box_autoadd_runtime_message_received_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RuntimeProjectionUpdateFfi
+  sse_decode_box_autoadd_runtime_projection_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  SelectedMessageDraftContentFfi
+  sse_decode_box_autoadd_selected_message_draft_content_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  SendSummaryFfi sse_decode_box_autoadd_send_summary_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  StickerFfi sse_decode_box_autoadd_sticker_ffi(SseDeserializer deserializer);
+
+  @protected
+  StickerPackFfi sse_decode_box_autoadd_sticker_pack_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  StickerRefFfi sse_decode_box_autoadd_sticker_ref_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineEditSummaryFfi sse_decode_box_autoadd_timeline_edit_summary_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineMessageQueryFfi sse_decode_box_autoadd_timeline_message_query_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineMessageRecordFfi sse_decode_box_autoadd_timeline_message_record_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelinePageFfi sse_decode_box_autoadd_timeline_page_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineReplyPreviewFfi sse_decode_box_autoadd_timeline_reply_preview_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineSubscriptionUpdateFfi
+  sse_decode_box_autoadd_timeline_subscription_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineThreadRefFfi sse_decode_box_autoadd_timeline_thread_ref_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  int sse_decode_box_autoadd_u_16(SseDeserializer deserializer);
+
+  @protected
+  int sse_decode_box_autoadd_u_32(SseDeserializer deserializer);
+
+  @protected
+  BigInt sse_decode_box_autoadd_u_64(SseDeserializer deserializer);
+
+  @protected
+  UserProfileMetadataFfi sse_decode_box_autoadd_user_profile_metadata_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  UserSearchUpdateFfi sse_decode_box_autoadd_user_search_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CachedIdentityProjectionFfi sse_decode_cached_identity_projection_ffi(
+    SseDeserializer deserializer,
+  );
 
   @protected
   CallbackResult sse_decode_callback_result(SseDeserializer deserializer);
 
   @protected
+  ChatAttachmentUsageFfi sse_decode_chat_attachment_usage_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatClosedToLinkedDevicesFfi sse_decode_chat_closed_to_linked_devices_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatClosedToLinkedDevicesReasonFfi
+  sse_decode_chat_closed_to_linked_devices_reason_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatConversationKindFfi sse_decode_chat_conversation_kind_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatHistoryImportFfi sse_decode_chat_history_import_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatHistoryImportStateFfi sse_decode_chat_history_import_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListAnchorOutcomeFfi sse_decode_chat_list_anchor_outcome_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListAttachmentKindFfi sse_decode_chat_list_attachment_kind_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListAvatarFfi sse_decode_chat_list_avatar_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListConditionFfi sse_decode_chat_list_condition_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListDraftPreviewFfi sse_decode_chat_list_draft_preview_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListFilterNodeFfi sse_decode_chat_list_filter_node_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListMessageDeliveryStateFfi
+  sse_decode_chat_list_message_delivery_state_ffi(SseDeserializer deserializer);
+
+  @protected
+  ChatListMessagePreviewFfi sse_decode_chat_list_message_preview_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListPageDirectionFfi sse_decode_chat_list_page_direction_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListQueryErrorFfi sse_decode_chat_list_query_error_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListRowActionsFfi sse_decode_chat_list_row_actions_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListRowFfi sse_decode_chat_list_row_ffi(SseDeserializer deserializer);
+
+  @protected
+  ChatListSubscriptionUpdateFfi sse_decode_chat_list_subscription_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListUpdateTriggerFfi sse_decode_chat_list_update_trigger_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListViewFfi sse_decode_chat_list_view_ffi(SseDeserializer deserializer);
+
+  @protected
+  ChatListViewQueryFfi sse_decode_chat_list_view_query_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListWindowSnapshotFfi sse_decode_chat_list_window_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatNotificationSettingsFfi sse_decode_chat_notification_settings_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatPinStateFfi sse_decode_chat_pin_state_ffi(SseDeserializer deserializer);
+
+  @protected
+  ChatStoragePageFfi sse_decode_chat_storage_page_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CompromiseWarningItemFfi sse_decode_compromise_warning_item_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CompromiseWarningReasonFfi sse_decode_compromise_warning_reason_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ContentReportFfi sse_decode_content_report_ffi(SseDeserializer deserializer);
+
+  @protected
+  ContentReportPageFfi sse_decode_content_report_page_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationAnchorKindFfi sse_decode_conversation_anchor_kind_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationAnchorOutcomeFfi sse_decode_conversation_anchor_outcome_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationCapabilitiesFfi sse_decode_conversation_capabilities_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationHeaderFfi sse_decode_conversation_header_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationIdentityFfi sse_decode_conversation_identity_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationMessageFfi sse_decode_conversation_message_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationMessageReferencesFfi
+  sse_decode_conversation_message_references_ffi(SseDeserializer deserializer);
+
+  @protected
+  ConversationOpenModeFfi sse_decode_conversation_open_mode_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationOpenReadStateFfi sse_decode_conversation_open_read_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationPageDirectionFfi sse_decode_conversation_page_direction_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationParticipationFfi sse_decode_conversation_participation_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationPresentationFfi sse_decode_conversation_presentation_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationReactionFfi sse_decode_conversation_reaction_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationReactionsFfi sse_decode_conversation_reactions_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationSystemReferencesFfi sse_decode_conversation_system_references_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationWindowRevisionFfi sse_decode_conversation_window_revision_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationWindowSnapshotFfi sse_decode_conversation_window_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CreateGroupOptionsFfi sse_decode_create_group_options_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CreatedGroupFfi sse_decode_created_group_ffi(SseDeserializer deserializer);
+
+  @protected
+  CursorPersistenceFfi sse_decode_cursor_persistence_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DeletionSourceFfi sse_decode_deletion_source_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DetailedGroupCreationResultFfi sse_decode_detailed_group_creation_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DeviceGroupMoveSiblingFfi sse_decode_device_group_move_sibling_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DeviceGroupMoveStateFfi sse_decode_device_group_move_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DeviceGroupMoveViewFfi sse_decode_device_group_move_view_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DeviceLinkEmojiFfi sse_decode_device_link_emoji_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DeviceLinkEndReasonFfi sse_decode_device_link_end_reason_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DeviceLinkPromptFfi sse_decode_device_link_prompt_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DeviceLinkPromptStateFfi sse_decode_device_link_prompt_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DeviceLinkSnapshotFfi sse_decode_device_link_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DiagnosticsExporterStatusFfi sse_decode_diagnostics_exporter_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DirectConversationOptionsFfi sse_decode_direct_conversation_options_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DisbandFailureReasonFfi sse_decode_disband_failure_reason_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DisbandRequestFfi sse_decode_disband_request_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DiscardFailedSendOutcomeFfi sse_decode_discard_failed_send_outcome_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DiscardFailedSendResultFfi sse_decode_discard_failed_send_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DurationHistogramBucketFfi sse_decode_duration_histogram_bucket_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DurationHistogramSnapshotFfi sse_decode_duration_histogram_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EmojiSetAssetFfi sse_decode_emoji_set_asset_ffi(SseDeserializer deserializer);
+
+  @protected
+  EmojiSetCoverFfi sse_decode_emoji_set_cover_ffi(SseDeserializer deserializer);
+
+  @protected
+  EmojiSetEmojiFfi sse_decode_emoji_set_emoji_ffi(SseDeserializer deserializer);
+
+  @protected
+  EmojiSetFfi sse_decode_emoji_set_ffi(SseDeserializer deserializer);
+
+  @protected
+  EmojiSetInstallProgressFfi sse_decode_emoji_set_install_progress_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EmojiSetInstallResultFfi sse_decode_emoji_set_install_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EmojiSetSyncResultFfi sse_decode_emoji_set_sync_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EmojiSkipFfi sse_decode_emoji_skip_ffi(SseDeserializer deserializer);
+
+  @protected
+  EmojiSkipReasonFfi sse_decode_emoji_skip_reason_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EncryptedMediaVersionFfi sse_decode_encrypted_media_version_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EventSizeClassFfi sse_decode_event_size_class_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ExistingDirectConversationFfi sse_decode_existing_direct_conversation_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  double sse_decode_f_64(SseDeserializer deserializer);
+
+  @protected
+  FollowAvailabilityFfi sse_decode_follow_availability_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  FollowAvailabilityPageFfi sse_decode_follow_availability_page_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  FollowAvailabilityRefreshPhaseFfi
+  sse_decode_follow_availability_refresh_phase_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  FollowAvailabilityRefreshStatusFfi
+  sse_decode_follow_availability_refresh_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  FollowAvailabilitySourceFfi sse_decode_follow_availability_source_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  FollowAvailabilityStateFfi sse_decode_follow_availability_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupAppComponentFfi sse_decode_group_app_component_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupChangeNotDeliveredFfi sse_decode_group_change_not_delivered_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupCommitDeliveryFfi sse_decode_group_commit_delivery_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupCommitRefusalCauseFfi sse_decode_group_commit_refusal_cause_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupCommitRefusedRelayFfi sse_decode_group_commit_refused_relay_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupConversationSnapshotFfi sse_decode_group_conversation_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupCreationResultFfi sse_decode_group_creation_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupDetailsFfi sse_decode_group_details_ffi(SseDeserializer deserializer);
+
+  @protected
+  GroupEventKindFfi sse_decode_group_event_kind_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupEvolutionPhaseFfi sse_decode_group_evolution_phase_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupEvolutionStatusFfi sse_decode_group_evolution_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupInviteDeclineResultFfi sse_decode_group_invite_decline_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupInviteResultFfi sse_decode_group_invite_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupLeaveFailureFfi sse_decode_group_leave_failure_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupLifecycleStateFfi sse_decode_group_lifecycle_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupMaintenanceStatusFfi sse_decode_group_maintenance_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupManagementStateFfi sse_decode_group_management_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupMemberActionStateFfi sse_decode_group_member_action_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupMemberDetailsFfi sse_decode_group_member_details_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupMutationResultFfi sse_decode_group_mutation_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupPendingCommitFfi sse_decode_group_pending_commit_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupPendingCommitStateFfi sse_decode_group_pending_commit_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupPushDebugInfoFfi sse_decode_group_push_debug_info_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupPushTokenDebugEntryFfi sse_decode_group_push_token_debug_entry_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupRecoveryStatusFfi sse_decode_group_recovery_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupRejoinInvitationFfi sse_decode_group_rejoin_invitation_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupRosterFfi sse_decode_group_roster_ffi(SseDeserializer deserializer);
+
+  @protected
+  GroupSystemEventFfi sse_decode_group_system_event_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupSystemEventProvenanceFfi sse_decode_group_system_event_provenance_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  HistoryImportProvenanceFfi sse_decode_history_import_provenance_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  HistoryImportSourceFfi sse_decode_history_import_source_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  HistoryNoticeCauseFfi sse_decode_history_notice_cause_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  HistoryNoticeFfi sse_decode_history_notice_ffi(SseDeserializer deserializer);
+
+  @protected
+  HostPerformanceOperationFfi sse_decode_host_performance_operation_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  HostPerformanceOutcomeFfi sse_decode_host_performance_outcome_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  int sse_decode_i_32(SseDeserializer deserializer);
+
+  @protected
+  PlatformInt64 sse_decode_i_64(SseDeserializer deserializer);
+
+  @protected
+  IdentityCreationResultFfi sse_decode_identity_creation_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  InitialGroupImageFfi sse_decode_initial_group_image_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  InstalledCustomEmojiAssetFfi sse_decode_installed_custom_emoji_asset_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  InstalledCustomEmojiFfi sse_decode_installed_custom_emoji_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  InstalledEmojiSetStateFfi sse_decode_installed_emoji_set_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  InviteCancelReasonFfi sse_decode_invite_cancel_reason_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  InviteDeliveryFfi sse_decode_invite_delivery_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  InviteDeliveryProblemFfi sse_decode_invite_delivery_problem_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  InviteDeliveryStateFfi sse_decode_invite_delivery_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  InviteDeviceDeliveryFfi sse_decode_invite_device_delivery_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  InviteMembersResultFfi sse_decode_invite_members_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  InviteRelayCountsFfi sse_decode_invite_relay_counts_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   PlatformInt64 sse_decode_isize(SseDeserializer deserializer);
 
   @protected
+  KeyPackageMaintenanceStatusFfi sse_decode_key_package_maintenance_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  LinkChatProgressFfi sse_decode_link_chat_progress_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  LinkedDeviceFfi sse_decode_linked_device_ffi(SseDeserializer deserializer);
+
+  @protected
+  LinkedDeviceStatusFfi sse_decode_linked_device_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<String> sse_decode_list_String(SseDeserializer deserializer);
+
+  @protected
+  List<AccountAttachmentEntryFfi> sse_decode_list_account_attachment_entry_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AccountAttentionEntryFfi> sse_decode_list_account_attention_entry_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AccountDevicesBlockerFfi> sse_decode_list_account_devices_blocker_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AccountKeyPackageFfi> sse_decode_list_account_key_package_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AccountKeyPackageInventoryEntryFfi>
+  sse_decode_list_account_key_package_inventory_entry_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AccountKeyPackageRelayEventFfi>
+  sse_decode_list_account_key_package_relay_event_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AccountRelayWarningFfi> sse_decode_list_account_relay_warning_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AccountSummaryFfi> sse_decode_list_account_summary_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AccountUnreadFfi> sse_decode_list_account_unread_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AppBlobEndpointFfi> sse_decode_list_app_blob_endpoint_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AppGroupMemberIdsFfi> sse_decode_list_app_group_member_ids_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AppGroupMemberRecordFfi> sse_decode_list_app_group_member_record_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AppGroupRecordFfi> sse_decode_list_app_group_record_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AppMessageRecordFfi> sse_decode_list_app_message_record_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AppQuarantinedGroupFfi> sse_decode_list_app_quarantined_group_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AttachmentBodyRemovalFfi> sse_decode_list_attachment_body_removal_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AttachmentEntryFfi> sse_decode_list_attachment_entry_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AttachmentLocalAssetFfi> sse_decode_list_attachment_local_asset_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AttachmentLocalTargetFfi> sse_decode_list_attachment_local_target_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AttachmentTransferStatusFfi>
+  sse_decode_list_attachment_transfer_status_ffi(SseDeserializer deserializer);
+
+  @protected
+  List<AuditDeliveryStatusV5Ffi> sse_decode_list_audit_delivery_status_v_5_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AuditLogFileFfi> sse_decode_list_audit_log_file_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AvatarAssetFfi> sse_decode_list_avatar_asset_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AvatarBytesFfi> sse_decode_list_avatar_bytes_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<BackupHistoryAvailabilityFfi>
+  sse_decode_list_backup_history_availability_ffi(SseDeserializer deserializer);
+
+  @protected
+  List<BlockedUserFfi> sse_decode_list_blocked_user_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<CachedIdentityProjectionFfi>
+  sse_decode_list_cached_identity_projection_ffi(SseDeserializer deserializer);
+
+  @protected
+  List<ChatAttachmentUsageFfi> sse_decode_list_chat_attachment_usage_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ChatClosedToLinkedDevicesFfi>
+  sse_decode_list_chat_closed_to_linked_devices_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ChatHistoryImportFfi> sse_decode_list_chat_history_import_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ChatListFilterNodeFfi> sse_decode_list_chat_list_filter_node_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ChatListRowFfi> sse_decode_list_chat_list_row_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<CompromiseWarningItemFfi> sse_decode_list_compromise_warning_item_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ContentReportFfi> sse_decode_list_content_report_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ConversationIdentityFfi> sse_decode_list_conversation_identity_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ConversationMessageFfi> sse_decode_list_conversation_message_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ConversationReactionFfi> sse_decode_list_conversation_reaction_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<DeviceGroupMoveSiblingFfi> sse_decode_list_device_group_move_sibling_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<DeviceGroupMoveViewFfi> sse_decode_list_device_group_move_view_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<DeviceLinkEmojiFfi> sse_decode_list_device_link_emoji_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<DeviceLinkPromptFfi> sse_decode_list_device_link_prompt_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<DurationHistogramBucketFfi>
+  sse_decode_list_duration_histogram_bucket_ffi(SseDeserializer deserializer);
+
+  @protected
+  List<EmojiSetEmojiFfi> sse_decode_list_emoji_set_emoji_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<EmojiSetFfi> sse_decode_list_emoji_set_ffi(SseDeserializer deserializer);
+
+  @protected
+  List<EmojiSkipFfi> sse_decode_list_emoji_skip_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<FollowAvailabilityFfi> sse_decode_list_follow_availability_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<GroupChangeNotDeliveredFfi>
+  sse_decode_list_group_change_not_delivered_ffi(SseDeserializer deserializer);
+
+  @protected
+  List<GroupCommitRefusedRelayFfi>
+  sse_decode_list_group_commit_refused_relay_ffi(SseDeserializer deserializer);
+
+  @protected
+  List<GroupEvolutionStatusFfi> sse_decode_list_group_evolution_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<GroupLeaveFailureFfi> sse_decode_list_group_leave_failure_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<GroupMemberActionStateFfi> sse_decode_list_group_member_action_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<GroupMemberDetailsFfi> sse_decode_list_group_member_details_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<GroupPushTokenDebugEntryFfi>
+  sse_decode_list_group_push_token_debug_entry_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<GroupRejoinInvitationFfi> sse_decode_list_group_rejoin_invitation_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<HistoryNoticeFfi> sse_decode_list_history_notice_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<InstalledCustomEmojiFfi> sse_decode_list_installed_custom_emoji_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<InviteDeliveryFfi> sse_decode_list_invite_delivery_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<InviteDeviceDeliveryFfi> sse_decode_list_invite_device_delivery_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<LinkChatProgressFfi> sse_decode_list_link_chat_progress_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<LinkedDeviceFfi> sse_decode_list_linked_device_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<List<String>> sse_decode_list_list_String(SseDeserializer deserializer);
+
+  @protected
+  List<List<MarkdownTableCellFfi>> sse_decode_list_list_markdown_table_cell_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MaintenanceObligationFfi> sse_decode_list_maintenance_obligation_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MarkdownAlignmentFfi> sse_decode_list_markdown_alignment_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MarkdownBlockFfi> sse_decode_list_markdown_block_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MarkdownInlineFfi> sse_decode_list_markdown_inline_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MarkdownListItemFfi> sse_decode_list_markdown_list_item_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MarkdownTableCellFfi> sse_decode_list_markdown_table_cell_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MediaAttachmentOutcomeFfi> sse_decode_list_media_attachment_outcome_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MediaAttachmentReferenceFfi>
+  sse_decode_list_media_attachment_reference_ffi(SseDeserializer deserializer);
+
+  @protected
+  List<MediaFileUploadAttachmentRequestFfi>
+  sse_decode_list_media_file_upload_attachment_request_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MediaLocatorFfi> sse_decode_list_media_locator_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MediaRecordFfi> sse_decode_list_media_record_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MediaUploadAttachmentRequestFfi>
+  sse_decode_list_media_upload_attachment_request_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MediaUploadAttachmentResultFfi>
+  sse_decode_list_media_upload_attachment_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MemberResolutionOutcomeFfi>
+  sse_decode_list_member_resolution_outcome_ffi(SseDeserializer deserializer);
+
+  @protected
+  List<MessageDraftAttachmentFfi> sse_decode_list_message_draft_attachment_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MessageDraftAttachmentInputFfi>
+  sse_decode_list_message_draft_attachment_input_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MessageDraftAttachmentSummaryFfi>
+  sse_decode_list_message_draft_attachment_summary_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MessageDraftSummaryFfi> sse_decode_list_message_draft_summary_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MessageTagFfi> sse_decode_list_message_tag_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MissingRelayListKindFfi> sse_decode_list_missing_relay_list_kind_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<NativeStartupObservationFfi>
+  sse_decode_list_native_startup_observation_ffi(SseDeserializer deserializer);
+
+  @protected
+  List<NotificationUpdateFfi> sse_decode_list_notification_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<OnboardingActionFfi> sse_decode_list_onboarding_action_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<OnboardingDevicePackageFfi>
+  sse_decode_list_onboarding_device_package_ffi(SseDeserializer deserializer);
+
+  @protected
+  List<OnboardingFindingFfi> sse_decode_list_onboarding_finding_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<OnboardingRelayTagChangeFfi>
+  sse_decode_list_onboarding_relay_tag_change_ffi(SseDeserializer deserializer);
+
+  @protected
+  List<OnboardingRelayTagFfi> sse_decode_list_onboarding_relay_tag_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<OnboardingStepStateFfi> sse_decode_list_onboarding_step_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<PendingWelcomeDeliveryFfi> sse_decode_list_pending_welcome_delivery_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<PollOptionResultFfi> sse_decode_list_poll_option_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<PollVoteFfi> sse_decode_list_poll_vote_ffi(SseDeserializer deserializer);
+
+  @protected
+  List<PreparedGroupImageUploadFfi>
+  sse_decode_list_prepared_group_image_upload_ffi(SseDeserializer deserializer);
+
+  @protected
+  List<PresentedChatRowFfi> sse_decode_list_presented_chat_row_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer);
+
+  @protected
+  Uint16List sse_decode_list_prim_u_16_strict(SseDeserializer deserializer);
+
+  @protected
+  Uint32List sse_decode_list_prim_u_32_strict(SseDeserializer deserializer);
+
+  @protected
+  Uint64List sse_decode_list_prim_u_64_strict(SseDeserializer deserializer);
+
+  @protected
+  List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer);
+
+  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
+
+  @protected
+  List<ProductEventPropertyFfi> sse_decode_list_product_event_property_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ProductEventSchemaFfi> sse_decode_list_product_event_schema_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ProductPropertySchemaFfi> sse_decode_list_product_property_schema_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<PublicEventPreviewFfi> sse_decode_list_public_event_preview_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<RelayEndpointClassificationFfi>
+  sse_decode_list_relay_endpoint_classification_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<RelayEventLimitFfi> sse_decode_list_relay_event_limit_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<RelayFailureFfi> sse_decode_list_relay_failure_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<RelayHealthRowFfi> sse_decode_list_relay_health_row_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<RelayLivenessFfi> sse_decode_list_relay_liveness_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<RelayRepairActionFfi> sse_decode_list_relay_repair_action_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<RelayRoleFfi> sse_decode_list_relay_role_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ReportDismissalFfi> sse_decode_list_report_dismissal_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<RetainedAttachmentSummaryFfi>
+  sse_decode_list_retained_attachment_summary_ffi(SseDeserializer deserializer);
+
+  @protected
+  List<RetentionSweepGroupOutcomeFfi>
+  sse_decode_list_retention_sweep_group_outcome_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<RuntimePerformanceSnapshotFfi>
+  sse_decode_list_runtime_performance_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<SelectedMessageDraftAttachmentFfi>
+  sse_decode_list_selected_message_draft_attachment_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<StickerFfi> sse_decode_list_sticker_ffi(SseDeserializer deserializer);
+
+  @protected
+  List<StickerPackFfi> sse_decode_list_sticker_pack_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<TimelineEditVersionFfi> sse_decode_list_timeline_edit_version_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<TimelineMessageChangeFfi> sse_decode_list_timeline_message_change_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<TimelineMessageRecordFfi> sse_decode_list_timeline_message_record_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<TimelineReactionEmojiFfi> sse_decode_list_timeline_reaction_emoji_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<TimelineUserReactionFfi> sse_decode_list_timeline_user_reaction_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<TransportFanoutStatusFfi> sse_decode_list_transport_fanout_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<UnrecognizedSignInFfi> sse_decode_list_unrecognized_sign_in_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<UserDirectorySearchResultFfi>
+  sse_decode_list_user_directory_search_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  LocalCleanupReportFfi sse_decode_local_cleanup_report_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  LocalPushRegistrationDebugFfi sse_decode_local_push_registration_debug_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  LocalSendAcceptanceFfi sse_decode_local_send_acceptance_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  LocalSendStatusFfi sse_decode_local_send_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MaintenanceObligationFfi sse_decode_maintenance_obligation_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MaintenancePhaseFfi sse_decode_maintenance_phase_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MaintenanceRunSummaryFfi sse_decode_maintenance_run_summary_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MaintenanceTriggerFfi sse_decode_maintenance_trigger_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarkdownAlignmentFfi sse_decode_markdown_alignment_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarkdownAutolinkKindFfi sse_decode_markdown_autolink_kind_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarkdownBlockFfi sse_decode_markdown_block_ffi(SseDeserializer deserializer);
+
+  @protected
+  MarkdownCodeBlockKindFfi sse_decode_markdown_code_block_kind_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarkdownDocumentFfi sse_decode_markdown_document_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarkdownInlineFfi sse_decode_markdown_inline_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarkdownLinkDestinationKindFfi sse_decode_markdown_link_destination_kind_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarkdownListItemFfi sse_decode_markdown_list_item_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarkdownListKindFfi sse_decode_markdown_list_kind_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarkdownNostrEntityFfi sse_decode_markdown_nostr_entity_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarkdownNostrHrpFfi sse_decode_markdown_nostr_hrp_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarkdownTableCellFfi sse_decode_markdown_table_cell_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarkdownTimestampStyleFfi sse_decode_markdown_timestamp_style_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarmotDeploymentFfi sse_decode_marmot_deployment_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarmotEventFfi sse_decode_marmot_event_ffi(SseDeserializer deserializer);
+
+  @protected
+  MarmotKitError sse_decode_marmot_kit_error(SseDeserializer deserializer);
+
+  @protected
+  MarmotOptions sse_decode_marmot_options(SseDeserializer deserializer);
+
+  @protected
+  MatchQualityFfi sse_decode_match_quality_ffi(SseDeserializer deserializer);
+
+  @protected
+  MatchedFieldFfi sse_decode_matched_field_ffi(SseDeserializer deserializer);
+
+  @protected
+  MediaAttachmentOutcomeFfi sse_decode_media_attachment_outcome_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MediaAttachmentReferenceFfi sse_decode_media_attachment_reference_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MediaAttachmentRejectionFfi sse_decode_media_attachment_rejection_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MediaAttachmentRejectionKindFfi
+  sse_decode_media_attachment_rejection_kind_ffi(SseDeserializer deserializer);
+
+  @protected
+  MediaDownloadResultFfi sse_decode_media_download_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MediaFileUploadAttachmentRequestFfi
+  sse_decode_media_file_upload_attachment_request_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MediaFileUploadRequestFfi sse_decode_media_file_upload_request_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MediaLocatorFfi sse_decode_media_locator_ffi(SseDeserializer deserializer);
+
+  @protected
+  MediaRecordFfi sse_decode_media_record_ffi(SseDeserializer deserializer);
+
+  @protected
+  MediaUploadAttachmentRequestFfi
+  sse_decode_media_upload_attachment_request_ffi(SseDeserializer deserializer);
+
+  @protected
+  MediaUploadAttachmentResultFfi sse_decode_media_upload_attachment_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MediaUploadRequestFfi sse_decode_media_upload_request_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MediaUploadResultFfi sse_decode_media_upload_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MediaUploadSubmissionFfi sse_decode_media_upload_submission_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MemberKeyPackagePrewarmSummaryFfi
+  sse_decode_member_key_package_prewarm_summary_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MemberRefFfi sse_decode_member_ref_ffi(SseDeserializer deserializer);
+
+  @protected
+  MemberResolutionOutcomeFfi sse_decode_member_resolution_outcome_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MemberResolutionStatusFfi sse_decode_member_resolution_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessageDraftAttachmentFfi sse_decode_message_draft_attachment_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessageDraftAttachmentFileRequestFfi
+  sse_decode_message_draft_attachment_file_request_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessageDraftAttachmentInputFfi sse_decode_message_draft_attachment_input_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessageDraftAttachmentSummaryFfi
+  sse_decode_message_draft_attachment_summary_ffi(SseDeserializer deserializer);
+
+  @protected
+  MessageDraftFfi sse_decode_message_draft_ffi(SseDeserializer deserializer);
+
+  @protected
+  MessageDraftSummaryFfi sse_decode_message_draft_summary_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessageTagFfi sse_decode_message_tag_ffi(SseDeserializer deserializer);
+
+  @protected
+  MessageUpdateFfi sse_decode_message_update_ffi(SseDeserializer deserializer);
+
+  @protected
+  MissingKeyPackageReasonFfi sse_decode_missing_key_package_reason_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MissingRelayListKindFfi sse_decode_missing_relay_list_kind_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ModerationReportConfigFfi sse_decode_moderation_report_config_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ModerationReportOriginFfi sse_decode_moderation_report_origin_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ModerationReportOutcomeFfi sse_decode_moderation_report_outcome_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NativeStartupObservationFfi sse_decode_native_startup_observation_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NativeStartupOutcomeFfi sse_decode_native_startup_outcome_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NativeStartupSnapshotFfi sse_decode_native_startup_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NativeStartupStageFfi sse_decode_native_startup_stage_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NewDeviceLinkStateFfi sse_decode_new_device_link_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Nip46ErrorFfi sse_decode_nip_46_error_ffi(SseDeserializer deserializer);
+
+  @protected
+  Nip46PermissionsFfi sse_decode_nip_46_permissions_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Nip46StateFfi sse_decode_nip_46_state_ffi(SseDeserializer deserializer);
+
+  @protected
+  Nip46StatusFfi sse_decode_nip_46_status_ffi(SseDeserializer deserializer);
+
+  @protected
+  NotificationCollectionStatusFfi sse_decode_notification_collection_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NotificationSettingsFfi sse_decode_notification_settings_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NotificationTrafficClassFfi sse_decode_notification_traffic_class_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NotificationTriggerFfi sse_decode_notification_trigger_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NotificationUpdateFfi sse_decode_notification_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NotificationUserFfi sse_decode_notification_user_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NotificationWakeSourceFfi sse_decode_notification_wake_source_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingActionFfi sse_decode_onboarding_action_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingCheckOutcomeFfi sse_decode_onboarding_check_outcome_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingCheckPurposeFfi sse_decode_onboarding_check_purpose_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingCreatedInboxListFfi sse_decode_onboarding_created_inbox_list_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingDeviceDiscoveryFfi sse_decode_onboarding_device_discovery_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingDevicePackageFfi sse_decode_onboarding_device_package_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingFindingContextFfi sse_decode_onboarding_finding_context_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingFindingFfi sse_decode_onboarding_finding_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingIssueFfi sse_decode_onboarding_issue_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingOptionsFfi sse_decode_onboarding_options_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingRelayCapabilityFfi sse_decode_onboarding_relay_capability_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingRelayRemovalReasonFfi
+  sse_decode_onboarding_relay_removal_reason_ffi(SseDeserializer deserializer);
+
+  @protected
+  OnboardingRelayRepairFfi sse_decode_onboarding_relay_repair_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingRelayRepairModeFfi sse_decode_onboarding_relay_repair_mode_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingRelayTagChangeFfi sse_decode_onboarding_relay_tag_change_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingRelayTagDispositionFfi
+  sse_decode_onboarding_relay_tag_disposition_ffi(SseDeserializer deserializer);
+
+  @protected
+  OnboardingRelayTagFfi sse_decode_onboarding_relay_tag_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingRelayTagRoleFfi sse_decode_onboarding_relay_tag_role_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingRepairProposalFfi sse_decode_onboarding_repair_proposal_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingSingleDeviceNoticeFfi
+  sse_decode_onboarding_single_device_notice_ffi(SseDeserializer deserializer);
+
+  @protected
+  OnboardingSnapshotFfi sse_decode_onboarding_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingStatusFfi sse_decode_onboarding_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingStepFfi sse_decode_onboarding_step_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingStepStateFfi sse_decode_onboarding_step_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OpenRankingProviderFfi sse_decode_open_ranking_provider_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttachmentCursor?
+  sse_decode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentHistoryCursor?
+  sse_decode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatStorageCursor?
+  sse_decode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessageDraftRevisionFfi?
+  sse_decode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RetainedAttachmentsCursor?
+  sse_decode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  String? sse_decode_opt_String(SseDeserializer deserializer);
+
+  @protected
+  AccountAttachmentCursor?
+  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentHistoryCursor?
+  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListDraftVersionFfi?
+  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatStorageCursor?
+  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DartSecretStore?
+  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RetainedAttachmentsCursor?
+  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountAttentionSnapshotFfi?
+  sse_decode_opt_box_autoadd_account_attention_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AccountDevicesBlockFfi? sse_decode_opt_box_autoadd_account_devices_block_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AgentItemFfi? sse_decode_opt_box_autoadd_agent_item_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppGroupRecordFfi? sse_decode_opt_box_autoadd_app_group_record_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentAcquisitionModeFfi?
+  sse_decode_opt_box_autoadd_attachment_acquisition_mode_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentEntryFfi? sse_decode_opt_box_autoadd_attachment_entry_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentHandoffFfi? sse_decode_opt_box_autoadd_attachment_handoff_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AttachmentTransferSnapshotFfi?
+  sse_decode_opt_box_autoadd_attachment_transfer_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditDeliveryBacklogV5Ffi?
+  sse_decode_opt_box_autoadd_audit_delivery_backlog_v_5_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditDeliveryFailureV5Ffi?
+  sse_decode_opt_box_autoadd_audit_delivery_failure_v_5_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AuditOtlpTrackerResultV5Ffi?
+  sse_decode_opt_box_autoadd_audit_otlp_tracker_result_v_5_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AvatarAcquisitionStateFfi?
+  sse_decode_opt_box_autoadd_avatar_acquisition_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AvatarAssetFfi? sse_decode_opt_box_autoadd_avatar_asset_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BackupRestoreStatusFfi? sse_decode_opt_box_autoadd_backup_restore_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  BlockListSnapshotFfi? sse_decode_opt_box_autoadd_block_list_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  bool? sse_decode_opt_box_autoadd_bool(SseDeserializer deserializer);
+
+  @protected
+  ChatListAttachmentKindFfi?
+  sse_decode_opt_box_autoadd_chat_list_attachment_kind_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListAvatarFfi? sse_decode_opt_box_autoadd_chat_list_avatar_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListMessagePreviewFfi?
+  sse_decode_opt_box_autoadd_chat_list_message_preview_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListRowFfi? sse_decode_opt_box_autoadd_chat_list_row_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListSubscriptionUpdateFfi?
+  sse_decode_opt_box_autoadd_chat_list_subscription_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ChatListWindowSnapshotFfi?
+  sse_decode_opt_box_autoadd_chat_list_window_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationSystemReferencesFfi?
+  sse_decode_opt_box_autoadd_conversation_system_references_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ConversationWindowSnapshotFfi?
+  sse_decode_opt_box_autoadd_conversation_window_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CreatedGroupFfi? sse_decode_opt_box_autoadd_created_group_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CursorPersistenceFfi? sse_decode_opt_box_autoadd_cursor_persistence_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DisbandRequestFfi? sse_decode_opt_box_autoadd_disband_request_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EmojiSetFfi? sse_decode_opt_box_autoadd_emoji_set_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EncryptedMediaVersionFfi?
+  sse_decode_opt_box_autoadd_encrypted_media_version_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  EventSizeClassFfi? sse_decode_opt_box_autoadd_event_size_class_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ExistingDirectConversationFfi?
+  sse_decode_opt_box_autoadd_existing_direct_conversation_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer);
+
+  @protected
+  GroupAppComponentFfi? sse_decode_opt_box_autoadd_group_app_component_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupCommitDeliveryFfi? sse_decode_opt_box_autoadd_group_commit_delivery_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupPendingCommitFfi? sse_decode_opt_box_autoadd_group_pending_commit_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GroupSystemEventFfi? sse_decode_opt_box_autoadd_group_system_event_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  HistoryImportProvenanceFfi?
+  sse_decode_opt_box_autoadd_history_import_provenance_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  HistoryImportSourceFfi? sse_decode_opt_box_autoadd_history_import_source_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer);
+
+  @protected
+  InitialGroupImageFfi? sse_decode_opt_box_autoadd_initial_group_image_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  InstalledEmojiSetStateFfi?
+  sse_decode_opt_box_autoadd_installed_emoji_set_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  InviteDeliveryProblemFfi?
+  sse_decode_opt_box_autoadd_invite_delivery_problem_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  KeyPackageMaintenanceStatusFfi?
+  sse_decode_opt_box_autoadd_key_package_maintenance_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  LocalSendAcceptanceFfi? sse_decode_opt_box_autoadd_local_send_acceptance_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  LocalSendStatusFfi? sse_decode_opt_box_autoadd_local_send_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarmotEventFfi? sse_decode_opt_box_autoadd_marmot_event_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessageDraftFfi? sse_decode_opt_box_autoadd_message_draft_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MessageUpdateFfi? sse_decode_opt_box_autoadd_message_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ModerationReportConfigFfi?
+  sse_decode_opt_box_autoadd_moderation_report_config_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NewDeviceLinkStateFfi? sse_decode_opt_box_autoadd_new_device_link_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Nip46ErrorFfi? sse_decode_opt_box_autoadd_nip_46_error_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NotificationUpdateFfi? sse_decode_opt_box_autoadd_notification_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingCreatedInboxListFfi?
+  sse_decode_opt_box_autoadd_onboarding_created_inbox_list_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingRelayRepairFfi?
+  sse_decode_opt_box_autoadd_onboarding_relay_repair_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingRepairProposalFfi?
+  sse_decode_opt_box_autoadd_onboarding_repair_proposal_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingSingleDeviceNoticeFfi?
+  sse_decode_opt_box_autoadd_onboarding_single_device_notice_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OnboardingSnapshotFfi? sse_decode_opt_box_autoadd_onboarding_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OpenRankingProviderFfi? sse_decode_opt_box_autoadd_open_ranking_provider_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OversizedArtifactFfi? sse_decode_opt_box_autoadd_oversized_artifact_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PollProjectionFfi? sse_decode_opt_box_autoadd_poll_projection_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PresentedChatListUpdateFfi?
+  sse_decode_opt_box_autoadd_presented_chat_list_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PresentedChatRowFfi? sse_decode_opt_box_autoadd_presented_chat_row_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PushRegistrationFfi? sse_decode_opt_box_autoadd_push_registration_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayHealthFaultFfi? sse_decode_opt_box_autoadd_relay_health_fault_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayPolicyFfi? sse_decode_opt_box_autoadd_relay_policy_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayTelemetryResourceFfi?
+  sse_decode_opt_box_autoadd_relay_telemetry_resource_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayWarningSeverityFfi?
+  sse_decode_opt_box_autoadd_relay_warning_severity_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  SelectedMessageDraftContentFfi?
+  sse_decode_opt_box_autoadd_selected_message_draft_content_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  SendSummaryFfi? sse_decode_opt_box_autoadd_send_summary_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  StickerFfi? sse_decode_opt_box_autoadd_sticker_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  StickerPackFfi? sse_decode_opt_box_autoadd_sticker_pack_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  StickerRefFfi? sse_decode_opt_box_autoadd_sticker_ref_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineEditSummaryFfi? sse_decode_opt_box_autoadd_timeline_edit_summary_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineMessageRecordFfi?
+  sse_decode_opt_box_autoadd_timeline_message_record_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelinePageFfi? sse_decode_opt_box_autoadd_timeline_page_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineReplyPreviewFfi?
+  sse_decode_opt_box_autoadd_timeline_reply_preview_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineSubscriptionUpdateFfi?
+  sse_decode_opt_box_autoadd_timeline_subscription_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineThreadRefFfi? sse_decode_opt_box_autoadd_timeline_thread_ref_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  int? sse_decode_opt_box_autoadd_u_16(SseDeserializer deserializer);
+
+  @protected
+  int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer);
+
+  @protected
+  BigInt? sse_decode_opt_box_autoadd_u_64(SseDeserializer deserializer);
+
+  @protected
+  UserProfileMetadataFfi? sse_decode_opt_box_autoadd_user_profile_metadata_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  UserSearchUpdateFfi? sse_decode_opt_box_autoadd_user_search_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<String>? sse_decode_opt_list_String(SseDeserializer deserializer);
+
+  @protected
+  Uint64List? sse_decode_opt_list_prim_u_64_strict(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Uint8List? sse_decode_opt_list_prim_u_8_strict(SseDeserializer deserializer);
+
+  @protected
+  List<RelayLivenessFfi>? sse_decode_opt_list_relay_liveness_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  OversizedArtifactFfi sse_decode_oversized_artifact_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PendingWelcomeDeliveryFfi sse_decode_pending_welcome_delivery_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PeriodicMaintenancePolicyFfi sse_decode_periodic_maintenance_policy_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PollOptionResultFfi sse_decode_poll_option_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PollProjectionFfi sse_decode_poll_projection_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PollTypeFfi sse_decode_poll_type_ffi(SseDeserializer deserializer);
+
+  @protected
+  PollVoteFfi sse_decode_poll_vote_ffi(SseDeserializer deserializer);
+
+  @protected
+  PollVotePageFfi sse_decode_poll_vote_page_ffi(SseDeserializer deserializer);
+
+  @protected
+  PreparedGroupImageUploadFfi sse_decode_prepared_group_image_upload_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PreparedGroupImageUploadStateFfi
+  sse_decode_prepared_group_image_upload_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PresentationResolutionFfi sse_decode_presentation_resolution_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PresentationSourceFfi sse_decode_presentation_source_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PresentationTextFfi sse_decode_presentation_text_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PresentationVersionFfi sse_decode_presentation_version_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PresentedChatListSnapshotFfi sse_decode_presented_chat_list_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PresentedChatListUpdateFfi sse_decode_presented_chat_list_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PresentedChatRowFfi sse_decode_presented_chat_row_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProductAnalyticsActivityFfi sse_decode_product_analytics_activity_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProductAnalyticsMetadataFfi sse_decode_product_analytics_metadata_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProductAnalyticsRuntimeConfigFfi
+  sse_decode_product_analytics_runtime_config_ffi(SseDeserializer deserializer);
+
+  @protected
+  ProductEventFfi sse_decode_product_event_ffi(SseDeserializer deserializer);
+
+  @protected
+  ProductEventModeFfi sse_decode_product_event_mode_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProductEventPropertyFfi sse_decode_product_event_property_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProductEventSchemaFfi sse_decode_product_event_schema_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProductPropertyKindFfi sse_decode_product_property_kind_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProductPropertySchemaFfi sse_decode_product_property_schema_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProductRecordResultFfi sse_decode_product_record_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PublicEventPreviewFfi sse_decode_public_event_preview_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PublicEventPreviewStateFfi sse_decode_public_event_preview_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PushPlatformFfi sse_decode_push_platform_ffi(SseDeserializer deserializer);
+
+  @protected
+  PushRegistrationFfi sse_decode_push_registration_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PushRegistrationShareOutcomeFfi
+  sse_decode_push_registration_share_outcome_ffi(SseDeserializer deserializer);
+
+  @protected
+  PushRegistrationShareStatusFfi sse_decode_push_registration_share_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PushRegistrationSyncResultFfi sse_decode_push_registration_sync_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ReceivedMessageFfi sse_decode_received_message_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RecoveryWordsFfi sse_decode_recovery_words_ffi(SseDeserializer deserializer);
+
+  @protected
+  RelayEndpointClassificationFfi sse_decode_relay_endpoint_classification_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayEndpointPolicyFfi sse_decode_relay_endpoint_policy_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayEventLimitFfi sse_decode_relay_event_limit_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayFailureFfi sse_decode_relay_failure_ffi(SseDeserializer deserializer);
+
+  @protected
+  RelayHealthFaultFfi sse_decode_relay_health_fault_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayHealthFfi sse_decode_relay_health_ffi(SseDeserializer deserializer);
+
+  @protected
+  RelayHealthRowFfi sse_decode_relay_health_row_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayHealthStateFfi sse_decode_relay_health_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayListFfi sse_decode_relay_list_ffi(SseDeserializer deserializer);
+
+  @protected
+  RelayListPresenceFfi sse_decode_relay_list_presence_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayLivenessFfi sse_decode_relay_liveness_ffi(SseDeserializer deserializer);
+
+  @protected
+  RelayPolicyFfi sse_decode_relay_policy_ffi(SseDeserializer deserializer);
+
+  @protected
+  RelayRepairActionFfi sse_decode_relay_repair_action_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayRoleFfi sse_decode_relay_role_ffi(SseDeserializer deserializer);
+
+  @protected
+  RelayStatusFfi sse_decode_relay_status_ffi(SseDeserializer deserializer);
+
+  @protected
+  RelayTelemetryResourceFfi sse_decode_relay_telemetry_resource_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayTelemetryRuntimeConfigFfi sse_decode_relay_telemetry_runtime_config_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayTelemetrySettingsFfi sse_decode_relay_telemetry_settings_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayWarningKindFfi sse_decode_relay_warning_kind_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RelayWarningSeverityFfi sse_decode_relay_warning_severity_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ReportDismissalFfi sse_decode_report_dismissal_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ReportDismissalPageFfi sse_decode_report_dismissal_page_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ReportReasonFfi sse_decode_report_reason_ffi(SseDeserializer deserializer);
+
+  @protected
+  RetainedAttachmentSummaryFfi sse_decode_retained_attachment_summary_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RetainedAttachmentsPageFfi sse_decode_retained_attachments_page_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RetentionSweepGroupOutcomeFfi sse_decode_retention_sweep_group_outcome_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RetentionSweepReportFfi sse_decode_retention_sweep_report_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RetentionSweepStatusFfi sse_decode_retention_sweep_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RuntimeMessageReceivedFfi sse_decode_runtime_message_received_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RuntimePerformanceSnapshotFfi sse_decode_runtime_performance_snapshot_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RuntimeProjectionUpdateFfi sse_decode_runtime_projection_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  SearchUpdateTriggerFfi sse_decode_search_update_trigger_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  SecureDeleteExpiredResultFfi sse_decode_secure_delete_expired_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  SelectedAvatarFfi sse_decode_selected_avatar_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  SelectedChatPreviewFfi sse_decode_selected_chat_preview_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  SelectedMessageDraftAttachmentFfi
+  sse_decode_selected_message_draft_attachment_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  SelectedMessageDraftContentFfi sse_decode_selected_message_draft_content_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  SelectedMessageDraftFfi sse_decode_selected_message_draft_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  SelfMembershipFfi sse_decode_self_membership_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  SendAcceptDispositionFfi sse_decode_send_accept_disposition_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  SendMaintenanceDispositionFfi sse_decode_send_maintenance_disposition_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  SendSummaryFfi sse_decode_send_summary_ffi(SseDeserializer deserializer);
+
+  @protected
+  SignInResponseFfi sse_decode_sign_in_response_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  SignOutOutcomeFfi sse_decode_sign_out_outcome_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  StickerAssetFfi sse_decode_sticker_asset_ffi(SseDeserializer deserializer);
+
+  @protected
+  StickerFfi sse_decode_sticker_ffi(SseDeserializer deserializer);
+
+  @protected
+  StickerImportResultFfi sse_decode_sticker_import_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  StickerPackFfi sse_decode_sticker_pack_ffi(SseDeserializer deserializer);
+
+  @protected
+  StickerRefFfi sse_decode_sticker_ref_ffi(SseDeserializer deserializer);
+
+  @protected
+  StickerSyncResultFfi sse_decode_sticker_sync_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineEditHistoryPageFfi sse_decode_timeline_edit_history_page_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineEditSummaryFfi sse_decode_timeline_edit_summary_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineEditVersionFfi sse_decode_timeline_edit_version_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineMessageChangeFfi sse_decode_timeline_message_change_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineMessageQueryFfi sse_decode_timeline_message_query_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineMessageRecordFfi sse_decode_timeline_message_record_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelinePageFfi sse_decode_timeline_page_ffi(SseDeserializer deserializer);
+
+  @protected
+  TimelineProjectionUpdateFfi sse_decode_timeline_projection_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineReactionEmojiFfi sse_decode_timeline_reaction_emoji_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineReactionSummaryFfi sse_decode_timeline_reaction_summary_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineRemoveReasonFfi sse_decode_timeline_remove_reason_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineReplyPreviewFfi sse_decode_timeline_reply_preview_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineSubscriptionUpdateFfi sse_decode_timeline_subscription_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineThreadRefFfi sse_decode_timeline_thread_ref_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineUpdateTriggerFfi sse_decode_timeline_update_trigger_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TimelineUserReactionFfi sse_decode_timeline_user_reaction_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TransportFanoutStatusFfi sse_decode_transport_fanout_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  int sse_decode_u_16(SseDeserializer deserializer);
+
+  @protected
+  int sse_decode_u_32(SseDeserializer deserializer);
+
+  @protected
+  BigInt sse_decode_u_64(SseDeserializer deserializer);
 
   @protected
   int sse_decode_u_8(SseDeserializer deserializer);
@@ -150,17 +8281,190 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_decode_unit(SseDeserializer deserializer);
 
   @protected
+  UnrecognizedSignInFfi sse_decode_unrecognized_sign_in_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  UnrecognizedSignInStateFfi sse_decode_unrecognized_sign_in_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  UsageDiagnosticsDecisionFfi sse_decode_usage_diagnostics_decision_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  UsageDiagnosticsSettingsFfi sse_decode_usage_diagnostics_settings_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  UsageDiagnosticsStatusFfi sse_decode_usage_diagnostics_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  UserDirectorySearchResultFfi sse_decode_user_directory_search_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  UserEmojiListFfi sse_decode_user_emoji_list_ffi(SseDeserializer deserializer);
+
+  @protected
+  UserProfileMetadataFfi sse_decode_user_profile_metadata_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  UserSearchUpdateFfi sse_decode_user_search_update_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   BigInt sse_decode_usize(SseDeserializer deserializer);
 
   @protected
-  int sse_decode_i_32(SseDeserializer deserializer);
-
-  @protected
-  bool sse_decode_bool(SseDeserializer deserializer);
+  WipeOutcomeFfi sse_decode_wipe_outcome_ffi(SseDeserializer deserializer);
 
   @protected
   void sse_encode_AnyhowException(
     AnyhowException self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    AccountAttachmentCursor self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    AttachmentHistoryCursor self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    ChatStorageCursor self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    MessageDraftRevisionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    RetainedAttachmentsCursor self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    AccountAttachmentCursor self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentVersion(
+    AccountAttachmentVersion self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttentionSubscription(
+    AccountAttentionSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    AttachmentHistoryCursor self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryVersion(
+    AttachmentHistoryVersion self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentTransferSubscription(
+    AttachmentTransferSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBackupRestoreSubscription(
+    BackupRestoreSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBlockListSubscription(
+    BlockListSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    ChatListDraftVersionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListSubscription(
+    ChatListSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListWindowSubscription(
+    ChatListWindowSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    ChatStorageCursor self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatsSubscription(
+    ChatsSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
+    ConversationWindowSubscription self,
     SseSerializer serializer,
   );
 
@@ -175,6 +8479,286 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
     DartSecretStore self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEmojiSetInstallControlFfi(
+    EmojiSetInstallControlFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEventsSubscription(
+    EventsSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupStateSubscription(
+    GroupStateSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMarmot(
+    Marmot self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaFileTransferControlFfi(
+    MediaFileTransferControlFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    MessageDraftRevisionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessagesSubscription(
+    MessagesSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNip46SessionFfi(
+    Nip46SessionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationsSubscription(
+    NotificationsSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOnboardingSubscription(
+    OnboardingSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPresentedChatListSubscription(
+    PresentedChatListSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRelayLivenessSubscription(
+    RelayLivenessSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    RetainedAttachmentsCursor self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTimelineMessagesSubscription(
+    TimelineMessagesSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUserSearchSubscription(
+    UserSearchSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentVersion(
+    AccountAttachmentVersion self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttentionSubscription(
+    AccountAttentionSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryVersion(
+    AttachmentHistoryVersion self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentTransferSubscription(
+    AttachmentTransferSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBackupRestoreSubscription(
+    BackupRestoreSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBlockListSubscription(
+    BlockListSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    ChatListDraftVersionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListSubscription(
+    ChatListSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListWindowSubscription(
+    ChatListWindowSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatsSubscription(
+    ChatsSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
+    ConversationWindowSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEmojiSetInstallControlFfi(
+    EmojiSetInstallControlFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEventsSubscription(
+    EventsSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupStateSubscription(
+    GroupStateSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMarmot(
+    Marmot self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaFileTransferControlFfi(
+    MediaFileTransferControlFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    MessageDraftRevisionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessagesSubscription(
+    MessagesSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNip46SessionFfi(
+    Nip46SessionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationsSubscription(
+    NotificationsSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOnboardingSubscription(
+    OnboardingSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPresentedChatListSubscription(
+    PresentedChatListSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRelayLivenessSubscription(
+    RelayLivenessSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTimelineMessagesSubscription(
+    TimelineMessagesSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUserSearchSubscription(
+    UserSearchSubscription self,
     SseSerializer serializer,
   );
 
@@ -209,6 +8793,104 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    AccountAttachmentCursor self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentVersion(
+    AccountAttachmentVersion self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttentionSubscription(
+    AccountAttentionSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    AttachmentHistoryCursor self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryVersion(
+    AttachmentHistoryVersion self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentTransferSubscription(
+    AttachmentTransferSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBackupRestoreSubscription(
+    BackupRestoreSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBlockListSubscription(
+    BlockListSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    ChatListDraftVersionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListSubscription(
+    ChatListSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListWindowSubscription(
+    ChatListWindowSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    ChatStorageCursor self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatsSubscription(
+    ChatsSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
+    ConversationWindowSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
   sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartExternalAccountSigner(
     DartExternalAccountSigner self,
     SseSerializer serializer,
@@ -222,7 +8904,1393 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEmojiSetInstallControlFfi(
+    EmojiSetInstallControlFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEventsSubscription(
+    EventsSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupStateSubscription(
+    GroupStateSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMarmot(
+    Marmot self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaFileTransferControlFfi(
+    MediaFileTransferControlFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    MessageDraftRevisionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessagesSubscription(
+    MessagesSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNip46SessionFfi(
+    Nip46SessionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationsSubscription(
+    NotificationsSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOnboardingSubscription(
+    OnboardingSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPresentedChatListSubscription(
+    PresentedChatListSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRelayLivenessSubscription(
+    RelayLivenessSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    RetainedAttachmentsCursor self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTimelineMessagesSubscription(
+    TimelineMessagesSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUserSearchSubscription(
+    UserSearchSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_String(String self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_account_attachment_entry_ffi(
+    AccountAttachmentEntryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_attachment_page_ffi(
+    AccountAttachmentPageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_attachment_page_read_ffi(
+    AccountAttachmentPageReadFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_attachment_query_ffi(
+    AccountAttachmentQueryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_attention_entry_ffi(
+    AccountAttentionEntryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_attention_snapshot_ffi(
+    AccountAttentionSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_attention_state_ffi(
+    AccountAttentionStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_attention_total_ffi(
+    AccountAttentionTotalFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_attention_unavailable_ffi(
+    AccountAttentionUnavailableFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_devices_activation_ffi(
+    AccountDevicesActivationFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_devices_block_ffi(
+    AccountDevicesBlockFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_devices_blocker_ffi(
+    AccountDevicesBlockerFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_devices_readiness_ffi(
+    AccountDevicesReadinessFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_key_package_ffi(
+    AccountKeyPackageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_key_package_inventory_entry_ffi(
+    AccountKeyPackageInventoryEntryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_key_package_local_state_ffi(
+    AccountKeyPackageLocalStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_key_package_relay_event_ffi(
+    AccountKeyPackageRelayEventFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_recovery_status_ffi(
+    AccountRecoveryStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_relay_health_ffi(
+    AccountRelayHealthFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_relay_lists_ffi(
+    AccountRelayListsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_relay_warning_ffi(
+    AccountRelayWarningFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_setup_readiness_ffi(
+    AccountSetupReadinessFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_summary_ffi(
+    AccountSummaryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_account_unread_ffi(
+    AccountUnreadFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_agent_item_ffi(AgentItemFfi self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_agent_item_state_ffi(
+    AgentItemStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_blob_endpoint_ffi(
+    AppBlobEndpointFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_group_encrypted_media_component_ffi(
+    AppGroupEncryptedMediaComponentFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_group_hydration_quarantine_reason_ffi(
+    AppGroupHydrationQuarantineReasonFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_group_member_ids_ffi(
+    AppGroupMemberIdsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_group_member_record_ffi(
+    AppGroupMemberRecordFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_group_mls_state_ffi(
+    AppGroupMlsStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_group_record_ffi(
+    AppGroupRecordFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_message_record_ffi(
+    AppMessageRecordFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_performance_operation_snapshot_ffi(
+    AppPerformanceOperationSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_performance_snapshot_ffi(
+    AppPerformanceSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_protocol_profile_ffi(
+    AppProtocolProfileFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_quarantined_group_ffi(
+    AppQuarantinedGroupFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_acquisition_mode_ffi(
+    AttachmentAcquisitionModeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_automatic_permission_ffi(
+    AttachmentAutomaticPermissionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_body_removal_ffi(
+    AttachmentBodyRemovalFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_body_removal_page_ffi(
+    AttachmentBodyRemovalPageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_body_removal_state_ffi(
+    AttachmentBodyRemovalStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_category_ffi(
+    AttachmentCategoryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_control_ffi(
+    AttachmentControlFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_download_policy_ffi(
+    AttachmentDownloadPolicyFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_entry_ffi(
+    AttachmentEntryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_handoff_ffi(
+    AttachmentHandoffFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_history_change_ffi(
+    AttachmentHistoryChangeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_keep_media_ffi(
+    AttachmentKeepMediaFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_local_asset_ffi(
+    AttachmentLocalAssetFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_local_bytes_ffi(
+    AttachmentLocalBytesFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_local_target_ffi(
+    AttachmentLocalTargetFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_migration_state_ffi(
+    AttachmentMigrationStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_page_ffi(
+    AttachmentPageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_page_read_ffi(
+    AttachmentPageReadFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_role_ffi(
+    AttachmentRoleFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_storage_usage_ffi(
+    AttachmentStorageUsageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_transfer_snapshot_ffi(
+    AttachmentTransferSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_transfer_state_ffi(
+    AttachmentTransferStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_attachment_transfer_status_ffi(
+    AttachmentTransferStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_audit_delivery_backlog_v_5_ffi(
+    AuditDeliveryBacklogV5Ffi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_audit_delivery_failure_kind_v_5_ffi(
+    AuditDeliveryFailureKindV5Ffi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_audit_delivery_failure_v_5_ffi(
+    AuditDeliveryFailureV5Ffi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_audit_delivery_status_v_5_ffi(
+    AuditDeliveryStatusV5Ffi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_audit_log_delete_result_ffi(
+    AuditLogDeleteResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_audit_log_file_ffi(
+    AuditLogFileFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_audit_log_retention_ffi(
+    AuditLogRetentionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_audit_log_settings_ffi(
+    AuditLogSettingsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_audit_log_source_ffi(
+    AuditLogSourceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_audit_log_tracker_update_result_v_5_ffi(
+    AuditLogTrackerUpdateResultV5Ffi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_audit_otlp_config_v_5_ffi(
+    AuditOtlpConfigV5Ffi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_audit_otlp_tracker_result_v_5_ffi(
+    AuditOtlpTrackerResultV5Ffi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_automatic_attachment_request_ffi(
+    AutomaticAttachmentRequestFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_avatar_acquisition_state_ffi(
+    AvatarAcquisitionStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_avatar_asset_ffi(
+    AvatarAssetFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_avatar_availability_ffi(
+    AvatarAvailabilityFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_avatar_bytes_ffi(
+    AvatarBytesFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_background_backup_outcome_ffi(
+    BackgroundBackupOutcomeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_background_notification_collection_ffi(
+    BackgroundNotificationCollectionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_backup_history_availability_ffi(
+    BackupHistoryAvailabilityFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_backup_history_source_ffi(
+    BackupHistorySourceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_backup_restore_phase_ffi(
+    BackupRestorePhaseFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_backup_restore_status_ffi(
+    BackupRestoreStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_backup_settings_ffi(
+    BackupSettingsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_block_list_snapshot_ffi(
+    BlockListSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_blocked_user_ffi(
+    BlockedUserFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_bool(bool self, SseSerializer serializer);
+
+  @protected
+  void
+  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    AccountAttachmentCursor self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    AttachmentHistoryCursor self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    ChatListDraftVersionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    ChatStorageCursor self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
+    DartSecretStore self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    RetainedAttachmentsCursor self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_account_attachment_page_ffi(
+    AccountAttachmentPageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_account_attachment_query_ffi(
+    AccountAttachmentQueryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_account_attention_snapshot_ffi(
+    AccountAttentionSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_account_attention_total_ffi(
+    AccountAttentionTotalFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_account_devices_block_ffi(
+    AccountDevicesBlockFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_agent_item_ffi(
+    AgentItemFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_app_group_record_ffi(
+    AppGroupRecordFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_attachment_acquisition_mode_ffi(
+    AttachmentAcquisitionModeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_attachment_automatic_permission_ffi(
+    AttachmentAutomaticPermissionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_attachment_download_policy_ffi(
+    AttachmentDownloadPolicyFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_attachment_entry_ffi(
+    AttachmentEntryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_attachment_handoff_ffi(
+    AttachmentHandoffFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_attachment_local_target_ffi(
+    AttachmentLocalTargetFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_attachment_page_ffi(
+    AttachmentPageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_attachment_transfer_snapshot_ffi(
+    AttachmentTransferSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_audit_delivery_backlog_v_5_ffi(
+    AuditDeliveryBacklogV5Ffi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_audit_delivery_failure_v_5_ffi(
+    AuditDeliveryFailureV5Ffi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_audit_log_retention_ffi(
+    AuditLogRetentionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_audit_log_settings_ffi(
+    AuditLogSettingsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_audit_log_source_ffi(
+    AuditLogSourceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_audit_otlp_config_v_5_ffi(
+    AuditOtlpConfigV5Ffi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_audit_otlp_tracker_result_v_5_ffi(
+    AuditOtlpTrackerResultV5Ffi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_avatar_acquisition_state_ffi(
+    AvatarAcquisitionStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_avatar_asset_ffi(
+    AvatarAssetFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_backup_history_source_ffi(
+    BackupHistorySourceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_backup_restore_status_ffi(
+    BackupRestoreStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_block_list_snapshot_ffi(
+    BlockListSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_bool(bool self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_chat_list_attachment_kind_ffi(
+    ChatListAttachmentKindFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_chat_list_avatar_ffi(
+    ChatListAvatarFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_chat_list_draft_preview_ffi(
+    ChatListDraftPreviewFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_chat_list_message_preview_ffi(
+    ChatListMessagePreviewFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_chat_list_row_ffi(
+    ChatListRowFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_chat_list_subscription_update_ffi(
+    ChatListSubscriptionUpdateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_chat_list_view_query_ffi(
+    ChatListViewQueryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_chat_list_window_snapshot_ffi(
+    ChatListWindowSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_conversation_system_references_ffi(
+    ConversationSystemReferencesFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_conversation_window_revision_ffi(
+    ConversationWindowRevisionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_conversation_window_snapshot_ffi(
+    ConversationWindowSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_create_group_options_ffi(
+    CreateGroupOptionsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_created_group_ffi(
+    CreatedGroupFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_cursor_persistence_ffi(
+    CursorPersistenceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_direct_conversation_options_ffi(
+    DirectConversationOptionsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_disband_request_ffi(
+    DisbandRequestFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_emoji_set_ffi(
+    EmojiSetFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_encrypted_media_version_ffi(
+    EncryptedMediaVersionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_event_size_class_ffi(
+    EventSizeClassFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_existing_direct_conversation_ffi(
+    ExistingDirectConversationFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_group_app_component_ffi(
+    GroupAppComponentFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_group_commit_delivery_ffi(
+    GroupCommitDeliveryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_group_event_kind_ffi(
+    GroupEventKindFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_group_pending_commit_ffi(
+    GroupPendingCommitFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_group_system_event_ffi(
+    GroupSystemEventFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_history_import_provenance_ffi(
+    HistoryImportProvenanceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_history_import_source_ffi(
+    HistoryImportSourceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_i_64(
+    PlatformInt64 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_initial_group_image_ffi(
+    InitialGroupImageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_installed_emoji_set_state_ffi(
+    InstalledEmojiSetStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_invite_delivery_ffi(
+    InviteDeliveryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_invite_delivery_problem_ffi(
+    InviteDeliveryProblemFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_key_package_maintenance_status_ffi(
+    KeyPackageMaintenanceStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_local_send_acceptance_ffi(
+    LocalSendAcceptanceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_local_send_status_ffi(
+    LocalSendStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_markdown_list_kind_ffi(
+    MarkdownListKindFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_markdown_nostr_entity_ffi(
+    MarkdownNostrEntityFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_marmot_deployment_ffi(
+    MarmotDeploymentFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_marmot_event_ffi(
+    MarmotEventFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_marmot_options(
+    MarmotOptions self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_media_attachment_reference_ffi(
+    MediaAttachmentReferenceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_media_attachment_rejection_ffi(
+    MediaAttachmentRejectionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_media_file_upload_request_ffi(
+    MediaFileUploadRequestFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_media_upload_request_ffi(
+    MediaUploadRequestFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_message_draft_attachment_ffi(
+    MessageDraftAttachmentFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_message_draft_attachment_file_request_ffi(
+    MessageDraftAttachmentFileRequestFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_message_draft_ffi(
+    MessageDraftFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_message_tag_ffi(
+    MessageTagFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_message_update_ffi(
+    MessageUpdateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_moderation_report_config_ffi(
+    ModerationReportConfigFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_new_device_link_state_ffi(
+    NewDeviceLinkStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_nip_46_error_ffi(
+    Nip46ErrorFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_notification_update_ffi(
+    NotificationUpdateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_onboarding_created_inbox_list_ffi(
+    OnboardingCreatedInboxListFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_onboarding_options_ffi(
+    OnboardingOptionsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_onboarding_relay_repair_ffi(
+    OnboardingRelayRepairFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_onboarding_repair_proposal_ffi(
+    OnboardingRepairProposalFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_onboarding_single_device_notice_ffi(
+    OnboardingSingleDeviceNoticeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_onboarding_snapshot_ffi(
+    OnboardingSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_open_ranking_provider_ffi(
+    OpenRankingProviderFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_oversized_artifact_ffi(
+    OversizedArtifactFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_poll_projection_ffi(
+    PollProjectionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_presented_chat_list_update_ffi(
+    PresentedChatListUpdateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_presented_chat_row_ffi(
+    PresentedChatRowFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_product_analytics_runtime_config_ffi(
+    ProductAnalyticsRuntimeConfigFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_product_event_ffi(
+    ProductEventFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_push_registration_ffi(
+    PushRegistrationFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_relay_health_fault_ffi(
+    RelayHealthFaultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_relay_policy_ffi(
+    RelayPolicyFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_relay_telemetry_resource_ffi(
+    RelayTelemetryResourceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_relay_telemetry_runtime_config_ffi(
+    RelayTelemetryRuntimeConfigFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_relay_telemetry_settings_ffi(
+    RelayTelemetrySettingsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_relay_warning_severity_ffi(
+    RelayWarningSeverityFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_runtime_message_received_ffi(
+    RuntimeMessageReceivedFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_runtime_projection_update_ffi(
+    RuntimeProjectionUpdateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_selected_message_draft_content_ffi(
+    SelectedMessageDraftContentFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_send_summary_ffi(
+    SendSummaryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_sticker_ffi(
+    StickerFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_sticker_pack_ffi(
+    StickerPackFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_sticker_ref_ffi(
+    StickerRefFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_timeline_edit_summary_ffi(
+    TimelineEditSummaryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_timeline_message_query_ffi(
+    TimelineMessageQueryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_timeline_message_record_ffi(
+    TimelineMessageRecordFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_timeline_page_ffi(
+    TimelinePageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_timeline_reply_preview_ffi(
+    TimelineReplyPreviewFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_timeline_subscription_update_ffi(
+    TimelineSubscriptionUpdateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_timeline_thread_ref_ffi(
+    TimelineThreadRefFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_u_16(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_u_64(BigInt self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_user_profile_metadata_ffi(
+    UserProfileMetadataFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_user_search_update_ffi(
+    UserSearchUpdateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_cached_identity_projection_ffi(
+    CachedIdentityProjectionFfi self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_callback_result(
@@ -231,7 +10299,1432 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_chat_attachment_usage_ffi(
+    ChatAttachmentUsageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_closed_to_linked_devices_ffi(
+    ChatClosedToLinkedDevicesFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_closed_to_linked_devices_reason_ffi(
+    ChatClosedToLinkedDevicesReasonFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_conversation_kind_ffi(
+    ChatConversationKindFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_history_import_ffi(
+    ChatHistoryImportFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_history_import_state_ffi(
+    ChatHistoryImportStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_list_anchor_outcome_ffi(
+    ChatListAnchorOutcomeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_list_attachment_kind_ffi(
+    ChatListAttachmentKindFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_list_avatar_ffi(
+    ChatListAvatarFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_list_condition_ffi(
+    ChatListConditionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_list_draft_preview_ffi(
+    ChatListDraftPreviewFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_list_filter_node_ffi(
+    ChatListFilterNodeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_list_message_delivery_state_ffi(
+    ChatListMessageDeliveryStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_list_message_preview_ffi(
+    ChatListMessagePreviewFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_list_page_direction_ffi(
+    ChatListPageDirectionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_list_query_error_ffi(
+    ChatListQueryErrorFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_list_row_actions_ffi(
+    ChatListRowActionsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_list_row_ffi(
+    ChatListRowFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_list_subscription_update_ffi(
+    ChatListSubscriptionUpdateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_list_update_trigger_ffi(
+    ChatListUpdateTriggerFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_list_view_ffi(
+    ChatListViewFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_list_view_query_ffi(
+    ChatListViewQueryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_list_window_snapshot_ffi(
+    ChatListWindowSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_notification_settings_ffi(
+    ChatNotificationSettingsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_pin_state_ffi(
+    ChatPinStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_chat_storage_page_ffi(
+    ChatStoragePageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_compromise_warning_item_ffi(
+    CompromiseWarningItemFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_compromise_warning_reason_ffi(
+    CompromiseWarningReasonFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_content_report_ffi(
+    ContentReportFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_content_report_page_ffi(
+    ContentReportPageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_conversation_anchor_kind_ffi(
+    ConversationAnchorKindFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_conversation_anchor_outcome_ffi(
+    ConversationAnchorOutcomeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_conversation_capabilities_ffi(
+    ConversationCapabilitiesFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_conversation_header_ffi(
+    ConversationHeaderFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_conversation_identity_ffi(
+    ConversationIdentityFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_conversation_message_ffi(
+    ConversationMessageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_conversation_message_references_ffi(
+    ConversationMessageReferencesFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_conversation_open_mode_ffi(
+    ConversationOpenModeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_conversation_open_read_state_ffi(
+    ConversationOpenReadStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_conversation_page_direction_ffi(
+    ConversationPageDirectionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_conversation_participation_ffi(
+    ConversationParticipationFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_conversation_presentation_ffi(
+    ConversationPresentationFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_conversation_reaction_ffi(
+    ConversationReactionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_conversation_reactions_ffi(
+    ConversationReactionsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_conversation_system_references_ffi(
+    ConversationSystemReferencesFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_conversation_window_revision_ffi(
+    ConversationWindowRevisionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_conversation_window_snapshot_ffi(
+    ConversationWindowSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_create_group_options_ffi(
+    CreateGroupOptionsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_created_group_ffi(
+    CreatedGroupFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_cursor_persistence_ffi(
+    CursorPersistenceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_deletion_source_ffi(
+    DeletionSourceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_detailed_group_creation_result_ffi(
+    DetailedGroupCreationResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_device_group_move_sibling_ffi(
+    DeviceGroupMoveSiblingFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_device_group_move_state_ffi(
+    DeviceGroupMoveStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_device_group_move_view_ffi(
+    DeviceGroupMoveViewFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_device_link_emoji_ffi(
+    DeviceLinkEmojiFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_device_link_end_reason_ffi(
+    DeviceLinkEndReasonFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_device_link_prompt_ffi(
+    DeviceLinkPromptFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_device_link_prompt_state_ffi(
+    DeviceLinkPromptStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_device_link_snapshot_ffi(
+    DeviceLinkSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_diagnostics_exporter_status_ffi(
+    DiagnosticsExporterStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_direct_conversation_options_ffi(
+    DirectConversationOptionsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_disband_failure_reason_ffi(
+    DisbandFailureReasonFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_disband_request_ffi(
+    DisbandRequestFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_discard_failed_send_outcome_ffi(
+    DiscardFailedSendOutcomeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_discard_failed_send_result_ffi(
+    DiscardFailedSendResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_duration_histogram_bucket_ffi(
+    DurationHistogramBucketFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_duration_histogram_snapshot_ffi(
+    DurationHistogramSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_emoji_set_asset_ffi(
+    EmojiSetAssetFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_emoji_set_cover_ffi(
+    EmojiSetCoverFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_emoji_set_emoji_ffi(
+    EmojiSetEmojiFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_emoji_set_ffi(EmojiSetFfi self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_emoji_set_install_progress_ffi(
+    EmojiSetInstallProgressFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_emoji_set_install_result_ffi(
+    EmojiSetInstallResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_emoji_set_sync_result_ffi(
+    EmojiSetSyncResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_emoji_skip_ffi(EmojiSkipFfi self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_emoji_skip_reason_ffi(
+    EmojiSkipReasonFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_encrypted_media_version_ffi(
+    EncryptedMediaVersionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_event_size_class_ffi(
+    EventSizeClassFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_existing_direct_conversation_ffi(
+    ExistingDirectConversationFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_f_64(double self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_follow_availability_ffi(
+    FollowAvailabilityFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_follow_availability_page_ffi(
+    FollowAvailabilityPageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_follow_availability_refresh_phase_ffi(
+    FollowAvailabilityRefreshPhaseFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_follow_availability_refresh_status_ffi(
+    FollowAvailabilityRefreshStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_follow_availability_source_ffi(
+    FollowAvailabilitySourceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_follow_availability_state_ffi(
+    FollowAvailabilityStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_app_component_ffi(
+    GroupAppComponentFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_change_not_delivered_ffi(
+    GroupChangeNotDeliveredFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_commit_delivery_ffi(
+    GroupCommitDeliveryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_commit_refusal_cause_ffi(
+    GroupCommitRefusalCauseFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_commit_refused_relay_ffi(
+    GroupCommitRefusedRelayFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_conversation_snapshot_ffi(
+    GroupConversationSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_creation_result_ffi(
+    GroupCreationResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_details_ffi(
+    GroupDetailsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_event_kind_ffi(
+    GroupEventKindFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_evolution_phase_ffi(
+    GroupEvolutionPhaseFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_evolution_status_ffi(
+    GroupEvolutionStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_invite_decline_result_ffi(
+    GroupInviteDeclineResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_invite_result_ffi(
+    GroupInviteResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_leave_failure_ffi(
+    GroupLeaveFailureFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_lifecycle_state_ffi(
+    GroupLifecycleStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_maintenance_status_ffi(
+    GroupMaintenanceStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_management_state_ffi(
+    GroupManagementStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_member_action_state_ffi(
+    GroupMemberActionStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_member_details_ffi(
+    GroupMemberDetailsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_mutation_result_ffi(
+    GroupMutationResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_pending_commit_ffi(
+    GroupPendingCommitFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_pending_commit_state_ffi(
+    GroupPendingCommitStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_push_debug_info_ffi(
+    GroupPushDebugInfoFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_push_token_debug_entry_ffi(
+    GroupPushTokenDebugEntryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_recovery_status_ffi(
+    GroupRecoveryStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_rejoin_invitation_ffi(
+    GroupRejoinInvitationFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_roster_ffi(
+    GroupRosterFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_system_event_ffi(
+    GroupSystemEventFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_group_system_event_provenance_ffi(
+    GroupSystemEventProvenanceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_history_import_provenance_ffi(
+    HistoryImportProvenanceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_history_import_source_ffi(
+    HistoryImportSourceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_history_notice_cause_ffi(
+    HistoryNoticeCauseFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_history_notice_ffi(
+    HistoryNoticeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_host_performance_operation_ffi(
+    HostPerformanceOperationFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_host_performance_outcome_ffi(
+    HostPerformanceOutcomeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_i_32(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_identity_creation_result_ffi(
+    IdentityCreationResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_initial_group_image_ffi(
+    InitialGroupImageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_installed_custom_emoji_asset_ffi(
+    InstalledCustomEmojiAssetFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_installed_custom_emoji_ffi(
+    InstalledCustomEmojiFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_installed_emoji_set_state_ffi(
+    InstalledEmojiSetStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_invite_cancel_reason_ffi(
+    InviteCancelReasonFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_invite_delivery_ffi(
+    InviteDeliveryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_invite_delivery_problem_ffi(
+    InviteDeliveryProblemFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_invite_delivery_state_ffi(
+    InviteDeliveryStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_invite_device_delivery_ffi(
+    InviteDeviceDeliveryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_invite_members_result_ffi(
+    InviteMembersResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_invite_relay_counts_ffi(
+    InviteRelayCountsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_isize(PlatformInt64 self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_key_package_maintenance_status_ffi(
+    KeyPackageMaintenanceStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_link_chat_progress_ffi(
+    LinkChatProgressFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_linked_device_ffi(
+    LinkedDeviceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_linked_device_status_ffi(
+    LinkedDeviceStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_String(List<String> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_account_attachment_entry_ffi(
+    List<AccountAttachmentEntryFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_account_attention_entry_ffi(
+    List<AccountAttentionEntryFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_account_devices_blocker_ffi(
+    List<AccountDevicesBlockerFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_account_key_package_ffi(
+    List<AccountKeyPackageFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_account_key_package_inventory_entry_ffi(
+    List<AccountKeyPackageInventoryEntryFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_account_key_package_relay_event_ffi(
+    List<AccountKeyPackageRelayEventFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_account_relay_warning_ffi(
+    List<AccountRelayWarningFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_account_summary_ffi(
+    List<AccountSummaryFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_account_unread_ffi(
+    List<AccountUnreadFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_app_blob_endpoint_ffi(
+    List<AppBlobEndpointFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_app_group_member_ids_ffi(
+    List<AppGroupMemberIdsFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_app_group_member_record_ffi(
+    List<AppGroupMemberRecordFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_app_group_record_ffi(
+    List<AppGroupRecordFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_app_message_record_ffi(
+    List<AppMessageRecordFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_app_quarantined_group_ffi(
+    List<AppQuarantinedGroupFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_attachment_body_removal_ffi(
+    List<AttachmentBodyRemovalFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_attachment_entry_ffi(
+    List<AttachmentEntryFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_attachment_local_asset_ffi(
+    List<AttachmentLocalAssetFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_attachment_local_target_ffi(
+    List<AttachmentLocalTargetFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_attachment_transfer_status_ffi(
+    List<AttachmentTransferStatusFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_audit_delivery_status_v_5_ffi(
+    List<AuditDeliveryStatusV5Ffi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_audit_log_file_ffi(
+    List<AuditLogFileFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_avatar_asset_ffi(
+    List<AvatarAssetFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_avatar_bytes_ffi(
+    List<AvatarBytesFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_backup_history_availability_ffi(
+    List<BackupHistoryAvailabilityFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_blocked_user_ffi(
+    List<BlockedUserFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_cached_identity_projection_ffi(
+    List<CachedIdentityProjectionFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_chat_attachment_usage_ffi(
+    List<ChatAttachmentUsageFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_chat_closed_to_linked_devices_ffi(
+    List<ChatClosedToLinkedDevicesFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_chat_history_import_ffi(
+    List<ChatHistoryImportFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_chat_list_filter_node_ffi(
+    List<ChatListFilterNodeFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_chat_list_row_ffi(
+    List<ChatListRowFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_compromise_warning_item_ffi(
+    List<CompromiseWarningItemFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_content_report_ffi(
+    List<ContentReportFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_conversation_identity_ffi(
+    List<ConversationIdentityFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_conversation_message_ffi(
+    List<ConversationMessageFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_conversation_reaction_ffi(
+    List<ConversationReactionFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_device_group_move_sibling_ffi(
+    List<DeviceGroupMoveSiblingFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_device_group_move_view_ffi(
+    List<DeviceGroupMoveViewFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_device_link_emoji_ffi(
+    List<DeviceLinkEmojiFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_device_link_prompt_ffi(
+    List<DeviceLinkPromptFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_duration_histogram_bucket_ffi(
+    List<DurationHistogramBucketFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_emoji_set_emoji_ffi(
+    List<EmojiSetEmojiFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_emoji_set_ffi(
+    List<EmojiSetFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_emoji_skip_ffi(
+    List<EmojiSkipFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_follow_availability_ffi(
+    List<FollowAvailabilityFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_group_change_not_delivered_ffi(
+    List<GroupChangeNotDeliveredFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_group_commit_refused_relay_ffi(
+    List<GroupCommitRefusedRelayFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_group_evolution_status_ffi(
+    List<GroupEvolutionStatusFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_group_leave_failure_ffi(
+    List<GroupLeaveFailureFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_group_member_action_state_ffi(
+    List<GroupMemberActionStateFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_group_member_details_ffi(
+    List<GroupMemberDetailsFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_group_push_token_debug_entry_ffi(
+    List<GroupPushTokenDebugEntryFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_group_rejoin_invitation_ffi(
+    List<GroupRejoinInvitationFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_history_notice_ffi(
+    List<HistoryNoticeFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_installed_custom_emoji_ffi(
+    List<InstalledCustomEmojiFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_invite_delivery_ffi(
+    List<InviteDeliveryFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_invite_device_delivery_ffi(
+    List<InviteDeviceDeliveryFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_link_chat_progress_ffi(
+    List<LinkChatProgressFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_linked_device_ffi(
+    List<LinkedDeviceFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_list_String(
+    List<List<String>> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_list_markdown_table_cell_ffi(
+    List<List<MarkdownTableCellFfi>> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_maintenance_obligation_ffi(
+    List<MaintenanceObligationFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_markdown_alignment_ffi(
+    List<MarkdownAlignmentFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_markdown_block_ffi(
+    List<MarkdownBlockFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_markdown_inline_ffi(
+    List<MarkdownInlineFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_markdown_list_item_ffi(
+    List<MarkdownListItemFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_markdown_table_cell_ffi(
+    List<MarkdownTableCellFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_media_attachment_outcome_ffi(
+    List<MediaAttachmentOutcomeFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_media_attachment_reference_ffi(
+    List<MediaAttachmentReferenceFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_media_file_upload_attachment_request_ffi(
+    List<MediaFileUploadAttachmentRequestFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_media_locator_ffi(
+    List<MediaLocatorFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_media_record_ffi(
+    List<MediaRecordFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_media_upload_attachment_request_ffi(
+    List<MediaUploadAttachmentRequestFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_media_upload_attachment_result_ffi(
+    List<MediaUploadAttachmentResultFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_member_resolution_outcome_ffi(
+    List<MemberResolutionOutcomeFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_message_draft_attachment_ffi(
+    List<MessageDraftAttachmentFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_message_draft_attachment_input_ffi(
+    List<MessageDraftAttachmentInputFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_message_draft_attachment_summary_ffi(
+    List<MessageDraftAttachmentSummaryFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_message_draft_summary_ffi(
+    List<MessageDraftSummaryFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_message_tag_ffi(
+    List<MessageTagFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_missing_relay_list_kind_ffi(
+    List<MissingRelayListKindFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_native_startup_observation_ffi(
+    List<NativeStartupObservationFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_notification_update_ffi(
+    List<NotificationUpdateFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_onboarding_action_ffi(
+    List<OnboardingActionFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_onboarding_device_package_ffi(
+    List<OnboardingDevicePackageFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_onboarding_finding_ffi(
+    List<OnboardingFindingFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_onboarding_relay_tag_change_ffi(
+    List<OnboardingRelayTagChangeFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_onboarding_relay_tag_ffi(
+    List<OnboardingRelayTagFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_onboarding_step_state_ffi(
+    List<OnboardingStepStateFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_pending_welcome_delivery_ffi(
+    List<PendingWelcomeDeliveryFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_poll_option_result_ffi(
+    List<PollOptionResultFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_poll_vote_ffi(
+    List<PollVoteFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prepared_group_image_upload_ffi(
+    List<PreparedGroupImageUploadFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_presented_chat_row_ffi(
+    List<PresentedChatRowFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_f_64_strict(
+    Float64List self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_u_16_strict(
+    Uint16List self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_u_32_strict(
+    Uint32List self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_u_64_strict(
+    Uint64List self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_u_8_loose(List<int> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_prim_u_8_strict(
@@ -240,25 +11733,2237 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_product_event_property_ffi(
+    List<ProductEventPropertyFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_product_event_schema_ffi(
+    List<ProductEventSchemaFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_product_property_schema_ffi(
+    List<ProductPropertySchemaFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_public_event_preview_ffi(
+    List<PublicEventPreviewFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_relay_endpoint_classification_ffi(
+    List<RelayEndpointClassificationFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_relay_event_limit_ffi(
+    List<RelayEventLimitFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_relay_failure_ffi(
+    List<RelayFailureFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_relay_health_row_ffi(
+    List<RelayHealthRowFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_relay_liveness_ffi(
+    List<RelayLivenessFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_relay_repair_action_ffi(
+    List<RelayRepairActionFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_relay_role_ffi(
+    List<RelayRoleFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_report_dismissal_ffi(
+    List<ReportDismissalFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_retained_attachment_summary_ffi(
+    List<RetainedAttachmentSummaryFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_retention_sweep_group_outcome_ffi(
+    List<RetentionSweepGroupOutcomeFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_runtime_performance_snapshot_ffi(
+    List<RuntimePerformanceSnapshotFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_selected_message_draft_attachment_ffi(
+    List<SelectedMessageDraftAttachmentFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_sticker_ffi(
+    List<StickerFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_sticker_pack_ffi(
+    List<StickerPackFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_timeline_edit_version_ffi(
+    List<TimelineEditVersionFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_timeline_message_change_ffi(
+    List<TimelineMessageChangeFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_timeline_message_record_ffi(
+    List<TimelineMessageRecordFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_timeline_reaction_emoji_ffi(
+    List<TimelineReactionEmojiFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_timeline_user_reaction_ffi(
+    List<TimelineUserReactionFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_transport_fanout_status_ffi(
+    List<TransportFanoutStatusFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_unrecognized_sign_in_ffi(
+    List<UnrecognizedSignInFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_user_directory_search_result_ffi(
+    List<UserDirectorySearchResultFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_local_cleanup_report_ffi(
+    LocalCleanupReportFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_local_push_registration_debug_ffi(
+    LocalPushRegistrationDebugFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_local_send_acceptance_ffi(
+    LocalSendAcceptanceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_local_send_status_ffi(
+    LocalSendStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_maintenance_obligation_ffi(
+    MaintenanceObligationFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_maintenance_phase_ffi(
+    MaintenancePhaseFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_maintenance_run_summary_ffi(
+    MaintenanceRunSummaryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_maintenance_trigger_ffi(
+    MaintenanceTriggerFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_markdown_alignment_ffi(
+    MarkdownAlignmentFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_markdown_autolink_kind_ffi(
+    MarkdownAutolinkKindFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_markdown_block_ffi(
+    MarkdownBlockFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_markdown_code_block_kind_ffi(
+    MarkdownCodeBlockKindFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_markdown_document_ffi(
+    MarkdownDocumentFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_markdown_inline_ffi(
+    MarkdownInlineFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_markdown_link_destination_kind_ffi(
+    MarkdownLinkDestinationKindFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_markdown_list_item_ffi(
+    MarkdownListItemFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_markdown_list_kind_ffi(
+    MarkdownListKindFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_markdown_nostr_entity_ffi(
+    MarkdownNostrEntityFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_markdown_nostr_hrp_ffi(
+    MarkdownNostrHrpFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_markdown_table_cell_ffi(
+    MarkdownTableCellFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_markdown_timestamp_style_ffi(
+    MarkdownTimestampStyleFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_marmot_deployment_ffi(
+    MarmotDeploymentFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_marmot_event_ffi(
+    MarmotEventFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_marmot_kit_error(
+    MarmotKitError self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_marmot_options(MarmotOptions self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_match_quality_ffi(
+    MatchQualityFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_matched_field_ffi(
+    MatchedFieldFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_media_attachment_outcome_ffi(
+    MediaAttachmentOutcomeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_media_attachment_reference_ffi(
+    MediaAttachmentReferenceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_media_attachment_rejection_ffi(
+    MediaAttachmentRejectionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_media_attachment_rejection_kind_ffi(
+    MediaAttachmentRejectionKindFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_media_download_result_ffi(
+    MediaDownloadResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_media_file_upload_attachment_request_ffi(
+    MediaFileUploadAttachmentRequestFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_media_file_upload_request_ffi(
+    MediaFileUploadRequestFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_media_locator_ffi(
+    MediaLocatorFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_media_record_ffi(
+    MediaRecordFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_media_upload_attachment_request_ffi(
+    MediaUploadAttachmentRequestFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_media_upload_attachment_result_ffi(
+    MediaUploadAttachmentResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_media_upload_request_ffi(
+    MediaUploadRequestFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_media_upload_result_ffi(
+    MediaUploadResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_media_upload_submission_ffi(
+    MediaUploadSubmissionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_member_key_package_prewarm_summary_ffi(
+    MemberKeyPackagePrewarmSummaryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_member_ref_ffi(MemberRefFfi self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_member_resolution_outcome_ffi(
+    MemberResolutionOutcomeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_member_resolution_status_ffi(
+    MemberResolutionStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_message_draft_attachment_ffi(
+    MessageDraftAttachmentFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_message_draft_attachment_file_request_ffi(
+    MessageDraftAttachmentFileRequestFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_message_draft_attachment_input_ffi(
+    MessageDraftAttachmentInputFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_message_draft_attachment_summary_ffi(
+    MessageDraftAttachmentSummaryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_message_draft_ffi(
+    MessageDraftFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_message_draft_summary_ffi(
+    MessageDraftSummaryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_message_tag_ffi(MessageTagFfi self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_message_update_ffi(
+    MessageUpdateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_missing_key_package_reason_ffi(
+    MissingKeyPackageReasonFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_missing_relay_list_kind_ffi(
+    MissingRelayListKindFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_moderation_report_config_ffi(
+    ModerationReportConfigFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_moderation_report_origin_ffi(
+    ModerationReportOriginFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_moderation_report_outcome_ffi(
+    ModerationReportOutcomeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_native_startup_observation_ffi(
+    NativeStartupObservationFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_native_startup_outcome_ffi(
+    NativeStartupOutcomeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_native_startup_snapshot_ffi(
+    NativeStartupSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_native_startup_stage_ffi(
+    NativeStartupStageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_new_device_link_state_ffi(
+    NewDeviceLinkStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_nip_46_error_ffi(
+    Nip46ErrorFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_nip_46_permissions_ffi(
+    Nip46PermissionsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_nip_46_state_ffi(
+    Nip46StateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_nip_46_status_ffi(
+    Nip46StatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_notification_collection_status_ffi(
+    NotificationCollectionStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_notification_settings_ffi(
+    NotificationSettingsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_notification_traffic_class_ffi(
+    NotificationTrafficClassFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_notification_trigger_ffi(
+    NotificationTriggerFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_notification_update_ffi(
+    NotificationUpdateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_notification_user_ffi(
+    NotificationUserFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_notification_wake_source_ffi(
+    NotificationWakeSourceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_action_ffi(
+    OnboardingActionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_check_outcome_ffi(
+    OnboardingCheckOutcomeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_check_purpose_ffi(
+    OnboardingCheckPurposeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_created_inbox_list_ffi(
+    OnboardingCreatedInboxListFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_device_discovery_ffi(
+    OnboardingDeviceDiscoveryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_device_package_ffi(
+    OnboardingDevicePackageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_finding_context_ffi(
+    OnboardingFindingContextFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_finding_ffi(
+    OnboardingFindingFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_issue_ffi(
+    OnboardingIssueFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_options_ffi(
+    OnboardingOptionsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_relay_capability_ffi(
+    OnboardingRelayCapabilityFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_relay_removal_reason_ffi(
+    OnboardingRelayRemovalReasonFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_relay_repair_ffi(
+    OnboardingRelayRepairFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_relay_repair_mode_ffi(
+    OnboardingRelayRepairModeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_relay_tag_change_ffi(
+    OnboardingRelayTagChangeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_relay_tag_disposition_ffi(
+    OnboardingRelayTagDispositionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_relay_tag_ffi(
+    OnboardingRelayTagFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_relay_tag_role_ffi(
+    OnboardingRelayTagRoleFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_repair_proposal_ffi(
+    OnboardingRepairProposalFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_single_device_notice_ffi(
+    OnboardingSingleDeviceNoticeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_snapshot_ffi(
+    OnboardingSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_status_ffi(
+    OnboardingStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_step_ffi(
+    OnboardingStepFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_onboarding_step_state_ffi(
+    OnboardingStepStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_open_ranking_provider_ffi(
+    OpenRankingProviderFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    AccountAttachmentCursor? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    AttachmentHistoryCursor? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    ChatStorageCursor? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    MessageDraftRevisionFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    RetainedAttachmentsCursor? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_String(String? self, SseSerializer serializer);
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    AccountAttachmentCursor? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    AttachmentHistoryCursor? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    ChatListDraftVersionFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    ChatStorageCursor? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
+    DartSecretStore? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    RetainedAttachmentsCursor? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_account_attention_snapshot_ffi(
+    AccountAttentionSnapshotFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_account_devices_block_ffi(
+    AccountDevicesBlockFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_agent_item_ffi(
+    AgentItemFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_app_group_record_ffi(
+    AppGroupRecordFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_attachment_acquisition_mode_ffi(
+    AttachmentAcquisitionModeFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_attachment_entry_ffi(
+    AttachmentEntryFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_attachment_handoff_ffi(
+    AttachmentHandoffFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_attachment_transfer_snapshot_ffi(
+    AttachmentTransferSnapshotFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_audit_delivery_backlog_v_5_ffi(
+    AuditDeliveryBacklogV5Ffi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_audit_delivery_failure_v_5_ffi(
+    AuditDeliveryFailureV5Ffi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_audit_otlp_tracker_result_v_5_ffi(
+    AuditOtlpTrackerResultV5Ffi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_avatar_acquisition_state_ffi(
+    AvatarAcquisitionStateFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_avatar_asset_ffi(
+    AvatarAssetFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_backup_restore_status_ffi(
+    BackupRestoreStatusFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_block_list_snapshot_ffi(
+    BlockListSnapshotFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_bool(bool? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_chat_list_attachment_kind_ffi(
+    ChatListAttachmentKindFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_chat_list_avatar_ffi(
+    ChatListAvatarFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_chat_list_message_preview_ffi(
+    ChatListMessagePreviewFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_chat_list_row_ffi(
+    ChatListRowFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_chat_list_subscription_update_ffi(
+    ChatListSubscriptionUpdateFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_chat_list_window_snapshot_ffi(
+    ChatListWindowSnapshotFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_conversation_system_references_ffi(
+    ConversationSystemReferencesFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_conversation_window_snapshot_ffi(
+    ConversationWindowSnapshotFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_created_group_ffi(
+    CreatedGroupFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_cursor_persistence_ffi(
+    CursorPersistenceFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_disband_request_ffi(
+    DisbandRequestFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_emoji_set_ffi(
+    EmojiSetFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_encrypted_media_version_ffi(
+    EncryptedMediaVersionFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_event_size_class_ffi(
+    EventSizeClassFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_existing_direct_conversation_ffi(
+    ExistingDirectConversationFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_group_app_component_ffi(
+    GroupAppComponentFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_group_commit_delivery_ffi(
+    GroupCommitDeliveryFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_group_pending_commit_ffi(
+    GroupPendingCommitFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_group_system_event_ffi(
+    GroupSystemEventFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_history_import_provenance_ffi(
+    HistoryImportProvenanceFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_history_import_source_ffi(
+    HistoryImportSourceFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_i_64(
+    PlatformInt64? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_initial_group_image_ffi(
+    InitialGroupImageFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_installed_emoji_set_state_ffi(
+    InstalledEmojiSetStateFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_invite_delivery_problem_ffi(
+    InviteDeliveryProblemFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_key_package_maintenance_status_ffi(
+    KeyPackageMaintenanceStatusFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_local_send_acceptance_ffi(
+    LocalSendAcceptanceFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_local_send_status_ffi(
+    LocalSendStatusFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_marmot_event_ffi(
+    MarmotEventFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_message_draft_ffi(
+    MessageDraftFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_message_update_ffi(
+    MessageUpdateFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_moderation_report_config_ffi(
+    ModerationReportConfigFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_new_device_link_state_ffi(
+    NewDeviceLinkStateFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_nip_46_error_ffi(
+    Nip46ErrorFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_notification_update_ffi(
+    NotificationUpdateFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_onboarding_created_inbox_list_ffi(
+    OnboardingCreatedInboxListFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_onboarding_relay_repair_ffi(
+    OnboardingRelayRepairFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_onboarding_repair_proposal_ffi(
+    OnboardingRepairProposalFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_onboarding_single_device_notice_ffi(
+    OnboardingSingleDeviceNoticeFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_onboarding_snapshot_ffi(
+    OnboardingSnapshotFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_open_ranking_provider_ffi(
+    OpenRankingProviderFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_oversized_artifact_ffi(
+    OversizedArtifactFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_poll_projection_ffi(
+    PollProjectionFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_presented_chat_list_update_ffi(
+    PresentedChatListUpdateFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_presented_chat_row_ffi(
+    PresentedChatRowFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_push_registration_ffi(
+    PushRegistrationFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_relay_health_fault_ffi(
+    RelayHealthFaultFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_relay_policy_ffi(
+    RelayPolicyFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_relay_telemetry_resource_ffi(
+    RelayTelemetryResourceFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_relay_warning_severity_ffi(
+    RelayWarningSeverityFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_selected_message_draft_content_ffi(
+    SelectedMessageDraftContentFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_send_summary_ffi(
+    SendSummaryFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_sticker_ffi(
+    StickerFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_sticker_pack_ffi(
+    StickerPackFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_sticker_ref_ffi(
+    StickerRefFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_timeline_edit_summary_ffi(
+    TimelineEditSummaryFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_timeline_message_record_ffi(
+    TimelineMessageRecordFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_timeline_page_ffi(
+    TimelinePageFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_timeline_reply_preview_ffi(
+    TimelineReplyPreviewFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_timeline_subscription_update_ffi(
+    TimelineSubscriptionUpdateFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_timeline_thread_ref_ffi(
+    TimelineThreadRefFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_u_16(int? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_u_64(BigInt? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_user_profile_metadata_ffi(
+    UserProfileMetadataFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_user_search_update_ffi(
+    UserSearchUpdateFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_String(List<String>? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_list_prim_u_64_strict(
+    Uint64List? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_prim_u_8_strict(
+    Uint8List? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_relay_liveness_ffi(
+    List<RelayLivenessFfi>? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_oversized_artifact_ffi(
+    OversizedArtifactFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_pending_welcome_delivery_ffi(
+    PendingWelcomeDeliveryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_periodic_maintenance_policy_ffi(
+    PeriodicMaintenancePolicyFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_poll_option_result_ffi(
+    PollOptionResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_poll_projection_ffi(
+    PollProjectionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_poll_type_ffi(PollTypeFfi self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_poll_vote_ffi(PollVoteFfi self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_poll_vote_page_ffi(
+    PollVotePageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_prepared_group_image_upload_ffi(
+    PreparedGroupImageUploadFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_prepared_group_image_upload_state_ffi(
+    PreparedGroupImageUploadStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_presentation_resolution_ffi(
+    PresentationResolutionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_presentation_source_ffi(
+    PresentationSourceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_presentation_text_ffi(
+    PresentationTextFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_presentation_version_ffi(
+    PresentationVersionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_presented_chat_list_snapshot_ffi(
+    PresentedChatListSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_presented_chat_list_update_ffi(
+    PresentedChatListUpdateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_presented_chat_row_ffi(
+    PresentedChatRowFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_product_analytics_activity_ffi(
+    ProductAnalyticsActivityFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_product_analytics_metadata_ffi(
+    ProductAnalyticsMetadataFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_product_analytics_runtime_config_ffi(
+    ProductAnalyticsRuntimeConfigFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_product_event_ffi(
+    ProductEventFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_product_event_mode_ffi(
+    ProductEventModeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_product_event_property_ffi(
+    ProductEventPropertyFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_product_event_schema_ffi(
+    ProductEventSchemaFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_product_property_kind_ffi(
+    ProductPropertyKindFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_product_property_schema_ffi(
+    ProductPropertySchemaFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_product_record_result_ffi(
+    ProductRecordResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_public_event_preview_ffi(
+    PublicEventPreviewFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_public_event_preview_state_ffi(
+    PublicEventPreviewStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_push_platform_ffi(
+    PushPlatformFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_push_registration_ffi(
+    PushRegistrationFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_push_registration_share_outcome_ffi(
+    PushRegistrationShareOutcomeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_push_registration_share_status_ffi(
+    PushRegistrationShareStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_push_registration_sync_result_ffi(
+    PushRegistrationSyncResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_received_message_ffi(
+    ReceivedMessageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_recovery_words_ffi(
+    RecoveryWordsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_endpoint_classification_ffi(
+    RelayEndpointClassificationFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_endpoint_policy_ffi(
+    RelayEndpointPolicyFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_event_limit_ffi(
+    RelayEventLimitFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_failure_ffi(
+    RelayFailureFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_health_fault_ffi(
+    RelayHealthFaultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_health_ffi(
+    RelayHealthFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_health_row_ffi(
+    RelayHealthRowFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_health_state_ffi(
+    RelayHealthStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_list_ffi(RelayListFfi self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_relay_list_presence_ffi(
+    RelayListPresenceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_liveness_ffi(
+    RelayLivenessFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_policy_ffi(
+    RelayPolicyFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_repair_action_ffi(
+    RelayRepairActionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_role_ffi(RelayRoleFfi self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_relay_status_ffi(
+    RelayStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_telemetry_resource_ffi(
+    RelayTelemetryResourceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_telemetry_runtime_config_ffi(
+    RelayTelemetryRuntimeConfigFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_telemetry_settings_ffi(
+    RelayTelemetrySettingsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_warning_kind_ffi(
+    RelayWarningKindFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_relay_warning_severity_ffi(
+    RelayWarningSeverityFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_report_dismissal_ffi(
+    ReportDismissalFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_report_dismissal_page_ffi(
+    ReportDismissalPageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_report_reason_ffi(
+    ReportReasonFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_retained_attachment_summary_ffi(
+    RetainedAttachmentSummaryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_retained_attachments_page_ffi(
+    RetainedAttachmentsPageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_retention_sweep_group_outcome_ffi(
+    RetentionSweepGroupOutcomeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_retention_sweep_report_ffi(
+    RetentionSweepReportFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_retention_sweep_status_ffi(
+    RetentionSweepStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_runtime_message_received_ffi(
+    RuntimeMessageReceivedFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_runtime_performance_snapshot_ffi(
+    RuntimePerformanceSnapshotFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_runtime_projection_update_ffi(
+    RuntimeProjectionUpdateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_search_update_trigger_ffi(
+    SearchUpdateTriggerFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_secure_delete_expired_result_ffi(
+    SecureDeleteExpiredResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_selected_avatar_ffi(
+    SelectedAvatarFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_selected_chat_preview_ffi(
+    SelectedChatPreviewFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_selected_message_draft_attachment_ffi(
+    SelectedMessageDraftAttachmentFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_selected_message_draft_content_ffi(
+    SelectedMessageDraftContentFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_selected_message_draft_ffi(
+    SelectedMessageDraftFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_self_membership_ffi(
+    SelfMembershipFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_send_accept_disposition_ffi(
+    SendAcceptDispositionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_send_maintenance_disposition_ffi(
+    SendMaintenanceDispositionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_send_summary_ffi(
+    SendSummaryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_sign_in_response_ffi(
+    SignInResponseFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_sign_out_outcome_ffi(
+    SignOutOutcomeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_sticker_asset_ffi(
+    StickerAssetFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_sticker_ffi(StickerFfi self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sticker_import_result_ffi(
+    StickerImportResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_sticker_pack_ffi(
+    StickerPackFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_sticker_ref_ffi(StickerRefFfi self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sticker_sync_result_ffi(
+    StickerSyncResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_timeline_edit_history_page_ffi(
+    TimelineEditHistoryPageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_timeline_edit_summary_ffi(
+    TimelineEditSummaryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_timeline_edit_version_ffi(
+    TimelineEditVersionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_timeline_message_change_ffi(
+    TimelineMessageChangeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_timeline_message_query_ffi(
+    TimelineMessageQueryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_timeline_message_record_ffi(
+    TimelineMessageRecordFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_timeline_page_ffi(
+    TimelinePageFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_timeline_projection_update_ffi(
+    TimelineProjectionUpdateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_timeline_reaction_emoji_ffi(
+    TimelineReactionEmojiFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_timeline_reaction_summary_ffi(
+    TimelineReactionSummaryFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_timeline_remove_reason_ffi(
+    TimelineRemoveReasonFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_timeline_reply_preview_ffi(
+    TimelineReplyPreviewFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_timeline_subscription_update_ffi(
+    TimelineSubscriptionUpdateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_timeline_thread_ref_ffi(
+    TimelineThreadRefFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_timeline_update_trigger_ffi(
+    TimelineUpdateTriggerFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_timeline_user_reaction_ffi(
+    TimelineUserReactionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_transport_fanout_status_ffi(
+    TransportFanoutStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_u_16(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_u_32(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_u_64(BigInt self, SseSerializer serializer);
+
+  @protected
   void sse_encode_u_8(int self, SseSerializer serializer);
 
   @protected
   void sse_encode_unit(void self, SseSerializer serializer);
 
   @protected
+  void sse_encode_unrecognized_sign_in_ffi(
+    UnrecognizedSignInFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_unrecognized_sign_in_state_ffi(
+    UnrecognizedSignInStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_usage_diagnostics_decision_ffi(
+    UsageDiagnosticsDecisionFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_usage_diagnostics_settings_ffi(
+    UsageDiagnosticsSettingsFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_usage_diagnostics_status_ffi(
+    UsageDiagnosticsStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_user_directory_search_result_ffi(
+    UserDirectorySearchResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_user_emoji_list_ffi(
+    UserEmojiListFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_user_profile_metadata_ffi(
+    UserProfileMetadataFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_user_search_update_ffi(
+    UserSearchUpdateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_usize(BigInt self, SseSerializer serializer);
 
   @protected
-  void sse_encode_i_32(int self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_bool(bool self, SseSerializer serializer);
+  void sse_encode_wipe_outcome_ffi(
+    WipeOutcomeFfi self,
+    SseSerializer serializer,
+  );
 }
 
 // Section: wire_class
 
 class RustLibWire implements BaseWire {
   RustLibWire.fromExternalLibrary(ExternalLibrary lib);
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentVersion(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentVersion(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentVersion(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentVersion(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttentionSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttentionSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttentionSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttentionSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryVersion(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryVersion(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryVersion(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryVersion(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentTransferSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentTransferSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentTransferSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentTransferSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBackupRestoreSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBackupRestoreSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBackupRestoreSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBackupRestoreSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBlockListSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBlockListSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBlockListSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBlockListSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListWindowSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListWindowSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListWindowSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListWindowSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatsSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatsSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatsSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatsSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
+        ptr,
+      );
 
   void
   rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartExternalAccountSigner(
@@ -291,6 +13996,246 @@ class RustLibWire implements BaseWire {
       .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
         ptr,
       );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEmojiSetInstallControlFfi(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEmojiSetInstallControlFfi(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEmojiSetInstallControlFfi(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEmojiSetInstallControlFfi(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEventsSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEventsSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEventsSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEventsSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupStateSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupStateSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupStateSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupStateSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMarmot(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMarmot(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMarmot(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMarmot(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaFileTransferControlFfi(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaFileTransferControlFfi(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaFileTransferControlFfi(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaFileTransferControlFfi(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessagesSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessagesSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessagesSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessagesSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNip46SessionFfi(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNip46SessionFfi(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNip46SessionFfi(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNip46SessionFfi(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationsSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationsSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationsSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationsSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOnboardingSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOnboardingSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOnboardingSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOnboardingSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPresentedChatListSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPresentedChatListSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPresentedChatListSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPresentedChatListSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRelayLivenessSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRelayLivenessSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRelayLivenessSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRelayLivenessSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTimelineMessagesSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTimelineMessagesSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTimelineMessagesSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTimelineMessagesSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUserSearchSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUserSearchSubscription(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUserSearchSubscription(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUserSearchSubscription(
+        ptr,
+      );
 }
 
 @JS('wasm_bindgen')
@@ -299,6 +14244,146 @@ external RustLibWasmModule get wasmModule;
 @JS()
 @anonymous
 extension type RustLibWasmModule._(JSObject _) implements JSObject {
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentCursor(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentVersion(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttachmentVersion(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttentionSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAccountAttentionSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryCursor(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryVersion(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentHistoryVersion(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentTransferSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAttachmentTransferSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBackupRestoreSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBackupRestoreSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBlockListSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBlockListSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListDraftVersionFfi(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListWindowSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatListWindowSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatsSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatsSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
+    int ptr,
+  );
+
   external void
   rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartExternalAccountSigner(
     int ptr,
@@ -316,6 +14401,156 @@ extension type RustLibWasmModule._(JSObject _) implements JSObject {
 
   external void
   rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEmojiSetInstallControlFfi(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEmojiSetInstallControlFfi(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEventsSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEventsSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupStateSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerGroupStateSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMarmot(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMarmot(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaFileTransferControlFfi(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaFileTransferControlFfi(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessagesSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessagesSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNip46SessionFfi(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNip46SessionFfi(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationsSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationsSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOnboardingSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOnboardingSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPresentedChatListSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPresentedChatListSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRelayLivenessSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRelayLivenessSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTimelineMessagesSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTimelineMessagesSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUserSearchSubscription(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUserSearchSubscription(
     int ptr,
   );
 }
