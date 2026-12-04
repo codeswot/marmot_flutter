@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# Moves the pin to an upstream marmot-protocol/mdk tag: everything copied from upstream is re-copied
+# from upstream's own files at that tag, nothing is hand-maintained.
+#   tool/bump.sh <tag> [--pin-only]
+# --pin-only stops after rewriting the pin files (CI then installs the new Rust and Odin from
+# MARMOT_VERSION and runs the full script again, which finds the pin files already current).
+# Needs network, git, just, ODIN (for generate/test) and flutter_rust_bridge_codegen 2.12.0.
+# Optional env: BUMP_LOG (append command output), BUMP_SUMMARY (write the markdown summary there).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+tag=${1:?usage: tool/bump.sh <tag> [--pin-only]}
+pin_only=${2:-}
+die() { echo "bump: $*" >&2; exit 1; }
+
+results=()
+summary() {
+  local rc=$?
+  {
+    echo "### Results for $tag"
+    printf -- '- %s\n' "${results[@]}"
+    echo
+    echo "### api/surface.txt"
+    if [ -n "$(git status --porcelain api/surface.txt)" ]; then
+      echo "added: $(git diff -U0 api/surface.txt | grep -c '^+[^+]' || true), removed: $(git diff -U0 api/surface.txt | grep -c '^-[^-]' || true)"
+      echo '```diff'; git diff -U0 api/surface.txt | grep '^[+-][^+-]' | head -n 200; echo '```'
+    else
+      echo "unchanged"
+    fi
+  } | tee -a "${BUMP_SUMMARY:-/dev/null}"
+  rm -rf "${tmp:-}"
+  exit $rc
+}
+step() { # step <name> <cmd...>: run, record, stop on failure
+  local name=$1 rc; shift; echo "== $name"
+  set +e; "$@" 2>&1 | tee -a "${BUMP_LOG:-/dev/null}"; rc=${PIPESTATUS[0]}; set -e
+  if [ "$rc" = 0 ]; then results+=("pass: $name"); else results+=("FAIL: $name"); exit 1; fi
+}
+tmp=$(mktemp -d); trap summary EXIT
+
+git clone -q -c advice.detachedHead=false --depth 1 --branch "$tag" https://github.com/marmot-protocol/mdk "$tmp/up" || die "cannot clone tag $tag"
+up=$tmp/up
+commit=$(git -C "$up" rev-parse HEAD)
+need() { [ -f "$up/$1" ] || die "upstream $tag has no $1"; }
+for f in Cargo.toml Cargo.lock rust-toolchain.toml crates/marmot-markdown/build.rs crates/marmot-markdown/README.md \
+  crates/marmot-uniffi/kotlin-support/io/crates/keyring/Keyring.kt crates/marmot-uniffi/apple-privacy/PrivacyInfo.xcprivacy; do need "$f"; done
+
+# Toolchain and Odin
+rust=$(sed -n 's/^channel = "\(.*\)"/\1/p' "$up/rust-toolchain.toml")
+[ -n "$rust" ] || die "no channel in upstream rust-toolchain.toml"
+short=$(sed -n 's/^const ODIN_REVISION: &str = "\([0-9a-f]*\)";/\1/p' "$up/crates/marmot-markdown/build.rs")
+read -r odin odin_commit < <(sed -n 's/.*Odin `\([^`]*\)` at commit `\([0-9a-f]\{40\}\)`.*/\1 \2/p' "$up/crates/marmot-markdown/README.md" | head -n1)
+[ -n "$short" ] && [ -n "${odin:-}" ] || die "cannot read Odin pin from marmot-markdown build.rs / README.md"
+case $odin_commit in "$short"*) ;; *) die "Odin commit $odin_commit (README) does not match ODIN_REVISION $short (build.rs)";; esac
+
+printf 'tag=%s\ncommit=%s\nodin=%s\nodin-commit=%s\nrust=%s\n' "$tag" "$commit" "$odin" "$odin_commit" "$rust" > MARMOT_VERSION
+sed "s/^channel = .*/channel = \"$rust\"/" rust/rust-toolchain.toml > "$tmp/t" && mv "$tmp/t" rust/rust-toolchain.toml
+
+# rust/Cargo.toml: tag, and the [patch.crates-io] entries
+grep -q '^upstream = .*tag = "' rust/Cargo.toml || die "no upstream tag line in rust/Cargo.toml"
+sed "/^upstream = /s/tag = \"[^\"]*\"/tag = \"$tag\"/" rust/Cargo.toml > "$tmp/c"
+awk '/^\[patch.crates-io\]/{f=1;next} /^\[/{f=0} f&&/^[a-z0-9_-]+ *=/' "$up/Cargo.toml" > "$tmp/patch"
+[ -s "$tmp/patch" ] || die "upstream $tag has no [patch.crates-io] entries"
+awk -v pf="$tmp/patch" '/^\[patch.crates-io\]/{print; while((getline l < pf)>0) print l; f=1; next} /^\[/{f=0} f&&/^[a-z0-9_-]+ *=/{next} {print}' "$tmp/c" > rust/Cargo.toml
+
+# Cargo.lock: upstream's, then cargo adds our crate and drops what only upstream's other crates use
+cp "$up/Cargo.lock" rust/Cargo.lock
+
+# Files copied from upstream
+kt=android/src/main/kotlin/io/crates/keyring/Keyring.kt
+src=$up/crates/marmot-uniffi/kotlin-support/io/crates/keyring/Keyring.kt
+[ "$(grep -cF 'System.loadLibrary("marmot_uniffi")' "$src")" = 1 ] || die 'Keyring.kt: System.loadLibrary("marmot_uniffi") not found exactly once'
+{
+  echo '// Copied verbatim from marmot-uniffi kotlin-support at the pinned tag (see MARMOT_VERSION); the only'
+  echo '// change is System.loadLibrary("marmot_uniffi") -> "marmot_dart". tool/bump.sh will redo the copy.'
+  sed 's/System.loadLibrary("marmot_uniffi")/System.loadLibrary("marmot_dart")/' "$src"
+} > $kt
+for p in ios macos; do cp "$up/crates/marmot-uniffi/apple-privacy/PrivacyInfo.xcprivacy" $p/Resources/PrivacyInfo.xcprivacy; done
+
+# Build profiles: workspace profiles do not apply to a dependency, so rust/Cargo.toml copies them.
+# Warn when an upstream setting is missing from ours (ours may add settings, e.g. strip = "none").
+prof() { awk '/^\[/{s=$0} /^\[profile/{p=1} /^\[/&&!/^\[profile/{p=0} p&&/^[a-z-]+ *=/{gsub(/ +/," "); print s, $0}' "$1" | sort; }
+missing=$(comm -23 <(prof "$up/Cargo.toml") <(prof rust/Cargo.toml))
+[ -z "$missing" ] || { echo "bump: WARNING upstream [profile] settings absent from rust/Cargo.toml (review by hand):" >&2; echo "$missing" >&2; }
+
+(cd rust && cargo metadata --format-version 1 >/dev/null)
+echo "pin files rewritten for $tag ($commit)"
+[ "$pin_only" = --pin-only ] && { results+=("pin files rewritten"); exit 0; }
+
+step "check-pin" just check-pin
+step "generate" just generate
+step "test-bridgegen" just test-bridgegen
+step "test" just test

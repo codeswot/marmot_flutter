@@ -24,6 +24,10 @@ generate: (build-rust "--features metadata-only")
 test-bridgegen: (build-rust "--features metadata-only")
     MARMOT_LIB={{justfile_directory()}}/rust/target/debug/libmarmot_dart.{{ if os() == "macos" { "dylib" } else { "so" } }} cargo test --manifest-path tool/bridgegen/Cargo.toml
 
+# Moves the pin to an upstream tag (re-copies everything from upstream, regenerates, tests). Needs ODIN and network.
+bump TAG *ARGS:
+    bash tool/bump.sh {{TAG}} {{ARGS}}
+
 analyze:
     flutter analyze
 

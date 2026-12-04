@@ -13,9 +13,13 @@ all_pinned() {
   local out; out=$(lock_entries "$1" | awk -v v="${2:-}" 'v==""||$1==v')
   [ -n "$out" ] && ! printf '%s\n' "$out" | awk -v s="$3" 'index($2,s)!=1{bad=1} END{exit !bad}'
 }
+# [patch.crates-io] entries are read from rust/Cargo.toml (tool/bump.sh copies them from upstream)
+patch() { sed -n "s/^$1 = .*$2 = \"\([^\"]*\)\".*/\1/p" rust/Cargo.toml; }
+hax_src="git+$(patch hax-lib-macros git)?rev=$(patch hax-lib-macros rev)#"
+sqlite_src="git+$(patch libsqlite3-sys git)?rev=$(patch libsqlite3-sys rev)#"
 # hax-lib-macros 0.4.2 (registry) legitimately coexists; the patch targets 0.3.7
-all_pinned hax-lib-macros 0.3.7 'git+https://github.com/cryspen/hax.git?rev=8f9cb576e58f6cc7e9ed249a7d4439b0f7ed0da7#' || fail "hax-lib-macros 0.3.7 not (only) pinned git"
-all_pinned libsqlite3-sys "" 'git+https://github.com/rusqlite/rusqlite.git?rev=5ae7fdf83085c595fd54f977b3a56ccacabaf16b#' || fail "libsqlite3-sys not (only) pinned git"
+all_pinned hax-lib-macros 0.3.7 "$hax_src" || fail "hax-lib-macros 0.3.7 not (only) pinned to the [patch.crates-io] git rev"
+all_pinned libsqlite3-sys "" "$sqlite_src" || fail "libsqlite3-sys not (only) pinned to the [patch.crates-io] git rev"
 ! grep -q 'patch.unused' "${LOCK:-rust/Cargo.lock}" 2>/dev/null || fail "Cargo.lock has [[patch.unused]]: a patch is unused"
 grep -q "^channel = \"$rust\"" rust/rust-toolchain.toml 2>/dev/null || fail "toolchain channel != $rust"
 [ $rc = 0 ] && echo "check-pin: ok"
