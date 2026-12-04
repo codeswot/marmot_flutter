@@ -40,13 +40,21 @@ Source builds need:
 
 If the Android context is missing, `Marmot.open` throws `StateError('marmot_flutter: Android context not initialised; is the plugin registered?')`.
 
-**Apple keychain.** The default secret store is the OS keychain. A sandboxed macOS debug app worked with only the `network.client` / `network.server` entitlements. Signed or notarized release builds may need the `keychain-access-groups` entitlement; that is untested. The iOS default-keychain path was tested on an iOS 27.2 simulator only. The plugin links `Security` and `SystemConfiguration` and ships upstream's base privacy manifest as the resource bundle `marmot_dart_privacy`.
+**Apple keychain.** The default secret store is the OS keychain. A sandboxed macOS debug app worked with only the `network.client` / `network.server` entitlements. Signed or notarized release builds may need the `keychain-access-groups` entitlement; that is untested. The iOS default-keychain path was tested on an iOS 27.2 simulator only. The plugin links `Security` and `SystemConfiguration` and ships upstream's privacy manifest (rendered with product analytics on, see Diagnostics and analytics) as the resource bundle `marmot_flutter_privacy`.
 
 **Notification service extension (iOS).** An extension runs in its own process and wakes briefly. Per upstream's guide it should open the account with `cursorPersistence: CursorPersistenceFfi.frozen`, so it does not advance the app's relay cursor, and call `collectNotificationsAfterWake(maxWaitMs: ..., source: NotificationWakeSourceFfi.apnsNse)`. Both exist in this package's API, but the extension itself is native code outside Flutter; check upstream's guide for how it shares the root.
 
 **Linux without a desktop session** (headless CI): run under `dbus-run-session` with an unlocked `gnome-keyring-daemon --components=secrets`, or pass your own secret store.
 
-**Telemetry.** This package builds `marmot-uniffi` with no optional features. Upstream's own MarmotKit releases enable `otlp-export`, `product-analytics-export` and `app-performance-telemetry`; here those are compiled out. The API surface is identical (see COVERAGE.md for the parity check). The bundled Apple privacy manifest is upstream's base manifest, which declares no analytics and no coarse location. Whether to enable them is not decided.
+## Diagnostics and analytics (opt-in)
+
+Like upstream's own MarmotKit releases, this package compiles in `otlp-export`, `product-analytics-export` and `app-performance-telemetry`. They are inert by default: nothing is sent until your app asks for it, and no endpoint is built in.
+
+- **Consent.** Call `usageDiagnosticsSettings`, `setUsageDiagnosticsConsent` and `usageDiagnosticsStatus` on the `Marmot` instance. Product analytics is consent-gated; without consent nothing is recorded or sent.
+- **Relay telemetry (OTLP).** Export stays off until `export_enabled` is set (`setRelayTelemetrySettings`, deprecated upstream in favour of the consent call) and your app supplies a valid OTLP endpoint, bearer token and resource attributes at runtime with `setRelayTelemetryRuntimeConfig` (`RelayTelemetryRuntimeConfigFfi`, `RelayTelemetryResourceFfi`).
+- **Product analytics.** Configure your own endpoint and app key with `setProductAnalyticsRuntimeConfig` (`ProductAnalyticsRuntimeConfigFfi`), then use `recordProductEvent`, `setProductAnalyticsActivity` and `flushProductAnalytics`.
+
+The bundled Apple privacy manifest (`PrivacyInfo.xcprivacy`) is upstream's, rendered with product analytics on, so it declares analytics and coarse location because the capability ships. If your app never enables it, review the manifest against your own App Store privacy answers. Upstream's White Noise endpoints are not used here; supply your own.
 
 ## Quick start
 

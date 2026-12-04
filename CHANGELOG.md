@@ -11,7 +11,7 @@ Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.12
 - Keys live in the OS keychain by default (Secret Service on Linux), or in your own `MarmotSecretStore`; external signers are supported.
 - Minimums: Android API 26 (consuming app on AGP 9.0+, Gradle 9.1+, JDK 17), iOS 18.0, macOS 15.0, Flutter 3.47.8.
 - The native library is built from source (Rust 1.97.1, Odin `dev-2026-10`, 8 GB RAM). Precompiled binaries are planned.
-- Optional upstream features (telemetry export, product analytics) are not compiled in.
+- Upstream's telemetry export, product analytics and app-performance features are compiled in but opt-in at runtime: no endpoint is built in, and nothing is sent until the app grants consent and supplies its own endpoint. The Apple privacy manifest is upstream's, with analytics declared.
 
 ## 0.0.8
 

@@ -85,7 +85,11 @@ src=$up/crates/marmot-uniffi/kotlin-support/io/crates/keyring/Keyring.kt
   echo '// change is System.loadLibrary("marmot_uniffi") -> "marmot_flutter". tool/bump.sh will redo the copy.'
   sed 's/System.loadLibrary("marmot_uniffi")/System.loadLibrary("marmot_flutter")/' "$src"
 } > $kt
-for p in ios macos; do cp "$up/crates/marmot-uniffi/apple-privacy/PrivacyInfo.xcprivacy" $p/Resources/PrivacyInfo.xcprivacy; done
+# Privacy manifests: rendered by upstream's own script with product analytics on (matches the features in rust/Cargo.toml)
+priv=$up/crates/marmot-uniffi
+[ -f "$priv/apple-privacy.py" ] || die "upstream $tag has no crates/marmot-uniffi/apple-privacy.py"
+[ -d "$priv/apple-privacy" ] || die "upstream $tag has no crates/marmot-uniffi/apple-privacy/"
+for p in ios macos; do python3 -I "$priv/apple-privacy.py" $p/Resources/PrivacyInfo.xcprivacy --privacy-dir "$priv/apple-privacy" --product-analytics 1 || die "apple-privacy.py failed for $p"; done
 
 # Build profiles: workspace profiles do not apply to a dependency, so rust/Cargo.toml copies them.
 # Warn when an upstream setting is missing from ours (ours may add settings, e.g. strip = "none").
