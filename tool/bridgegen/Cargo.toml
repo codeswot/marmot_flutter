@@ -1,0 +1,14 @@
+[package]
+name = "bridgegen"
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+anyhow = "1"
+camino = "1"
+uniffi_bindgen = "=0.29.4"
+uniffi_meta = "=0.29.4"
+
+# Own workspace: not pulled into rust/.
+[workspace]
