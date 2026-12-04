@@ -9,6 +9,11 @@ use uniffi_meta::{FnParamMetadata, MethodMetadata, ObjectImpl, Type};
 /// Subscription receive methods: they also end when the handle's `cancel()` is called.
 const RECEIVE: [&str; 2] = ["next", "next_update"];
 
+/// `Marmot.open(...)`, the entry point: a real static on the generated Dart class (an extension's
+/// static is only reachable as `MarmotOpen.open`). The import comes from `dart_preamble` in
+/// flutter_rust_bridge.yaml; the work is in lib/src/open.dart.
+const MARMOT_OPEN: &str = "/// Opens the Marmot app at `rootPath`, initialising the native library first if the app has not.\\n  static Future<Marmot> open({required String rootPath, required List<String> relayUrls, required MarmotOptions options}) =>\\n      openMarmotRuntime(rootPath: rootPath, relayUrls: relayUrls, options: options);";
+
 fn is_subscription(name: &str) -> bool {
     name.ends_with("Subscription")
 }
@@ -200,7 +205,8 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
         let sub = is_subscription(&x.name);
         writeln!(o).unwrap();
         docs(&mut o, "", &x.docstring);
-        writeln!(o, "#[frb(opaque)]\npub struct {} {{\n    pub(crate) inner: Arc<{up}>,", x.name).unwrap();
+        let attr = if x.name == "Marmot" { format!("opaque, dart_code = \"{MARMOT_OPEN}\"") } else { "opaque".into() };
+        writeln!(o, "#[frb({attr})]\npub struct {} {{\n    pub(crate) inner: Arc<{up}>,", x.name).unwrap();
         if sub {
             o.push_str("    pub(crate) cancel: tokio::sync::watch::Sender<bool>,\n");
         }

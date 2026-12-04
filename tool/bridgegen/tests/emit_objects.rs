@@ -120,7 +120,7 @@ fn arc_return_wraps_opaque() {
     let o = objects_rs();
     assert!(o.contains("pub fn subscribe_events(&self) -> Result<EventsSubscription, MarmotKitError>"), "{o}");
     assert!(o.contains("impl From<Arc<upstream::EventsSubscription>> for EventsSubscription"), "{o}");
-    assert!(o.contains("#[frb(opaque)]\npub struct Marmot {"), "{o}");
+    assert!(o.contains("pub struct Marmot {"), "{o}");
 }
 
 #[test]
@@ -163,4 +163,10 @@ fn dart_builtin_parameter_errors() {
     s.methods.push(method("Marmot", "put", false, vec![FnParamMetadata::simple("set", Type::String)], None, None));
     let e = format!("{:#}", emit(&s, &rules, "v0.20.0").err().unwrap());
     assert!(e.contains("Marmot.put") && e.contains("`set`"), "{e}");
+}
+
+#[test]
+fn marmot_gets_the_open_entry_point() {
+    let o = objects_rs();
+    assert!(o.contains("#[frb(opaque, dart_code = \"") && o.contains("static Future<Marmot> open("), "{o}");
 }

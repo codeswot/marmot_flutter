@@ -5,10 +5,6 @@ import 'dart:io';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:marmot_dart/marmot_dart.dart';
-import 'package:marmot_dart/src/rust/api/generated/functions.dart';
-import 'package:marmot_dart/src/rust/api/generated/objects.dart';
-import 'package:marmot_dart/src/rust/api/generated/types.dart';
-import 'package:marmot_dart/src/open.dart';
 import 'mapstore.dart';
 
 void main() {

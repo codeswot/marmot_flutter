@@ -532,7 +532,7 @@ impl GroupStateSubscription {
     }
 }
 
-#[frb(opaque)]
+#[frb(opaque, dart_code = "/// Opens the Marmot app at `rootPath`, initialising the native library first if the app has not.\n  static Future<Marmot> open({required String rootPath, required List<String> relayUrls, required MarmotOptions options}) =>\n      openMarmotRuntime(rootPath: rootPath, relayUrls: relayUrls, options: options);")]
 pub struct Marmot {
     pub(crate) inner: Arc<upstream::Marmot>,
 }

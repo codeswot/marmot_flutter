@@ -1,5 +1,5 @@
 use anyhow::{bail, Context, Result};
-use bridgegen::{classify::classify, emit_objects, emit_types, load::load, surface::render};
+use bridgegen::{classify::classify, emit_dart, emit_objects, emit_types, load::load, surface::render};
 use camino::Utf8PathBuf;
 
 const MARMOT_VERSION: &str = include_str!("../../../MARMOT_VERSION");
@@ -16,14 +16,14 @@ fn put(path: &str, text: &str, check: bool) -> Result<()> {
 }
 
 fn main() -> Result<()> {
-    let (mut lib, mut surface, mut rust_out, mut check) = (None, None, None, false);
+    let (mut lib, mut surface, mut rust_out, mut dart_out, mut check) = (None, None, None, None, false);
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
         match a.as_str() {
             "--surface" => surface = Some(args.next().context("--surface needs a path")?),
             "--rust-out" => rust_out = Some(args.next().context("--rust-out needs a directory")?),
             "--check" => check = true,
-            "--dart-out" => bail!("{a} not implemented yet"),
+            "--dart-out" => dart_out = Some(args.next().context("--dart-out needs a directory")?),
             _ if a.starts_with("--") => bail!("unknown flag {a}"),
             _ if lib.is_none() => lib = Some(Utf8PathBuf::from(a)),
             _ => bail!("unexpected argument {a}"),
@@ -45,6 +45,12 @@ fn main() -> Result<()> {
         for (name, text) in &emitted.files {
             put(&format!("{dir}/{name}"), text, check)?;
         }
+    }
+    if let Some(dir) = dart_out {
+        if !check {
+            std::fs::create_dir_all(&dir)?;
+        }
+        put(&format!("{dir}/watch.g.dart"), &emit_dart::emit(&s, tag)?, check)?;
     }
     if let Some(p) = surface {
         let mut text = render(&s);

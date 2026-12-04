@@ -17,7 +17,7 @@ check-pin:
 # bridge (feature metadata-only; `pub use upstream;` keeps the UNIFFI_META_* symbols linked),
 # so it still runs when the generated code no longer compiles. Then the normal build.
 generate: (build-rust "--features metadata-only")
-    cargo run --quiet --manifest-path tool/bridgegen/Cargo.toml -- rust/target/debug/libmarmot_dart.{{ if os() == "macos" { "dylib" } else { "so" } }} --surface api/surface.txt --rust-out rust/src/api/generated
+    cargo run --quiet --manifest-path tool/bridgegen/Cargo.toml -- rust/target/debug/libmarmot_dart.{{ if os() == "macos" { "dylib" } else { "so" } }} --surface api/surface.txt --rust-out rust/src/api/generated --dart-out lib/src/generated
     flutter_rust_bridge_codegen generate
     just build-rust
 
