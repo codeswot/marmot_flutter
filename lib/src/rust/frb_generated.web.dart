@@ -8,6 +8,7 @@ import 'package:marmot_dart/src/open.dart' show openMarmotRuntime;
 // Static analysis wrongly picks the IO variant, thus ignore this
 // ignore_for_file: argument_type_not_assignable
 
+import 'api/android.dart';
 import 'api/callbacks.dart';
 import 'api/generated/functions.dart';
 import 'api/generated/objects.dart';

@@ -1,6 +1,7 @@
 import 'dart:ffi' show NativePort;
 import 'dart:isolate';
 
+import 'rust/api/android.dart';
 import 'rust/api/generated/objects.dart';
 import 'rust/api/generated/types.dart';
 import 'rust/api/runtime.dart';
@@ -32,6 +33,9 @@ Future<Marmot> openMarmotRuntime({
   required MarmotOptions options,
 }) async {
   await _initRustLib();
+  if (!androidContextReady()) {
+    throw StateError('marmot_dart: Android context not initialised; is the plugin registered?');
+  }
   return openMarmot(
     rootPath: rootPath,
     relayUrls: relayUrls,

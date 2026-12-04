@@ -2980,6 +2980,7 @@ dependencies = [
  "futures",
  "futures-timer",
  "marmot-uniffi",
+ "ndk-context",
  "tokio",
 ]
 

@@ -17,6 +17,10 @@ allo-isolate = "0.1.27"
 tokio = { version = "1.52.1", features = ["macros", "sync"] }
 upstream = { package = "marmot-uniffi", git = "https://github.com/marmot-protocol/mdk", tag = "v0.20.0" }
 
+# Reads the Context that upstream's Keyring.initializeNdkContext stores (same 0.1.1 as in upstream's lock).
+[target.'cfg(target_os = "android")'.dependencies]
+ndk-context = "0.1.1"
+
 [dev-dependencies]
 # api/executor.rs tests stand in for frb's runtime-entered caller.
 tokio = { version = "1.52.1", features = ["rt"] }

@@ -32,12 +32,14 @@ dev_dependencies:
 # following page: https://dart.dev/tools/pub/pubspec
 
 # This is an FFI plugin: the Rust layer is compiled and linked by cargokit
-# through flutter_rust_bridge. There is no hand-written platform-native code.
+# through flutter_rust_bridge. Android adds one small Kotlin class (keyring Context hook).
 flutter:
   plugin:
     platforms:
       android:
         ffiPlugin: true
+        package: com.codeswot.marmot_dart
+        pluginClass: MarmotDartPlugin
       ios:
         ffiPlugin: true
       linux:
