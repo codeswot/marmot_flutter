@@ -50,7 +50,7 @@ PRs opened with `GITHUB_TOKEN` do not trigger `ci.yml`. The watch job runs the L
 4. The `upstream` features in `rust/Cargo.toml` and the manifest's `--product-analytics` flag follow upstream's MarmotKit release feature set (bindings.yaml); re-check both on a bump.
 5. Check the copied files in the diff: `Keyring.kt` (the JNI symbols, via `tool/check_android_symbols.sh`), the privacy manifests, `[patch.crates-io]`.
 6. Run `just parity` and `just e2e` locally (and `just e2e-apple` for a device if the keychain or Android code changed).
-7. Update `CHANGELOG.md` and the version in `pubspec.yaml`, merge, tag, and publish.
+7. Update `CHANGELOG.md` and the version in `pubspec.yaml`, merge, wait for the Precompile workflow run on the merge commit to finish green (about an hour; until the binaries exist, users without `rustup` fail to build), then tag and `flutter pub publish`.
 
 ## Vendored cargokit
 
@@ -73,6 +73,8 @@ PRs opened with `GITHUB_TOKEN` do not trigger `ci.yml`. The watch job runs the L
 Release binaries must be built with `MARMOT_RELAY_TELEMETRY_OTLP_ENDPOINT` and `MARMOT_PRODUCT_ANALYTICS_EVENTS_ENDPOINT` unset (upstream bakes them in at compile time via `option_env!`; the runners do not set them, and our policy is no baked endpoints).
 
 The tag hash is cargokit's crate hash (`cargokit/build_tool/lib/src/crate_hash.dart`): `rust/src/**/*.rs`, `Cargo.toml`, `Cargo.lock`, `build.rs` and `cargokit.yaml`. A changed Rust toolchain or Odin pin alone does not change it, so to republish after such a change also touch one of those files. An app build computes the same hash from the sources it ships and downloads `precompiled_<hash>`; without a matching release it builds from source.
+
+Accepted risk: cargokit passes `PRIVATE_KEY` and the write-scoped `GITHUB_TOKEN` through to `cargo build`, so dependency build scripts can read them. This is accepted because every dependency is pinned by the upstream-seeded `Cargo.lock` and the workflow runs only on push and dispatch, never on forks or PRs.
 
 There is deliberately no `cargokit_options.yaml` in this repo: cargokit reads it from the consuming app, and one here would force the example app onto downloads. Consumers get cargokit's default (see the README).
 

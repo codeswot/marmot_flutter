@@ -21,6 +21,14 @@ or `flutter pub add marmot_flutter`.
 
 The Rust library comes as signed precompiled binaries (published as GitHub releases `precompiled_<hash>` of this repository and verified against the public key in `rust/cargokit.yaml`) or is built from source. Cargokit's default applies: with no `rustup` on the machine the build downloads the precompiled binary; with `rustup` it builds from source, unless your app has a `cargokit_options.yaml` next to its `pubspec.yaml` containing `use_precompiled_binaries: true`. If no binary is published for the current sources and target, the build falls back to source (and fails without `rustup`). Precompiled Linux binaries are built on Ubuntu 22.04 and need glibc 2.35 or newer.
 
+To use the binaries when `rustup` is installed, put this in `cargokit_options.yaml` next to your app's `pubspec.yaml`:
+
+```yaml
+use_precompiled_binaries: true
+```
+
+If a build fails with "Odin is required; install dev-2026-10 or set ODIN", it fell back to source: either add that file or install the source-build prerequisites below.
+
 Source builds need:
 
 - Rust 1.97.1 (`rust/rust-toolchain.toml` selects it; rustup installs it on first build) with the `llvm-tools-preview` component (`rustup component add llvm-tools-preview --toolchain 1.97.1`); upstream's markdown build step uses its `llvm-nm`, `llvm-objcopy` and `llvm-ar`.
