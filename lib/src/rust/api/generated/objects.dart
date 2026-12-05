@@ -3,6 +3,12 @@
 
 import 'package:marmot_flutter/src/open.dart' show registered;
 import 'package:marmot_flutter/src/rust/api/generated/constructors.dart';
+import 'package:marmot_flutter/src/callbacks.dart'
+    show
+        SecretStore,
+        ExternalAccountSignerFfi,
+        secretStoreHandle,
+        externalSignerHandle;
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 

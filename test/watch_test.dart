@@ -119,7 +119,7 @@ void main() {
       options: MarmotOptions(
         relayPolicy: RelayPolicyFfi.allowLoopbackRelaysAndBlobs,
         deployment: marmotDeploymentNeutral(),
-        secretStore: await buildSecretStore(MapStore()),
+        secretStore: DartSecretStore.of(MapStore()),
       ),
     );
     final a = await m.createIdentity(

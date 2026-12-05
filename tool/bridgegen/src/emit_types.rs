@@ -129,11 +129,13 @@ pub(crate) fn rust_ty(t: &Type) -> Result<String> {
             imp: ObjectImpl::Struct,
             ..
         } => name.clone(),
+        // A field holding a callback (parameters take `&X` instead, emit_objects.rs). Explicit, so
+        // frb clones its Arc instead of moving the Dart handle.
         Type::Object {
             name,
             imp: ObjectImpl::CallbackTrait,
             ..
-        } => adapter(name)?.into(),
+        } => format!("RustAutoOpaque<{}>", adapter(name)?),
         Type::Optional { inner_type } => format!("Option<{}>", rust_ty(inner_type)?),
         Type::Sequence { inner_type } => format!("Vec<{}>", rust_ty(inner_type)?),
         Type::Map {
@@ -180,8 +182,9 @@ pub(crate) fn conv(e: &str, t: &Type, rules: &Rules, d: Dir) -> Result<Option<St
             module_path,
         } => match d {
             Dir::Up => bail!("cannot convert upstream callback `{name}` back to a Dart adapter"),
+            // `blocking_read`: only on frb's worker threads, never in an async call (see `emit`).
             Dir::Down => Some(format!(
-                "std::sync::Arc::new({e}) as std::sync::Arc<dyn {}>",
+                "std::sync::Arc::new({e}.blocking_read().clone()) as std::sync::Arc<dyn {}>",
                 upstream_path(module_path, name)
             )),
         },
@@ -316,7 +319,14 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
         .flat_map(|m| &m.inputs)
         .chain(s.constructors.iter().flat_map(|c| &c.inputs))
         .chain(s.functions.iter().flat_map(|f| &f.inputs))
-        .map(|p| &p.ty);
+        .map(|p| &p.ty)
+        // What a host callback hands back to upstream.
+        .chain(
+            s.trait_methods
+                .iter()
+                .flat_map(|m| [&m.return_type, &m.throws])
+                .flatten(),
+        );
     let to_upstream = reach(s, rules, args);
     let rets = s
         .methods
@@ -329,6 +339,18 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
     let input_only = input_only(s);
     if let Some(n) = returned.intersection(&input_only).next() {
         bail!("`{n}` holds a callback but is returned by upstream: no rule to turn `Arc<dyn Trait>` into a Dart adapter");
+    }
+    let async_args = reach(
+        s,
+        rules,
+        s.methods
+            .iter()
+            .filter(|m| m.is_async)
+            .flat_map(|m| &m.inputs)
+            .map(|p| &p.ty),
+    );
+    if let Some(n) = async_args.intersection(&input_only).next() {
+        bail!("`{n}` holds a callback and is an argument of an async method: its conversion reads the handle with `blocking_read`, which panics there");
     }
 
     let mut o = header(tag);
@@ -500,7 +522,12 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
             .iter()
             .map(|n| adapter(n))
             .collect::<Result<Vec<_>>>()?;
-        writeln!(o, "use crate::api::callbacks::{{{}}};", names.join(", ")).unwrap();
+        writeln!(
+            o,
+            "use crate::api::callbacks::{{{}}};\nuse crate::frb_generated::RustAutoOpaque;",
+            names.join(", ")
+        )
+        .unwrap();
     }
     if !opaque_used.is_empty() {
         writeln!(

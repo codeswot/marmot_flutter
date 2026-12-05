@@ -55,12 +55,14 @@ extension CallbackResultPatterns on CallbackResult {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( CallbackResult_Ok value)?  ok,TResult Function( CallbackResult_Missing value)?  missing,TResult Function( CallbackResult_Failed value)?  failed,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( CallbackResult_Bool value)?  bool,TResult Function( CallbackResult_Text value)?  text,TResult Function( CallbackResult_Unit value)?  unit,TResult Function( CallbackResult_Err value)?  err,TResult Function( CallbackResult_Failed value)?  failed,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case CallbackResult_Ok() when ok != null:
-return ok(_that);case CallbackResult_Missing() when missing != null:
-return missing(_that);case CallbackResult_Failed() when failed != null:
+case CallbackResult_Bool() when bool != null:
+return bool(_that);case CallbackResult_Text() when text != null:
+return text(_that);case CallbackResult_Unit() when unit != null:
+return unit(_that);case CallbackResult_Err() when err != null:
+return err(_that);case CallbackResult_Failed() when failed != null:
 return failed(_that);case _:
   return orElse();
 
@@ -79,12 +81,14 @@ return failed(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( CallbackResult_Ok value)  ok,required TResult Function( CallbackResult_Missing value)  missing,required TResult Function( CallbackResult_Failed value)  failed,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( CallbackResult_Bool value)  bool,required TResult Function( CallbackResult_Text value)  text,required TResult Function( CallbackResult_Unit value)  unit,required TResult Function( CallbackResult_Err value)  err,required TResult Function( CallbackResult_Failed value)  failed,}){
 final _that = this;
 switch (_that) {
-case CallbackResult_Ok():
-return ok(_that);case CallbackResult_Missing():
-return missing(_that);case CallbackResult_Failed():
+case CallbackResult_Bool():
+return bool(_that);case CallbackResult_Text():
+return text(_that);case CallbackResult_Unit():
+return unit(_that);case CallbackResult_Err():
+return err(_that);case CallbackResult_Failed():
 return failed(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -99,12 +103,14 @@ return failed(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( CallbackResult_Ok value)?  ok,TResult? Function( CallbackResult_Missing value)?  missing,TResult? Function( CallbackResult_Failed value)?  failed,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( CallbackResult_Bool value)?  bool,TResult? Function( CallbackResult_Text value)?  text,TResult? Function( CallbackResult_Unit value)?  unit,TResult? Function( CallbackResult_Err value)?  err,TResult? Function( CallbackResult_Failed value)?  failed,}){
 final _that = this;
 switch (_that) {
-case CallbackResult_Ok() when ok != null:
-return ok(_that);case CallbackResult_Missing() when missing != null:
-return missing(_that);case CallbackResult_Failed() when failed != null:
+case CallbackResult_Bool() when bool != null:
+return bool(_that);case CallbackResult_Text() when text != null:
+return text(_that);case CallbackResult_Unit() when unit != null:
+return unit(_that);case CallbackResult_Err() when err != null:
+return err(_that);case CallbackResult_Failed() when failed != null:
 return failed(_that);case _:
   return null;
 
@@ -122,11 +128,13 @@ return failed(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String value)?  ok,TResult Function()?  missing,TResult Function( String message)?  failed,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( bool field0)?  bool,TResult Function( String field0)?  text,TResult Function()?  unit,TResult Function( MarmotKitError error)?  err,TResult Function( String message)?  failed,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case CallbackResult_Ok() when ok != null:
-return ok(_that.value);case CallbackResult_Missing() when missing != null:
-return missing();case CallbackResult_Failed() when failed != null:
+case CallbackResult_Bool() when bool != null:
+return bool(_that.field0);case CallbackResult_Text() when text != null:
+return text(_that.field0);case CallbackResult_Unit() when unit != null:
+return unit();case CallbackResult_Err() when err != null:
+return err(_that.error);case CallbackResult_Failed() when failed != null:
 return failed(_that.message);case _:
   return orElse();
 
@@ -145,11 +153,13 @@ return failed(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String value)  ok,required TResult Function()  missing,required TResult Function( String message)  failed,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( bool field0)  bool,required TResult Function( String field0)  text,required TResult Function()  unit,required TResult Function( MarmotKitError error)  err,required TResult Function( String message)  failed,}) {final _that = this;
 switch (_that) {
-case CallbackResult_Ok():
-return ok(_that.value);case CallbackResult_Missing():
-return missing();case CallbackResult_Failed():
+case CallbackResult_Bool():
+return bool(_that.field0);case CallbackResult_Text():
+return text(_that.field0);case CallbackResult_Unit():
+return unit();case CallbackResult_Err():
+return err(_that.error);case CallbackResult_Failed():
 return failed(_that.message);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -164,11 +174,13 @@ return failed(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String value)?  ok,TResult? Function()?  missing,TResult? Function( String message)?  failed,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( bool field0)?  bool,TResult? Function( String field0)?  text,TResult? Function()?  unit,TResult? Function( MarmotKitError error)?  err,TResult? Function( String message)?  failed,}) {final _that = this;
 switch (_that) {
-case CallbackResult_Ok() when ok != null:
-return ok(_that.value);case CallbackResult_Missing() when missing != null:
-return missing();case CallbackResult_Failed() when failed != null:
+case CallbackResult_Bool() when bool != null:
+return bool(_that.field0);case CallbackResult_Text() when text != null:
+return text(_that.field0);case CallbackResult_Unit() when unit != null:
+return unit();case CallbackResult_Err() when err != null:
+return err(_that.error);case CallbackResult_Failed() when failed != null:
 return failed(_that.message);case _:
   return null;
 
@@ -180,43 +192,43 @@ return failed(_that.message);case _:
 /// @nodoc
 
 
-class CallbackResult_Ok extends CallbackResult {
-  const CallbackResult_Ok({required this.value}): super._();
+class CallbackResult_Bool extends CallbackResult {
+  const CallbackResult_Bool(this.field0): super._();
   
 
- final  String value;
+ final  bool field0;
 
 /// Create a copy of CallbackResult
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$CallbackResult_OkCopyWith<CallbackResult_Ok> get copyWith => _$CallbackResult_OkCopyWithImpl<CallbackResult_Ok>(this, _$identity);
+$CallbackResult_BoolCopyWith<CallbackResult_Bool> get copyWith => _$CallbackResult_BoolCopyWithImpl<CallbackResult_Bool>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallbackResult_Ok&&(identical(other.value, value) || other.value == value));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallbackResult_Bool&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,value);
+int get hashCode => Object.hash(runtimeType,field0);
 
 @override
 String toString() {
-  return 'CallbackResult.ok(value: $value)';
+  return 'CallbackResult.bool(field0: $field0)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $CallbackResult_OkCopyWith<$Res> implements $CallbackResultCopyWith<$Res> {
-  factory $CallbackResult_OkCopyWith(CallbackResult_Ok value, $Res Function(CallbackResult_Ok) _then) = _$CallbackResult_OkCopyWithImpl;
+abstract mixin class $CallbackResult_BoolCopyWith<$Res> implements $CallbackResultCopyWith<$Res> {
+  factory $CallbackResult_BoolCopyWith(CallbackResult_Bool value, $Res Function(CallbackResult_Bool) _then) = _$CallbackResult_BoolCopyWithImpl;
 @useResult
 $Res call({
- String value
+ bool field0
 });
 
 
@@ -224,18 +236,84 @@ $Res call({
 
 }
 /// @nodoc
-class _$CallbackResult_OkCopyWithImpl<$Res>
-    implements $CallbackResult_OkCopyWith<$Res> {
-  _$CallbackResult_OkCopyWithImpl(this._self, this._then);
+class _$CallbackResult_BoolCopyWithImpl<$Res>
+    implements $CallbackResult_BoolCopyWith<$Res> {
+  _$CallbackResult_BoolCopyWithImpl(this._self, this._then);
 
-  final CallbackResult_Ok _self;
-  final $Res Function(CallbackResult_Ok) _then;
+  final CallbackResult_Bool _self;
+  final $Res Function(CallbackResult_Bool) _then;
 
 /// Create a copy of CallbackResult
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? value = null,}) {
-  return _then(CallbackResult_Ok(
-value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+@pragma('vm:prefer-inline') $Res call({Object? field0 = null,}) {
+  return _then(CallbackResult_Bool(
+null == field0 ? _self.field0 : field0 // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class CallbackResult_Text extends CallbackResult {
+  const CallbackResult_Text(this.field0): super._();
+  
+
+ final  String field0;
+
+/// Create a copy of CallbackResult
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CallbackResult_TextCopyWith<CallbackResult_Text> get copyWith => _$CallbackResult_TextCopyWithImpl<CallbackResult_Text>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallbackResult_Text&&(identical(other.field0, field0) || other.field0 == field0));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,field0);
+
+@override
+String toString() {
+  return 'CallbackResult.text(field0: $field0)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CallbackResult_TextCopyWith<$Res> implements $CallbackResultCopyWith<$Res> {
+  factory $CallbackResult_TextCopyWith(CallbackResult_Text value, $Res Function(CallbackResult_Text) _then) = _$CallbackResult_TextCopyWithImpl;
+@useResult
+$Res call({
+ String field0
+});
+
+
+
+
+}
+/// @nodoc
+class _$CallbackResult_TextCopyWithImpl<$Res>
+    implements $CallbackResult_TextCopyWith<$Res> {
+  _$CallbackResult_TextCopyWithImpl(this._self, this._then);
+
+  final CallbackResult_Text _self;
+  final $Res Function(CallbackResult_Text) _then;
+
+/// Create a copy of CallbackResult
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? field0 = null,}) {
+  return _then(CallbackResult_Text(
+null == field0 ? _self.field0 : field0 // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -246,8 +324,8 @@ as String,
 /// @nodoc
 
 
-class CallbackResult_Missing extends CallbackResult {
-  const CallbackResult_Missing(): super._();
+class CallbackResult_Unit extends CallbackResult {
+  const CallbackResult_Unit(): super._();
   
 
 
@@ -257,7 +335,7 @@ class CallbackResult_Missing extends CallbackResult {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallbackResult_Missing);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallbackResult_Unit);
 }
 
 
@@ -266,7 +344,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'CallbackResult.missing()';
+  return 'CallbackResult.unit()';
 }
 
 
@@ -274,6 +352,81 @@ String toString() {
 
 
 
+
+/// @nodoc
+
+
+class CallbackResult_Err extends CallbackResult {
+  const CallbackResult_Err({required this.error}): super._();
+  
+
+ final  MarmotKitError error;
+
+/// Create a copy of CallbackResult
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CallbackResult_ErrCopyWith<CallbackResult_Err> get copyWith => _$CallbackResult_ErrCopyWithImpl<CallbackResult_Err>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallbackResult_Err&&(identical(other.error, error) || other.error == error));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,error);
+
+@override
+String toString() {
+  return 'CallbackResult.err(error: $error)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CallbackResult_ErrCopyWith<$Res> implements $CallbackResultCopyWith<$Res> {
+  factory $CallbackResult_ErrCopyWith(CallbackResult_Err value, $Res Function(CallbackResult_Err) _then) = _$CallbackResult_ErrCopyWithImpl;
+@useResult
+$Res call({
+ MarmotKitError error
+});
+
+
+$MarmotKitErrorCopyWith<$Res> get error;
+
+}
+/// @nodoc
+class _$CallbackResult_ErrCopyWithImpl<$Res>
+    implements $CallbackResult_ErrCopyWith<$Res> {
+  _$CallbackResult_ErrCopyWithImpl(this._self, this._then);
+
+  final CallbackResult_Err _self;
+  final $Res Function(CallbackResult_Err) _then;
+
+/// Create a copy of CallbackResult
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? error = null,}) {
+  return _then(CallbackResult_Err(
+error: null == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as MarmotKitError,
+  ));
+}
+
+/// Create a copy of CallbackResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$MarmotKitErrorCopyWith<$Res> get error {
+  
+  return $MarmotKitErrorCopyWith<$Res>(_self.error, (value) {
+    return _then(_self.copyWith(error: value));
+  });
+}
+}
 
 /// @nodoc
 

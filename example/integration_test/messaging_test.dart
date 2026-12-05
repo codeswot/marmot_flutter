@@ -27,7 +27,7 @@ Future<void> waitUntil(String stage, Future<bool> Function() ready) async {
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  // marmotDeploymentNeutral(), buildSecretStore() and Marmot.newWithConfiguration all need the library loaded.
+  // marmotDeploymentNeutral(), DartSecretStore.of and Marmot.newWithConfiguration all need the library loaded.
   setUpAll(RustLib.init);
 
   test(
@@ -42,13 +42,15 @@ void main() {
       final root = await (await base.create(recursive: true)).createTemp();
       addTearDown(() => root.delete(recursive: true));
 
+      // One store for both roots: it keys each secret by account.
+      final store = DartSecretStore.of(MemoryStore());
       Future<Marmot> open(String name) async {
         final m = await Marmot.newWithConfiguration(
           rootPath: '${root.path}/$name',
           relayUrls: const [relay],
           options: MarmotOptions(
             relayPolicy: RelayPolicyFfi.allowLoopbackRelaysAndBlobs,
-            secretStore: await buildSecretStore(MemoryStore()),
+            secretStore: store,
             deployment: marmotDeploymentNeutral(),
           ),
         );

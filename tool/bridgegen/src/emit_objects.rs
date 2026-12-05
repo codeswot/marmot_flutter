@@ -30,9 +30,34 @@ fn is_subscription(name: &str) -> bool {
     name.ends_with("Subscription")
 }
 
-/// `(declaration, argument)` for one parameter. Opaque handles are borrowed (`&X`), so the
-/// Dart object stays usable after the call. frb 2.12 decodes `Option<&X>` as an owned `X`, so an
-/// optional handle is an explicit `RustAutoOpaque<X>` (frb clones its Arc instead of moving it).
+/// A handle parameter type: an upstream object (`inner` holds its `Arc`) or a callback adapter
+/// (rust/src/api/callbacks.rs; `Clone` shares its Dart callbacks). Returns the Rust type and the
+/// upstream value read from `v` (an `&X`, or a lock guard on one).
+fn handle(t: &Type, v: &str) -> Result<Option<(String, String)>> {
+    Ok(match t {
+        Type::Object {
+            name,
+            imp: ObjectImpl::Struct,
+            ..
+        } => Some((name.clone(), format!("{v}.inner.clone()"))),
+        Type::Object {
+            name,
+            imp: ObjectImpl::CallbackTrait,
+            module_path,
+        } => Some((
+            adapter(name)?.to_string(),
+            format!(
+                "Arc::new({v}.clone()) as Arc<dyn {}>",
+                upstream_path(module_path, name)
+            ),
+        )),
+        _ => None,
+    })
+}
+
+/// `(declaration, argument)` for one parameter. Handles are borrowed (`&X`), so the Dart object
+/// stays usable after the call. frb 2.12 decodes `Option<&X>` as an owned `X`, so an optional
+/// handle is an explicit `RustAutoOpaque<X>` (frb clones its Arc instead of moving it).
 fn param(p: &FnParamMetadata, rules: &Rules, is_async: bool) -> Result<(String, String)> {
     let n = &p.name;
     if !matches!(dart_name(n), DartName::Plain) {
@@ -40,52 +65,37 @@ fn param(p: &FnParamMetadata, rules: &Rules, is_async: bool) -> Result<(String, 
             "parameter `{n}` is a Dart keyword: frb renames it and has no attribute for parameters"
         );
     }
-    let (decl, arg) = match &p.ty {
-        Type::Object {
-            name,
-            imp: ObjectImpl::Struct,
-            ..
-        } => (format!("&{name}"), format!("{n}.inner.clone()")),
-        Type::Optional { inner_type }
-            if matches!(
-                **inner_type,
-                Type::Object {
-                    imp: ObjectImpl::Struct,
-                    ..
-                }
-            ) =>
-        {
-            let Type::Object { name, .. } = &**inner_type else {
-                unreachable!()
-            };
+    if let Some((name, arg)) = handle(&p.ty, n)? {
+        return Ok((format!("{n}: &{name}"), arg));
+    }
+    if let Type::Optional { inner_type } = &p.ty {
+        let guard = if is_async {
+            "v.read().await"
+        } else {
+            "v.blocking_read()"
+        };
+        if let Some((name, up)) = handle(inner_type, guard)? {
             let arg = if is_async {
-                format!(
-                    "match {n} {{ Some(v) => Some(v.read().await.inner.clone()), None => None }}"
-                )
+                format!("match {n} {{ Some(v) => Some({up}), None => None }}")
             } else {
-                format!("{n}.map(|v| v.blocking_read().inner.clone())")
+                format!("{n}.map(|v| {up})")
             };
-            (format!("Option<RustAutoOpaque<{name}>>"), arg)
+            return Ok((format!("{n}: Option<RustAutoOpaque<{name}>>"), arg));
         }
-        t => {
-            let mut nested = None;
-            walk(t, &mut |t| {
-                if let Type::Object {
-                    name,
-                    imp: ObjectImpl::Struct,
-                    ..
-                } = t
-                {
-                    nested = Some(name.clone());
-                }
-            });
-            if let Some(o) = nested {
-                bail!("unsupported parameter `{n}`: opaque `{o}` nested other than in Option has no borrow rule");
-            }
-            (rust_ty(t)?, conv_or(n, t, rules, Dir::Down)?)
+    }
+    let mut nested = None;
+    walk(&p.ty, &mut |t| {
+        if let Type::Object { name, .. } = t {
+            nested = Some(name.clone());
         }
-    };
-    Ok((format!("{n}: {decl}"), arg))
+    });
+    if let Some(o) = nested {
+        bail!("unsupported parameter `{n}`: handle `{o}` nested other than in Option has no borrow rule");
+    }
+    Ok((
+        format!("{n}: {}", rust_ty(&p.ty)?),
+        conv_or(n, &p.ty, rules, Dir::Down)?,
+    ))
 }
 
 /// A signature's parameters: declarations, call arguments (comma-joined) and, for async calls,

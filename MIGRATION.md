@@ -21,7 +21,7 @@ dependencies:
 
 - Call `await RustLib.init();` once before any other call.
 - Open with `Marmot.newWithConfiguration(rootPath:, relayUrls:, options:)`, then `await marmot.start()`. Most methods take an `accountRef` (`AccountSummaryFfi.accountIdHex` from `login`) and the group as `groupIdHex`.
-- Keys and databases are managed by the runtime through a secret store (the OS keychain by default). See the README for custom stores.
+- Keys and databases are managed by the runtime through a secret store (the OS keychain by default). For your own, implement upstream's `SecretStore` and pass `MarmotOptions(secretStore: DartSecretStore.of(store))`; see the README.
 - The runtime talks to relays; you no longer publish events or feed incoming events.
 
 ## Method mapping
@@ -70,7 +70,7 @@ Top-level functions:
 | 0.0.8 | 1.0 |
 | --- | --- |
 | `buildUnsignedRumor(...)` | Removed: the runtime builds events. |
-| `signEvent(nsec, json)` | Removed: the runtime signs with the account's key (or your `MarmotExternalSigner`). |
+| `signEvent(nsec, json)` | Removed: the runtime signs with the account's key (or your `ExternalAccountSignerFfi`, passed as `DartExternalAccountSigner.of(signer)`). |
 
 `MarmotIdentity`:
 

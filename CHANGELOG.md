@@ -11,7 +11,7 @@ Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.13
 - Upstream's pure functions are synchronous: `marmotDeploymentNeutral()`, `marmotDeploymentWhiteNoise()`, `maxFileMediaCiphertextBytes()`, `parseMediaImetaTag(...)`, `verifyPublicNostrEventJson(...)`, and the `MediaFileTransferControlFfi()` and `EmojiSetInstallControlFfi()` constructors. Everything that can touch storage, the runtime or a callback stays `async`.
 - Web builds of apps that import the package no longer compile; web isn't a supported platform.
 - New `watchX` stream helper for every `subscribeX`, and `watch()` on every subscription.
-- Keys live in the OS keychain by default (Secret Service on Linux), or in your own `MarmotSecretStore`. External signers are supported.
+- Keys live in the OS keychain by default (Secret Service on Linux), or in your own store: implement upstream's `SecretStore` and pass `DartSecretStore.of(store)`. External signers implement upstream's `ExternalAccountSignerFfi` and go in through `DartExternalAccountSigner.of(signer)`. One handle serves every open and every call.
 - Minimums: Android API 26 (consuming app on AGP 9.0+, Gradle 9.1+, JDK 17), iOS 18.0, macOS 15.0, Flutter 3.47.8.
 - The native library ships as signed precompiled binaries (iOS, macOS, Android, Linux, Windows). Builds prefer them, rustup or not, and download them gzip-compressed; they build from source only when no binary matches or the app sets `use_precompiled_binaries: false` in `cargokit_options.yaml`. See README Install.
 - Swift Package Manager support on iOS and macOS, with a prebuilt `MarmotFlutterRust.xcframework`; CocoaPods builds are unchanged. See README Platform setup.
@@ -19,7 +19,7 @@ Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.13
 - Android and Linux precompiled binaries are stripped; their debug symbols are published alongside as `.so.debug` files (README "Debugging native crashes").
 - 64-bit Android links with 16 KB pages.
 - The registry no longer keeps a disposed `Marmot` alive, so its root can be opened again.
-- Host callbacks have no timeout, as in upstream's Kotlin and Swift hosts. Signer errors keep their message; a signer throws `MarmotKitError.externalSignerRejected()` for a user cancel.
+- Host callbacks have no timeout, as in upstream's Kotlin and Swift hosts. A `MarmotKitError` a callback throws reaches upstream as is (`secretNotFound` from `loadSecret` for a missing key, `externalSignerRejected()` for a user cancel); any other exception reaches it as its text.
 - No native logger in any build (upstream installs none).
 - Upstream's telemetry export, product analytics and app-performance features are compiled in and opt-in at runtime: no endpoint is built in, and nothing is sent until the app grants consent and supplies its own endpoint. The Apple privacy manifest is upstream's, with analytics declared.
 - Windows is experimental (not an upstream target).

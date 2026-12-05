@@ -3,6 +3,12 @@
 
 import 'package:marmot_flutter/src/open.dart' show registered;
 import 'package:marmot_flutter/src/rust/api/generated/constructors.dart';
+import 'package:marmot_flutter/src/callbacks.dart'
+    show
+        SecretStore,
+        ExternalAccountSignerFfi,
+        secretStoreHandle,
+        externalSignerHandle;
 
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
@@ -168,6 +174,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   ChatStorageCursor
   dco_decode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
+    dynamic raw,
+  );
+
+  @protected
+  DartSecretStore
+  dco_decode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
     dynamic raw,
   );
 
@@ -432,6 +444,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   ConversationWindowSubscription
   dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
+    dynamic raw,
+  );
+
+  @protected
+  DartExternalAccountSigner
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartExternalAccountSigner(
+    dynamic raw,
+  );
+
+  @protected
+  DartSecretStore
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
     dynamic raw,
   );
 
@@ -1093,12 +1117,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  DartSecretStore
-  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
-    dynamic raw,
-  );
-
-  @protected
   RetainedAttachmentsCursor
   dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
     dynamic raw,
@@ -1380,6 +1398,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MarmotEventFfi dco_decode_box_autoadd_marmot_event_ffi(dynamic raw);
+
+  @protected
+  MarmotKitError dco_decode_box_autoadd_marmot_kit_error(dynamic raw);
 
   @protected
   MarmotOptions dco_decode_box_autoadd_marmot_options(dynamic raw);
@@ -3034,6 +3055,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  DartSecretStore?
+  dco_decode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
+    dynamic raw,
+  );
+
+  @protected
   MessageDraftRevisionFfi?
   dco_decode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
     dynamic raw,
@@ -3075,12 +3102,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   ChatStorageCursor?
   dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
-    dynamic raw,
-  );
-
-  @protected
-  DartSecretStore?
-  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
     dynamic raw,
   );
 
@@ -3885,6 +3906,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  DartSecretStore
+  sse_decode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   MessageDraftRevisionFfi
   sse_decode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
     SseDeserializer deserializer,
@@ -4145,6 +4172,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   ConversationWindowSubscription
   sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DartExternalAccountSigner
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartExternalAccountSigner(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DartSecretStore
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
     SseDeserializer deserializer,
   );
 
@@ -4886,12 +4925,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  DartSecretStore
-  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
-    SseDeserializer deserializer,
-  );
-
-  @protected
   RetainedAttachmentsCursor
   sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
     SseDeserializer deserializer,
@@ -5245,6 +5278,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MarmotEventFfi sse_decode_box_autoadd_marmot_event_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  MarmotKitError sse_decode_box_autoadd_marmot_kit_error(
     SseDeserializer deserializer,
   );
 
@@ -7293,6 +7331,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  DartSecretStore?
+  sse_decode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   MessageDraftRevisionFfi?
   sse_decode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
     SseDeserializer deserializer,
@@ -7334,12 +7378,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   ChatStorageCursor?
   sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  DartSecretStore?
-  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
     SseDeserializer deserializer,
   );
 
@@ -8361,6 +8399,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
+  sse_encode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
+    DartSecretStore self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
   sse_encode_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
     MessageDraftRevisionFfi self,
     SseSerializer serializer,
@@ -8664,6 +8709,20 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerConversationWindowSubscription(
     ConversationWindowSubscription self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartExternalAccountSigner(
+    DartExternalAccountSigner self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
+    DartSecretStore self,
     SseSerializer serializer,
   );
 
@@ -9572,13 +9631,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
-  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
-    DartSecretStore self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void
   sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRetainedAttachmentsCursor(
     RetainedAttachmentsCursor self,
     SseSerializer serializer,
@@ -9977,6 +10029,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_marmot_event_ffi(
     MarmotEventFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_marmot_kit_error(
+    MarmotKitError self,
     SseSerializer serializer,
   );
 
@@ -12496,6 +12554,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
+  sse_encode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
+    DartSecretStore? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
   sse_encode_opt_AutoExplicit_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMessageDraftRevisionFfi(
     MessageDraftRevisionFfi? self,
     SseSerializer serializer,
@@ -12542,13 +12607,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerChatStorageCursor(
     ChatStorageCursor? self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void
-  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerDartSecretStore(
-    DartSecretStore? self,
     SseSerializer serializer,
   );
 

@@ -5,6 +5,7 @@ use flutter_rust_bridge::{DartFnFuture, frb};
 use futures::future::{Either, select};
 use upstream::MarmotKitError as UpError;
 
+use super::generated::types::MarmotKitError;
 use super::runtime::owner_alive;
 
 /// Block the calling upstream thread until Dart answers. No deadline (a biometric or signer
@@ -24,19 +25,61 @@ fn wait_while_owner_alive<T>(future: DartFnFuture<T>, owner_port: i64) -> Result
     })
 }
 
-/// Dart answers every callback with this, so a Dart exception becomes data, not a lost future.
+/// Dart answers every callback with this, so a Dart throw becomes data, not a lost future.
+/// `Err` carries a `MarmotKitError` the host threw; `Failed` carries the text of anything else.
 pub enum CallbackResult {
-    Ok { value: String },
-    Missing,
+    Bool(bool),
+    Text(String),
+    Unit,
+    Err { error: MarmotKitError },
     Failed { message: String },
 }
 
+/// The answer as upstream's trait expects it: `Err` goes to upstream unchanged, `Failed` becomes
+/// `failed(message)`, and any other answer is the wrong kind for the call.
+fn answer<T>(
+    r: CallbackResult,
+    failed: fn(String) -> UpError,
+    take: fn(CallbackResult) -> Option<T>,
+) -> Result<T, UpError> {
+    match r {
+        CallbackResult::Err { error } => Err(error.into()),
+        CallbackResult::Failed { message } => Err(failed(message)),
+        other => {
+            take(other).ok_or_else(|| failed("callback answered the wrong kind of value".into()))
+        }
+    }
+}
+
+fn as_bool(r: CallbackResult) -> Option<bool> {
+    match r {
+        CallbackResult::Bool(v) => Some(v),
+        _ => None,
+    }
+}
+
+fn as_text(r: CallbackResult) -> Option<String> {
+    match r {
+        CallbackResult::Text(v) => Some(v),
+        _ => None,
+    }
+}
+
+fn as_unit(r: CallbackResult) -> Option<()> {
+    matches!(r, CallbackResult::Unit).then_some(())
+}
+
+type Cb0 = Arc<dyn Fn() -> DartFnFuture<CallbackResult> + Send + Sync>;
 type Cb1 = Arc<dyn Fn(String) -> DartFnFuture<CallbackResult> + Send + Sync>;
 type Cb2 = Arc<dyn Fn(String, String) -> DartFnFuture<CallbackResult> + Send + Sync>;
 type Cb3 = Arc<dyn Fn(String, String, String) -> DartFnFuture<CallbackResult> + Send + Sync>;
-type Cb0 = Arc<dyn Fn() -> DartFnFuture<CallbackResult> + Send + Sync>;
 
-#[frb(opaque)]
+/// A Dart [SecretStore] as upstream's `SecretStore`. Cloning shares the same Dart callbacks.
+#[frb(
+    opaque,
+    dart_code = "  /// Wraps [store] for `MarmotOptions.secretStore` and the `Marmot` constructors. Pass the same\n  /// handle to every open.\n  static DartSecretStore of(SecretStore store) => secretStoreHandle(store);"
+)]
+#[derive(Clone)]
 pub struct DartSecretStore {
     has_label: Cb1,
     has_account: Cb1,
@@ -46,29 +89,25 @@ pub struct DartSecretStore {
     owner_port: i64,
 }
 
-impl DartSecretStore {
-    pub fn new(
-        has_secret_for_label: impl Fn(String) -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
-        has_secret_for_account_id: impl Fn(String) -> DartFnFuture<CallbackResult>
-        + Send
-        + Sync
-        + 'static,
-        write_secret: impl Fn(String, String, String) -> DartFnFuture<CallbackResult>
-        + Send
-        + Sync
-        + 'static,
-        load_secret: impl Fn(String, String) -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
-        remove_secret: impl Fn(String, String) -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
-        owner_port: i64,
-    ) -> DartSecretStore {
-        DartSecretStore {
-            has_label: Arc::new(has_secret_for_label),
-            has_account: Arc::new(has_secret_for_account_id),
-            write: Arc::new(write_secret),
-            load: Arc::new(load_secret),
-            remove: Arc::new(remove_secret),
-            owner_port,
-        }
+#[frb(sync)]
+pub fn dart_secret_store_new(
+    has_secret_for_label: impl Fn(String) -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
+    has_secret_for_account_id: impl Fn(String) -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
+    write_secret: impl Fn(String, String, String) -> DartFnFuture<CallbackResult>
+    + Send
+    + Sync
+    + 'static,
+    load_secret: impl Fn(String, String) -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
+    remove_secret: impl Fn(String, String) -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
+    owner_port: i64,
+) -> DartSecretStore {
+    DartSecretStore {
+        has_label: Arc::new(has_secret_for_label),
+        has_account: Arc::new(has_secret_for_account_id),
+        write: Arc::new(write_secret),
+        load: Arc::new(load_secret),
+        remove: Arc::new(remove_secret),
+        owner_port,
     }
 }
 
@@ -76,44 +115,22 @@ fn keystore(details: String) -> UpError {
     UpError::KeystoreUnavailable { details }
 }
 
-fn store_value(r: Result<CallbackResult, String>) -> Result<Option<String>, UpError> {
-    match r.map_err(keystore)? {
-        CallbackResult::Ok { value } => Ok(Some(value)),
-        CallbackResult::Missing => Ok(None),
-        CallbackResult::Failed { message } => Err(keystore(message)),
-    }
-}
-
-/// Only an explicit answer counts; a missing or odd answer is an unavailable keystore.
-fn store_bool(r: Result<CallbackResult, String>) -> Result<bool, UpError> {
-    match store_value(r)?.as_deref() {
-        Some("true") => Ok(true),
-        Some("false") => Ok(false),
-        other => Err(keystore(format!(
-            "secret store answered {other:?} where true or false was expected"
-        ))),
-    }
-}
-
-/// A write or remove must be answered with `Ok`; `Missing` is never success.
-fn store_done(r: Result<CallbackResult, String>) -> Result<(), UpError> {
-    store_value(r)?
-        .map(|_| ())
-        .ok_or_else(|| keystore("secret store did not confirm the write or remove".into()))
+/// A store failure, or the owner's death, is an unavailable keystore.
+fn stored<T>(
+    r: Result<CallbackResult, String>,
+    take: fn(CallbackResult) -> Option<T>,
+) -> Result<T, UpError> {
+    answer(r.map_err(keystore)?, keystore, take)
 }
 
 impl upstream::SecretStore for DartSecretStore {
     fn has_secret_for_label(&self, label: String) -> Result<bool, UpError> {
-        store_bool(wait_while_owner_alive(
-            (self.has_label)(label),
-            self.owner_port,
-        ))
+        let r = wait_while_owner_alive((self.has_label)(label), self.owner_port);
+        stored(r, as_bool)
     }
     fn has_secret_for_account_id(&self, account_id_hex: String) -> Result<bool, UpError> {
-        store_bool(wait_while_owner_alive(
-            (self.has_account)(account_id_hex),
-            self.owner_port,
-        ))
+        let r = wait_while_owner_alive((self.has_account)(account_id_hex), self.owner_port);
+        stored(r, as_bool)
     }
     fn write_secret(
         &self,
@@ -121,29 +138,29 @@ impl upstream::SecretStore for DartSecretStore {
         account_id_hex: String,
         secret_key_hex: String,
     ) -> Result<(), UpError> {
-        store_done(wait_while_owner_alive(
+        let r = wait_while_owner_alive(
             (self.write)(label, account_id_hex, secret_key_hex),
             self.owner_port,
-        ))
+        );
+        stored(r, as_unit)
     }
     fn load_secret(&self, label: String, account_id_hex: String) -> Result<String, UpError> {
-        store_value(wait_while_owner_alive(
-            (self.load)(label, account_id_hex),
-            self.owner_port,
-        ))?
-        .ok_or_else(|| UpError::SecretNotFound {
-            details: "no secret for account".into(),
-        })
+        let r = wait_while_owner_alive((self.load)(label, account_id_hex), self.owner_port);
+        stored(r, as_text)
     }
     fn remove_secret(&self, label: String, account_id_hex: String) -> Result<(), UpError> {
-        store_done(wait_while_owner_alive(
-            (self.remove)(label, account_id_hex),
-            self.owner_port,
-        ))
+        let r = wait_while_owner_alive((self.remove)(label, account_id_hex), self.owner_port);
+        stored(r, as_unit)
     }
 }
 
-#[frb(opaque)]
+/// A Dart [ExternalAccountSignerFfi] as upstream's `ExternalAccountSignerFfi`. Cloning shares the
+/// same Dart callbacks.
+#[frb(
+    opaque,
+    dart_code = "  /// Wraps [signer] for `loginExternalSigner`, `registerExternalSigner` and\n  /// `beginExternalSignerOnboarding`. Pass the same handle to every call.\n  static DartExternalAccountSigner of(ExternalAccountSignerFfi signer) => externalSignerHandle(signer);"
+)]
+#[derive(Clone)]
 pub struct DartExternalAccountSigner {
     public_key: Cb0,
     sign_event: Cb1,
@@ -154,52 +171,52 @@ pub struct DartExternalAccountSigner {
     owner_port: i64,
 }
 
-impl DartExternalAccountSigner {
-    pub fn new(
-        public_key: impl Fn() -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
-        sign_event: impl Fn(String) -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
-        nip04_encrypt: impl Fn(String, String) -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
-        nip04_decrypt: impl Fn(String, String) -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
-        nip44_encrypt: impl Fn(String, String) -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
-        nip44_decrypt: impl Fn(String, String) -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
-        owner_port: i64,
-    ) -> DartExternalAccountSigner {
-        DartExternalAccountSigner {
-            public_key: Arc::new(public_key),
-            sign_event: Arc::new(sign_event),
-            nip04_encrypt: Arc::new(nip04_encrypt),
-            nip04_decrypt: Arc::new(nip04_decrypt),
-            nip44_encrypt: Arc::new(nip44_encrypt),
-            nip44_decrypt: Arc::new(nip44_decrypt),
-            owner_port,
-        }
+#[frb(sync)]
+pub fn dart_external_account_signer_new(
+    public_key: impl Fn() -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
+    sign_event: impl Fn(String) -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
+    nip04_encrypt: impl Fn(String, String) -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
+    nip04_decrypt: impl Fn(String, String) -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
+    nip44_encrypt: impl Fn(String, String) -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
+    nip44_decrypt: impl Fn(String, String) -> DartFnFuture<CallbackResult> + Send + Sync + 'static,
+    owner_port: i64,
+) -> DartExternalAccountSigner {
+    DartExternalAccountSigner {
+        public_key: Arc::new(public_key),
+        sign_event: Arc::new(sign_event),
+        nip04_encrypt: Arc::new(nip04_encrypt),
+        nip04_decrypt: Arc::new(nip04_decrypt),
+        nip44_encrypt: Arc::new(nip44_encrypt),
+        nip44_decrypt: Arc::new(nip44_decrypt),
+        owner_port,
     }
 }
 
-fn signer_value(r: Result<CallbackResult, String>) -> Result<String, UpError> {
-    match r {
-        Ok(CallbackResult::Ok { value }) => Ok(value),
-        Ok(CallbackResult::Missing) => Err(UpError::ExternalSignerRejected),
-        Ok(CallbackResult::Failed { message }) => Err(UpError::Runtime { details: message }),
-        // Upstream's trait methods carry no account, so there is nothing to name here.
-        Err(_) => Err(UpError::ExternalSignerUnavailable {
-            account: String::new(),
-        }),
-    }
+fn runtime(details: String) -> UpError {
+    UpError::Runtime { details }
+}
+
+/// A signer failure is a runtime error; the owner's death leaves the account without its signer.
+fn signed(r: Result<CallbackResult, String>) -> Result<String, UpError> {
+    // Upstream's trait methods carry no account, so there is nothing to name here.
+    let r = r.map_err(|_| UpError::ExternalSignerUnavailable {
+        account: String::new(),
+    })?;
+    answer(r, runtime, as_text)
 }
 
 impl upstream::ExternalAccountSignerFfi for DartExternalAccountSigner {
     fn public_key(&self) -> Result<String, UpError> {
-        signer_value(wait_while_owner_alive((self.public_key)(), self.owner_port))
+        signed(wait_while_owner_alive((self.public_key)(), self.owner_port))
     }
     fn sign_event(&self, unsigned_event_json: String) -> Result<String, UpError> {
-        signer_value(wait_while_owner_alive(
+        signed(wait_while_owner_alive(
             (self.sign_event)(unsigned_event_json),
             self.owner_port,
         ))
     }
     fn nip04_encrypt(&self, public_key: String, content: String) -> Result<String, UpError> {
-        signer_value(wait_while_owner_alive(
+        signed(wait_while_owner_alive(
             (self.nip04_encrypt)(public_key, content),
             self.owner_port,
         ))
@@ -209,19 +226,19 @@ impl upstream::ExternalAccountSignerFfi for DartExternalAccountSigner {
         public_key: String,
         encrypted_content: String,
     ) -> Result<String, UpError> {
-        signer_value(wait_while_owner_alive(
+        signed(wait_while_owner_alive(
             (self.nip04_decrypt)(public_key, encrypted_content),
             self.owner_port,
         ))
     }
     fn nip44_encrypt(&self, public_key: String, content: String) -> Result<String, UpError> {
-        signer_value(wait_while_owner_alive(
+        signed(wait_while_owner_alive(
             (self.nip44_encrypt)(public_key, content),
             self.owner_port,
         ))
     }
     fn nip44_decrypt(&self, public_key: String, payload: String) -> Result<String, UpError> {
-        signer_value(wait_while_owner_alive(
+        signed(wait_while_owner_alive(
             (self.nip44_decrypt)(public_key, payload),
             self.owner_port,
         ))
@@ -230,12 +247,47 @@ impl upstream::ExternalAccountSignerFfi for DartExternalAccountSigner {
 
 #[cfg(test)]
 mod tests {
-    use super::wait_while_owner_alive;
+    use super::*;
 
     // No Dart VM here, so every port reads as dead.
     #[test]
     fn answer_wins_and_dead_owner_ends_the_wait() {
         assert_eq!(wait_while_owner_alive(Box::pin(async { 7 }), 0), Ok(7));
         assert!(wait_while_owner_alive(Box::pin(futures::future::pending::<i32>()), 0).is_err());
+    }
+
+    #[test]
+    fn host_error_passes_through_and_anything_else_fails() {
+        let thrown = CallbackResult::Err {
+            error: MarmotKitError::SecretNotFound {
+                details: "x".into(),
+            },
+        };
+        assert!(matches!(
+            stored(Ok(thrown), as_text),
+            Err(UpError::SecretNotFound { details }) if details == "x"
+        ));
+        let failed = CallbackResult::Failed {
+            message: "boom".into(),
+        };
+        assert!(matches!(
+            stored(Ok(failed), as_text),
+            Err(UpError::KeystoreUnavailable { details }) if details == "boom"
+        ));
+        assert!(matches!(
+            stored(Ok(CallbackResult::Text("t".into())), as_unit),
+            Err(UpError::KeystoreUnavailable { .. })
+        ));
+        let failed = CallbackResult::Failed {
+            message: "no".into(),
+        };
+        assert!(matches!(
+            signed(Ok(failed)),
+            Err(UpError::Runtime { details }) if details == "no"
+        ));
+        assert!(matches!(
+            signed(Err("gone".into())),
+            Err(UpError::ExternalSignerUnavailable { .. })
+        ));
     }
 }

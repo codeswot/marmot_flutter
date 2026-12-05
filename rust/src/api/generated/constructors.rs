@@ -16,9 +16,9 @@ pub fn marmot_new(root_path: String, relay_urls: Vec<String>, deployment: Marmot
     crate::api::runtime::open(&root, owner_port, || Ok(Arc::<upstream::Marmot>::from(upstream::Marmot::new(root_path, relay_urls, deployment)?)))
 }
 
-pub fn marmot_new_with_client_name(root_path: String, relay_urls: Vec<String>, client_name: Option<String>, cursor_persistence: CursorPersistenceFfi, secret_store: Option<DartSecretStore>, deployment: MarmotDeploymentFfi, owner_port: i64) -> Result<Marmot, MarmotKitError> {
+pub fn marmot_new_with_client_name(root_path: String, relay_urls: Vec<String>, client_name: Option<String>, cursor_persistence: CursorPersistenceFfi, secret_store: Option<RustAutoOpaque<DartSecretStore>>, deployment: MarmotDeploymentFfi, owner_port: i64) -> Result<Marmot, MarmotKitError> {
     let root = root_path.clone();
-    crate::api::runtime::open(&root, owner_port, || Ok(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_client_name(root_path, relay_urls, client_name, cursor_persistence, secret_store.map(|v| std::sync::Arc::new(v) as std::sync::Arc<dyn upstream::SecretStore>), deployment)?)))
+    crate::api::runtime::open(&root, owner_port, || Ok(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_client_name(root_path, relay_urls, client_name, cursor_persistence, secret_store.map(|v| Arc::new(v.blocking_read().clone()) as Arc<dyn upstream::SecretStore>), deployment)?)))
 }
 
 pub fn marmot_new_with_configuration(root_path: String, relay_urls: Vec<String>, options: MarmotOptions, owner_port: i64) -> Result<Marmot, MarmotKitError> {
@@ -36,12 +36,12 @@ pub fn marmot_new_with_experimental_device_groups(root_path: String, relay_urls:
     crate::api::runtime::open(&root, owner_port, || Ok(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_experimental_device_groups(root_path, relay_urls, options.into())?)))
 }
 
-pub fn marmot_new_with_options(root_path: String, relay_urls: Vec<String>, relay_policy: RelayPolicyFfi, secret_store: Option<DartSecretStore>, deployment: MarmotDeploymentFfi, owner_port: i64) -> Result<Marmot, MarmotKitError> {
+pub fn marmot_new_with_options(root_path: String, relay_urls: Vec<String>, relay_policy: RelayPolicyFfi, secret_store: Option<RustAutoOpaque<DartSecretStore>>, deployment: MarmotDeploymentFfi, owner_port: i64) -> Result<Marmot, MarmotKitError> {
     let root = root_path.clone();
-    crate::api::runtime::open(&root, owner_port, || Ok(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_options(root_path, relay_urls, relay_policy, secret_store.map(|v| std::sync::Arc::new(v) as std::sync::Arc<dyn upstream::SecretStore>), deployment)?)))
+    crate::api::runtime::open(&root, owner_port, || Ok(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_options(root_path, relay_urls, relay_policy, secret_store.map(|v| Arc::new(v.blocking_read().clone()) as Arc<dyn upstream::SecretStore>), deployment)?)))
 }
 
-pub fn marmot_new_with_secret_store(root_path: String, relay_urls: Vec<String>, secret_store: DartSecretStore, deployment: MarmotDeploymentFfi, owner_port: i64) -> Result<Marmot, MarmotKitError> {
+pub fn marmot_new_with_secret_store(root_path: String, relay_urls: Vec<String>, secret_store: &DartSecretStore, deployment: MarmotDeploymentFfi, owner_port: i64) -> Result<Marmot, MarmotKitError> {
     let root = root_path.clone();
-    crate::api::runtime::open(&root, owner_port, || Ok(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_secret_store(root_path, relay_urls, std::sync::Arc::new(secret_store) as std::sync::Arc<dyn upstream::SecretStore>, deployment)?)))
+    crate::api::runtime::open(&root, owner_port, || Ok(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_secret_store(root_path, relay_urls, Arc::new(secret_store.clone()) as Arc<dyn upstream::SecretStore>, deployment)?)))
 }

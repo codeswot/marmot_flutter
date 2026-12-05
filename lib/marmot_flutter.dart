@@ -2,9 +2,10 @@
 /// protocol (MLS over Nostr) via marmot-uniffi.
 library;
 
-export 'src/callbacks.dart';
+export 'src/callbacks.dart' show SecretStore, ExternalAccountSignerFfi;
 export 'src/generated/watch.g.dart';
-export 'src/rust/api/callbacks.dart';
+export 'src/rust/api/callbacks.dart'
+    show DartSecretStore, DartExternalAccountSigner;
 export 'src/rust/api/generated/functions.dart';
 export 'src/rust/api/generated/objects.dart';
 export 'src/rust/api/generated/types.dart';

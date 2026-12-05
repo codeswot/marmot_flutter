@@ -320,9 +320,13 @@ fn with_marmot_constructors() -> (Surface, BTreeMap<String, TypeRule>) {
     store
         .inputs
         .push(FnParamMetadata::simple("client_name", opt(Type::String)));
+    let mut options = store.clone();
+    options.name = "new_with_options".into();
+    options.inputs[1].ty = opt(options.inputs[1].ty.clone());
     let mut new = s.constructors[0].clone();
     new.name = "new".into();
     s.constructors.push(store);
+    s.constructors.push(options);
     s.constructors.push(new);
     (s, rules)
 }
@@ -336,7 +340,20 @@ fn marmot_constructors_are_internal_functions_with_owner_port() {
         "{c}"
     );
     assert!(
-        c.contains("pub fn marmot_new_with_secret_store(root_path: String, secret_store: DartSecretStore, client_name: Option<String>, owner_port: i64)"),
+        c.contains("pub fn marmot_new_with_secret_store(root_path: String, secret_store: &DartSecretStore, client_name: Option<String>, owner_port: i64)"),
+        "{c}"
+    );
+    // Borrowed, so one Dart handle serves every open.
+    assert!(
+        c.contains("upstream::Marmot::new_with_secret_store(root_path, Arc::new(secret_store.clone()) as Arc<dyn upstream::SecretStore>, client_name)"),
+        "{c}"
+    );
+    assert!(
+        c.contains("pub fn marmot_new_with_options(root_path: String, secret_store: Option<RustAutoOpaque<DartSecretStore>>, client_name: Option<String>, owner_port: i64)"),
+        "{c}"
+    );
+    assert!(
+        c.contains("secret_store.map(|v| Arc::new(v.blocking_read().clone()) as Arc<dyn upstream::SecretStore>)"),
         "{c}"
     );
     assert!(
@@ -502,4 +519,33 @@ fn unlisted_sync_candidate_fails_generation() {
         e.contains("EventsSubscription.new") && e.contains("SYNC_CONSTRUCTORS"),
         "{e}"
     );
+}
+
+#[test]
+fn async_callback_param_is_borrowed_and_cloned_before_the_executor() {
+    let (mut s, rules) = fixture();
+    let signer = Type::Object {
+        module_path: M.into(),
+        name: "ExternalAccountSignerFfi".into(),
+        imp: ObjectImpl::CallbackTrait,
+    };
+    s.methods.push(method(
+        "Marmot",
+        "login_external_signer",
+        true,
+        vec![
+            FnParamMetadata::simple("signer", signer.clone()),
+            FnParamMetadata::simple("fallback", opt(signer)),
+        ],
+        None,
+        None,
+    ));
+    let o = emitted(&s, &rules, "objects.rs");
+    for want in [
+        "pub async fn login_external_signer(&self, signer: &DartExternalAccountSigner, fallback: Option<RustAutoOpaque<DartExternalAccountSigner>>)",
+        "let signer = Arc::new(signer.clone()) as Arc<dyn upstream::ExternalAccountSignerFfi>;",
+        "let fallback = match fallback { Some(v) => Some(Arc::new(v.read().await.clone()) as Arc<dyn upstream::ExternalAccountSignerFfi>), None => None };",
+    ] {
+        assert!(o.contains(want), "{want}\nnot in\n{o}");
+    }
 }

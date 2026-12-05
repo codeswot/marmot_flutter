@@ -835,9 +835,9 @@ impl Marmot {
         let inner = self.inner.clone();
         Ok(crate::api::executor::run(async move { inner.__ffi_begin_backup_restore(account_ref, words).await }).await?)
     }
-    pub async fn begin_external_signer_onboarding(&self, public_key: String, signer: DartExternalAccountSigner, options: OnboardingOptionsFfi) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
+    pub async fn begin_external_signer_onboarding(&self, public_key: String, signer: &DartExternalAccountSigner, options: OnboardingOptionsFfi) -> Result<OnboardingSnapshotFfi, MarmotKitError> {
         let inner = self.inner.clone();
-        let signer = std::sync::Arc::new(signer) as std::sync::Arc<dyn upstream::ExternalAccountSignerFfi>;
+        let signer = Arc::new(signer.clone()) as Arc<dyn upstream::ExternalAccountSignerFfi>;
         Ok(crate::api::executor::run(async move { inner.__ffi_begin_external_signer_onboarding(public_key, signer, options).await }).await?)
     }
     /// Persist the identity and return before any network preflight or publication.
@@ -1840,9 +1840,9 @@ impl Marmot {
     /// It keeps running when the call is cancelled, so an interrupted setup
     /// still completes or rolls back. It can then still ask the signer to sign;
     /// declining rolls the setup back.
-    pub async fn login_external_signer(&self, public_key: String, signer: DartExternalAccountSigner, default_relays: Vec<String>, bootstrap_relays: Vec<String>, inbox_relays: Vec<String>) -> Result<AccountSummaryFfi, MarmotKitError> {
+    pub async fn login_external_signer(&self, public_key: String, signer: &DartExternalAccountSigner, default_relays: Vec<String>, bootstrap_relays: Vec<String>, inbox_relays: Vec<String>) -> Result<AccountSummaryFfi, MarmotKitError> {
         let inner = self.inner.clone();
-        let signer = std::sync::Arc::new(signer) as std::sync::Arc<dyn upstream::ExternalAccountSignerFfi>;
+        let signer = Arc::new(signer.clone()) as Arc<dyn upstream::ExternalAccountSignerFfi>;
         Ok(crate::api::executor::run(async move { inner.__ffi_login_external_signer(public_key, signer, default_relays, bootstrap_relays, inbox_relays).await }).await?)
     }
     /// Consent-gated one-call recovery for installations stranded before MDK
@@ -2318,9 +2318,9 @@ impl Marmot {
     /// This is the restore path after app/process restart. It does not create a
     /// new account; it only installs the signer callback so runtime work can
     /// resume for the account.
-    pub async fn register_external_signer(&self, account_ref: String, signer: DartExternalAccountSigner) -> Result<(), MarmotKitError> {
+    pub async fn register_external_signer(&self, account_ref: String, signer: &DartExternalAccountSigner) -> Result<(), MarmotKitError> {
         let inner = self.inner.clone();
-        let signer = std::sync::Arc::new(signer) as std::sync::Arc<dyn upstream::ExternalAccountSignerFfi>;
+        let signer = Arc::new(signer.clone()) as Arc<dyn upstream::ExternalAccountSignerFfi>;
         Ok(crate::api::executor::run(async move { inner.__ffi_register_external_signer(account_ref, signer).await }).await?)
     }
     /// Live relay-plane connection health (connected / connecting /

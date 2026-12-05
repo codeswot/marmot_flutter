@@ -49,6 +49,7 @@ void main() {
       'app-test',
     );
     addTearDown(() => dir.delete(recursive: true));
+    final store = DartSecretStore.of(MemoryStore());
     late Marmot marmot;
     addTearDown(() async {
       if (!await marmot.storageIsClosed()) await marmot.shutdownAndClose();
@@ -60,7 +61,7 @@ void main() {
         open: () async => marmot = await openExampleMarmot(
           root: '${dir.path}/m',
           relay: relay,
-          secretStore: await buildSecretStore(MemoryStore()),
+          secretStore: store,
         ),
       ),
     );
@@ -193,8 +194,8 @@ void main() {
         if (!await m.storageIsClosed()) await m.shutdownAndClose();
       }
     });
-    // The store moves into each open; the keys it holds outlive the instance.
-    final keys = MemoryStore();
+    // One store for every open: the keys it holds outlive each instance.
+    final keys = DartSecretStore.of(MemoryStore());
 
     await tester.pumpWidget(
       ExampleApp(
@@ -204,7 +205,7 @@ void main() {
           final m = await openExampleMarmot(
             root: '${dir.path}/m',
             relay: relay,
-            secretStore: await buildSecretStore(keys),
+            secretStore: keys,
           );
           opened.add(m);
           return m;

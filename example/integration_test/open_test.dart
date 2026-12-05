@@ -17,12 +17,12 @@ import 'support.dart';
 const relay = String.fromEnvironment('MARMOT_TEST_RELAY');
 const skipHook = bool.fromEnvironment('MARMOT_SKIP_ANDROID_HOOK');
 
-Future<Marmot> _open(String root) async => Marmot.newWithConfiguration(
+Future<Marmot> _open(String root) => Marmot.newWithConfiguration(
   rootPath: root,
   relayUrls: const [relay],
   options: MarmotOptions(
     relayPolicy: RelayPolicyFfi.allowLoopbackRelaysAndBlobs,
-    secretStore: await buildSecretStore(MemoryStore()),
+    secretStore: DartSecretStore.of(MemoryStore()),
     deployment: marmotDeploymentNeutral(),
   ),
 );

@@ -1,13 +1,11 @@
-/// Typed host callbacks. The generated bridge speaks [CallbackResult] on the wire; these wrap
-/// plain Dart interfaces so an app implements normal `Future<bool>` / `Future<String?>` methods.
+/// Upstream's host callbacks. Implement [SecretStore] or [ExternalAccountSignerFfi], wrap it once
+/// with `DartSecretStore.of` or `DartExternalAccountSigner.of`, and pass that handle to every call
+/// that takes it.
 ///
-/// Every closure catches every throwable and answers [CallbackResult.failed]: a raw Dart
-/// exception that reaches Rust is lost (and can kill the app on Linux desktop). A signer that
-/// throws `MarmotKitError.externalSignerRejected()` (a user cancel) answers
-/// [CallbackResult.missing], which Rust reports as that same error.
-///
-/// A store or signer passed to Rust is moved: build one per `Marmot` constructor call.
-/// Rust waits as long as each answer takes, unless the isolate that built it dies.
+/// A [MarmotKitError] a callback throws reaches upstream unchanged. Anything else reaches it as its
+/// text (`'$e'`): `KeystoreUnavailable` from a store, `Runtime` from a signer. Nothing a callback
+/// throws reaches Rust raw, where it would be lost (and can kill the app on Linux desktop).
+/// Rust waits as long as each answer takes, unless the isolate that built the handle dies.
 library;
 
 import 'dart:async';
@@ -16,34 +14,66 @@ import 'open.dart' show ownerNativePort;
 import 'rust/api/callbacks.dart';
 import 'rust/api/generated/types.dart';
 
-/// Mirror of upstream's `SecretStore`: host-owned account secret storage.
-abstract class MarmotSecretStore {
+/// Foreign-implemented storage for account signing keys.
+///
+/// This is a storage boundary, not a security boundary. The plaintext
+/// secret-key hex crosses it in both directions; whatever protection the
+/// key gets (encryption, an OS keystore, a password-derived seal) is the
+/// implementation's responsibility.
+abstract interface class SecretStore {
+  /// Whether a credential is stored under `label`.
   Future<bool> hasSecretForLabel(String label);
+
+  /// Whether a credential is stored under `accountIdHex`. Stores that
+  /// key one credential per label report `false`.
   Future<bool> hasSecretForAccountId(String accountIdHex);
+
+  /// Persist `secretKeyHex` for this account, replacing any existing
+  /// credential.
   Future<void> writeSecret(
     String label,
     String accountIdHex,
     String secretKeyHex,
   );
 
-  /// Returns null when there is no such secret.
-  Future<String?> loadSecret(String label, String accountIdHex);
+  /// Return the stored secret-key hex, or throw
+  /// `MarmotKitError.secretNotFound` when this account has no credential.
+  Future<String> loadSecret(String label, String accountIdHex);
+
+  /// Remove this account's credential. Removing a missing credential
+  /// succeeds.
   Future<void> removeSecret(String label, String accountIdHex);
 }
 
-/// Mirror of upstream's `ExternalAccountSignerFfi`.
-abstract class MarmotExternalSigner {
+/// An external account signer (Amber, NIP-55). Throw
+/// `MarmotKitError.externalSignerRejected()` when the user cancels.
+abstract interface class ExternalAccountSignerFfi {
+  /// Return the signer account public key as hex or npub.
   Future<String> publicKey();
+
+  /// Sign a serialized unsigned Nostr event and return the signed event JSON.
+  ///
+  /// MDK uses this for normal Nostr publishing, relay auth, push ownership,
+  /// Blossom upload auth, and account identity proofs.
   Future<String> signEvent(String unsignedEventJson);
+
+  /// NIP-04 encrypt/decrypt support for legacy Nostr surfaces.
+  ///
+  /// Current MDK protocol flows do not require NIP-04. Clients that cannot
+  /// support it should return a clear unsupported signer error.
   Future<String> nip04Encrypt(String publicKey, String content);
   Future<String> nip04Decrypt(String publicKey, String encryptedContent);
+
+  /// NIP-44 encrypt/decrypt support for gift-wrap and encrypted app data.
   Future<String> nip44Encrypt(String publicKey, String content);
   Future<String> nip44Decrypt(String publicKey, String payload);
 }
 
-Future<CallbackResult> _guard(FutureOr<CallbackResult> Function() body) async {
+Future<CallbackResult> _answer(FutureOr<CallbackResult> Function() body) async {
   try {
     return await body();
+  } on MarmotKitError catch (e) {
+    return CallbackResult.err(error: e);
   } catch (e) {
     return CallbackResult.failed(message: _describe(e));
   }
@@ -62,52 +92,35 @@ String _describe(Object e) {
   }
 }
 
-Future<CallbackResult> _value(FutureOr<String> Function() body) =>
-    _guard(() async => CallbackResult.ok(value: await body()));
+Future<CallbackResult> _bool(Future<bool> Function() body) =>
+    _answer(() async => CallbackResult.bool(await body()));
 
-Future<CallbackResult> _done(FutureOr<void> Function() body) =>
-    _guard(() async {
-      await body();
-      return const CallbackResult.ok(value: '');
-    });
+Future<CallbackResult> _text(Future<String> Function() body) =>
+    _answer(() async => CallbackResult.text(await body()));
 
-// Signer only: `missing` from the store's `loadSecret` means "no secret", not a cancel.
-Future<CallbackResult> _signed(FutureOr<String> Function() body) =>
-    _guard(() async {
-      try {
-        return CallbackResult.ok(value: await body());
-      } on MarmotKitError_ExternalSignerRejected {
-        return const CallbackResult.missing();
-      }
-    });
+Future<CallbackResult> _unit(Future<void> Function() body) => _answer(() async {
+  await body();
+  return const CallbackResult.unit();
+});
 
-/// Builds the opaque store for `MarmotOptions.secretStore`.
-Future<DartSecretStore> buildSecretStore(MarmotSecretStore s) =>
-    DartSecretStore.newInstance(
-      hasSecretForLabel: (label) =>
-          _value(() async => '${await s.hasSecretForLabel(label)}'),
-      hasSecretForAccountId: (id) =>
-          _value(() async => '${await s.hasSecretForAccountId(id)}'),
-      writeSecret: (label, id, hex) =>
-          _done(() => s.writeSecret(label, id, hex)),
-      loadSecret: (label, id) => _guard(() async {
-        final v = await s.loadSecret(label, id);
-        return v == null
-            ? const CallbackResult.missing()
-            : CallbackResult.ok(value: v);
-      }),
-      removeSecret: (label, id) => _done(() => s.removeSecret(label, id)),
-      ownerPort: ownerNativePort,
-    );
+/// `DartSecretStore.of`.
+DartSecretStore secretStoreHandle(SecretStore s) => dartSecretStoreNew(
+  hasSecretForLabel: (label) => _bool(() => s.hasSecretForLabel(label)),
+  hasSecretForAccountId: (id) => _bool(() => s.hasSecretForAccountId(id)),
+  writeSecret: (label, id, hex) => _unit(() => s.writeSecret(label, id, hex)),
+  loadSecret: (label, id) => _text(() => s.loadSecret(label, id)),
+  removeSecret: (label, id) => _unit(() => s.removeSecret(label, id)),
+  ownerPort: ownerNativePort,
+);
 
-/// Builds the opaque signer for `loginExternalSigner`.
-Future<DartExternalAccountSigner> buildExternalSigner(MarmotExternalSigner s) =>
-    DartExternalAccountSigner.newInstance(
-      publicKey: () => _signed(s.publicKey),
-      signEvent: (json) => _signed(() => s.signEvent(json)),
-      nip04Encrypt: (pk, c) => _signed(() => s.nip04Encrypt(pk, c)),
-      nip04Decrypt: (pk, c) => _signed(() => s.nip04Decrypt(pk, c)),
-      nip44Encrypt: (pk, c) => _signed(() => s.nip44Encrypt(pk, c)),
-      nip44Decrypt: (pk, p) => _signed(() => s.nip44Decrypt(pk, p)),
+/// `DartExternalAccountSigner.of`.
+DartExternalAccountSigner externalSignerHandle(ExternalAccountSignerFfi s) =>
+    dartExternalAccountSignerNew(
+      publicKey: () => _text(s.publicKey),
+      signEvent: (json) => _text(() => s.signEvent(json)),
+      nip04Encrypt: (pk, c) => _text(() => s.nip04Encrypt(pk, c)),
+      nip04Decrypt: (pk, c) => _text(() => s.nip04Decrypt(pk, c)),
+      nip44Encrypt: (pk, c) => _text(() => s.nip44Encrypt(pk, c)),
+      nip44Decrypt: (pk, p) => _text(() => s.nip44Decrypt(pk, p)),
       ownerPort: ownerNativePort,
     );

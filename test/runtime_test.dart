@@ -24,7 +24,7 @@ Future<void> strandInDeadIsolate(Future<Marmot> Function() open) async {
   await Isolate.run(() async {
     await RustLib.init(externalLibrary: ExternalLibrary.open(lib));
     final m = await open();
-    final signer = await buildExternalSigner(
+    final signer = DartExternalAccountSigner.of(
       FnSigner(() {
         calledPort.send(null);
         return Completer<String>().future;
@@ -135,7 +135,7 @@ void main() {
       options: MarmotOptions(
         relayPolicy: RelayPolicyFfi.allowLoopback,
         deployment: marmotDeploymentNeutral(),
-        secretStore: await buildSecretStore(store),
+        secretStore: DartSecretStore.of(store),
       ),
     );
     await m.createIdentity(

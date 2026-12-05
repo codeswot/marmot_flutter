@@ -1,11 +1,11 @@
 import 'package:marmot_flutter/marmot_flutter.dart';
 
-enum Mode { ok, throwRaw, throwBadToString }
-
-class MapStore implements MarmotSecretStore {
+class MapStore implements SecretStore {
   final secrets = <String, String>{};
   final calls = <String>[];
-  Mode loadMode = Mode.ok;
+
+  /// When set, `loadSecret` throws it.
+  Object? loadThrows;
 
   /// When set, `loadSecret` waits for it before answering.
   Future<void>? loadGate;
@@ -24,17 +24,13 @@ class MapStore implements MarmotSecretStore {
   }
 
   @override
-  Future<String?> loadSecret(String label, String id) async {
+  Future<String> loadSecret(String label, String id) async {
     calls.add('load');
     await loadGate;
-    switch (loadMode) {
-      case Mode.throwRaw:
-        throw StateError('raw throw from Dart');
-      case Mode.throwBadToString:
-        throw _BadToString();
-      case Mode.ok:
-        return secrets[id] ?? secrets[label];
-    }
+    if (loadThrows case final e?) throw e;
+    return secrets[id] ??
+        secrets[label] ??
+        (throw MarmotKitError.secretNotFound(details: id));
   }
 
   @override
@@ -44,13 +40,13 @@ class MapStore implements MarmotSecretStore {
   }
 }
 
-class _BadToString {
+class BadToString {
   @override
   String toString() => throw StateError('toString throws');
 }
 
 /// Signer whose `publicKey` runs [onPublicKey]; every other call throws.
-class FnSigner implements MarmotExternalSigner {
+class FnSigner implements ExternalAccountSignerFfi {
   FnSigner(this.onPublicKey);
   final Future<String> Function() onPublicKey;
 
