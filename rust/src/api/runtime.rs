@@ -33,13 +33,18 @@ fn registry_key(path: &str) -> PathBuf {
             base = real;
             break;
         }
-        match (base.file_name().map(|n| n.to_owned()), base.parent().map(Path::to_path_buf)) {
+        match (
+            base.file_name().map(|n| n.to_owned()),
+            base.parent().map(Path::to_path_buf),
+        ) {
             (Some(name), Some(parent)) => {
                 rest.push(name);
                 base = parent;
             }
             // `..` has no file_name: resolve it lexically against what is left.
-            (None, Some(parent)) if matches!(base.components().next_back(), Some(Component::ParentDir)) => {
+            (None, Some(parent))
+                if matches!(base.components().next_back(), Some(Component::ParentDir)) =>
+            {
                 base = parent.parent().map(Path::to_path_buf).unwrap_or(parent);
             }
             _ => break,
@@ -63,18 +68,37 @@ pub(crate) fn owner_alive(port: i64) -> bool {
 ///
 /// Runs on frb's thread pool, which has no Tokio runtime, so upstream uses its own runtime like
 /// any other host. The map lock is held only to find the root's slot.
-pub fn open_marmot(root_path: String, relay_urls: Vec<String>, options: MarmotOptions, owner_port: i64) -> Result<Marmot, MarmotKitError> {
-    let slot = REGISTRY.lock().unwrap_or_else(|e| e.into_inner()).entry(registry_key(&root_path)).or_default().clone();
+pub fn open_marmot(
+    root_path: String,
+    relay_urls: Vec<String>,
+    options: MarmotOptions,
+    owner_port: i64,
+) -> Result<Marmot, MarmotKitError> {
+    let slot = REGISTRY
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .entry(registry_key(&root_path))
+        .or_default()
+        .clone();
     let mut live = slot.lock().unwrap_or_else(|e| e.into_inner());
     // An entry that no longer upgrades was dropped: nothing to shut down, just replace it.
-    let stale = live.as_ref().and_then(|e| e.marmot.upgrade().filter(|m| !m.storage_is_closed() && !owner_alive(e.owner_port)));
+    let stale = live.as_ref().and_then(|e| {
+        e.marmot
+            .upgrade()
+            .filter(|m| !m.storage_is_closed() && !owner_alive(e.owner_port))
+    });
     if let Some(old) = stale {
         // Stale: its Dart callbacks died with the old isolate. Result ignored; upstream closes every
         // database even on error.
-        let _ = futures::executor::block_on(super::executor::run(async move { old.__ffi_shutdown_and_close().await }));
+        let _ = futures::executor::block_on(super::executor::run(async move {
+            old.__ffi_shutdown_and_close().await
+        }));
     }
     let marmot = upstream::Marmot::new_with_configuration(root_path, relay_urls, options.into())?;
-    *live = Some(Entry { marmot: Arc::downgrade(&marmot), owner_port });
+    *live = Some(Entry {
+        marmot: Arc::downgrade(&marmot),
+        owner_port,
+    });
     Ok(Marmot::from(marmot))
 }
 
@@ -96,6 +120,9 @@ mod tests {
         std::fs::create_dir(base.join("real/sub")).unwrap();
         let after = registry_key(base.join("link/sub").to_str().unwrap());
         std::fs::remove_dir_all(&base).unwrap();
-        assert!(before.iter().all(|k| *k == after), "{before:?} vs {after:?}");
+        assert!(
+            before.iter().all(|k| *k == after),
+            "{before:?} vs {after:?}"
+        );
     }
 }

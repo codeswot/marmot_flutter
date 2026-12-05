@@ -2,9 +2,8 @@ use anyhow::{bail, Result};
 use camino::Utf8Path;
 use uniffi_bindgen::macro_metadata::extract_from_library;
 use uniffi_meta::{
-    ConstructorMetadata, CustomTypeMetadata, EnumMetadata, FnMetadata,
-    MethodMetadata, Metadata, ObjectImpl, ObjectMetadata, RecordMetadata,
-    TraitMethodMetadata,
+    ConstructorMetadata, CustomTypeMetadata, EnumMetadata, FnMetadata, Metadata, MethodMetadata,
+    ObjectImpl, ObjectMetadata, RecordMetadata, TraitMethodMetadata,
 };
 
 /// Everything upstream (`marmot_uniffi*` module paths) exports, sorted by name.
@@ -67,12 +66,15 @@ pub fn route(items: Vec<Metadata>) -> Result<Surface> {
     }
     s.objects.sort_by(|a, b| a.name.cmp(&b.name));
     s.callback_traits.sort_by(|a, b| a.name.cmp(&b.name));
-    s.methods.sort_by(|a, b| (&a.self_name, &a.name).cmp(&(&b.self_name, &b.name)));
-    s.constructors.sort_by(|a, b| (&a.self_name, &a.name).cmp(&(&b.self_name, &b.name)));
+    s.methods
+        .sort_by(|a, b| (&a.self_name, &a.name).cmp(&(&b.self_name, &b.name)));
+    s.constructors
+        .sort_by(|a, b| (&a.self_name, &a.name).cmp(&(&b.self_name, &b.name)));
     s.functions.sort_by(|a, b| a.name.cmp(&b.name));
     s.records.sort_by(|a, b| a.name.cmp(&b.name));
     s.enums.sort_by(|a, b| a.name.cmp(&b.name));
-    s.trait_methods.sort_by(|a, b| (&a.trait_name, a.index).cmp(&(&b.trait_name, b.index)));
+    s.trait_methods
+        .sort_by(|a, b| (&a.trait_name, a.index).cmp(&(&b.trait_name, b.index)));
     s.custom_types.sort_by(|a, b| a.name.cmp(&b.name));
     Ok(s)
 }

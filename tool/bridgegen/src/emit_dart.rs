@@ -10,7 +10,11 @@ fn camel(s: &str) -> String {
     for (i, w) in s.split('_').enumerate() {
         let mut c = w.chars();
         if let Some(f) = c.next() {
-            out.extend(if i == 0 { f.to_lowercase().collect::<Vec<_>>() } else { f.to_uppercase().collect() });
+            out.extend(if i == 0 {
+                f.to_lowercase().collect::<Vec<_>>()
+            } else {
+                f.to_uppercase().collect()
+            });
             out.push_str(c.as_str());
         }
     }
@@ -21,7 +25,14 @@ fn camel(s: &str) -> String {
 fn dart_ty(t: &Type) -> Result<String> {
     Ok(match t {
         // 64-bit too: flutter_rust_bridge.yaml sets `type_64bit_int`.
-        Type::UInt8 | Type::Int8 | Type::UInt16 | Type::Int16 | Type::UInt32 | Type::Int32 | Type::UInt64 | Type::Int64 => "int".into(),
+        Type::UInt8
+        | Type::Int8
+        | Type::UInt16
+        | Type::Int16
+        | Type::UInt32
+        | Type::Int32
+        | Type::UInt64
+        | Type::Int64 => "int".into(),
         Type::Float32 | Type::Float64 => "double".into(),
         Type::Boolean => "bool".into(),
         Type::String => "String".into(),
@@ -52,7 +63,12 @@ fn item(m: &MethodMetadata) -> Result<String> {
     }
 }
 
-fn subscription_ext(o: &mut String, name: &str, next: Option<&MethodMetadata>, next_update: Option<&MethodMetadata>) -> Result<()> {
+fn subscription_ext(
+    o: &mut String,
+    name: &str,
+    next: Option<&MethodMetadata>,
+    next_update: Option<&MethodMetadata>,
+) -> Result<()> {
     writeln!(o, "\nextension {name}Watch on {name} {{").unwrap();
     for (m, dart) in [(next, "watch"), (next_update, "watchUpdates")] {
         let Some(m) = m else { continue };
@@ -75,11 +91,29 @@ fn subscription_ext(o: &mut String, name: &str, next: Option<&MethodMetadata>, n
 
 fn marmot_watch(o: &mut String, s: &Surface) -> Result<()> {
     let mut body = String::new();
-    for m in s.methods.iter().filter(|m| m.self_name == "Marmot" && m.name.starts_with("subscribe_")) {
-        let Some(Type::Object { name: sub, .. }) = &m.return_type else { bail!("`Marmot.{}` does not return a subscription", m.name) };
-        let Some(next) = s.methods.iter().find(|n| n.self_name == *sub && n.name == "next") else { continue };
-        let watch = format!("watch{}", camel(&format!("_{}", &m.name["subscribe_".len()..])));
-        if s.methods.iter().any(|x| x.self_name == "Marmot" && camel(&x.name) == watch) {
+    for m in s
+        .methods
+        .iter()
+        .filter(|m| m.self_name == "Marmot" && m.name.starts_with("subscribe_"))
+    {
+        let Some(Type::Object { name: sub, .. }) = &m.return_type else {
+            bail!("`Marmot.{}` does not return a subscription", m.name)
+        };
+        let Some(next) = s
+            .methods
+            .iter()
+            .find(|n| n.self_name == *sub && n.name == "next")
+        else {
+            continue;
+        };
+        let watch = format!(
+            "watch{}",
+            camel(&format!("_{}", &m.name["subscribe_".len()..]))
+        );
+        if s.methods
+            .iter()
+            .any(|x| x.self_name == "Marmot" && camel(&x.name) == watch)
+        {
             bail!("generated `{watch}` collides with an upstream Marmot method");
         }
         let (mut req, mut opt, mut args) = (Vec::new(), Vec::new(), Vec::new());
@@ -91,17 +125,38 @@ fn marmot_watch(o: &mut String, s: &Surface) -> Result<()> {
                 _ => req.push(format!("required {} {n}", dart_ty(ty)?)),
             }
         }
-        let params = if m.inputs.is_empty() { String::new() } else { format!("{{{}}}", req.into_iter().chain(opt).collect::<Vec<_>>().join(", ")) };
+        let params = if m.inputs.is_empty() {
+            String::new()
+        } else {
+            format!(
+                "{{{}}}",
+                req.into_iter().chain(opt).collect::<Vec<_>>().join(", ")
+            )
+        };
         let t = item(next)?;
         // Upstream delivers initial state only through `snapshot()` (take-once, before `next()`).
-        let snap = s.methods.iter().find(|n| n.self_name == *sub && n.name == "snapshot").filter(|n| match (&n.return_type, &next.return_type) {
-            (Some(Type::Optional { inner_type: a }), Some(Type::Optional { inner_type: b })) => a == b,
-            (Some(a), Some(Type::Optional { inner_type: b })) => a == &**b,
-            _ => false,
-        });
+        let snap = s
+            .methods
+            .iter()
+            .find(|n| n.self_name == *sub && n.name == "snapshot")
+            .filter(|n| match (&n.return_type, &next.return_type) {
+                (
+                    Some(Type::Optional { inner_type: a }),
+                    Some(Type::Optional { inner_type: b }),
+                ) => a == b,
+                (Some(a), Some(Type::Optional { inner_type: b })) => a == &**b,
+                _ => false,
+            });
         let (first, extra) = if snap.is_some() {
-            ("emits `snapshot()` first, then", ", snapshot: (s) => s.snapshot()")
-        } else if s.methods.iter().any(|n| n.self_name == *sub && n.name == "snapshot") {
+            (
+                "emits `snapshot()` first, then",
+                ", snapshot: (s) => s.snapshot()",
+            )
+        } else if s
+            .methods
+            .iter()
+            .any(|n| n.self_name == *sub && n.name == "snapshot")
+        {
             ("doesn't emit `snapshot()` (its type differs from the stream's; use the subscribe call, `snapshot()` and `.watch()`), only", "")
         } else {
             ("emits", "")
@@ -129,8 +184,16 @@ fn marmot_watch(o: &mut String, s: &Surface) -> Result<()> {
 pub fn emit(s: &Surface, tag: &str) -> Result<String> {
     let mut o = header(tag);
     o.push_str("// ignore_for_file: unused_import\nimport 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';\nimport 'package:marmot_flutter/src/rust/api/generated/objects.dart';\nimport 'package:marmot_flutter/src/rust/api/generated/types.dart';\nimport 'package:marmot_flutter/src/watch.dart';\n");
-    for x in s.objects.iter().filter(|x| x.name.ends_with("Subscription")) {
-        let find = |n: &str| s.methods.iter().find(|m| m.self_name == x.name && m.name == n);
+    for x in s
+        .objects
+        .iter()
+        .filter(|x| x.name.ends_with("Subscription"))
+    {
+        let find = |n: &str| {
+            s.methods
+                .iter()
+                .find(|m| m.self_name == x.name && m.name == n)
+        };
         let (next, update) = (find("next"), find("next_update"));
         if next.is_some() || update.is_some() {
             subscription_ext(&mut o, &x.name, next, update)?;
@@ -145,7 +208,10 @@ pub fn emit(s: &Surface, tag: &str) -> Result<String> {
 fn dart_format(src: &str) -> Result<String> {
     use std::io::Write as _;
     use std::process::{Command, Stdio};
-    let name = concat!(env!("CARGO_MANIFEST_DIR"), "/../../lib/src/generated/watch.g.dart");
+    let name = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../lib/src/generated/watch.g.dart"
+    );
     let mut child = Command::new("dart")
         .args(["format", "--stdin-name", name])
         .stdin(Stdio::piped())
@@ -156,7 +222,10 @@ fn dart_format(src: &str) -> Result<String> {
     child.stdin.take().unwrap().write_all(src.as_bytes())?;
     let out = child.wait_with_output()?;
     if !out.status.success() {
-        bail!("dart format failed on watch.g.dart:\n{}", String::from_utf8_lossy(&out.stderr));
+        bail!(
+            "dart format failed on watch.g.dart:\n{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
     }
     Ok(String::from_utf8(out.stdout)?)
 }

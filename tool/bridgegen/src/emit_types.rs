@@ -19,15 +19,36 @@ pub struct Emitted {
 /// Dart built-in identifiers: legal Dart names, but frb appends `_` to them. An explicit
 /// `#[frb(name)]` keeps upstream's spelling (Kotlin and Swift say `export()`, `required`).
 const DART_BUILTIN: [&str; 22] = [
-    "abstract", "as", "covariant", "deferred", "dynamic", "export", "extension", "external", "factory", "get", "implements",
-    "import", "interface", "late", "library", "mixin", "operator", "part", "required", "set", "static", "typedef",
+    "abstract",
+    "as",
+    "covariant",
+    "deferred",
+    "dynamic",
+    "export",
+    "extension",
+    "external",
+    "factory",
+    "get",
+    "implements",
+    "import",
+    "interface",
+    "late",
+    "library",
+    "mixin",
+    "operator",
+    "part",
+    "required",
+    "set",
+    "static",
+    "typedef",
 ];
 
 /// Dart reserved words: cannot be Dart names, so frb's `name_` stays and is listed.
 const DART_RESERVED: [&str; 33] = [
-    "assert", "break", "case", "catch", "class", "const", "continue", "default", "do", "else", "enum", "extends", "false",
-    "final", "finally", "for", "if", "in", "is", "new", "null", "rethrow", "return", "super", "switch", "this", "throw",
-    "true", "try", "var", "void", "while", "with",
+    "assert", "break", "case", "catch", "class", "const", "continue", "default", "do", "else",
+    "enum", "extends", "false", "final", "finally", "for", "if", "in", "is", "new", "null",
+    "rethrow", "return", "super", "switch", "this", "throw", "true", "try", "var", "void", "while",
+    "with",
 ];
 
 /// What a name needs in Dart (lowerCamelCase of `name`; only single words can collide).
@@ -41,7 +62,10 @@ pub(crate) enum DartName {
 
 pub(crate) fn dart_name(name: &str) -> DartName {
     let mut c = name.chars();
-    let word: String = c.next().map(|f| f.to_lowercase().chain(c).collect()).unwrap_or_default();
+    let word: String = c
+        .next()
+        .map(|f| f.to_lowercase().chain(c).collect())
+        .unwrap_or_default();
     if DART_BUILTIN.contains(&word.as_str()) {
         DartName::Builtin(word)
     } else if DART_RESERVED.contains(&word.as_str()) {
@@ -52,7 +76,13 @@ pub(crate) fn dart_name(name: &str) -> DartName {
 }
 
 /// Writes the `#[frb(name)]` a field, method or function needs, or records frb's rename.
-pub(crate) fn name_attr(o: &mut String, indent: &str, at: &str, name: &str, renamed: &mut Vec<String>) {
+pub(crate) fn name_attr(
+    o: &mut String,
+    indent: &str,
+    at: &str,
+    name: &str,
+    renamed: &mut Vec<String>,
+) {
     match dart_name(name) {
         DartName::Plain => {}
         DartName::Builtin(w) => writeln!(o, "{indent}#[frb(name = \"{w}\")]").unwrap(),
@@ -94,15 +124,29 @@ pub(crate) fn rust_ty(t: &Type) -> Result<String> {
         Type::String => "String".into(),
         Type::Bytes => "Vec<u8>".into(),
         Type::Record { name, .. } | Type::Enum { name, .. } => name.clone(),
-        Type::Object { name, imp: ObjectImpl::Struct, .. } => name.clone(),
-        Type::Object { name, imp: ObjectImpl::CallbackTrait, .. } => adapter(name)?.into(),
+        Type::Object {
+            name,
+            imp: ObjectImpl::Struct,
+            ..
+        } => name.clone(),
+        Type::Object {
+            name,
+            imp: ObjectImpl::CallbackTrait,
+            ..
+        } => adapter(name)?.into(),
         Type::Optional { inner_type } => format!("Option<{}>", rust_ty(inner_type)?),
         Type::Sequence { inner_type } => format!("Vec<{}>", rust_ty(inner_type)?),
-        Type::Map { key_type, value_type } => {
+        Type::Map {
+            key_type,
+            value_type,
+        } => {
             if **key_type != Type::String {
                 bail!("unsupported map key {key_type:?}: only String keys are bridged");
             }
-            format!("std::collections::HashMap<String, {}>", rust_ty(value_type)?)
+            format!(
+                "std::collections::HashMap<String, {}>",
+                rust_ty(value_type)?
+            )
         }
         other => bail!("unsupported field type {other:?}: no bridge rule"),
     })
@@ -119,19 +163,35 @@ pub(crate) enum Dir {
 /// Expression converting `e` of type `t` in direction `d`; None when the value passes through unchanged.
 pub(crate) fn conv(e: &str, t: &Type, rules: &Rules, d: Dir) -> Result<Option<String>> {
     Ok(match t {
-        Type::Record { name, .. } | Type::Enum { name, .. } => (rules.get(name) == Some(&TypeRule::Owned)).then(|| format!("{e}.into()")),
+        Type::Record { name, .. } | Type::Enum { name, .. } => {
+            (rules.get(name) == Some(&TypeRule::Owned)).then(|| format!("{e}.into()"))
+        }
         // Up: `From<Arc<upstream X>>` in objects.rs (subscriptions also need their cancel signal).
-        Type::Object { imp: ObjectImpl::Struct, .. } => Some(match d {
+        Type::Object {
+            imp: ObjectImpl::Struct,
+            ..
+        } => Some(match d {
             Dir::Up => format!("{e}.into()"),
             Dir::Down => format!("{e}.inner"),
         }),
-        Type::Object { name, imp: ObjectImpl::CallbackTrait, module_path } => match d {
+        Type::Object {
+            name,
+            imp: ObjectImpl::CallbackTrait,
+            module_path,
+        } => match d {
             Dir::Up => bail!("cannot convert upstream callback `{name}` back to a Dart adapter"),
-            Dir::Down => Some(format!("std::sync::Arc::new({e}) as std::sync::Arc<dyn {}>", upstream_path(module_path, name))),
+            Dir::Down => Some(format!(
+                "std::sync::Arc::new({e}) as std::sync::Arc<dyn {}>",
+                upstream_path(module_path, name)
+            )),
         },
-        Type::Optional { inner_type } => conv("v", inner_type, rules, d)?.map(|c| format!("{e}.map(|v| {c})")),
-        Type::Sequence { inner_type } => conv("v", inner_type, rules, d)?.map(|c| format!("{e}.into_iter().map(|v| {c}).collect()")),
-        Type::Map { value_type, .. } => conv("v", value_type, rules, d)?.map(|c| format!("{e}.into_iter().map(|(k, v)| (k, {c})).collect()")),
+        Type::Optional { inner_type } => {
+            conv("v", inner_type, rules, d)?.map(|c| format!("{e}.map(|v| {c})"))
+        }
+        Type::Sequence { inner_type } => conv("v", inner_type, rules, d)?
+            .map(|c| format!("{e}.into_iter().map(|v| {c}).collect()")),
+        Type::Map { value_type, .. } => conv("v", value_type, rules, d)?
+            .map(|c| format!("{e}.into_iter().map(|(k, v)| (k, {c})).collect()")),
         _ => None,
     })
 }
@@ -154,7 +214,13 @@ pub fn docs(o: &mut String, indent: &str, doc: &Option<String>) {
             // Odd segments of a backtick split are code spans.
             line.split('`')
                 .enumerate()
-                .map(|(i, seg)| if i % 2 == 0 { seg.replace('<', "&lt;").replace('>', "&gt;") } else { seg.to_string() })
+                .map(|(i, seg)| {
+                    if i % 2 == 0 {
+                        seg.replace('<', "&lt;").replace('>', "&gt;")
+                    } else {
+                        seg.to_string()
+                    }
+                })
                 .collect::<Vec<_>>()
                 .join("`")
         };
@@ -172,15 +238,28 @@ fn default_attr(lit: &LiteralMetadata, t: &Type) -> Option<String> {
         (LiteralMetadata::Boolean(b), _) => Some(b.to_string()),
         // u64/i64 are Dart `int` too (`type_64bit_int` in flutter_rust_bridge.yaml); a u64 above
         // i64::MAX has no Dart literal.
-        (LiteralMetadata::UInt(v, ..), Type::UInt8 | Type::UInt16 | Type::UInt32 | Type::UInt64) if i64::try_from(*v).is_ok() => Some(v.to_string()),
-        (LiteralMetadata::Int(v, ..), Type::Int8 | Type::Int16 | Type::Int32 | Type::Int64) => Some(v.to_string()),
+        (
+            LiteralMetadata::UInt(v, ..),
+            Type::UInt8 | Type::UInt16 | Type::UInt32 | Type::UInt64,
+        ) if i64::try_from(*v).is_ok() => Some(v.to_string()),
+        (LiteralMetadata::Int(v, ..), Type::Int8 | Type::Int16 | Type::Int32 | Type::Int64) => {
+            Some(v.to_string())
+        }
         (LiteralMetadata::EmptySequence, Type::Sequence { .. }) => Some("\"const []\"".into()),
         (LiteralMetadata::None, Type::Optional { .. }) => Some("\"null\"".into()),
         _ => None,
     }
 }
 
-fn fields(o: &mut String, owner: &str, fs: &[FieldMetadata], indent: &str, vis: &str, not_carried: &mut Vec<String>, renamed: &mut Vec<String>) -> Result<()> {
+fn fields(
+    o: &mut String,
+    owner: &str,
+    fs: &[FieldMetadata],
+    indent: &str,
+    vis: &str,
+    not_carried: &mut Vec<String>,
+    renamed: &mut Vec<String>,
+) -> Result<()> {
     for f in fs {
         docs(o, indent, &f.docstring);
         name_attr(o, indent, &format!("{owner}.{}", f.name), &f.name, renamed);
@@ -197,13 +276,24 @@ fn fields(o: &mut String, owner: &str, fs: &[FieldMetadata], indent: &str, vis: 
 }
 
 /// Owned types reachable (through Owned fields) from `roots`.
-fn reach<'a>(s: &'a Surface, rules: &Rules, roots: impl Iterator<Item = &'a Type>) -> BTreeSet<String> {
+fn reach<'a>(
+    s: &'a Surface,
+    rules: &Rules,
+    roots: impl Iterator<Item = &'a Type>,
+) -> BTreeSet<String> {
     let mut field_types: BTreeMap<&str, Vec<&Type>> = BTreeMap::new();
     for r in &s.records {
-        field_types.entry(&r.name).or_default().extend(r.fields.iter().map(|f| &f.ty));
+        field_types
+            .entry(&r.name)
+            .or_default()
+            .extend(r.fields.iter().map(|f| &f.ty));
     }
     for e in &s.enums {
-        field_types.entry(&e.name).or_default().extend(e.variants.iter().flat_map(|v| v.fields.iter().map(|f| &f.ty)));
+        field_types.entry(&e.name).or_default().extend(
+            e.variants
+                .iter()
+                .flat_map(|v| v.fields.iter().map(|f| &f.ty)),
+        );
     }
     let mut seen = BTreeSet::new();
     let mut todo: Vec<&Type> = roots.collect();
@@ -220,9 +310,21 @@ fn reach<'a>(s: &'a Surface, rules: &Rules, roots: impl Iterator<Item = &'a Type
 }
 
 pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
-    let args = s.methods.iter().flat_map(|m| &m.inputs).chain(s.constructors.iter().flat_map(|c| &c.inputs)).chain(s.functions.iter().flat_map(|f| &f.inputs)).map(|p| &p.ty);
+    let args = s
+        .methods
+        .iter()
+        .flat_map(|m| &m.inputs)
+        .chain(s.constructors.iter().flat_map(|c| &c.inputs))
+        .chain(s.functions.iter().flat_map(|f| &f.inputs))
+        .map(|p| &p.ty);
     let to_upstream = reach(s, rules, args);
-    let rets = s.methods.iter().flat_map(|m| [&m.return_type, &m.throws]).chain(s.functions.iter().flat_map(|f| [&f.return_type, &f.throws])).chain(s.constructors.iter().map(|c| &c.throws)).flatten();
+    let rets = s
+        .methods
+        .iter()
+        .flat_map(|m| [&m.return_type, &m.throws])
+        .chain(s.functions.iter().flat_map(|f| [&f.return_type, &f.throws]))
+        .chain(s.constructors.iter().map(|c| &c.throws))
+        .flatten();
     let returned = reach(s, rules, rets);
     let input_only = input_only(s);
     if let Some(n) = returned.intersection(&input_only).next() {
@@ -237,10 +339,18 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
     let mut body = String::new();
     for (_, f) in all_fields(s) {
         walk(&f.ty, &mut |t| match t {
-            Type::Object { name, imp: ObjectImpl::Struct, .. } => {
+            Type::Object {
+                name,
+                imp: ObjectImpl::Struct,
+                ..
+            } => {
                 opaque_used.insert(name.as_str());
             }
-            Type::Object { name, imp: ObjectImpl::CallbackTrait, .. } => {
+            Type::Object {
+                name,
+                imp: ObjectImpl::CallbackTrait,
+                ..
+            } => {
                 adapters_used.insert(name.as_str());
             }
             _ => {}
@@ -254,7 +364,15 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
                 writeln!(b, "\npub use {up};").unwrap();
                 docs(b, "", &r.docstring);
                 writeln!(b, "#[frb(mirror({}))]\npub struct _{} {{", r.name, r.name).unwrap();
-                fields(b, &r.name, &r.fields, "    ", "pub ", &mut not_carried, &mut renamed)?;
+                fields(
+                    b,
+                    &r.name,
+                    &r.fields,
+                    "    ",
+                    "pub ",
+                    &mut not_carried,
+                    &mut renamed,
+                )?;
                 writeln!(b, "}}").unwrap();
             }
             TypeRule::Owned => {
@@ -262,12 +380,26 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
                 docs(b, "", &r.docstring);
                 // Without it frb turns a struct with an opaque field into an opaque handle itself.
                 writeln!(b, "#[frb(non_opaque)]\npub struct {} {{", r.name).unwrap();
-                fields(b, &r.name, &r.fields, "    ", "pub ", &mut not_carried, &mut renamed)?;
+                fields(
+                    b,
+                    &r.name,
+                    &r.fields,
+                    "    ",
+                    "pub ",
+                    &mut not_carried,
+                    &mut renamed,
+                )?;
                 writeln!(b, "}}").unwrap();
                 let mut impl_from = |d: Dir, from: &str, to: &str| -> Result<()> {
                     writeln!(b, "\nimpl From<{from}> for {to} {{\n    fn from(v: {from}) -> Self {{\n        Self {{").unwrap();
                     for f in &r.fields {
-                        writeln!(b, "            {}: {},", f.name, conv_or(&format!("v.{}", f.name), &f.ty, rules, d)?).unwrap();
+                        writeln!(
+                            b,
+                            "            {}: {},",
+                            f.name,
+                            conv_or(&format!("v.{}", f.name), &f.ty, rules, d)?
+                        )
+                        .unwrap();
                     }
                     writeln!(b, "        }}\n    }}\n}}").unwrap();
                     Ok(())
@@ -299,14 +431,26 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
             docs(b, "    ", &v.docstring);
             match dart_name(&v.name) {
                 DartName::Plain => {}
-                DartName::Builtin(w) => bail!("enum variant `{}::{}` is Dart's `{w}`: no frb rule to keep that name", e.name, v.name),
+                DartName::Builtin(w) => bail!(
+                    "enum variant `{}::{}` is Dart's `{w}`: no frb rule to keep that name",
+                    e.name,
+                    v.name
+                ),
                 DartName::Reserved(w) => renamed.push(format!("{}::{} -> {w}_", e.name, v.name)),
             }
             if v.fields.is_empty() {
                 writeln!(b, "    {},", v.name).unwrap();
             } else {
                 writeln!(b, "    {} {{", v.name).unwrap();
-                fields(b, &format!("{}::{}", e.name, v.name), &v.fields, "        ", "", &mut not_carried, &mut renamed)?;
+                fields(
+                    b,
+                    &format!("{}::{}", e.name, v.name),
+                    &v.fields,
+                    "        ",
+                    "",
+                    &mut not_carried,
+                    &mut renamed,
+                )?;
                 writeln!(b, "    }},").unwrap();
             }
         }
@@ -329,7 +473,15 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
                         None => f.name.clone(),
                     });
                 }
-                writeln!(b, "            {from}::{} {{ {} }} => Self::{} {{ {} }},", v.name, names.join(", "), v.name, vals.join(", ")).unwrap();
+                writeln!(
+                    b,
+                    "            {from}::{} {{ {} }} => Self::{} {{ {} }},",
+                    v.name,
+                    names.join(", "),
+                    v.name,
+                    vals.join(", ")
+                )
+                .unwrap();
             }
             writeln!(b, "        }}\n    }}\n}}").unwrap();
             Ok(())
@@ -344,16 +496,31 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
 
     writeln!(o, "use super::upstream;\nuse flutter_rust_bridge::frb;").unwrap();
     if !adapters_used.is_empty() {
-        let names = adapters_used.iter().map(|n| adapter(n)).collect::<Result<Vec<_>>>()?;
+        let names = adapters_used
+            .iter()
+            .map(|n| adapter(n))
+            .collect::<Result<Vec<_>>>()?;
         writeln!(o, "use crate::api::callbacks::{{{}}};", names.join(", ")).unwrap();
     }
     if !opaque_used.is_empty() {
-        writeln!(o, "use super::objects::{{{}}};", opaque_used.iter().copied().collect::<Vec<_>>().join(", ")).unwrap();
+        writeln!(
+            o,
+            "use super::objects::{{{}}};",
+            opaque_used.iter().copied().collect::<Vec<_>>().join(", ")
+        )
+        .unwrap();
     }
     o.push_str(&body);
 
-    let modrs = format!("{}{UPSTREAM_NAMESPACE}pub mod functions;\npub mod objects;\npub mod types;\n", header(tag));
-    Ok(Emitted { files: vec![("mod.rs", modrs), ("types.rs", o)], defaults_not_carried: not_carried, dart_renamed: renamed })
+    let modrs = format!(
+        "{}{UPSTREAM_NAMESPACE}pub mod functions;\npub mod objects;\npub mod types;\n",
+        header(tag)
+    );
+    Ok(Emitted {
+        files: vec![("mod.rs", modrs), ("types.rs", o)],
+        defaults_not_carried: not_carried,
+        dart_renamed: renamed,
+    })
 }
 
 /// Types holding (through fields) a callback: a Dart adapter cannot be rebuilt from an
@@ -365,7 +532,13 @@ fn input_only(s: &Surface) -> BTreeSet<String> {
         for (owner, f) in all_fields(s) {
             let mut hit = false;
             walk(&f.ty, &mut |t| {
-                hit |= matches!(t, Type::Object { imp: ObjectImpl::CallbackTrait, .. }) || named(t).is_some_and(|n| set.contains(n))
+                hit |= matches!(
+                    t,
+                    Type::Object {
+                        imp: ObjectImpl::CallbackTrait,
+                        ..
+                    }
+                ) || named(t).is_some_and(|n| set.contains(n))
             });
             if hit {
                 set.insert(owner.to_string());

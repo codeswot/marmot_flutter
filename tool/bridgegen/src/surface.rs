@@ -1,6 +1,6 @@
 use crate::load::Surface;
 use std::fmt::Write;
-use uniffi_meta::{ObjectImpl, EnumShape, FieldMetadata, FnParamMetadata, Type};
+use uniffi_meta::{EnumShape, FieldMetadata, FnParamMetadata, ObjectImpl, Type};
 
 fn ty(t: &Type) -> String {
     match t {
@@ -24,16 +24,24 @@ fn ty(t: &Type) -> String {
             ObjectImpl::Trait => format!("dyn {name}"),
             ObjectImpl::CallbackTrait => format!("callback {name}"),
         },
-        Type::Record { name, .. } | Type::Enum { name, .. } | Type::CallbackInterface { name, .. } => name.clone(),
+        Type::Record { name, .. }
+        | Type::Enum { name, .. }
+        | Type::CallbackInterface { name, .. } => name.clone(),
         Type::Optional { inner_type } => format!("{}?", ty(inner_type)),
         Type::Sequence { inner_type } => format!("[{}]", ty(inner_type)),
-        Type::Map { key_type, value_type } => format!("{{{}: {}}}", ty(key_type), ty(value_type)),
+        Type::Map {
+            key_type,
+            value_type,
+        } => format!("{{{}: {}}}", ty(key_type), ty(value_type)),
         Type::Custom { name, builtin, .. } => format!("{name}={}", ty(builtin)),
     }
 }
 
 fn params(ps: &[FnParamMetadata]) -> String {
-    ps.iter().map(|p| format!("{}: {}", p.name, ty(&p.ty))).collect::<Vec<_>>().join(", ")
+    ps.iter()
+        .map(|p| format!("{}: {}", p.name, ty(&p.ty)))
+        .collect::<Vec<_>>()
+        .join(", ")
 }
 
 fn tail(is_async: bool, ret: &Option<Type>, throws: &Option<Type>) -> String {
@@ -52,7 +60,13 @@ fn tail(is_async: bool, ret: &Option<Type>, throws: &Option<Type>) -> String {
 
 fn fields(fs: &[FieldMetadata]) -> String {
     fs.iter()
-        .map(|f| if f.name.is_empty() { ty(&f.ty) } else { format!("{}: {}", f.name, ty(&f.ty)) })
+        .map(|f| {
+            if f.name.is_empty() {
+                ty(&f.ty)
+            } else {
+                format!("{}: {}", f.name, ty(&f.ty))
+            }
+        })
         .collect::<Vec<_>>()
         .join(", ")
 }
@@ -67,16 +81,47 @@ pub fn render(s: &Surface) -> String {
         writeln!(o, "callback_trait {}", x.name).unwrap();
     }
     for x in &s.constructors {
-        writeln!(o, "ctor {}.{}({}){}", x.self_name, x.name, params(&x.inputs), tail(x.is_async, &None, &x.throws)).unwrap();
+        writeln!(
+            o,
+            "ctor {}.{}({}){}",
+            x.self_name,
+            x.name,
+            params(&x.inputs),
+            tail(x.is_async, &None, &x.throws)
+        )
+        .unwrap();
     }
     for x in &s.functions {
-        writeln!(o, "fn {}({}){}", x.name, params(&x.inputs), tail(x.is_async, &x.return_type, &x.throws)).unwrap();
+        writeln!(
+            o,
+            "fn {}({}){}",
+            x.name,
+            params(&x.inputs),
+            tail(x.is_async, &x.return_type, &x.throws)
+        )
+        .unwrap();
     }
     for x in &s.methods {
-        writeln!(o, "fn {}.{}({}){}", x.self_name, x.name, params(&x.inputs), tail(x.is_async, &x.return_type, &x.throws)).unwrap();
+        writeln!(
+            o,
+            "fn {}.{}({}){}",
+            x.self_name,
+            x.name,
+            params(&x.inputs),
+            tail(x.is_async, &x.return_type, &x.throws)
+        )
+        .unwrap();
     }
     for x in &s.trait_methods {
-        writeln!(o, "trait_fn {}.{}({}){}", x.trait_name, x.name, params(&x.inputs), tail(x.is_async, &x.return_type, &x.throws)).unwrap();
+        writeln!(
+            o,
+            "trait_fn {}.{}({}){}",
+            x.trait_name,
+            x.name,
+            params(&x.inputs),
+            tail(x.is_async, &x.return_type, &x.throws)
+        )
+        .unwrap();
     }
     for x in &s.records {
         writeln!(o, "record {} {{ {} }}", x.name, fields(&x.fields)).unwrap();
@@ -90,10 +135,15 @@ pub fn render(s: &Surface) -> String {
         let vs = x
             .variants
             .iter()
-            .map(|v| match (v.fields.is_empty(), v.fields.iter().all(|f| f.name.is_empty())) {
-                (true, _) => v.name.clone(),
-                (false, true) => format!("{}({})", v.name, fields(&v.fields)),
-                (false, false) => format!("{} {{ {} }}", v.name, fields(&v.fields)),
+            .map(|v| {
+                match (
+                    v.fields.is_empty(),
+                    v.fields.iter().all(|f| f.name.is_empty()),
+                ) {
+                    (true, _) => v.name.clone(),
+                    (false, true) => format!("{}({})", v.name, fields(&v.fields)),
+                    (false, false) => format!("{} {{ {} }}", v.name, fields(&v.fields)),
+                }
             })
             .collect::<Vec<_>>()
             .join(", ");

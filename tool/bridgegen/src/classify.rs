@@ -33,7 +33,10 @@ pub fn walk<'a>(t: &'a Type, f: &mut impl FnMut(&'a Type)) {
     f(t);
     match t {
         Type::Optional { inner_type } | Type::Sequence { inner_type } => walk(inner_type, f),
-        Type::Map { key_type, value_type } => {
+        Type::Map {
+            key_type,
+            value_type,
+        } => {
             walk(key_type, f);
             walk(value_type, f);
         }
@@ -44,26 +47,42 @@ pub fn walk<'a>(t: &'a Type, f: &mut impl FnMut(&'a Type)) {
 /// Name of the record, enum or object a (possibly wrapped) type refers to.
 pub fn named(t: &Type) -> Option<&str> {
     match t {
-        Type::Record { name, .. } | Type::Enum { name, .. } | Type::Object { name, .. } => Some(name),
+        Type::Record { name, .. } | Type::Enum { name, .. } | Type::Object { name, .. } => {
+            Some(name)
+        }
         _ => None,
     }
 }
 
 /// Every field of every record and enum variant, with the type it belongs to.
 pub fn all_fields(s: &Surface) -> impl Iterator<Item = (&str, &FieldMetadata)> {
-    let r = s.records.iter().flat_map(|r| r.fields.iter().map(move |f| (r.name.as_str(), f)));
-    let e = s.enums.iter().flat_map(|e| e.variants.iter().flat_map(move |v| v.fields.iter().map(move |f| (e.name.as_str(), f))));
+    let r = s
+        .records
+        .iter()
+        .flat_map(|r| r.fields.iter().map(move |f| (r.name.as_str(), f)));
+    let e = s.enums.iter().flat_map(|e| {
+        e.variants
+            .iter()
+            .flat_map(move |v| v.fields.iter().map(move |f| (e.name.as_str(), f)))
+    });
     r.chain(e)
 }
 
 pub fn classify(s: &Surface) -> Result<BTreeMap<String, TypeRule>> {
     if let Some(c) = s.custom_types.first() {
-        bail!("unsupported custom type `{}`: no bridge rule for uniffi custom types", c.name);
+        bail!(
+            "unsupported custom type `{}`: no bridge rule for uniffi custom types",
+            c.name
+        );
     }
     for e in &s.enums {
         for v in &e.variants {
             if v.fields.iter().any(|f| f.name.is_empty()) {
-                bail!("unsupported tuple variant `{}::{}`: frb mirror/owned rules need named fields", e.name, v.name);
+                bail!(
+                    "unsupported tuple variant `{}::{}`: frb mirror/owned rules need named fields",
+                    e.name,
+                    v.name
+                );
             }
         }
     }
@@ -77,7 +96,10 @@ pub fn classify(s: &Surface) -> Result<BTreeMap<String, TypeRule>> {
             }
         });
         if bad.is_some() {
-            bail!("unsupported map key in `{owner}.{}`: only String keys are bridged", f.name);
+            bail!(
+                "unsupported map key in `{owner}.{}`: only String keys are bridged",
+                f.name
+            );
         }
     }
     let found: BTreeSet<&str> = s.callback_traits.iter().map(|c| c.name.as_str()).collect();
@@ -103,7 +125,14 @@ pub fn classify(s: &Surface) -> Result<BTreeMap<String, TypeRule>> {
     }
     for e in &s.enums {
         let has_fields = e.variants.iter().any(|v| !v.fields.is_empty());
-        rules.insert(e.name.clone(), if has_fields { TypeRule::Owned } else { TypeRule::Mirror });
+        rules.insert(
+            e.name.clone(),
+            if has_fields {
+                TypeRule::Owned
+            } else {
+                TypeRule::Mirror
+            },
+        );
     }
     // Least fixed point: a type with a field that is (through Option/Sequence/Map) not Mirror-able is Owned.
     loop {
@@ -115,7 +144,10 @@ pub fn classify(s: &Surface) -> Result<BTreeMap<String, TypeRule>> {
             let mut owned = false;
             walk(&f.ty, &mut |t| {
                 if let Some(n) = named(t) {
-                    owned |= matches!(rules.get(n), Some(TypeRule::Owned | TypeRule::Opaque | TypeRule::Callback));
+                    owned |= matches!(
+                        rules.get(n),
+                        Some(TypeRule::Owned | TypeRule::Opaque | TypeRule::Callback)
+                    );
                 }
             });
             if owned {

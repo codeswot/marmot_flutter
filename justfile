@@ -37,6 +37,15 @@ analyze:
 
 check: check-pin build-rust analyze
 
+# rustfmt and clippy over the hand-written Rust; the generated modules carry #[rustfmt::skip] and #[allow(clippy::all)]. Needs ODIN.
+lint:
+    cd rust && cargo fmt --check
+    cd tool/bridgegen && cargo fmt --check
+    cd tool/test-relay && cargo fmt --check
+    cd rust && cargo clippy --locked --all-targets -- -D warnings
+    cd tool/bridgegen && cargo clippy --locked --all-targets -- -D warnings
+    cd tool/test-relay && cargo clippy --locked --all-targets -- -D warnings
+
 # Runs CMD with MARMOT_TEST_RELAY set to a fresh local relay (tool/test-relay prints its URL, exits when stdin closes).
 _with-relay CMD:
     #!/usr/bin/env bash

@@ -3,25 +3,47 @@ use bridgegen::emit_objects::emit;
 use bridgegen::load::Surface;
 use std::collections::BTreeMap;
 use uniffi_meta::{
-    ConstructorMetadata, EnumMetadata, EnumShape, FieldMetadata, FnParamMetadata, MethodMetadata, ObjectImpl, ObjectMetadata, Type,
-    VariantMetadata,
+    ConstructorMetadata, EnumMetadata, EnumShape, FieldMetadata, FnParamMetadata, MethodMetadata,
+    ObjectImpl, ObjectMetadata, Type, VariantMetadata,
 };
 
 const M: &str = "marmot_uniffi";
 
 fn object(name: &str, imp: ObjectImpl) -> ObjectMetadata {
-    ObjectMetadata { module_path: M.into(), name: name.into(), remote: false, imp, docstring: None }
+    ObjectMetadata {
+        module_path: M.into(),
+        name: name.into(),
+        remote: false,
+        imp,
+        docstring: None,
+    }
 }
 fn obj_t(name: &str) -> Type {
-    Type::Object { module_path: M.into(), name: name.into(), imp: ObjectImpl::Struct }
+    Type::Object {
+        module_path: M.into(),
+        name: name.into(),
+        imp: ObjectImpl::Struct,
+    }
 }
 fn enum_t(name: &str) -> Type {
-    Type::Enum { module_path: M.into(), name: name.into() }
+    Type::Enum {
+        module_path: M.into(),
+        name: name.into(),
+    }
 }
 fn opt(t: Type) -> Type {
-    Type::Optional { inner_type: Box::new(t) }
+    Type::Optional {
+        inner_type: Box::new(t),
+    }
 }
-fn method(owner: &str, name: &str, is_async: bool, inputs: Vec<FnParamMetadata>, ret: Option<Type>, doc: Option<&str>) -> MethodMetadata {
+fn method(
+    owner: &str,
+    name: &str,
+    is_async: bool,
+    inputs: Vec<FnParamMetadata>,
+    ret: Option<Type>,
+    doc: Option<&str>,
+) -> MethodMetadata {
     MethodMetadata {
         module_path: M.into(),
         self_name: owner.into(),
@@ -46,7 +68,12 @@ fn fixture() -> (Surface, BTreeMap<String, TypeRule>) {
         variants: vec![VariantMetadata {
             name: "Other".into(),
             discr: None,
-            fields: vec![FieldMetadata { name: "message".into(), ty: Type::String, default: None, docstring: None }],
+            fields: vec![FieldMetadata {
+                name: "message".into(),
+                ty: Type::String,
+                default: None,
+                docstring: None,
+            }],
             docstring: None,
         }],
         discr_type: None,
@@ -54,14 +81,50 @@ fn fixture() -> (Surface, BTreeMap<String, TypeRule>) {
         docstring: None,
     };
     let s = Surface {
-        objects: vec![object("EventsSubscription", ObjectImpl::Struct), object("Marmot", ObjectImpl::Struct)],
-        callback_traits: vec![object("ExternalAccountSignerFfi", ObjectImpl::CallbackTrait), object("SecretStore", ObjectImpl::CallbackTrait)],
+        objects: vec![
+            object("EventsSubscription", ObjectImpl::Struct),
+            object("Marmot", ObjectImpl::Struct),
+        ],
+        callback_traits: vec![
+            object("ExternalAccountSignerFfi", ObjectImpl::CallbackTrait),
+            object("SecretStore", ObjectImpl::CallbackTrait),
+        ],
         enums: vec![owned("MarmotEventFfi"), owned("MarmotKitError")],
         methods: vec![
-            method("EventsSubscription", "next", true, vec![], Some(opt(enum_t("MarmotEventFfi"))), None),
-            method("Marmot", "list_accounts", false, vec![], Some(Type::Sequence { inner_type: Box::new(Type::String) }), None),
-            method("Marmot", "start", true, vec![], None, Some("Start the runtime.\n\nUses `<root>/db` & <root>.")),
-            method("Marmot", "subscribe_events", false, vec![], Some(obj_t("EventsSubscription")), None),
+            method(
+                "EventsSubscription",
+                "next",
+                true,
+                vec![],
+                Some(opt(enum_t("MarmotEventFfi"))),
+                None,
+            ),
+            method(
+                "Marmot",
+                "list_accounts",
+                false,
+                vec![],
+                Some(Type::Sequence {
+                    inner_type: Box::new(Type::String),
+                }),
+                None,
+            ),
+            method(
+                "Marmot",
+                "start",
+                true,
+                vec![],
+                None,
+                Some("Start the runtime.\n\nUses `<root>/db` & <root>."),
+            ),
+            method(
+                "Marmot",
+                "subscribe_events",
+                false,
+                vec![],
+                Some(obj_t("EventsSubscription")),
+                None,
+            ),
         ],
         constructors: vec![ConstructorMetadata {
             module_path: M.into(),
@@ -81,13 +144,22 @@ fn fixture() -> (Surface, BTreeMap<String, TypeRule>) {
 
 fn objects_rs() -> String {
     let (s, rules) = fixture();
-    emit(&s, &rules, "v0.20.0").unwrap().files.into_iter().find(|(n, _)| *n == "objects.rs").unwrap().1
+    emit(&s, &rules, "v0.20.0")
+        .unwrap()
+        .files
+        .into_iter()
+        .find(|(n, _)| *n == "objects.rs")
+        .unwrap()
+        .1
 }
 
 #[test]
 fn async_method_calls_ffi_wrapper() {
     let o = objects_rs();
-    assert!(o.contains("pub async fn start(&self) -> Result<(), MarmotKitError>"), "{o}");
+    assert!(
+        o.contains("pub async fn start(&self) -> Result<(), MarmotKitError>"),
+        "{o}"
+    );
     // R11: polled by api/executor.rs, outside any Tokio runtime, so upstream uses its own.
     assert!(o.contains("let inner = self.inner.clone();\n        Ok(crate::api::executor::run(async move { inner.__ffi_start().await }).await?)"), "{o}");
 }
@@ -97,29 +169,72 @@ fn async_args_are_converted_before_moving_to_the_executor() {
     let (mut s, rules) = fixture();
     let mut name = FnParamMetadata::simple("label", Type::String);
     name.by_ref = true;
-    s.methods.push(method("Marmot", "watch", true, vec![name, FnParamMetadata::simple("sub", obj_t("EventsSubscription"))], None, None));
-    let o = emit(&s, &rules, "v0.20.0").unwrap().files.into_iter().find(|(n, _)| *n == "objects.rs").unwrap().1;
-    assert!(o.contains("pub async fn watch(&self, label: String, sub: &EventsSubscription)"), "{o}");
+    s.methods.push(method(
+        "Marmot",
+        "watch",
+        true,
+        vec![
+            name,
+            FnParamMetadata::simple("sub", obj_t("EventsSubscription")),
+        ],
+        None,
+        None,
+    ));
+    let o = emit(&s, &rules, "v0.20.0")
+        .unwrap()
+        .files
+        .into_iter()
+        .find(|(n, _)| *n == "objects.rs")
+        .unwrap()
+        .1;
+    assert!(
+        o.contains("pub async fn watch(&self, label: String, sub: &EventsSubscription)"),
+        "{o}"
+    );
     assert!(o.contains("let sub = sub.inner.clone();"), "{o}");
-    assert!(o.contains("async move { inner.__ffi_watch(&label, sub).await }"), "{o}");
+    assert!(
+        o.contains("async move { inner.__ffi_watch(&label, sub).await }"),
+        "{o}"
+    );
 }
 
 #[test]
 fn sync_method_calls_direct() {
     let o = objects_rs();
     // R1: upstream-sync methods are still non-sync exports (no #[frb(sync)]).
-    assert!(o.contains("pub fn list_accounts(&self) -> Result<Vec<String>, MarmotKitError>"), "{o}");
+    assert!(
+        o.contains("pub fn list_accounts(&self) -> Result<Vec<String>, MarmotKitError>"),
+        "{o}"
+    );
     assert!(o.contains("self.inner.list_accounts()?"), "{o}");
-    assert!(o.contains("pub fn new_with_configuration(root_path: String) -> Result<Marmot, MarmotKitError>"), "{o}");
-    assert!(o.contains("upstream::Marmot::new_with_configuration(root_path)?"), "{o}");
-    assert_eq!(o.matches("#[frb(sync)]").count(), 1, "only EventsSubscription.cancel is sync: {o}");
+    assert!(
+        o.contains(
+            "pub fn new_with_configuration(root_path: String) -> Result<Marmot, MarmotKitError>"
+        ),
+        "{o}"
+    );
+    assert!(
+        o.contains("upstream::Marmot::new_with_configuration(root_path)?"),
+        "{o}"
+    );
+    assert_eq!(
+        o.matches("#[frb(sync)]").count(),
+        1,
+        "only EventsSubscription.cancel is sync: {o}"
+    );
 }
 
 #[test]
 fn arc_return_wraps_opaque() {
     let o = objects_rs();
-    assert!(o.contains("pub fn subscribe_events(&self) -> Result<EventsSubscription, MarmotKitError>"), "{o}");
-    assert!(o.contains("impl From<Arc<upstream::EventsSubscription>> for EventsSubscription"), "{o}");
+    assert!(
+        o.contains("pub fn subscribe_events(&self) -> Result<EventsSubscription, MarmotKitError>"),
+        "{o}"
+    );
+    assert!(
+        o.contains("impl From<Arc<upstream::EventsSubscription>> for EventsSubscription"),
+        "{o}"
+    );
     assert!(o.contains("pub struct Marmot {"), "{o}");
 }
 
@@ -128,7 +243,10 @@ fn receive_method_selects_on_cancel() {
     let o = objects_rs();
     assert!(o.contains("#[frb(sync)]\n    pub fn cancel(&self)"), "{o}");
     assert!(o.contains("tokio::select!"), "{o}");
-    assert!(o.contains("v = crate::api::executor::run(async move { inner.__ffi_next().await }) =>"), "{o}");
+    assert!(
+        o.contains("v = crate::api::executor::run(async move { inner.__ffi_next().await }) =>"),
+        "{o}"
+    );
     assert!(o.contains("wait_for(|c| *c)"), "{o}");
 }
 
@@ -141,8 +259,12 @@ fn docs_are_copied() {
 #[test]
 fn non_string_map_key_in_signature_errors() {
     let (mut s, rules) = fixture();
-    let map = Type::Map { key_type: Box::new(Type::UInt32), value_type: Box::new(Type::String) };
-    s.methods.push(method("Marmot", "counts", false, vec![], Some(map), None));
+    let map = Type::Map {
+        key_type: Box::new(Type::UInt32),
+        value_type: Box::new(Type::String),
+    };
+    s.methods
+        .push(method("Marmot", "counts", false, vec![], Some(map), None));
     let e = format!("{:#}", emit(&s, &rules, "v0.20.0").err().unwrap());
     assert!(e.contains("Marmot.counts") && e.contains("key"), "{e}");
 }
@@ -151,16 +273,39 @@ fn non_string_map_key_in_signature_errors() {
 fn dart_builtin_identifier_keeps_its_name() {
     // frb would otherwise rename `export` to `export_`; Kotlin and Swift spell it `export`.
     let (mut s, rules) = fixture();
-    s.methods.push(method("Marmot", "export", false, vec![], Some(Type::String), None));
-    let o = emit(&s, &rules, "v0.20.0").unwrap().files.into_iter().find(|(n, _)| *n == "objects.rs").unwrap().1;
-    assert!(o.contains("    #[frb(name = \"export\")]\n    pub fn export(&self)"), "{o}");
+    s.methods.push(method(
+        "Marmot",
+        "export",
+        false,
+        vec![],
+        Some(Type::String),
+        None,
+    ));
+    let o = emit(&s, &rules, "v0.20.0")
+        .unwrap()
+        .files
+        .into_iter()
+        .find(|(n, _)| *n == "objects.rs")
+        .unwrap()
+        .1;
+    assert!(
+        o.contains("    #[frb(name = \"export\")]\n    pub fn export(&self)"),
+        "{o}"
+    );
 }
 
 #[test]
 fn dart_builtin_parameter_errors() {
     // frb would rename it `set_` and has no attribute for parameters.
     let (mut s, rules) = fixture();
-    s.methods.push(method("Marmot", "put", false, vec![FnParamMetadata::simple("set", Type::String)], None, None));
+    s.methods.push(method(
+        "Marmot",
+        "put",
+        false,
+        vec![FnParamMetadata::simple("set", Type::String)],
+        None,
+        None,
+    ));
     let e = format!("{:#}", emit(&s, &rules, "v0.20.0").err().unwrap());
     assert!(e.contains("Marmot.put") && e.contains("`set`"), "{e}");
 }
@@ -168,13 +313,19 @@ fn dart_builtin_parameter_errors() {
 #[test]
 fn marmot_gets_the_open_entry_point() {
     let o = objects_rs();
-    assert!(o.contains("#[frb(opaque, dart_code = \"") && o.contains("static Future<Marmot> open("), "{o}");
+    assert!(
+        o.contains("#[frb(opaque, dart_code = \"") && o.contains("static Future<Marmot> open("),
+        "{o}"
+    );
 }
 
 #[test]
 fn marmot_open_doc_requires_rustlib_init() {
     let o = objects_rs();
-    assert!(o.contains("`await RustLib.init()` must have run first"), "{o}");
+    assert!(
+        o.contains("`await RustLib.init()` must have run first"),
+        "{o}"
+    );
     assert!(!o.contains("initialising the native library first"), "{o}");
 }
 
@@ -185,8 +336,21 @@ fn marmot_constructors_point_at_open() {
     other.self_name = "EventsSubscription".into();
     other.name = "new_detached".into();
     s.constructors.push(other);
-    let o = emit(&s, &rules, "v0.20.0").unwrap().files.into_iter().find(|(n, _)| *n == "objects.rs").unwrap().1;
-    let prefer = "    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.\n";
-    assert!(o.contains(&format!("{prefer}    pub fn new_with_configuration(")), "{o}");
-    assert!(o.contains("pub fn new_detached(") && o.matches(prefer).count() == 1, "{o}");
+    let o = emit(&s, &rules, "v0.20.0")
+        .unwrap()
+        .files
+        .into_iter()
+        .find(|(n, _)| *n == "objects.rs")
+        .unwrap()
+        .1;
+    let prefer =
+        "    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.\n";
+    assert!(
+        o.contains(&format!("{prefer}    pub fn new_with_configuration(")),
+        "{o}"
+    );
+    assert!(
+        o.contains("pub fn new_detached(") && o.matches(prefer).count() == 1,
+        "{o}"
+    );
 }

@@ -1,5 +1,7 @@
 use anyhow::{bail, Context, Result};
-use bridgegen::{classify::classify, coverage, emit_dart, emit_objects, emit_types, load::load, surface::render};
+use bridgegen::{
+    classify::classify, coverage, emit_dart, emit_objects, emit_types, load::load, surface::render,
+};
 use camino::Utf8PathBuf;
 
 const MARMOT_VERSION: &str = include_str!("../../../MARMOT_VERSION");
@@ -53,7 +55,9 @@ fn main() -> Result<()> {
         match a.as_str() {
             "--surface" => surface = Some(args.next().context("--surface needs a path")?),
             "--rust-out" => rust_out = Some(args.next().context("--rust-out needs a directory")?),
-            "--reference" => reference = Some(args.next().context("--reference needs API-REFERENCE.md")?),
+            "--reference" => {
+                reference = Some(args.next().context("--reference needs API-REFERENCE.md")?)
+            }
             "--coverage" => coverage_out = Some(args.next().context("--coverage needs a path")?),
             "--frb-dart" => frb_dart = Some(args.next().context("--frb-dart needs a directory")?),
             "--check" => out.check = true,
@@ -64,17 +68,22 @@ fn main() -> Result<()> {
         }
     }
     let lib = lib.context("usage: bridgegen <library> [--surface FILE] [--rust-out DIR] [--dart-out DIR] [--check] [--reference FILE --coverage FILE --frb-dart DIR]")?;
-    let tag = MARMOT_VERSION.lines().find_map(|l| l.strip_prefix("tag=")).context("MARMOT_VERSION has no tag=")?;
+    let tag = MARMOT_VERSION
+        .lines()
+        .find_map(|l| l.strip_prefix("tag="))
+        .context("MARMOT_VERSION has no tag=")?;
     let s = load(&lib)?;
     let rules = classify(&s)?;
     let mut emitted = emit_types::emit(&s, &rules, tag)?;
     let objects = emit_objects::emit(&s, &rules, tag)?;
     emitted.files.extend(objects.files);
-    emitted.defaults_not_carried.extend(objects.defaults_not_carried);
+    emitted
+        .defaults_not_carried
+        .extend(objects.defaults_not_carried);
     emitted.dart_renamed.extend(objects.dart_renamed);
     if let Some(dir) = &rust_out {
         if !out.check {
-            std::fs::create_dir_all(&dir)?;
+            std::fs::create_dir_all(dir)?;
         }
         for (name, text) in &emitted.files {
             out.put(&format!("{dir}/{name}"), text)?;
@@ -83,14 +92,17 @@ fn main() -> Result<()> {
     }
     if let Some(dir) = &dart_out {
         if !out.check {
-            std::fs::create_dir_all(&dir)?;
+            std::fs::create_dir_all(dir)?;
         }
         out.put(&format!("{dir}/watch.g.dart"), &emit_dart::emit(&s, tag)?)?;
         out.sweep(dir)?;
     }
     if let Some(p) = surface {
         let mut text = render(&s);
-        for (title, items) in [("defaults-not-carried", &emitted.defaults_not_carried), ("dart-renamed", &emitted.dart_renamed)] {
+        for (title, items) in [
+            ("defaults-not-carried", &emitted.defaults_not_carried),
+            ("dart-renamed", &emitted.dart_renamed),
+        ] {
             if !items.is_empty() {
                 text.push_str(&format!("{title}\n"));
                 for d in items {
@@ -105,13 +117,19 @@ fn main() -> Result<()> {
         let md = std::fs::read_to_string(reference.context("--coverage needs --reference")?)?;
         let frb = frb_dart.context("--coverage needs --frb-dart")?;
         let mut dart = Vec::new();
-        for dir in [frb.as_str(), dart_out.as_deref().context("--coverage needs --dart-out")?] {
+        for dir in [
+            frb.as_str(),
+            dart_out.as_deref().context("--coverage needs --dart-out")?,
+        ] {
             let mut files: Vec<_> = std::fs::read_dir(dir)?.collect::<Result<_, _>>()?;
             files.sort_by_key(|f| f.file_name());
             for f in files {
                 let name = f.file_name().to_string_lossy().into_owned();
                 if name.ends_with(".dart") && !name.ends_with(".freezed.dart") {
-                    dart.push((name, coverage::count_dart_symbols(&std::fs::read_to_string(f.path())?)));
+                    dart.push((
+                        name,
+                        coverage::count_dart_symbols(&std::fs::read_to_string(f.path())?),
+                    ));
                 }
             }
         }
@@ -125,7 +143,10 @@ fn main() -> Result<()> {
         out.put(&cov, &coverage::report(tag, &s, &rules, &dart, &comparison))?;
     }
     if !out.stale.is_empty() {
-        bail!("out of date; run `just generate` (and `just coverage`): {}", out.stale.join(", "));
+        bail!(
+            "out of date; run `just generate` (and `just coverage`): {}",
+            out.stale.join(", ")
+        );
     }
     if let Some(e) = mismatch {
         return Err(e);
