@@ -8,7 +8,7 @@ Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.13
 - **Breaking:** 0.0.x groups and databases don't carry over; users re-import their nsec. Stay on `marmot_dart: 0.0.8` (the old name) if you can't migrate yet.
 - Entry point is `Marmot.open`; call `await RustLib.init()` first.
 - **Breaking:** every upstream `u64`/`i64` is a Dart `int` (was `BigInt`).
-- No web stub is generated.
+- Web builds of apps that import the package no longer compile; web isn't a supported platform.
 - New `watchX` stream helper for every `subscribeX`, and `watch()` on every subscription.
 - Keys live in the OS keychain by default (Secret Service on Linux), or in your own `MarmotSecretStore`. External signers are supported.
 - Minimums: Android API 26 (consuming app on AGP 9.0+, Gradle 9.1+, JDK 17), iOS 18.0, macOS 15.0, Flutter 3.47.8.
@@ -27,7 +27,6 @@ Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.13
 - Android: the plugin ships a consumer R8 rule that keeps `io.crates.keyring.Keyring` and its companion, whose JNI symbol is bound by name.
 - `LICENSE` carries upstream's MIT notice for the files copied or generated from marmot-protocol/mdk. New `THIRD_PARTY_LICENSES.md` lists the licences of the Rust crates in the native binaries.
 - The Dart sources follow `dart format`; `just lint` checks it.
-- Flutter floor stays 3.47.8. 3.44.0 fails `flutter pub get`: the example's `material_ui ^1.12.0` needs Dart ^3.13.0. 3.47.0 fails `flutter test`: its compiler rejects the generated freezed code (`required final` parameters, "Can't have modifier 'final' here").
 - New SECURITY.md (private vulnerability reports) and CONTRIBUTING.md.
 
 ## 0.0.8

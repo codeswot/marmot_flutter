@@ -21,7 +21,7 @@ Current: marmot-uniffi `v0.20.0` with features `otlp-export`, `product-analytics
 
 Sizes are of the release assets, in decimal MB. This release predates compression; newer releases publish `<target>_<library>.gz`, so a build downloads the `.gz` and unpacks it to the library. A build downloads only the artifacts for its own targets.
 
-Android and Linux artifacts are stripped, with their symbols split into `<target>_libmarmot_flutter.so.debug` assets of the same release (see README "Debugging native crashes"). Upstream strips its Android libraries too (`kotlin-bindings.sh:292`); its 112 MB `marmotkit-android-0.20.0.zip` holds 4 ABIs, zip-compressed. Apple `.a` files stay unstripped: the app's linker and Xcode strip them. The Windows DLL has no debug info in it (the PDB is a separate file). The release profile keeps `strip = "none"`; stripping happens after the build, so the symbols can be kept.
+Android and Linux artifacts are stripped, with their symbols split into `<target>_libmarmot_flutter.so.debug` assets of the same release (see README "Debugging native crashes"). Upstream strips its Android libraries too (`kotlin-bindings.sh:292`); its 112 MB `marmotkit-android-0.20.0.zip` holds 4 ABIs, zip-compressed. Apple `.a` files stay unstripped: the app's linker and Xcode strip them. The Swift Package Manager xcframework's dylibs are stripped of local symbols (`strip -x`); the exported `frbgen_*` stay. The Windows DLL has no debug info in it (the PDB is a separate file). The release profile keeps `strip = "none"`; stripping happens after the build, so the symbols can be kept.
 
 What ships inside an app is smaller:
 - Apple: the `.a` files are static libraries. The linker keeps only the code the app uses, and Xcode strips the app for release.

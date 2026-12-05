@@ -31,7 +31,7 @@ Then the prerequisites below apply. A build that fails with "Odin is required; i
 
 Precompiled Linux binaries are built on Ubuntu 22.04 and need glibc 2.35 or newer.
 
-Debug Android source builds compile only the ABIs Flutter asks for (`flutter run` asks for the device's). The x86 emulator ABIs are added only when Gradle runs without Flutter's target platform, for example `./gradlew assembleDebug`.
+Debug Android builds compile only the ABIs Flutter asks for (`flutter run` asks for the device's). The x86 emulator ABIs are added only when Gradle runs without Flutter's target platform, for example `./gradlew assembleDebug`.
 
 Source builds need:
 
@@ -67,7 +67,7 @@ In a path or git checkout of this repo, `just xcframework` builds the xcframewor
 
 **Linux without a desktop session** (headless CI): run under `dbus-run-session` with an unlocked `gnome-keyring-daemon --components=secrets`, or pass your own secret store.
 
-**Windows.** Upstream builds no Windows bindings and plans none ([map-platforms.md](https://github.com/marmot-protocol/mdk/blob/v0.20.0/docs/marmot-architecture/review/map-platforms.md#L28), §1 and observation 3). On Windows, owner-only file permissions are a no-op and replacing an account file isn't atomic. Upstream plans no fix for either. Precompiled Windows binaries are still published. Keep the root under `%LOCALAPPDATA%` (see below).
+**Windows.** Upstream builds no Windows bindings and plans none ([map-platforms.md](https://github.com/marmot-protocol/mdk/blob/v0.20.0/docs/marmot-architecture/review/map-platforms.md#L28), §1 and observation 3). On Windows, owner-only file permissions are a no-op and replacing an account file isn't atomic. Precompiled Windows binaries are still published. Keep the root under `%LOCALAPPDATA%` (see below).
 
 ## Storage location and backups (required)
 
@@ -248,7 +248,7 @@ Two more calls belong here:
 `MarmotOptions.deployment` holds the services your users rely on: recovery relays, discovery indexers, media and image servers, Open Ranking, the moderation label namespace, and the keychain service used when you pass no secret store ([upstream README](https://github.com/marmot-protocol/mdk/blob/v0.20.0/crates/marmot-uniffi/README.md#L429-L437)). Start from a preset and change what differs:
 
 - `marmotDeploymentNeutral()` has no services and the keychain service `org.marmot-protocol.mdk`. The quick start uses it. New groups are text-only until you add media servers.
-- `marmotDeploymentWhiteNoise()` is White Noise's. White Noise apps use it. Don't ship another app on it unchanged: on macOS (outside the sandbox) and Linux the keychain is shared per user, so your app would share White Noise's keychain namespace.
+- `marmotDeploymentWhiteNoise()` is White Noise's. White Noise apps use it. Don't ship another app on it unchanged: on macOS, Linux and Windows the OS keychain is per user, not per app, so two apps with the same `keychainService` read and write the same entries.
 
 Give your app its own keychain service. flutter_rust_bridge records have no `copyWith`, so copy the preset field by field:
 
@@ -308,10 +308,10 @@ Upstream's MarmotKit releases compile in an OTLP endpoint (`https://otlp.ipf.dev
 
 The precompiled Android and Linux libraries are stripped. Their symbols are in the same `precompiled_<hash>` release, as `<target>_libmarmot_flutter.so.debug` (for example `aarch64-linux-android_libmarmot_flutter.so.debug`). The hash is in the build log line "Computed crate hash", and is the name of the `precompiled/<hash>` directory under your app's `build/`.
 
-- Android: rename the file to `libmarmot_flutter.so` in an empty directory and run `ndk-stack -sym <dir>` on the tombstone or logcat crash. For Play Console, zip it as `<abi>/libmarmot_flutter.so` (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`) and upload it as the release's native debug symbols.
+- Android: rename the file to `libmarmot_flutter.so` in an empty directory and run `ndk-stack -sym <dir>` on the tombstone or logcat crash. For Play Console (not tried yet), zip it as `<abi>/libmarmot_flutter.so` and upload it as the release's native debug symbols. The ABI for each target: `aarch64-linux-android` → `arm64-v8a`, `armv7-linux-androideabi` → `armeabi-v7a`, `i686-linux-android` → `x86`, `x86_64-linux-android` → `x86_64`.
 - Linux: rename it to `libmarmot_flutter.so.debug` and put it next to `libmarmot_flutter.so` (or in gdb's `debug-file-directory`); gdb finds it from there. For a single address: `addr2line -f -C -e libmarmot_flutter.so.debug <offset>`.
 
-Each `.debug` file has the same build-id as its library. For symbols without a download, build from source with `use_precompiled_binaries: false` in `cargokit_options.yaml`. Apple `.a` files aren't stripped.
+Each `.debug` file has the same build-id as its library. For symbols without a download, build from source with `use_precompiled_binaries: false` in `cargokit_options.yaml`. Apple `.a` files aren't stripped. The Swift Package Manager xcframework's dylibs are stripped of local symbols (`strip -x`).
 
 ## Licences
 
