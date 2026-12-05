@@ -1,4 +1,5 @@
-// Subscription streams against the host debug library (MARMOT_LIB, from `just build-rust`).
+// Subscription streams against the host debug library (MARMOT_LIB, from `just build-rust`) and,
+// for one test, a local relay (MARMOT_TEST_RELAY, started by `just test`).
 import 'dart:async';
 import 'dart:io';
 
@@ -6,6 +7,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:marmot_flutter/marmot_flutter.dart';
 import 'package:marmot_flutter/src/watch.dart';
+import 'mapstore.dart';
 
 Future<Marmot> open(String root) async => Marmot.newWithConfiguration(
   rootPath: root,
@@ -108,9 +110,22 @@ void main() {
   });
 
   test('second_watch_on_a_handle_fails_clearly', () async {
-    final m = await open(root.path);
+    final relay = Platform.environment['MARMOT_TEST_RELAY'] ?? '';
+    if (relay.isEmpty) fail('set MARMOT_TEST_RELAY (use `just test`)');
+    final m = await Marmot.newWithConfiguration(
+      rootPath: root.path,
+      relayUrls: [relay],
+      options: MarmotOptions(
+        relayPolicy: RelayPolicyFfi.allowLoopback,
+        deployment: marmotDeploymentNeutral(),
+        secretStore: DartSecretStore.of(MapStore()),
+      ),
+    );
     final sub = await m.subscribeEvents();
-    final first = sub.watch().listen((_) {});
+    final received = Completer<MarmotEventFfi>();
+    final first = sub.watch().listen((e) {
+      if (!received.isCompleted) received.complete(e);
+    });
     await Future<void>.delayed(const Duration(milliseconds: 50));
     final err = Completer<Object>();
     sub.watch().listen((_) {}, onError: err.complete);
@@ -118,6 +133,19 @@ void main() {
       await err.future.timeout(const Duration(seconds: 2)),
       isA<StateError>(),
     );
+
+    // The first stream still receives: a local group emits events at once.
+    final account = await m.createIdentity(
+      defaultRelays: [relay],
+      bootstrapRelays: [relay],
+      inboxRelays: [relay],
+    );
+    await m.createGroup(
+      accountRef: account.accountIdHex,
+      name: 'solo',
+      memberRefs: const [],
+    );
+    await received.future.timeout(const Duration(seconds: 10));
     await first.cancel();
     sub.dispose();
     await m.shutdownAndClose();
