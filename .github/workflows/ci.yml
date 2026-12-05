@@ -117,15 +117,8 @@ jobs:
           export MARMOT_TEST_RELAY
           cd example
           flutter test integration_test/open_test.dart -d windows -r expanded --dart-define=MARMOT_TEST_RELAY="$MARMOT_TEST_RELAY"
-      - name: Diagnose app start failure
+      - name: Windows app start errors (side-by-side)
         if: failure()
         shell: pwsh
         run: |
           Get-WinEvent -FilterHashtable @{LogName='Application'; ProviderName='SideBySide'} -MaxEvents 10 -ErrorAction SilentlyContinue | Format-List TimeCreated, Message
-          $dir = 'example\build\windows\x64\runner\Debug'
-          Get-ChildItem $dir -Recurse -Include *.exe, *.dll | Select-Object FullName, Length
-          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
-          $dumpbin = Get-ChildItem "$vs\VC\Tools\MSVC" -Recurse -Filter dumpbin.exe | Where-Object FullName -like '*Hostx64\x64*' | Select-Object -First 1 -ExpandProperty FullName
-          Get-ChildItem $dir -Include *.exe, *.dll -Recurse | ForEach-Object { & $dumpbin /nologo /dependents $_.FullName }
-          $mt = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter mt.exe | Where-Object FullName -like '*\x64\*' | Select-Object -First 1 -ExpandProperty FullName
-          Get-ChildItem $dir -Include *.exe, *.dll -Recurse | ForEach-Object { Write-Output "== manifest $($_.Name)"; & $mt -nologo "-inputresource:$($_.FullName);#1" -out:con 2>&1; & $mt -nologo "-inputresource:$($_.FullName);#2" -out:con 2>&1 }
