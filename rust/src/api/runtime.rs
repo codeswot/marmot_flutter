@@ -8,7 +8,7 @@ use std::path::{Component, Path, PathBuf};
 use std::sync::{Arc, LazyLock, Mutex, Weak};
 
 use super::generated::objects::Marmot;
-use super::generated::types::{MarmotKitError, MarmotOptions};
+use super::generated::types::MarmotKitError;
 
 // Weak: upstream holds the root until the last handle drops, so a strong ref here would keep a
 // disposed instance (and its root) alive.
@@ -59,25 +59,24 @@ pub(crate) fn owner_alive(port: i64) -> bool {
     allo_isolate::Isolate::new(port).post(0i64)
 }
 
-/// Opens the Marmot app at `root_path`.
+/// Runs one of upstream's `Marmot` constructors (`construct`) for the root at `root`.
 ///
 /// `owner_port` is a native port of a receive port the calling isolate keeps open for its
 /// lifetime. A live instance whose owner is still alive is not shared: construction goes ahead
 /// and upstream answers `RuntimeBusy`. A live instance whose owner is gone (hot restart, exited
-/// isolate) is shut down and closed first, then replaced using the caller's options.
+/// isolate) is shut down and closed first, then replaced by what `construct` builds.
 ///
 /// Runs on frb's thread pool, which has no Tokio runtime, so upstream uses its own runtime like
 /// any other host. The map lock is held only to find the root's slot.
-pub fn open_marmot(
-    root_path: String,
-    relay_urls: Vec<String>,
-    options: MarmotOptions,
+pub(crate) fn open(
+    root: &str,
     owner_port: i64,
+    construct: impl FnOnce() -> Result<Arc<upstream::Marmot>, upstream::MarmotKitError>,
 ) -> Result<Marmot, MarmotKitError> {
     let slot = REGISTRY
         .lock()
         .unwrap_or_else(|e| e.into_inner())
-        .entry(registry_key(&root_path))
+        .entry(registry_key(root))
         .or_default()
         .clone();
     let mut live = slot.lock().unwrap_or_else(|e| e.into_inner());
@@ -94,7 +93,7 @@ pub fn open_marmot(
             old.__ffi_shutdown_and_close().await
         }));
     }
-    let marmot = upstream::Marmot::new_with_configuration(root_path, relay_urls, options.into())?;
+    let marmot = construct()?;
     *live = Some(Entry {
         marmot: Arc::downgrade(&marmot),
         owner_port,

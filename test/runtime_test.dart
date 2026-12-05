@@ -13,9 +13,44 @@ Future<MarmotOptions> options() async => MarmotOptions(
   deployment: marmotDeploymentNeutral(),
 );
 
+final relay = Platform.environment['MARMOT_TEST_RELAY'] ?? '';
+
+/// Stands in for a hot restart: [open] runs in an isolate that exits while a signer prompt is
+/// still open, so Rust keeps the instance and its root.
+Future<void> strandInDeadIsolate(Future<Marmot> Function() open) async {
+  final lib = Platform.environment['MARMOT_LIB']!;
+  final called = ReceivePort();
+  final calledPort = called.sendPort;
+  await Isolate.run(() async {
+    await RustLib.init(externalLibrary: ExternalLibrary.open(lib));
+    final m = await open();
+    final signer = await buildExternalSigner(
+      FnSigner(() {
+        calledPort.send(null);
+        return Completer<String>().future;
+      }),
+    );
+    unawaited(
+      m
+          .loginExternalSigner(
+            publicKey: '0' * 64,
+            signer: signer,
+            defaultRelays: [relay],
+            bootstrapRelays: [relay],
+            inboxRelays: [relay],
+          )
+          .then((_) {}, onError: (_) {}),
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+  });
+  await called.first.timeout(
+    const Duration(seconds: 1),
+    onTimeout: () => fail('signer was never called'),
+  );
+}
+
 void main() {
   late Directory root;
-  final relay = Platform.environment['MARMOT_TEST_RELAY'] ?? '';
 
   setUpAll(() async {
     final lib = Platform.environment['MARMOT_LIB'];
@@ -28,13 +63,13 @@ void main() {
   tearDown(() => root.deleteSync(recursive: true));
 
   test('second_open_same_isolate_is_runtime_busy', () async {
-    final a = await Marmot.open(
+    final a = await Marmot.newWithConfiguration(
       rootPath: root.path,
       relayUrls: const [],
       options: await options(),
     );
     await expectLater(
-      Marmot.open(
+      Marmot.newWithConfiguration(
         rootPath: root.path,
         relayUrls: const [],
         options: await options(),
@@ -45,20 +80,58 @@ void main() {
     await a.shutdownAndClose();
   });
 
+  test('live_owner_is_runtime_busy_for_another_constructor', () async {
+    final a = await Marmot.newWithConfiguration(
+      rootPath: root.path,
+      relayUrls: const [],
+      options: await options(),
+    );
+    await expectLater(
+      Marmot.newWithCursorPersistence(
+        rootPath: root.path,
+        relayUrls: const [],
+        cursorPersistence: CursorPersistenceFfi.frozen,
+        deployment: marmotDeploymentNeutral(),
+      ),
+      throwsA(const MarmotKitError.runtimeBusy()),
+    );
+    expect(await a.storageIsClosed(), isFalse);
+    await a.shutdownAndClose();
+  });
+
+  test('stale_instance_from_another_constructor_is_replaced', () async {
+    final path = root.path;
+    await strandInDeadIsolate(
+      () => Marmot.newWithOptions(
+        rootPath: path,
+        relayUrls: [relay],
+        relayPolicy: RelayPolicyFfi.allowLoopback,
+        deployment: marmotDeploymentNeutral(),
+      ),
+    );
+    final m = await Marmot.newWithConfiguration(
+      rootPath: path,
+      relayUrls: const [],
+      options: await options(),
+    ).timeout(const Duration(seconds: 10));
+    expect(await m.storageIsClosed(), isFalse);
+    await m.shutdownAndClose();
+  }, timeout: const Timeout(Duration(minutes: 1)));
+
   test('open_after_owner_isolate_exits_replaces_stale_instance', () async {
     final lib = Platform.environment['MARMOT_LIB']!;
     final path = root.path;
     // Stands in for a hot restart: the opening isolate exits without closing.
     await Isolate.run(() async {
       await RustLib.init(externalLibrary: ExternalLibrary.open(lib));
-      await Marmot.open(
+      await Marmot.newWithConfiguration(
         rootPath: path,
         relayUrls: const [],
         options: await options(),
       );
     });
     final store = MapStore();
-    final m = await Marmot.open(
+    final m = await Marmot.newWithConfiguration(
       rootPath: path,
       relayUrls: [relay],
       options: MarmotOptions(
@@ -81,14 +154,14 @@ void main() {
   }, timeout: const Timeout(Duration(minutes: 2)));
 
   test('reopen_after_close_constructs_new', () async {
-    final a = await Marmot.open(
+    final a = await Marmot.newWithConfiguration(
       rootPath: root.path,
       relayUrls: const [],
       options: await options(),
     );
     await a.shutdownAndClose();
     expect(await a.storageIsClosed(), isTrue);
-    final b = await Marmot.open(
+    final b = await Marmot.newWithConfiguration(
       rootPath: root.path,
       relayUrls: const [],
       options: await options(),
@@ -98,14 +171,14 @@ void main() {
   });
 
   test('reopen_after_shutdown_and_dispose_constructs_new', () async {
-    final a = await Marmot.open(
+    final a = await Marmot.newWithConfiguration(
       rootPath: root.path,
       relayUrls: const [],
       options: await options(),
     );
     await a.shutdown();
     a.dispose();
-    final b = await Marmot.open(
+    final b = await Marmot.newWithConfiguration(
       rootPath: root.path,
       relayUrls: const [],
       options: await options(),
@@ -115,42 +188,15 @@ void main() {
   });
 
   test('open_after_owner_exits_mid_signer_call_does_not_hang', () async {
-    final lib = Platform.environment['MARMOT_LIB']!;
     final path = root.path;
-    final called = ReceivePort();
-    final calledPort = called.sendPort;
-    // Hot restart while a signer prompt is open: the call never answers.
-    await Isolate.run(() async {
-      await RustLib.init(externalLibrary: ExternalLibrary.open(lib));
-      final m = await Marmot.open(
+    await strandInDeadIsolate(
+      () async => Marmot.newWithConfiguration(
         rootPath: path,
         relayUrls: [relay],
         options: await options(),
-      );
-      final signer = await buildExternalSigner(
-        FnSigner(() {
-          calledPort.send(null);
-          return Completer<String>().future;
-        }),
-      );
-      unawaited(
-        m
-            .loginExternalSigner(
-              publicKey: '0' * 64,
-              signer: signer,
-              defaultRelays: [relay],
-              bootstrapRelays: [relay],
-              inboxRelays: [relay],
-            )
-            .then((_) {}, onError: (_) {}),
-      );
-      await Future<void>.delayed(const Duration(milliseconds: 500));
-    });
-    await called.first.timeout(
-      const Duration(seconds: 1),
-      onTimeout: () => fail('signer was never called'),
+      ),
     );
-    final m = await Marmot.open(
+    final m = await Marmot.newWithConfiguration(
       rootPath: path,
       relayUrls: const [],
       options: await options(),
@@ -165,7 +211,11 @@ void main() {
     // A fresh isolate has not run RustLib.init.
     await expectLater(
       Isolate.run(
-        () => Marmot.open(rootPath: path, relayUrls: const [], options: opts),
+        () => Marmot.newWithConfiguration(
+          rootPath: path,
+          relayUrls: const [],
+          options: opts,
+        ),
       ),
       throwsA(
         isA<StateError>().having(

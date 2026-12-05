@@ -207,16 +207,6 @@ fn sync_method_calls_direct() {
         "{o}"
     );
     assert!(o.contains("self.inner.list_accounts()?"), "{o}");
-    assert!(
-        o.contains(
-            "pub fn new_with_configuration(root_path: String) -> Result<Marmot, MarmotKitError>"
-        ),
-        "{o}"
-    );
-    assert!(
-        o.contains("upstream::Marmot::new_with_configuration(root_path)?"),
-        "{o}"
-    );
     assert_eq!(
         o.matches("#[frb(sync)]").count(),
         1,
@@ -310,49 +300,89 @@ fn dart_builtin_parameter_errors() {
     assert!(e.contains("Marmot.put") && e.contains("`set`"), "{e}");
 }
 
-#[test]
-fn marmot_gets_the_open_entry_point() {
-    let o = objects_rs();
-    assert!(
-        o.contains("#[frb(opaque, dart_code = \"") && o.contains("static Future<Marmot> open("),
-        "{o}"
-    );
-}
-
-#[test]
-fn marmot_open_doc_requires_rustlib_init() {
-    let o = objects_rs();
-    assert!(
-        o.contains("`await RustLib.init()` must have run first"),
-        "{o}"
-    );
-    assert!(!o.contains("initialising the native library first"), "{o}");
-}
-
-#[test]
-fn marmot_constructors_point_at_open() {
+/// Marmot's constructors take a root, a callback and an optional; one has upstream docs.
+fn with_marmot_constructors() -> (Surface, BTreeMap<String, TypeRule>) {
     let (mut s, rules) = fixture();
-    let mut other = s.constructors[0].clone();
-    other.self_name = "EventsSubscription".into();
-    other.name = "new_detached".into();
-    s.constructors.push(other);
-    let o = emit(&s, &rules, "v0.20.0")
-        .unwrap()
-        .files
-        .into_iter()
-        .find(|(n, _)| *n == "objects.rs")
-        .unwrap()
-        .1;
-    let prefer =
-        "    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.\n";
+    let c = &mut s.constructors[0];
+    c.docstring =
+        Some("Open with any combination of runtime options.\n\nSee [`Marmot::new`].".into());
+    let mut store = c.clone();
+    store.name = "new_with_secret_store".into();
+    store.docstring = None;
+    store.inputs.push(FnParamMetadata::simple(
+        "secret_store",
+        Type::Object {
+            module_path: M.into(),
+            name: "SecretStore".into(),
+            imp: ObjectImpl::CallbackTrait,
+        },
+    ));
+    store
+        .inputs
+        .push(FnParamMetadata::simple("client_name", opt(Type::String)));
+    let mut new = s.constructors[0].clone();
+    new.name = "new".into();
+    s.constructors.push(store);
+    s.constructors.push(new);
+    (s, rules)
+}
+
+#[test]
+fn marmot_constructors_are_internal_functions_with_owner_port() {
+    let (s, rules) = with_marmot_constructors();
+    let c = emitted(&s, &rules, "constructors.rs");
     assert!(
-        o.contains(&format!("{prefer}    pub fn new_with_configuration(")),
-        "{o}"
+        c.contains("pub fn marmot_new_with_configuration(root_path: String, owner_port: i64) -> Result<Marmot, MarmotKitError> {\n    let root = root_path.clone();\n    crate::api::runtime::open(&root, owner_port, || Ok(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_configuration(root_path)?)))\n}"),
+        "{c}"
     );
     assert!(
-        o.contains("pub fn new_detached(") && o.matches(prefer).count() == 1,
-        "{o}"
+        c.contains("pub fn marmot_new_with_secret_store(root_path: String, secret_store: DartSecretStore, client_name: Option<String>, owner_port: i64)"),
+        "{c}"
     );
+    assert!(
+        c.contains("pub fn marmot_new(root_path: String, owner_port: i64)"),
+        "{c}"
+    );
+    assert!(
+        c.contains("use crate::api::callbacks::{DartSecretStore};"),
+        "{c}"
+    );
+    // Marmot's constructors open storage: async in Dart, like today.
+    assert!(!c.contains("#[frb(sync)]"), "{c}");
+    let o = emitted(&s, &rules, "objects.rs");
+    assert!(
+        !o.contains("pub fn new"),
+        "Marmot keeps no frb constructors: {o}"
+    );
+}
+
+#[test]
+fn marmot_statics_keep_upstream_names_and_docs() {
+    let (s, rules) = with_marmot_constructors();
+    let o = emitted(&s, &rules, "objects.rs");
+    let attr = o
+        .lines()
+        .find(|l| l.starts_with("#[frb(opaque, dart_code = "))
+        .unwrap_or_else(|| panic!("no dart_code on Marmot: {o}"));
+    // The attribute holds a Rust string literal: `\n` is escaped.
+    for want in [
+        r#"  /// Open with any combination of runtime options.\n  ///\n  /// See [`Marmot::new`].\n  static Future<Marmot> newWithConfiguration({required String rootPath}) =>\n      registered('Marmot.newWithConfiguration', (ownerPort) => marmotNewWithConfiguration(rootPath: rootPath, ownerPort: ownerPort));"#,
+        r#"static Future<Marmot> newWithSecretStore({required String rootPath, required DartSecretStore secretStore, String? clientName}) =>\n      registered('Marmot.newWithSecretStore', (ownerPort) => marmotNewWithSecretStore(rootPath: rootPath, secretStore: secretStore, clientName: clientName, ownerPort: ownerPort));"#,
+        r#"static Future<Marmot> newInstance({required String rootPath}) =>\n      registered('Marmot.newInstance', (ownerPort) => marmotNew(rootPath: rootPath, ownerPort: ownerPort));"#,
+    ] {
+        assert!(attr.contains(want), "{want}\nnot in\n{attr}");
+    }
+    assert!(!o.contains("Prefer") && !o.contains(" open("), "{o}");
+}
+
+#[test]
+fn marmot_constructor_named_owner_port_fails_generation() {
+    let (mut s, rules) = fixture();
+    s.constructors[0]
+        .inputs
+        .push(FnParamMetadata::simple("owner_port", Type::Int64));
+    let e = format!("{:#}", emit(&s, &rules, "v0.20.0").err().unwrap());
+    assert!(e.contains("owner_port"), "{e}");
 }
 
 fn emitted(s: &Surface, rules: &BTreeMap<String, TypeRule>, file: &str) -> String {
@@ -411,7 +441,7 @@ fn free_function_with_callback_param_stays_async() {
 }
 
 #[test]
-fn no_arg_new_on_a_handle_is_sync_but_not_marmot_or_args() {
+fn no_arg_new_on_a_handle_is_sync_but_not_with_args() {
     let (mut s, mut rules) = fixture();
     rules.insert("MediaFileTransferControlFfi".into(), TypeRule::Opaque);
     let ctor = |owner: &str, name: &str, inputs: Vec<FnParamMetadata>| ConstructorMetadata {
@@ -428,7 +458,6 @@ fn no_arg_new_on_a_handle_is_sync_but_not_marmot_or_args() {
         .push(object("MediaFileTransferControlFfi", ObjectImpl::Struct));
     s.constructors
         .push(ctor("MediaFileTransferControlFfi", "new", vec![]));
-    s.constructors.push(ctor("Marmot", "new", vec![]));
     s.constructors.push(ctor(
         "EventsSubscription",
         "new_with",
@@ -439,7 +468,6 @@ fn no_arg_new_on_a_handle_is_sync_but_not_marmot_or_args() {
         o.contains("#[frb(sync)]\n    pub fn new() -> MediaFileTransferControlFfi"),
         "{o}"
     );
-    assert!(o.contains("\n    pub fn new() -> Marmot"), "{o}");
     assert!(o.contains("\n    pub fn new_with(x: String)"), "{o}");
     // Subscription cancel() plus the one constructor.
     assert_eq!(o.matches("#[frb(sync)]").count(), 2, "{o}");

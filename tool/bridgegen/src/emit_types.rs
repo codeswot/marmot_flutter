@@ -513,7 +513,7 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
     o.push_str(&body);
 
     let modrs = format!(
-        "{}{UPSTREAM_NAMESPACE}pub mod functions;\npub mod objects;\npub mod types;\n",
+        "{}{UPSTREAM_NAMESPACE}pub mod constructors;\npub mod functions;\npub mod objects;\npub mod types;\n",
         header(tag)
     );
     Ok(Emitted {

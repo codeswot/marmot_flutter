@@ -27,7 +27,7 @@ Future<void> waitUntil(String stage, Future<bool> Function() ready) async {
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  // marmotDeploymentNeutral(), buildSecretStore() and Marmot.open all need the library loaded.
+  // marmotDeploymentNeutral(), buildSecretStore() and Marmot.newWithConfiguration all need the library loaded.
   setUpAll(RustLib.init);
 
   test(
@@ -43,7 +43,7 @@ void main() {
       addTearDown(() => root.delete(recursive: true));
 
       Future<Marmot> open(String name) async {
-        final m = await Marmot.open(
+        final m = await Marmot.newWithConfiguration(
           rootPath: '${root.path}/$name',
           relayUrls: const [relay],
           options: MarmotOptions(

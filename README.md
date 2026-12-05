@@ -52,7 +52,7 @@ Flutter 3.47.8 or newer.
 | Linux | | A running Secret Service (gnome-keyring or KWallet) on D-Bus at runtime. |
 | Windows | | Experimental: not an upstream target. Strawberry Perl for source builds, see above. |
 
-If the Android context is missing, `Marmot.open` throws `StateError('marmot_flutter: Android context not initialised; is the plugin registered?')`.
+If the Android context is missing, every `Marmot` constructor throws a `StateError` naming itself, for example `StateError('marmot_flutter: Android context not initialised for Marmot.newWithConfiguration; is the plugin registered?')`.
 
 **Swift Package Manager or CocoaPods (iOS, macOS).** Both work. With Swift Package Manager (Flutter's default) the plugin's Swift package pulls in a prebuilt `MarmotFlutterRust.xcframework` from the `precompiled_<hash>` release; Swift packages can't run cargo, so there is no source build in that mode. With CocoaPods the build downloads the precompiled binary or compiles from source, as described under Install. To build from source, switch your app to CocoaPods:
 
@@ -138,7 +138,7 @@ Future<void> main() async {
   final root = '${(await getApplicationSupportDirectory()).path}/marmot';
 
   const relays = ['wss://relay.example.com']; // your relays
-  final marmot = await Marmot.open(
+  final marmot = await Marmot.newWithConfiguration(
     rootPath: root,
     relayUrls: relays,
     options: MarmotOptions(
@@ -226,7 +226,7 @@ Future<void> close() async {
 }
 
 Future<void> reopen() async {
-  marmot = await Marmot.open(rootPath: root, relayUrls: relays, options: options);
+  marmot = await Marmot.newWithConfiguration(rootPath: root, relayUrls: relays, options: options);
   await marmot.setRuntimeBackupBackgroundConditions(wifi: onWifi, charging: charging);
   await marmot.start();
   // Then open your windows and subscriptions again, on the new instance.
@@ -235,6 +235,7 @@ Future<void> reopen() async {
 
 - Every handle from the old instance is dead after the close, and reads on it fail.
 - Don't let a reopen start before the close has finished. `example/lib/main.dart` chains them.
+- Every `Marmot` constructor survives a Flutter hot restart: an instance left by the old isolate is shut down and replaced with your arguments. While its isolate is alive, another open of the same root fails with `RuntimeBusy`.
 - Build `MarmotOptions` fresh for each open if it carries a secret store: the store moves into the call.
 - On desktop, keep the runtime open while the app runs and close it when the window closes (`onExitRequested`).
 
@@ -283,7 +284,7 @@ final deployment = MarmotDeploymentFfi(
 Full background support is a known gap.
 
 - **iOS notification service extension.** An extension can't call this package: it's its own native process, with no Flutter engine. Link upstream's MarmotKit at `marmotkit-v0.20.0` (the tag in `MARMOT_VERSION`) into the extension, and keep the root in an App Group container that both the app and the extension open. In Dart, get the container with `path_provider_foundation`'s `getContainerPath(appGroupIdentifier:)`, and exclude the root there from backups too. The extension opens with a frozen cursor, so it doesn't advance the app's relay cursor, then calls `collectNotificationsAfterWake` with the `apnsNse` source.
-- **Android FCM.** A `firebase_messaging` background handler runs in a second isolate of the same process. While the UI isolate holds the root, `Marmot.open` there fails with `RuntimeBusy`, and the other way round. Handle the wake in the isolate that holds `Marmot`: `collectNotificationsAfterWake` with `NotificationWakeSourceFfi.fcmDataMessage`.
+- **Android FCM.** A `firebase_messaging` background handler runs in a second isolate of the same process. While the UI isolate holds the root, opening it there fails with `RuntimeBusy`, and the other way round. Handle the wake in the isolate that holds `Marmot`: `collectNotificationsAfterWake` with `NotificationWakeSourceFfi.fcmDataMessage`.
 - Ship the same version in every process that opens the root ([upstream README](https://github.com/marmot-protocol/mdk/blob/v0.20.0/crates/marmot-uniffi/README.md#L1730-L1733)). An older extension can't read an account that uses device groups, and database migrations only go forward.
 
 ## Diagnostics and analytics (opt-in)

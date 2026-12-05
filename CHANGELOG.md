@@ -6,7 +6,7 @@ Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.13
 
 - **Breaking:** the 0.0.x API is replaced. [MIGRATION.md](MIGRATION.md) maps it method by method.
 - **Breaking:** 0.0.x groups and databases don't carry over; users re-import their nsec. Stay on `marmot_dart: 0.0.8` (the old name) if you can't migrate yet.
-- Entry point is `Marmot.open`; call `await RustLib.init()` first.
+- Open with upstream's `Marmot.newWithConfiguration(rootPath:, relayUrls:, options:)`; call `await RustLib.init()` first. Every `Marmot` constructor survives a hot restart: an instance whose isolate is gone is shut down and replaced, and a live one still answers `RuntimeBusy`.
 - **Breaking:** every upstream `u64`/`i64` is a Dart `int` (was `BigInt`).
 - Upstream's pure functions are synchronous: `marmotDeploymentNeutral()`, `marmotDeploymentWhiteNoise()`, `maxFileMediaCiphertextBytes()`, `parseMediaImetaTag(...)`, `verifyPublicNostrEventJson(...)`, and the `MediaFileTransferControlFfi()` and `EmojiSetInstallControlFfi()` constructors. Everything that can touch storage, the runtime or a callback stays `async`.
 - Web builds of apps that import the package no longer compile; web isn't a supported platform.

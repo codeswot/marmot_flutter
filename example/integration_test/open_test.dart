@@ -17,7 +17,7 @@ import 'support.dart';
 const relay = String.fromEnvironment('MARMOT_TEST_RELAY');
 const skipHook = bool.fromEnvironment('MARMOT_SKIP_ANDROID_HOOK');
 
-Future<Marmot> _open(String root) async => Marmot.open(
+Future<Marmot> _open(String root) async => Marmot.newWithConfiguration(
   rootPath: root,
   relayUrls: const [relay],
   options: MarmotOptions(
@@ -64,7 +64,7 @@ void main() {
           isA<StateError>().having(
             (e) => e.message,
             'message',
-            'marmot_flutter: Android context not initialised; is the plugin registered?',
+            'marmot_flutter: Android context not initialised for Marmot.newWithConfiguration; is the plugin registered?',
           ),
         ),
       );

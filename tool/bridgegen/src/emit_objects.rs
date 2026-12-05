@@ -1,4 +1,5 @@
 use crate::classify::{upstream_path, walk, TypeRule};
+use crate::emit_dart::{camel, dart_ty};
 use crate::emit_types::{
     adapter, conv_or, dart_name, docs, header, name_attr, rust_ty, DartName, Dir, Emitted, Rules,
 };
@@ -6,9 +7,8 @@ use crate::load::Surface;
 use anyhow::{bail, Context, Result};
 use std::collections::BTreeSet;
 use std::fmt::Write;
-use uniffi_meta::{FnParamMetadata, MethodMetadata, ObjectImpl, Type};
+use uniffi_meta::{ConstructorMetadata, FnParamMetadata, MethodMetadata, ObjectImpl, Type};
 
-/// Subscription receive methods: they also end when the handle's `cancel()` is called.
 /// Upstream's pure free functions and no-arg handle constructors, run on the calling thread. The
 /// generator can't see "touches storage", so each name here was checked against upstream's source.
 const SYNC_FUNCTIONS: [&str; 5] = [
@@ -23,16 +23,8 @@ const SYNC_CONSTRUCTORS: [&str; 2] = [
     "MediaFileTransferControlFfi.new",
 ];
 
+/// Subscription receive methods: they also end when the handle's `cancel()` is called.
 const RECEIVE: [&str; 2] = ["next", "next_update"];
-
-/// `Marmot.open(...)`, the entry point: a real static on the generated Dart class (an extension's
-/// static is only reachable as `MarmotOpen.open`). The import comes from `dart_preamble` in
-/// flutter_rust_bridge.yaml; the work is in lib/src/open.dart.
-const MARMOT_OPEN: &str = "/// Opens (or, after a hot restart, replaces) the Marmot app at `rootPath`.\\n  /// `await RustLib.init()` must have run first. Same as `newWithConfiguration`,\\n  /// plus hot-restart safety and the Android context check.\\n  static Future<Marmot> open({required String rootPath, required List<String> relayUrls, required MarmotOptions options}) =>\\n      openMarmotRuntime(rootPath: rootPath, relayUrls: relayUrls, options: options);";
-
-/// Last doc line of every `Marmot` constructor; frb copies it to the Dart constructor.
-const MARMOT_CTOR_NOTE: &str =
-    "    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.\n";
 
 fn is_subscription(name: &str) -> bool {
     name.ends_with("Subscription")
@@ -316,7 +308,73 @@ fn uses(o: &mut String, adapters: BTreeSet<&str>) {
     }
 }
 
-/// `objects.rs` (every upstream object with its constructors and methods) and `functions.rs`.
+/// One `Marmot` constructor: a `constructors.rs` function that goes through the hot-restart
+/// registry (api/runtime.rs) with a trailing `owner_port`, and a Dart static under upstream's name
+/// that passes this isolate's owner port (lib/src/open.dart). `newInstance` is frb's spelling of
+/// `new`: Dart has no async unnamed constructor.
+fn marmot_constructor(
+    c: &ConstructorMetadata,
+    up: &str,
+    rules: &Rules,
+    not_carried: &mut Vec<String>,
+    rs: &mut String,
+    statics: &mut Vec<String>,
+) -> Result<()> {
+    let at = format!("Marmot.{}", c.name);
+    if c.is_async {
+        bail!("unsupported async constructor: no `__ffi_` wrapper for constructors");
+    }
+    if !matches!(c.inputs.first(), Some(p) if p.name == "root_path" && p.ty == Type::String) {
+        bail!("first parameter is not `root_path: String`: no registry key");
+    }
+    if c.inputs.iter().any(|p| p.name == "owner_port") {
+        bail!("upstream parameter `owner_port` collides with the registry's");
+    }
+    if !matches!(&c.throws, Some(Type::Enum { name, .. }) if name == "MarmotKitError") {
+        bail!("does not throw MarmotKitError, the registry's error");
+    }
+    let dart = match (c.name.as_str(), dart_name(&c.name)) {
+        ("new", _) => "newInstance".to_string(),
+        (n, DartName::Plain) => camel(n),
+        _ => bail!("constructor name is a Dart keyword: no rule for its static"),
+    };
+    let Params { decls, args, .. } = params(&at, &c.inputs, rules, false, not_carried)?;
+    let f = format!("marmot_{}", c.name);
+    // The registry key is taken from a copy: the constructor call moves `root_path`.
+    writeln!(
+        rs,
+        "\npub fn {f}({}, owner_port: i64) -> Result<Marmot, MarmotKitError> {{\n    let root = root_path.clone();\n    crate::api::runtime::open(&root, owner_port, || Ok(Arc::<{up}>::from({up}::{}({args})?)))\n}}",
+        decls.join(", "),
+        c.name
+    )
+    .unwrap();
+    let (mut sig, mut pass) = (Vec::new(), Vec::new());
+    for p in &c.inputs {
+        let n = camel(&p.name);
+        let required = if matches!(p.ty, Type::Optional { .. }) {
+            ""
+        } else {
+            "required "
+        };
+        sig.push(format!("{required}{} {n}", dart_ty(&p.ty)?));
+        pass.push(format!("{n}: {n}"));
+    }
+    let mut d = String::new();
+    docs(&mut d, "  ", &c.docstring);
+    write!(
+        d,
+        "  static Future<Marmot> {dart}({{{}}}) =>\n      registered('Marmot.{dart}', (ownerPort) => {}({}, ownerPort: ownerPort));",
+        sig.join(", "),
+        camel(&f),
+        pass.join(", ")
+    )
+    .unwrap();
+    statics.push(d);
+    Ok(())
+}
+
+/// `objects.rs` (every upstream object with its constructors and methods), `constructors.rs`
+/// (`Marmot`'s constructors) and `functions.rs`.
 pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
     let mut not_carried = Vec::new();
     let mut renamed = Vec::new();
@@ -335,15 +393,30 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
                 .chain(s.constructors.iter().flat_map(|c| &c.inputs)),
         )?,
     );
+    let mut ctors_rs = header(tag);
+    ctors_rs.push_str("// `Marmot`'s constructors, each through the hot-restart registry. Dart reaches them through the\n// `Marmot` statics in objects.rs, which pass the calling isolate's owner port.\n");
+    let marmot_ctors = || s.constructors.iter().filter(|c| c.self_name == "Marmot");
+    uses(
+        &mut ctors_rs,
+        adapters(marmot_ctors().flat_map(|c| &c.inputs))?,
+    );
+    ctors_rs.push_str("use super::objects::Marmot;\n");
     for x in &s.objects {
         let up = upstream_path(&x.module_path, &x.name);
         let sub = is_subscription(&x.name);
         writeln!(o).unwrap();
         docs(&mut o, "", &x.docstring);
-        let attr = if x.name == "Marmot" {
-            format!("opaque, dart_code = \"{MARMOT_OPEN}\"")
+        let mut statics = Vec::new();
+        if x.name == "Marmot" {
+            for c in marmot_ctors() {
+                marmot_constructor(c, &up, rules, &mut not_carried, &mut ctors_rs, &mut statics)
+                    .with_context(|| format!("in `Marmot.{}`", c.name))?;
+            }
+        }
+        let attr = if statics.is_empty() {
+            "opaque".to_string()
         } else {
-            "opaque".into()
+            format!("opaque, dart_code = {:?}", statics.join("\n\n"))
         };
         writeln!(
             o,
@@ -364,7 +437,7 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
         let ctors: Vec<_> = s
             .constructors
             .iter()
-            .filter(|c| c.self_name == x.name)
+            .filter(|c| c.self_name == x.name && x.name != "Marmot")
             .collect();
         let methods: Vec<_> = s.methods.iter().filter(|m| m.self_name == x.name).collect();
         writeln!(o, "\nimpl {} {{", x.name).unwrap();
@@ -391,19 +464,12 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
                 if c.throws.is_some() { "?" } else { "" }
             );
             docs(&mut o, "    ", &c.docstring);
-            // Marmot's constructors open storage, so they stay async; a no-arg `new` on any other
-            // handle must be on the list.
-            if x.name != "Marmot" && c.name == "new" && c.inputs.is_empty() {
+            // A no-arg `new` becomes sync, so it must be on the list.
+            if c.name == "new" && c.inputs.is_empty() {
                 if !SYNC_CONSTRUCTORS.contains(&at.as_str()) {
                     bail!("no-arg constructor `{at}` would become sync: check upstream that it touches no runtime, storage or callback, then add it to SYNC_CONSTRUCTORS, or make it async by hand");
                 }
                 o.push_str("    #[frb(sync)]\n");
-            }
-            if x.name == "Marmot" {
-                if c.docstring.is_some() {
-                    o.push_str("    ///\n");
-                }
-                o.push_str(MARMOT_CTOR_NOTE);
             }
             writeln!(o, "    pub fn {}({}){ret} {{", c.name, decls.join(", ")).unwrap();
             let v = format!("{}::from({call})", x.name);
@@ -471,7 +537,11 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
         .unwrap();
     }
     Ok(Emitted {
-        files: vec![("objects.rs", o), ("functions.rs", f)],
+        files: vec![
+            ("objects.rs", o),
+            ("constructors.rs", ctors_rs),
+            ("functions.rs", f),
+        ],
         defaults_not_carried: not_carried,
         dart_renamed: renamed,
     })

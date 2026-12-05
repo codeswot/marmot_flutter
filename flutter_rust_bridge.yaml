@@ -2,6 +2,6 @@ rust_input: crate::api
 rust_root: rust/
 dart_output: lib/src/rust
 stop_on_error: true
-dart_preamble: "import 'package:marmot_flutter/src/open.dart' show openMarmotRuntime;"
+dart_preamble: "import 'package:marmot_flutter/src/open.dart' show registered;\nimport 'package:marmot_flutter/src/rust/api/generated/constructors.dart';"
 type_64bit_int: true
 web: false

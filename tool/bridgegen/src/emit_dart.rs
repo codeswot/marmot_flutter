@@ -1,11 +1,11 @@
-use crate::emit_types::header;
+use crate::emit_types::{adapter, header};
 use crate::load::Surface;
 use anyhow::{bail, Context, Result};
 use std::fmt::Write;
-use uniffi_meta::{FnParamMetadata, MethodMetadata, Type};
+use uniffi_meta::{FnParamMetadata, MethodMetadata, ObjectImpl, Type};
 
 /// `snake_case` -> `lowerCamelCase`, the spelling frb gives the Dart method.
-fn camel(s: &str) -> String {
+pub(crate) fn camel(s: &str) -> String {
     let mut out = String::new();
     for (i, w) in s.split('_').enumerate() {
         let mut c = w.chars();
@@ -22,7 +22,7 @@ fn camel(s: &str) -> String {
 }
 
 /// The Dart type frb gives `t` (primitive sequences are typed lists, except 64-bit ones: `List<int>`).
-fn dart_ty(t: &Type) -> Result<String> {
+pub(crate) fn dart_ty(t: &Type) -> Result<String> {
     Ok(match t {
         // 64-bit too: flutter_rust_bridge.yaml sets `type_64bit_int`.
         Type::UInt8
@@ -37,7 +37,18 @@ fn dart_ty(t: &Type) -> Result<String> {
         Type::Boolean => "bool".into(),
         Type::String => "String".into(),
         Type::Bytes => "Uint8List".into(),
-        Type::Record { name, .. } | Type::Enum { name, .. } => name.clone(),
+        Type::Record { name, .. }
+        | Type::Enum { name, .. }
+        | Type::Object {
+            name,
+            imp: ObjectImpl::Struct,
+            ..
+        } => name.clone(),
+        Type::Object {
+            name,
+            imp: ObjectImpl::CallbackTrait,
+            ..
+        } => adapter(name)?.into(),
         Type::Optional { inner_type } => format!("{}?", dart_ty(inner_type)?),
         Type::Sequence { inner_type } => match **inner_type {
             Type::UInt8 => "Uint8List".into(),

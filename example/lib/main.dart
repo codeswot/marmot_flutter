@@ -33,7 +33,7 @@ Future<Marmot> openExampleMarmot({
   String relay = relayFromEnv,
   DartSecretStore? secretStore,
 }) async {
-  final marmot = await Marmot.open(
+  final marmot = await Marmot.newWithConfiguration(
     rootPath: root,
     relayUrls: [relay],
     options: MarmotOptions(

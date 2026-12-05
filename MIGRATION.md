@@ -20,7 +20,7 @@ dependencies:
 ## Setup changes
 
 - Call `await RustLib.init();` once before any other call.
-- `Marmot.open(rootPath:, relayUrls:, options:)` replaces every constructor, then `await marmot.start()`. Most methods take an `accountRef` (`AccountSummaryFfi.accountIdHex` from `login`) and the group as `groupIdHex`.
+- Open with `Marmot.newWithConfiguration(rootPath:, relayUrls:, options:)`, then `await marmot.start()`. Most methods take an `accountRef` (`AccountSummaryFfi.accountIdHex` from `login`) and the group as `groupIdHex`.
 - Keys and databases are managed by the runtime through a secret store (the OS keychain by default). See the README for custom stores.
 - The runtime talks to relays; you no longer publish events or feed incoming events.
 
@@ -32,8 +32,8 @@ dependencies:
 | --- | --- |
 | `Marmot.initKeyringStore()` | Removed: the runtime uses the OS keychain by default (`MarmotOptions.secretStore` to override). |
 | `Marmot.memory(dbPath:)` | Removed: no in-memory mode. Use a temporary `rootPath` in tests. |
-| `Marmot.sqlite(dbPath:, serviceId:, keyId:)` | `Marmot.open(rootPath:, relayUrls:, options:)`. |
-| `Marmot.sqliteWithKey(dbPath:, dbKey:)` | `Marmot.open(...)` with a `MarmotOptions(secretStore:)`; the database key is managed by the runtime. |
+| `Marmot.sqlite(dbPath:, serviceId:, keyId:)` | `Marmot.newWithConfiguration(rootPath:, relayUrls:, options:)`. |
+| `Marmot.sqliteWithKey(dbPath:, dbKey:)` | `Marmot.newWithConfiguration(...)` with a `MarmotOptions(secretStore:)`; the database key is managed by the runtime. |
 | `Marmot.setLogLevel(level)` | Removed: no log-level control in the 1.0 API. |
 | `dispose()` | `shutdownAndClose()`. |
 | `createGroup(...)` | `createGroup(accountRef:, name:, memberRefs:)`. Members are `npub` or hex; the runtime fetches their key packages and delivers welcomes. `createGroupDetailed` gives per-member outcomes. |

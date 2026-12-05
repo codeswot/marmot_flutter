@@ -6,7 +6,7 @@
 /// throws `MarmotKitError.externalSignerRejected()` (a user cancel) answers
 /// [CallbackResult.missing], which Rust reports as that same error.
 ///
-/// A store or signer passed to Rust is moved: build one per `Marmot.open` call.
+/// A store or signer passed to Rust is moved: build one per `Marmot` constructor call.
 /// Rust waits as long as each answer takes, unless the isolate that built it dies.
 library;
 

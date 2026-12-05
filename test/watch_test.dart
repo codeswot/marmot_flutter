@@ -8,7 +8,7 @@ import 'package:marmot_flutter/marmot_flutter.dart';
 import 'package:marmot_flutter/src/watch.dart';
 import 'mapstore.dart';
 
-Future<Marmot> open(String root) async => Marmot.open(
+Future<Marmot> open(String root) async => Marmot.newWithConfiguration(
   rootPath: root,
   relayUrls: const [],
   options: MarmotOptions(
@@ -113,7 +113,7 @@ void main() {
     // an existing, quiet group still yields its initial state.
     final relay = Platform.environment['MARMOT_TEST_RELAY'] ?? '';
     if (relay.isEmpty) fail('set MARMOT_TEST_RELAY (just test does)');
-    final m = await Marmot.open(
+    final m = await Marmot.newWithConfiguration(
       rootPath: root.path,
       relayUrls: [relay],
       options: MarmotOptions(

@@ -533,7 +533,7 @@ impl GroupStateSubscription {
     }
 }
 
-#[frb(opaque, dart_code = "/// Opens (or, after a hot restart, replaces) the Marmot app at `rootPath`.\n  /// `await RustLib.init()` must have run first. Same as `newWithConfiguration`,\n  /// plus hot-restart safety and the Android context check.\n  static Future<Marmot> open({required String rootPath, required List<String> relayUrls, required MarmotOptions options}) =>\n      openMarmotRuntime(rootPath: rootPath, relayUrls: relayUrls, options: options);")]
+#[frb(opaque, dart_code = "  /// Open the Marmot app at `root_path`, configured with the given default\n  /// relay URLs and `deployment`. Account secrets (Nostr private keys) are\n  /// stored in the platform keyring (Keychain on Apple platforms, Android's\n  /// native keyring on Android) under the deployment's keychain service —\n  /// not in a plaintext file. Fallible because initializing the platform\n  /// secret store can fail or another process may own the same root\n  /// ([`MarmotKitError::RuntimeBusy`]). Root ownership is nonblocking and\n  /// remains held until the final `Marmot`/runtime handle is dropped, even\n  /// after [`Marmot::shutdown`]. Call [`Marmot::start`] before subscribing\n  /// to events.\n  static Future<Marmot> newInstance({required String rootPath, required List<String> relayUrls, required MarmotDeploymentFfi deployment}) =>\n      registered('Marmot.newInstance', (ownerPort) => marmotNew(rootPath: rootPath, relayUrls: relayUrls, deployment: deployment, ownerPort: ownerPort));\n\n  /// Open with an optional public client label for new KeyPackage publications.\n  /// Existing constructors remain untagged. Whitespace-only labels, and labels\n  /// longer than 64 bytes once trimmed, are omitted rather than truncated.\n  /// Hosts must supply this on every foreground/background runtime construction.\n  static Future<Marmot> newWithClientName({required String rootPath, required List<String> relayUrls, String? clientName, required CursorPersistenceFfi cursorPersistence, DartSecretStore? secretStore, required MarmotDeploymentFfi deployment}) =>\n      registered('Marmot.newWithClientName', (ownerPort) => marmotNewWithClientName(rootPath: rootPath, relayUrls: relayUrls, clientName: clientName, cursorPersistence: cursorPersistence, secretStore: secretStore, deployment: deployment, ownerPort: ownerPort));\n\n  /// Open with any combination of runtime options, including the required\n  /// deployment. The other constructors are wrappers around this entry\n  /// point and take the deployment as their last argument.\n  static Future<Marmot> newWithConfiguration({required String rootPath, required List<String> relayUrls, required MarmotOptions options}) =>\n      registered('Marmot.newWithConfiguration', (ownerPort) => marmotNewWithConfiguration(rootPath: rootPath, relayUrls: relayUrls, options: options, ownerPort: ownerPort));\n\n  /// Open the Marmot app with an explicit durable transport-cursor policy.\n  /// Identical to [`Marmot::new`] except for the policy; `new` itself is\n  /// [`CursorPersistenceFfi::Advance`].\n  ///\n  /// Wake-collection processes — the iOS NSE constructing one `Marmot` per\n  /// push around [`Marmot::collect_notifications_after_wake`], and the\n  /// notification reply/mark-read action paths — construct with\n  /// [`CursorPersistenceFfi::Frozen`]: the pass still ingests, decrypts, and\n  /// projects everything, but a sub-second drain on cold sockets can never\n  /// ratchet the durable `since` floor past events it did not receive (the\n  /// wake-collection trigger). Foreground app processes keep [`Marmot::new`].\n  static Future<Marmot> newWithCursorPersistence({required String rootPath, required List<String> relayUrls, required CursorPersistenceFfi cursorPersistence, required MarmotDeploymentFfi deployment}) =>\n      registered('Marmot.newWithCursorPersistence', (ownerPort) => marmotNewWithCursorPersistence(rootPath: rootPath, relayUrls: relayUrls, cursorPersistence: cursorPersistence, deployment: deployment, ownerPort: ownerPort));\n\n  /// The same open as [`Marmot::new_with_configuration`]: every constructor\n  /// now opens with multi-device on (device linking, the device roster,\n  /// linked devices, backups and admin step-down on Leave). Kept so\n  /// existing hosts keep compiling.\n  static Future<Marmot> newWithExperimentalDeviceGroups({required String rootPath, required List<String> relayUrls, required MarmotOptions options}) =>\n      registered('Marmot.newWithExperimentalDeviceGroups', (ownerPort) => marmotNewWithExperimentalDeviceGroups(rootPath: rootPath, relayUrls: relayUrls, options: options, ownerPort: ownerPort));\n\n  /// Open with an explicit relay policy and optional host-owned key storage.\n  /// Existing constructors retain their public-only relay policy.\n  static Future<Marmot> newWithOptions({required String rootPath, required List<String> relayUrls, required RelayPolicyFfi relayPolicy, DartSecretStore? secretStore, required MarmotDeploymentFfi deployment}) =>\n      registered('Marmot.newWithOptions', (ownerPort) => marmotNewWithOptions(rootPath: rootPath, relayUrls: relayUrls, relayPolicy: relayPolicy, secretStore: secretStore, deployment: deployment, ownerPort: ownerPort));\n\n  /// Open the Marmot app with host-supplied account-secret storage instead\n  /// of the platform keychain. Identical to [`Marmot::new`] except that\n  /// every read, write, and removal of an account signing key goes through\n  /// `secret_store`.\n  ///\n  /// For hosts that already own an encrypted store: a desktop client with a\n  /// password-sealed vault, an iOS host that wants its own Keychain\n  /// access-control flags, an Android host layering policy over the\n  /// Keystore. The key crosses the boundary as secret-key hex, so the store\n  /// is responsible for protecting it at rest.\n  ///\n  /// `secret_store` is called from runtime worker threads and may be called\n  /// concurrently; implementations must be thread-safe.\n  static Future<Marmot> newWithSecretStore({required String rootPath, required List<String> relayUrls, required DartSecretStore secretStore, required MarmotDeploymentFfi deployment}) =>\n      registered('Marmot.newWithSecretStore', (ownerPort) => marmotNewWithSecretStore(rootPath: rootPath, relayUrls: relayUrls, secretStore: secretStore, deployment: deployment, ownerPort: ownerPort));")]
 pub struct Marmot {
     pub(crate) inner: Arc<upstream::Marmot>,
 }
@@ -545,88 +545,6 @@ impl From<Arc<upstream::Marmot>> for Marmot {
 }
 
 impl Marmot {
-    /// Open the Marmot app at `root_path`, configured with the given default
-    /// relay URLs and `deployment`. Account secrets (Nostr private keys) are
-    /// stored in the platform keyring (Keychain on Apple platforms, Android's
-    /// native keyring on Android) under the deployment's keychain service —
-    /// not in a plaintext file. Fallible because initializing the platform
-    /// secret store can fail or another process may own the same root
-    /// ([`MarmotKitError::RuntimeBusy`]). Root ownership is nonblocking and
-    /// remains held until the final `Marmot`/runtime handle is dropped, even
-    /// after [`Marmot::shutdown`]. Call [`Marmot::start`] before subscribing
-    /// to events.
-    ///
-    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.
-    pub fn new(root_path: String, relay_urls: Vec<String>, deployment: MarmotDeploymentFfi) -> Result<Marmot, MarmotKitError> {
-        Ok(Marmot::from(Arc::<upstream::Marmot>::from(upstream::Marmot::new(root_path, relay_urls, deployment)?)))
-    }
-    /// Open with an optional public client label for new KeyPackage publications.
-    /// Existing constructors remain untagged. Whitespace-only labels, and labels
-    /// longer than 64 bytes once trimmed, are omitted rather than truncated.
-    /// Hosts must supply this on every foreground/background runtime construction.
-    ///
-    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.
-    pub fn new_with_client_name(root_path: String, relay_urls: Vec<String>, client_name: Option<String>, cursor_persistence: CursorPersistenceFfi, secret_store: Option<DartSecretStore>, deployment: MarmotDeploymentFfi) -> Result<Marmot, MarmotKitError> {
-        Ok(Marmot::from(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_client_name(root_path, relay_urls, client_name, cursor_persistence, secret_store.map(|v| std::sync::Arc::new(v) as std::sync::Arc<dyn upstream::SecretStore>), deployment)?)))
-    }
-    /// Open with any combination of runtime options, including the required
-    /// deployment. The other constructors are wrappers around this entry
-    /// point and take the deployment as their last argument.
-    ///
-    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.
-    pub fn new_with_configuration(root_path: String, relay_urls: Vec<String>, options: MarmotOptions) -> Result<Marmot, MarmotKitError> {
-        Ok(Marmot::from(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_configuration(root_path, relay_urls, options.into())?)))
-    }
-    /// Open the Marmot app with an explicit durable transport-cursor policy.
-    /// Identical to [`Marmot::new`] except for the policy; `new` itself is
-    /// [`CursorPersistenceFfi::Advance`].
-    ///
-    /// Wake-collection processes — the iOS NSE constructing one `Marmot` per
-    /// push around [`Marmot::collect_notifications_after_wake`], and the
-    /// notification reply/mark-read action paths — construct with
-    /// [`CursorPersistenceFfi::Frozen`]: the pass still ingests, decrypts, and
-    /// projects everything, but a sub-second drain on cold sockets can never
-    /// ratchet the durable `since` floor past events it did not receive (the
-    /// wake-collection trigger). Foreground app processes keep [`Marmot::new`].
-    ///
-    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.
-    pub fn new_with_cursor_persistence(root_path: String, relay_urls: Vec<String>, cursor_persistence: CursorPersistenceFfi, deployment: MarmotDeploymentFfi) -> Result<Marmot, MarmotKitError> {
-        Ok(Marmot::from(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_cursor_persistence(root_path, relay_urls, cursor_persistence, deployment)?)))
-    }
-    /// The same open as [`Marmot::new_with_configuration`]: every constructor
-    /// now opens with multi-device on (device linking, the device roster,
-    /// linked devices, backups and admin step-down on Leave). Kept so
-    /// existing hosts keep compiling.
-    ///
-    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.
-    pub fn new_with_experimental_device_groups(root_path: String, relay_urls: Vec<String>, options: MarmotOptions) -> Result<Marmot, MarmotKitError> {
-        Ok(Marmot::from(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_experimental_device_groups(root_path, relay_urls, options.into())?)))
-    }
-    /// Open with an explicit relay policy and optional host-owned key storage.
-    /// Existing constructors retain their public-only relay policy.
-    ///
-    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.
-    pub fn new_with_options(root_path: String, relay_urls: Vec<String>, relay_policy: RelayPolicyFfi, secret_store: Option<DartSecretStore>, deployment: MarmotDeploymentFfi) -> Result<Marmot, MarmotKitError> {
-        Ok(Marmot::from(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_options(root_path, relay_urls, relay_policy, secret_store.map(|v| std::sync::Arc::new(v) as std::sync::Arc<dyn upstream::SecretStore>), deployment)?)))
-    }
-    /// Open the Marmot app with host-supplied account-secret storage instead
-    /// of the platform keychain. Identical to [`Marmot::new`] except that
-    /// every read, write, and removal of an account signing key goes through
-    /// `secret_store`.
-    ///
-    /// For hosts that already own an encrypted store: a desktop client with a
-    /// password-sealed vault, an iOS host that wants its own Keychain
-    /// access-control flags, an Android host layering policy over the
-    /// Keystore. The key crosses the boundary as secret-key hex, so the store
-    /// is responsible for protecting it at rest.
-    ///
-    /// `secret_store` is called from runtime worker threads and may be called
-    /// concurrently; implementations must be thread-safe.
-    ///
-    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.
-    pub fn new_with_secret_store(root_path: String, relay_urls: Vec<String>, secret_store: DartSecretStore, deployment: MarmotDeploymentFfi) -> Result<Marmot, MarmotKitError> {
-        Ok(Marmot::from(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_secret_store(root_path, relay_urls, std::sync::Arc::new(secret_store) as std::sync::Arc<dyn upstream::SecretStore>, deployment)?)))
-    }
     pub async fn accept_group_invite(&self, account_ref: String, group_id_hex: String) -> Result<AppGroupRecordFfi, MarmotKitError> {
         let inner = self.inner.clone();
         Ok(crate::api::executor::run(async move { inner.__ffi_accept_group_invite(account_ref, group_id_hex).await }).await?.into())
