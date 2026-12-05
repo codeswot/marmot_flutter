@@ -563,7 +563,7 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
 
 /// Types holding (through fields) a callback: a Dart adapter cannot be rebuilt from an
 /// upstream `Arc<dyn Trait>`, so these only convert towards upstream.
-fn input_only(s: &Surface) -> BTreeSet<String> {
+pub(crate) fn input_only(s: &Surface) -> BTreeSet<String> {
     let mut set = BTreeSet::new();
     loop {
         let before = set.len();

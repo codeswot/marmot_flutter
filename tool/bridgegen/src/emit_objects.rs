@@ -1,7 +1,8 @@
-use crate::classify::{upstream_path, walk, TypeRule};
+use crate::classify::{named, upstream_path, walk, TypeRule};
 use crate::emit_dart::{camel, dart_ty};
 use crate::emit_types::{
-    adapter, conv_or, dart_name, docs, header, name_attr, rust_ty, DartName, Dir, Emitted, Rules,
+    adapter, conv_or, dart_name, docs, header, input_only, name_attr, rust_ty, DartName, Dir,
+    Emitted, Rules,
 };
 use crate::load::Surface;
 use anyhow::{bail, Context, Result};
@@ -9,8 +10,10 @@ use std::collections::BTreeSet;
 use std::fmt::Write;
 use uniffi_meta::{ConstructorMetadata, FnParamMetadata, MethodMetadata, ObjectImpl, Type};
 
-/// Upstream's pure free functions and no-arg handle constructors, run on the calling thread. The
-/// generator can't see "touches storage", so each name here was checked against upstream's source.
+/// Sync candidates are free functions with no callback (as a parameter or inside a record) and
+/// no-arg handle constructors. The generator can't see "touches storage", so each one is checked
+/// against upstream's source and listed: SYNC_* when pure (runs on the calling thread), ASYNC_*
+/// when it touches storage or the runtime (runs on frb's worker pool).
 const SYNC_FUNCTIONS: [&str; 5] = [
     "marmot_deployment_neutral",
     "marmot_deployment_white_noise",
@@ -18,10 +21,50 @@ const SYNC_FUNCTIONS: [&str; 5] = [
     "parse_media_imeta_tag",
     "verify_public_nostr_event_json",
 ];
+const ASYNC_FUNCTIONS: [&str; 0] = [];
 const SYNC_CONSTRUCTORS: [&str; 2] = [
     "EmojiSetInstallControlFfi.new",
     "MediaFileTransferControlFfi.new",
 ];
+const ASYNC_CONSTRUCTORS: [&str; 0] = [];
+const LISTS_AT: &str = "tool/bridgegen/src/emit_objects.rs";
+
+/// The lists `emit` sorts sync candidates by. Every candidate must be in exactly one list, and
+/// every entry must still be a candidate upstream.
+#[derive(Clone, Copy, Default)]
+pub struct Lists {
+    pub sync_functions: &'static [&'static str],
+    pub async_functions: &'static [&'static str],
+    pub sync_constructors: &'static [&'static str],
+    pub async_constructors: &'static [&'static str],
+}
+
+pub const LISTS: Lists = Lists {
+    sync_functions: &SYNC_FUNCTIONS,
+    async_functions: &ASYNC_FUNCTIONS,
+    sync_constructors: &SYNC_CONSTRUCTORS,
+    async_constructors: &ASYNC_CONSTRUCTORS,
+};
+
+type List = (&'static str, &'static [&'static str]);
+
+/// Whether the sync candidate `at` runs sync, from the (SYNC_*, ASYNC_*) pair it belongs to.
+fn is_sync(what: &str, at: &str, [(sn, sync), (an, asyn)]: [List; 2]) -> Result<bool> {
+    match (sync.contains(&at), asyn.contains(&at)) {
+        (true, false) => Ok(true),
+        (false, true) => Ok(false),
+        (true, true) => bail!("{what} `{at}` is in both {sn} and {an} in {LISTS_AT}: keep one"),
+        (false, false) => bail!("{what} `{at}` is not listed: check upstream's source, then add it to {sn} (pure) or {an} (touches storage or the runtime) in {LISTS_AT}"),
+    }
+}
+
+/// Fails on an entry of `list` that is no longer a sync candidate upstream.
+fn stale(what: &str, (name, list): List, met: &BTreeSet<String>) -> Result<()> {
+    match list.iter().find(|e| !met.contains(**e)) {
+        Some(e) => bail!("`{e}` in {name} is no {what} upstream (gone, renamed or reshaped): remove it from {LISTS_AT}"),
+        None => Ok(()),
+    }
+}
 
 /// Subscription receive methods: they also end when the handle's `cancel()` is called.
 const RECEIVE: [&str; 2] = ["next", "next_update"];
@@ -267,8 +310,9 @@ fn cancel(o: &mut String, upstream_cancel: Option<&MethodMetadata>) -> Result<()
     Ok(())
 }
 
-/// Whether any parameter type mentions a callback trait.
-fn has_callback(ps: &[FnParamMetadata]) -> bool {
+/// Whether any parameter holds a callback, directly or inside a record or enum in `holders`
+/// (emit_types::input_only).
+fn has_callback(ps: &[FnParamMetadata], holders: &BTreeSet<String>) -> bool {
     let mut found = false;
     for p in ps {
         walk(&p.ty, &mut |t| {
@@ -278,7 +322,7 @@ fn has_callback(ps: &[FnParamMetadata]) -> bool {
                     imp: ObjectImpl::CallbackTrait,
                     ..
                 }
-            )
+            ) || named(t).is_some_and(|n| holders.contains(n))
         });
     }
     found
@@ -385,7 +429,19 @@ fn marmot_constructor(
 
 /// `objects.rs` (every upstream object with its constructors and methods), `constructors.rs`
 /// (`Marmot`'s constructors) and `functions.rs`.
-pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
+pub fn emit(s: &Surface, rules: &Rules, tag: &str, lists: &Lists) -> Result<Emitted> {
+    const FN: &str = "free function without a callback";
+    const CTOR: &str = "no-arg handle constructor";
+    let fn_lists = [
+        ("SYNC_FUNCTIONS", lists.sync_functions),
+        ("ASYNC_FUNCTIONS", lists.async_functions),
+    ];
+    let ctor_lists = [
+        ("SYNC_CONSTRUCTORS", lists.sync_constructors),
+        ("ASYNC_CONSTRUCTORS", lists.async_constructors),
+    ];
+    let (mut fns_met, mut ctors_met) = (BTreeSet::new(), BTreeSet::new());
+    let holders = input_only(s);
     let mut not_carried = Vec::new();
     let mut renamed = Vec::new();
     for o in &s.objects {
@@ -474,12 +530,11 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
                 if c.throws.is_some() { "?" } else { "" }
             );
             docs(&mut o, "    ", &c.docstring);
-            // A no-arg `new` becomes sync, so it must be on the list.
             if c.name == "new" && c.inputs.is_empty() {
-                if !SYNC_CONSTRUCTORS.contains(&at.as_str()) {
-                    bail!("no-arg constructor `{at}` would become sync: check upstream that it touches no runtime, storage or callback, then add it to SYNC_CONSTRUCTORS, or make it async by hand");
+                if is_sync(CTOR, &at, ctor_lists)? {
+                    o.push_str("    #[frb(sync)]\n");
                 }
-                o.push_str("    #[frb(sync)]\n");
+                ctors_met.insert(at.clone());
             }
             writeln!(o, "    pub fn {}({}){ret} {{", c.name, decls.join(", ")).unwrap();
             let v = format!("{}::from({call})", x.name);
@@ -525,13 +580,12 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
         writeln!(f).unwrap();
         docs(&mut f, "", &x.docstring);
         name_attr(&mut f, "", at, at, &mut renamed);
-        // Async free functions bailed above; one without a callback can still block, so it must be
-        // on the list.
-        if !has_callback(&x.inputs) {
-            if !SYNC_FUNCTIONS.contains(&at.as_str()) {
-                bail!("free function `{at}` would become sync: check upstream that it touches no runtime, storage or callback, then add it to SYNC_FUNCTIONS, or leave it async");
+        // One with a callback stays async: upstream may block on Dart while it runs.
+        if !has_callback(&x.inputs, &holders) {
+            if is_sync(FN, at, fn_lists)? {
+                f.push_str("#[frb(sync)]\n");
             }
-            f.push_str("#[frb(sync)]\n");
+            fns_met.insert(at.clone());
         }
         writeln!(f, "pub fn {at}({}){ret} {{", decls.join(", ")).unwrap();
         writeln!(
@@ -545,6 +599,12 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
             )?
         )
         .unwrap();
+    }
+    for l in fn_lists {
+        stale(FN, l, &fns_met)?;
+    }
+    for l in ctor_lists {
+        stale(CTOR, l, &ctors_met)?;
     }
     Ok(Emitted {
         files: vec![

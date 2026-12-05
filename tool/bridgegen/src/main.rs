@@ -75,7 +75,7 @@ fn main() -> Result<()> {
     let s = load(&lib)?;
     let rules = classify(&s)?;
     let mut emitted = emit_types::emit(&s, &rules, tag)?;
-    let objects = emit_objects::emit(&s, &rules, tag)?;
+    let objects = emit_objects::emit(&s, &rules, tag, &emit_objects::LISTS)?;
     emitted.files.extend(objects.files);
     emitted
         .defaults_not_carried

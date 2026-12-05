@@ -1,10 +1,10 @@
 use bridgegen::classify::{classify, TypeRule};
-use bridgegen::emit_objects::emit;
+use bridgegen::emit_objects::{emit, Lists};
 use bridgegen::load::Surface;
 use std::collections::BTreeMap;
 use uniffi_meta::{
     ConstructorMetadata, EnumMetadata, EnumShape, FieldMetadata, FnParamMetadata, MethodMetadata,
-    ObjectImpl, ObjectMetadata, Type, VariantMetadata,
+    ObjectImpl, ObjectMetadata, RecordMetadata, Type, VariantMetadata,
 };
 
 const M: &str = "marmot_uniffi";
@@ -144,7 +144,7 @@ fn fixture() -> (Surface, BTreeMap<String, TypeRule>) {
 
 fn objects_rs() -> String {
     let (s, rules) = fixture();
-    emit(&s, &rules, "v0.20.0")
+    emit(&s, &rules, "v0.20.0", &Lists::default())
         .unwrap()
         .files
         .into_iter()
@@ -160,7 +160,7 @@ fn async_method_calls_ffi_wrapper() {
         o.contains("pub async fn start(&self) -> Result<(), MarmotKitError>"),
         "{o}"
     );
-    // R11: polled by api/executor.rs, outside any Tokio runtime, so upstream uses its own.
+    // Polled by api/executor.rs, outside any Tokio runtime, so upstream uses its own.
     assert!(o.contains("let inner = self.inner.clone();\n        Ok(crate::api::executor::run(async move { inner.__ffi_start().await }).await?)"), "{o}");
 }
 
@@ -180,7 +180,7 @@ fn async_args_are_converted_before_moving_to_the_executor() {
         None,
         None,
     ));
-    let o = emit(&s, &rules, "v0.20.0")
+    let o = emit(&s, &rules, "v0.20.0", &Lists::default())
         .unwrap()
         .files
         .into_iter()
@@ -201,7 +201,7 @@ fn async_args_are_converted_before_moving_to_the_executor() {
 #[test]
 fn sync_method_calls_direct() {
     let o = objects_rs();
-    // R1: upstream-sync methods are still non-sync exports (no #[frb(sync)]).
+    // Upstream-sync methods are async in Dart (no `#[frb(sync)]`).
     assert!(
         o.contains("pub fn list_accounts(&self) -> Result<Vec<String>, MarmotKitError>"),
         "{o}"
@@ -255,7 +255,12 @@ fn non_string_map_key_in_signature_errors() {
     };
     s.methods
         .push(method("Marmot", "counts", false, vec![], Some(map), None));
-    let e = format!("{:#}", emit(&s, &rules, "v0.20.0").err().unwrap());
+    let e = format!(
+        "{:#}",
+        emit(&s, &rules, "v0.20.0", &Lists::default())
+            .err()
+            .unwrap()
+    );
     assert!(e.contains("Marmot.counts") && e.contains("key"), "{e}");
 }
 
@@ -271,7 +276,7 @@ fn dart_builtin_identifier_keeps_its_name() {
         Some(Type::String),
         None,
     ));
-    let o = emit(&s, &rules, "v0.20.0")
+    let o = emit(&s, &rules, "v0.20.0", &Lists::default())
         .unwrap()
         .files
         .into_iter()
@@ -296,7 +301,12 @@ fn dart_builtin_parameter_errors() {
         None,
         None,
     ));
-    let e = format!("{:#}", emit(&s, &rules, "v0.20.0").err().unwrap());
+    let e = format!(
+        "{:#}",
+        emit(&s, &rules, "v0.20.0", &Lists::default())
+            .err()
+            .unwrap()
+    );
     assert!(e.contains("Marmot.put") && e.contains("`set`"), "{e}");
 }
 
@@ -398,12 +408,21 @@ fn marmot_constructor_named_owner_port_fails_generation() {
     s.constructors[0]
         .inputs
         .push(FnParamMetadata::simple("owner_port", Type::Int64));
-    let e = format!("{:#}", emit(&s, &rules, "v0.20.0").err().unwrap());
+    let e = format!(
+        "{:#}",
+        emit(&s, &rules, "v0.20.0", &Lists::default())
+            .err()
+            .unwrap()
+    );
     assert!(e.contains("owner_port"), "{e}");
 }
 
 fn emitted(s: &Surface, rules: &BTreeMap<String, TypeRule>, file: &str) -> String {
-    emit(s, rules, "v0.20.0")
+    listed(s, rules, &Lists::default(), file)
+}
+
+fn listed(s: &Surface, rules: &BTreeMap<String, TypeRule>, lists: &Lists, file: &str) -> String {
+    emit(s, rules, "v0.20.0", lists)
         .unwrap()
         .files
         .into_iter()
@@ -430,7 +449,11 @@ fn free_function_without_callback_is_sync() {
     let (mut s, rules) = fixture();
     s.functions
         .push(function("max_file_media_ciphertext_bytes", false, vec![]));
-    let f = emitted(&s, &rules, "functions.rs");
+    let lists = Lists {
+        sync_functions: &["max_file_media_ciphertext_bytes"],
+        ..Default::default()
+    };
+    let f = listed(&s, &rules, &lists, "functions.rs");
     assert!(
         f.contains("#[frb(sync)]\npub fn max_file_media_ciphertext_bytes() -> u64"),
         "{f}"
@@ -480,7 +503,11 @@ fn no_arg_new_on_a_handle_is_sync_but_not_with_args() {
         "new_with",
         vec![FnParamMetadata::simple("x", Type::String)],
     ));
-    let o = emitted(&s, &rules, "objects.rs");
+    let lists = Lists {
+        sync_constructors: &["MediaFileTransferControlFfi.new"],
+        ..Default::default()
+    };
+    let o = listed(&s, &rules, &lists, "objects.rs");
     assert!(
         o.contains("#[frb(sync)]\n    pub fn new() -> MediaFileTransferControlFfi"),
         "{o}"
@@ -490,34 +517,197 @@ fn no_arg_new_on_a_handle_is_sync_but_not_with_args() {
     assert_eq!(o.matches("#[frb(sync)]").count(), 2, "{o}");
 }
 
-#[test]
-fn unlisted_sync_candidate_fails_generation() {
-    let (mut s, rules) = fixture();
-    s.functions
-        .push(function("read_the_database", false, vec![]));
-    let e = format!("{:#}", emit(&s, &rules, "v0.20.0").err().unwrap());
-    assert!(
-        e.contains("read_the_database")
-            && e.contains("check upstream")
-            && e.contains("SYNC_FUNCTIONS"),
-        "{e}"
-    );
-
-    let (mut s, rules) = fixture();
-    s.constructors.push(ConstructorMetadata {
+fn no_arg_new(owner: &str) -> ConstructorMetadata {
+    ConstructorMetadata {
         module_path: M.into(),
-        self_name: "EventsSubscription".into(),
+        self_name: owner.into(),
         name: "new".into(),
         is_async: false,
         inputs: vec![],
         throws: None,
         checksum: None,
         docstring: None,
-    });
-    let e = format!("{:#}", emit(&s, &rules, "v0.20.0").err().unwrap());
+    }
+}
+
+/// The fixture plus a free function and a no-arg constructor that would both run sync.
+fn with_sync_candidates() -> (Surface, BTreeMap<String, TypeRule>) {
+    let (mut s, rules) = fixture();
+    s.functions
+        .push(function("read_the_database", false, vec![]));
+    s.constructors.push(no_arg_new("EventsSubscription"));
+    (s, rules)
+}
+
+fn emit_err(s: &Surface, rules: &BTreeMap<String, TypeRule>, lists: &Lists) -> String {
+    format!("{:#}", emit(s, rules, "v0.20.0", lists).err().unwrap())
+}
+
+#[test]
+fn unlisted_sync_candidate_fails_generation() {
+    let (mut s, rules) = fixture();
+    s.functions
+        .push(function("read_the_database", false, vec![]));
+    let e = emit_err(&s, &rules, &Lists::default());
+    for want in [
+        "read_the_database",
+        "SYNC_FUNCTIONS",
+        "ASYNC_FUNCTIONS",
+        "tool/bridgegen/src/emit_objects.rs",
+    ] {
+        assert!(e.contains(want), "{want} not in {e}");
+    }
+
+    let (mut s, rules) = fixture();
+    s.constructors.push(no_arg_new("EventsSubscription"));
+    let e = emit_err(&s, &rules, &Lists::default());
+    for want in [
+        "EventsSubscription.new",
+        "SYNC_CONSTRUCTORS",
+        "ASYNC_CONSTRUCTORS",
+        "tool/bridgegen/src/emit_objects.rs",
+    ] {
+        assert!(e.contains(want), "{want} not in {e}");
+    }
+}
+
+#[test]
+fn async_listed_candidate_is_emitted_async() {
+    let (s, rules) = with_sync_candidates();
+    let lists = Lists {
+        async_functions: &["read_the_database"],
+        async_constructors: &["EventsSubscription.new"],
+        ..Default::default()
+    };
+    let f = listed(&s, &rules, &lists, "functions.rs");
     assert!(
-        e.contains("EventsSubscription.new") && e.contains("SYNC_CONSTRUCTORS"),
+        f.contains("\npub fn read_the_database() -> u64") && !f.contains("#[frb(sync)]"),
+        "{f}"
+    );
+    let o = listed(&s, &rules, &lists, "objects.rs");
+    assert!(
+        o.contains("\n    pub fn new() -> EventsSubscription"),
+        "{o}"
+    );
+    assert_eq!(o.matches("#[frb(sync)]").count(), 1, "only cancel(): {o}");
+}
+
+#[test]
+fn stale_list_entry_fails_generation() {
+    let (s, rules) = with_sync_candidates();
+    let base = Lists {
+        sync_functions: &["read_the_database"],
+        sync_constructors: &["EventsSubscription.new"],
+        ..Default::default()
+    };
+    for (list, gone, lists) in [
+        (
+            "SYNC_FUNCTIONS",
+            "gone",
+            Lists {
+                sync_functions: &["read_the_database", "gone"],
+                ..base
+            },
+        ),
+        (
+            "ASYNC_FUNCTIONS",
+            "gone",
+            Lists {
+                async_functions: &["gone"],
+                ..base
+            },
+        ),
+        (
+            "SYNC_CONSTRUCTORS",
+            "Gone.new",
+            Lists {
+                sync_constructors: &["EventsSubscription.new", "Gone.new"],
+                ..base
+            },
+        ),
+        (
+            "ASYNC_CONSTRUCTORS",
+            "Gone.new",
+            Lists {
+                async_constructors: &["Gone.new"],
+                ..base
+            },
+        ),
+    ] {
+        let e = emit_err(&s, &rules, &lists);
+        assert!(
+            e.contains(list) && e.contains(&format!("`{gone}`")),
+            "{list}: {e}"
+        );
+    }
+    // A function that now takes a callback is no longer a candidate.
+    let (mut s, rules) = with_sync_candidates();
+    s.functions[0].inputs.push(FnParamMetadata::simple(
+        "store",
+        Type::Object {
+            module_path: M.into(),
+            name: "SecretStore".into(),
+            imp: ObjectImpl::CallbackTrait,
+        },
+    ));
+    let e = emit_err(&s, &rules, &base);
+    assert!(
+        e.contains("read_the_database") && e.contains("SYNC_FUNCTIONS"),
         "{e}"
+    );
+}
+
+#[test]
+fn candidate_in_both_lists_fails_generation() {
+    let (s, rules) = with_sync_candidates();
+    let lists = Lists {
+        sync_functions: &["read_the_database"],
+        async_functions: &["read_the_database"],
+        sync_constructors: &["EventsSubscription.new"],
+        ..Default::default()
+    };
+    let e = emit_err(&s, &rules, &lists);
+    assert!(e.contains("read_the_database") && e.contains("both"), "{e}");
+}
+
+#[test]
+fn free_function_with_callback_inside_a_record_stays_async() {
+    let (mut s, _) = fixture();
+    s.records.push(RecordMetadata {
+        module_path: M.into(),
+        name: "Options".into(),
+        remote: false,
+        fields: vec![FieldMetadata {
+            name: "secret_store".into(),
+            ty: opt(Type::Object {
+                module_path: M.into(),
+                name: "SecretStore".into(),
+                imp: ObjectImpl::CallbackTrait,
+            }),
+            default: None,
+            docstring: None,
+        }],
+        docstring: None,
+    });
+    let options = Type::Record {
+        module_path: M.into(),
+        name: "Options".into(),
+    };
+    s.functions.push(function(
+        "open_with",
+        false,
+        vec![FnParamMetadata::simple(
+            "options",
+            Type::Sequence {
+                inner_type: Box::new(options),
+            },
+        )],
+    ));
+    let rules = classify(&s).unwrap();
+    let f = emitted(&s, &rules, "functions.rs");
+    assert!(
+        f.contains("pub fn open_with(") && !f.contains("#[frb(sync)]"),
+        "{f}"
     );
 }
 
