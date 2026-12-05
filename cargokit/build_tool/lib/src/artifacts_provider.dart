@@ -201,14 +201,30 @@ class ArtifactProvider {
   }) async {
     final precompiledBinaries = environment.crateOptions.precompiledBinaries!;
     final prefix = precompiledBinaries.uriPrefix;
-    final url = Uri.parse('$prefix$crateHash/$fileName');
-    final signatureUrl = Uri.parse('$prefix$crateHash/$signatureFileName');
+    await downloadPrecompiled(
+      url: Uri.parse('$prefix$crateHash/$fileName'),
+      signatureUrl: Uri.parse('$prefix$crateHash/$signatureFileName'),
+      key: precompiledBinaries.publicKey,
+      finalPath: finalPath,
+    );
+  }
+}
+
+// marmot_flutter: prefer precompiled binaries; source build is the fallback.
+/// Downloads [url], checks it against [signatureUrl] and writes the inflated
+/// file to [finalPath]. Writes nothing when any of that fails.
+Future<void> downloadPrecompiled({
+  required Uri url,
+  required Uri signatureUrl,
+  required PublicKey key,
+  required String finalPath,
+}) async {
+  // An offline build, or any other download error, builds from source.
+  try {
     _log.fine('Downloading signature from $signatureUrl');
-    final signature = await _get(signatureUrl);
+    final signature = await ArtifactProvider._get(signatureUrl);
     if (signature.statusCode == 404) {
-      _log.warning(
-        'Precompiled binaries not available for crate hash $crateHash ($fileName)',
-      );
+      _log.warning('Precompiled binaries not available ($url)');
       return;
     }
     if (signature.statusCode != 200) {
@@ -218,22 +234,25 @@ class ArtifactProvider {
       return;
     }
     _log.fine('Downloading binary from $url');
-    final res = await _get(url);
+    final res = await ArtifactProvider._get(url);
     if (res.statusCode != 200) {
       _log.severe('Failed to download binary $url: status ${res.statusCode}');
       return;
     }
     // marmot_flutter: gzip precompiled assets; the signature covers the compressed bytes.
-    final data = verifyAndInflate(
-      res.bodyBytes,
-      signature.bodyBytes,
-      precompiledBinaries.publicKey,
-    );
+    final data = verifyAndInflate(res.bodyBytes, signature.bodyBytes, key);
     if (data != null) {
-      File(finalPath).writeAsBytesSync(data);
+      // A build cut off mid-write must not leave a file that looks
+      // downloaded: the cache path is trusted as is on the next build.
+      final part = File('$finalPath.part')..writeAsBytesSync(data);
+      part.renameSync(finalPath);
     } else {
-      _log.shout('Signature verification or gzip decode failed! Ignoring binary.');
+      _log.shout(
+          'Signature verification or gzip decode failed! Ignoring binary.');
     }
+  } on Exception catch (e) {
+    _log.warning(
+        'Precompiled binary download failed ($e); building from source');
   }
 }
 
