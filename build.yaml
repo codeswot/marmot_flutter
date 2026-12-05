@@ -1,0 +1,9 @@
+# build_runner (run by frb for freezed) reads lib/ only. The default sources also take example/**,
+# where `flutter pub get` links this plugin back into itself (…/.plugin_symlinks/marmot_flutter):
+# through those links every .freezed.dart shows up again, frb's --build-filter skips the copies,
+# and build_runner deletes them as conflicting outputs — deleting the real files.
+targets:
+  $default:
+    sources:
+      - $package$
+      - lib/**
