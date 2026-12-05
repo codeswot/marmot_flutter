@@ -120,11 +120,11 @@ Releases published before patch 8 hold uncompressed `<target>_<library>` assets 
 
 ## CI
 
-`.github/workflows/ci.yml` runs on pushes and PRs to `main` and on dispatch. A new push to the same ref cancels the run in progress.
+`.github/workflows/ci.yml` runs on pushes and PRs to `main` and on dispatch. A new push to a PR cancels that PR's run in progress; pushes to `main` all run to the end, so each commit keeps a status and the cache gets saved.
 
-- `paths-ignore` skips `**.md`, `docs/**` and `LICENSE`, so a docs-only PR gets no CI run. If CI becomes a required check, that PR can't merge: switch to a job that filters paths itself and reports success.
+- `paths` skips changes that only touch `**.md`, `docs/**` or `LICENSE`, except `COVERAGE.md` and anything under `tool/` (`just parity` and the bridgegen tests read them). So a docs-only PR gets no CI run. If CI becomes a required check, that PR can't merge: switch to a job that filters paths itself and reports success.
 - `linux` runs `just check`, `just lint`, the host and Rust unit tests and `open_test.dart` on a headless desktop. `parity` runs the bridgegen tests and `just parity`. `macos` covers CocoaPods and Swift Package Manager (see above). `windows` runs `open_test.dart` and `messaging_test.dart` (two accounts) against a local relay.
-- `Swatinem/rust-cache` caches the cargo registry and the `target` dirs of `rust/`, `tool/bridgegen` and `tool/test-relay`. `linux` and `parity` share one cache (`shared-key: dev`); `macos` and `windows` keep their own. App builds through cargokit (`flutter build`, `flutter test -d`) use their own target dir and aren't cached.
+- `Swatinem/rust-cache` caches the cargo registry and the `target` dirs of `rust/`, `tool/bridgegen` and `tool/test-relay`. `linux` and `parity` share one cache (`shared-key: dev`); `macos` and `windows` keep their own. Only runs on `main` save a cache (`save-if`); PRs restore `main`'s. App builds through cargokit (`flutter build`, `flutter test -d`) use their own target dir and aren't cached.
 - flutter_rust_bridge_codegen comes as a prebuilt binary through `taiki-e/install-action` (`flutter_rust_bridge_codegen@2.13.0`), in CI and in upstream watch.
 - Every `uses:` is pinned to a full commit SHA with the tag in a trailing comment. In-repo `./.github/actions/setup-odin` carries `# zizmor: ignore[self-repository]`: actionlint rejects the `$/` form zizmor suggests.
 - `setup-odin` downloads the Odin release named by `odin=` in `MARMOT_VERSION`, then fails unless `odin version` prints the first 7 hex of `odin-commit` (it prints `dev-2026-10-nightly:84bc3fc`). A release re-uploaded under the same tag stops there.

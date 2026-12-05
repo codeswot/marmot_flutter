@@ -2,10 +2,12 @@ name: CI
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'docs/**', 'LICENSE']
+    # later patterns win: COVERAGE.md and tool/**'s .md fixtures are inputs of `just parity` and the bridgegen tests
+    paths: ['**', '!**.md', '!docs/**', '!LICENSE', 'COVERAGE.md', 'tool/**']
   pull_request:
     branches: [main]
-    paths-ignore: ['**.md', 'docs/**', 'LICENSE']
+    # later patterns win: COVERAGE.md and tool/**'s .md fixtures are inputs of `just parity` and the bridgegen tests
+    paths: ['**', '!**.md', '!docs/**', '!LICENSE', 'COVERAGE.md', 'tool/**']
   workflow_dispatch:
 
 permissions:
@@ -13,7 +15,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # a quick second push to main still finishes the first: it keeps a status and saves the cache
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   RUST_MIN_STACK: "4194304"
@@ -42,6 +45,8 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           shared-key: dev
+          # PR caches would crowd main's out of the quota, and PRs restore main's
+          save-if: ${{ github.ref == 'refs/heads/main' }}
           workspaces: |
             rust -> target
             tool/bridgegen -> target
@@ -88,6 +93,8 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           shared-key: dev
+          # PR caches would crowd main's out of the quota, and PRs restore main's
+          save-if: ${{ github.ref == 'refs/heads/main' }}
           workspaces: |
             rust -> target
             tool/bridgegen -> target
@@ -121,6 +128,8 @@ jobs:
           rustup default "$rust"
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
+          # PR caches would crowd main's out of the quota, and PRs restore main's
+          save-if: ${{ github.ref == 'refs/heads/main' }}
           workspaces: |
             rust -> target
             tool/bridgegen -> target
@@ -167,6 +176,8 @@ jobs:
           rustup default "$RUST_VERSION"
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
+          # PR caches would crowd main's out of the quota, and PRs restore main's
+          save-if: ${{ github.ref == 'refs/heads/main' }}
           workspaces: |
             rust -> target
             tool/bridgegen -> target

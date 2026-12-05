@@ -20,6 +20,7 @@ runs:
         mkdir -p "$RUNNER_TEMP/odin" && tar xzf "$RUNNER_TEMP/odin-$os-$arch-$v.tar.gz" -C "$RUNNER_TEMP/odin" --strip-components=1
         # the release tag can move; the commit is the pin (`odin version` prints `<tag>-nightly:<7 hex>`)
         c=$(sed -n 's/^odin-commit=//p' MARMOT_VERSION)
+        [[ $c =~ ^[0-9a-f]{40}$ ]] || { echo "setup-odin: no odin-commit (40 hex) in MARMOT_VERSION, got '$c'" >&2; exit 1; }
         out=$("$RUNNER_TEMP/odin/odin" version)
         echo "$out"
         [[ $out == *":${c:0:7}"* ]] || { echo "setup-odin: odin reports '$out', expected commit ${c:0:7}" >&2; exit 1; }
@@ -34,8 +35,9 @@ runs:
         gh release download $v -R odin-lang/Odin -p "odin-windows-amd64-$v.zip" -D $env:RUNNER_TEMP
         Expand-Archive "$env:RUNNER_TEMP\odin-windows-amd64-$v.zip" -DestinationPath "$env:RUNNER_TEMP\odin"
         $odin = Get-ChildItem -Recurse "$env:RUNNER_TEMP\odin" -Filter odin.exe | Select-Object -First 1
-        $c = ((Get-Content MARMOT_VERSION) | Where-Object { $_ -like 'odin-commit=*' }) -replace '^odin-commit=', ''
+        $c = "$((Get-Content MARMOT_VERSION) | Where-Object { $_ -like 'odin-commit=*' })" -replace '^odin-commit=', ''
+        if ($c -cnotmatch '^[0-9a-f]{40}$') { [Console]::Error.WriteLine("setup-odin: no odin-commit (40 hex) in MARMOT_VERSION, got '$c'"); exit 1 }
         $out = (& $odin.FullName version | Out-String).Trim()
         Write-Output $out
-        if (-not $out.Contains(":$($c.Substring(0, 7))")) { Write-Error "setup-odin: odin reports '$out', expected commit $($c.Substring(0, 7))"; exit 1 }
+        if (-not $out.Contains(":$($c.Substring(0, 7))")) { [Console]::Error.WriteLine("setup-odin: odin reports '$out', expected commit $($c.Substring(0, 7))"); exit 1 }
         "ODIN=$($odin.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
