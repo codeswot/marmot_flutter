@@ -1,3 +1,6 @@
+uniffi_lib := "rust/target/debug/libmarmot_uniffi." + if os() == "macos" { "dylib" } else { "so" }
+coverage_args := "--frb-dart lib/src/rust/api/generated --reference rust/target/API-REFERENCE.md --coverage COVERAGE.md"
+
 default:
     @just --list
 
@@ -13,16 +16,13 @@ build-rust *ARGS:
 check-pin:
     bash tool/check_pin.sh
 
-# Needs ODIN. bridgegen reads upstream's UniFFI metadata from a host build without the
-# bridge (feature metadata-only; `pub use upstream;` keeps the UNIFFI_META_* symbols linked),
-# so it still runs when the generated code no longer compiles. Then the normal build.
-generate: (build-rust "--features metadata-only")
-    cargo run --quiet --manifest-path tool/bridgegen/Cargo.toml -- rust/target/debug/libmarmot_flutter.{{ if os() == "macos" { "dylib" } else { "so" } }} --surface api/surface.txt --rust-out rust/src/api/generated --dart-out lib/src/generated
+# Needs ODIN. bridgegen reads the metadata from upstream's own host library, built on its own (`-p marmot-uniffi`), so it still runs when the generated code no longer compiles. Then the normal build.
+generate: _bridgegen
     flutter_rust_bridge_codegen generate
     just build-rust
 
-test-bridgegen: (build-rust "--features metadata-only")
-    MARMOT_LIB={{justfile_directory()}}/rust/target/debug/libmarmot_flutter.{{ if os() == "macos" { "dylib" } else { "so" } }} cargo test --manifest-path tool/bridgegen/Cargo.toml
+test-bridgegen: (build-rust "-p marmot-uniffi")
+    MARMOT_LIB={{justfile_directory()}}/{{uniffi_lib}} cargo test --manifest-path tool/bridgegen/Cargo.toml
 
 # Moves the pin to an upstream tag (re-copies everything from upstream, regenerates, tests). Needs ODIN and network.
 bump TAG *ARGS:
@@ -94,14 +94,15 @@ _reference:
     mkdir -p rust/target
     curl -fsSL -o rust/target/API-REFERENCE.md "https://github.com/marmot-protocol/mdk/releases/download/marmotkit-$tag/API-REFERENCE.md"
 
-_bridgegen *ARGS:
-    cargo run --quiet --manifest-path tool/bridgegen/Cargo.toml -- rust/target/debug/libmarmot_flutter.{{ if os() == "macos" { "dylib" } else { "so" } }} --surface api/surface.txt --rust-out rust/src/api/generated --dart-out lib/src/generated --frb-dart lib/src/rust/api/generated --reference rust/target/API-REFERENCE.md --coverage COVERAGE.md {{ARGS}}
+# Builds upstream's host library with the features rust/Cargo.toml enables (cargo reuses the units of a normal build), then runs bridgegen on it.
+_bridgegen *ARGS: (build-rust "-p marmot-uniffi")
+    cargo run --quiet --manifest-path tool/bridgegen/Cargo.toml -- {{uniffi_lib}} --surface api/surface.txt --rust-out rust/src/api/generated --dart-out lib/src/generated {{ARGS}}
 
 # Regenerates COVERAGE.md (counts, plus the comparison with upstream's API-REFERENCE.md for the pinned tag). Needs ODIN and network.
-coverage: (build-rust "--features metadata-only") _reference (_bridgegen)
+coverage: _reference (_bridgegen coverage_args)
 
 # CI guard: committed bridge output and COVERAGE.md match a fresh generation, frb output is current, export names match upstream's reference. Needs ODIN and network.
-parity: (build-rust "--features metadata-only") _reference (_bridgegen "--check")
+parity: _reference (_bridgegen coverage_args "--check")
     #!/usr/bin/env bash
     set -eo pipefail
     flutter_rust_bridge_codegen generate

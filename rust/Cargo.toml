@@ -28,10 +28,6 @@ ndk-context = "0.1.1"
 # api/executor.rs tests stand in for frb's runtime-entered caller.
 tokio = { version = "1.52.1", features = ["rt"] }
 
-[features]
-# Host library without the bridge, read by tool/bridgegen (see justfile `generate`).
-metadata-only = []
-
 [workspace]
 
 [patch.crates-io]

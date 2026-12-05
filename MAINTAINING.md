@@ -22,8 +22,8 @@ All need `ODIN=/path/to/odin` (Odin `dev-2026-10`) unless noted. See the `justfi
 
 - `just check`: `check-pin`, `build-rust` (fails on an unused `[patch]`) and `flutter analyze`.
 - `just lint`: `dart format --set-exit-if-changed` over `lib`, `test`, `example/lib` and `example/integration_test` (default width 80), then `cargo fmt --check`, then `cargo clippy --locked --all-targets -- -D warnings`, over `rust/`, `tool/bridgegen` and `tool/test-relay`. The generated modules carry `#[rustfmt::skip]` and `#[allow(clippy::all)]` on their `mod` lines.
-- `just generate`: metadata-only build, then bridgegen, then `flutter_rust_bridge_codegen generate`, then a full build.
-- `just test-bridgegen`: bridgegen's own tests.
+- `just generate`: `cargo build -p marmot-uniffi` in `rust/` (upstream's own host library, `rust/target/debug/libmarmot_uniffi.{dylib,so}`, built with the features `rust/Cargo.toml` enables, so cargo reuses the units of a normal build), then bridgegen on it, then `flutter_rust_bridge_codegen generate`, then a full build.
+- `just test-bridgegen`: bridgegen's own tests, against the same library. `coverage` and `parity` run bridgegen the same way (one shared recipe).
 - `just test`: host-library tests against a local relay.
 - `just e2e`: macOS integration test, two accounts messaging through a local relay.
 - `just e2e-apple DEVICE`: `open_test.dart` on macOS, an iOS simulator or an Android device (a physical Android device needs `adb reverse` for the relay).
