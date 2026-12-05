@@ -18,6 +18,7 @@ Release binary sizes live in `BINARY-SIZES.md`, not in `COVERAGE.md`. Update it 
 All need `ODIN=/path/to/odin` (Odin `dev-2026-10`) unless noted. See the `justfile`.
 
 - `just check`: `check-pin`, `build-rust` (fails on an unused `[patch]`) and `flutter analyze`.
+- `just lint`: `cargo fmt --check`, then `cargo clippy --locked --all-targets -- -D warnings`, over `rust/`, `tool/bridgegen` and `tool/test-relay`. The generated modules carry `#[rustfmt::skip]` and `#[allow(clippy::all)]` on their `mod` lines.
 - `just generate`: metadata-only build, then bridgegen, then `flutter_rust_bridge_codegen generate`, then a full build.
 - `just test-bridgegen`: bridgegen's own tests.
 - `just test`: host-library tests against a local relay.
@@ -103,7 +104,7 @@ Windows-only failures don't block a release; note them in the CHANGELOG.
 
 ## Precompiled binaries
 
-`.github/workflows/precompile.yml` runs on pushes to `main` and `v[0-9]*` branches that touch `rust/**`, `MARMOT_VERSION`, `cargokit/**` or the workflow itself, and on manual dispatch (which only exists once the file is on the default branch). A `release` job first creates the GitHub release `precompiled_<crate hash>` if it is missing (cargokit would otherwise do that itself from every parallel matrix job and race). Then one job per target runs `cargokit/run_build_tool.sh precompile-binaries`, which builds, signs (`PRIVATE_KEY` from the secret `CARGOKIT_PRIVATE_KEY`) and uploads `<target>_<library>.gz` plus `.gz.sig` assets (patch 8), skipping any target whose assets already exist. Android and Linux jobs set `OBJCOPY` to rustup's `llvm-objcopy`, so their `.so` is stripped and a `<target>_libmarmot_flutter.so.debug` is uploaded too (patch 4; see README "[Debugging native crashes](README.md#debugging-native-crashes)"). They also set `CARGO_ENCODED_RUSTFLAGS=-Clink-arg=-Wl,--build-id=sha1`: the Android link adds no build-id by itself, and the split needs one (cargokit appends its Android flags to that variable, and cargo ignores `RUSTFLAGS` once it is set). Targets: iOS device, simulator (arm64 and x86_64) and macOS (arm64, x86_64) on macOS; Android (4 ABIs, min SDK 26, NDK `27.2.12479018` as upstream's `bindings.yaml`, installed with `sdkmanager`) and Linux x86_64 and arm64 (Ubuntu 22.04, so glibc 2.35) on Ubuntu; Windows x86_64. `IPHONEOS_DEPLOYMENT_TARGET` (18.0) and `MACOSX_DEPLOYMENT_TARGET` (15.0) match the podspecs.
+`.github/workflows/precompile.yml` runs on pushes to `main` that touch `rust/**`, `MARMOT_VERSION`, `cargokit/**`, the workflow itself or `setup-odin`, and on manual dispatch (which only exists once the file is on the default branch). Every job (`release`, `build`, `xcframework`) runs in GitHub environment `precompile`. A `release` job first creates the GitHub release `precompiled_<crate hash>` if it is missing (cargokit would otherwise do that itself from every parallel matrix job and race). Then one job per target runs `cargokit/run_build_tool.sh precompile-binaries`, which builds, signs (`PRIVATE_KEY` from the secret `CARGOKIT_PRIVATE_KEY`) and uploads `<target>_<library>.gz` plus `.gz.sig` assets (patch 8), skipping any target whose assets already exist. Android and Linux jobs set `OBJCOPY` to rustup's `llvm-objcopy`, so their `.so` is stripped and a `<target>_libmarmot_flutter.so.debug` is uploaded too (patch 4; see README "[Debugging native crashes](README.md#debugging-native-crashes)"). They also set `CARGO_ENCODED_RUSTFLAGS=-Clink-arg=-Wl,--build-id=sha1`: the Android link adds no build-id by itself, and the split needs one (cargokit appends its Android flags to that variable, and cargo ignores `RUSTFLAGS` once it is set). Targets: iOS device, simulator (arm64 and x86_64) and macOS (arm64, x86_64) on macOS; Android (4 ABIs, min SDK 26, NDK `27.2.12479018` as upstream's `bindings.yaml`, installed with `sdkmanager`) and Linux x86_64 and arm64 (Ubuntu 22.04, so glibc 2.35) on Ubuntu; Windows x86_64. `IPHONEOS_DEPLOYMENT_TARGET` (18.0) and `MACOSX_DEPLOYMENT_TARGET` (15.0) match the podspecs.
 
 After the upload, Android jobs run `tool/check_android_symbols.sh` on the stripped library ("JNI exports"), and the arm64 and x86_64 Android jobs fail unless every `LOAD` segment is aligned to `0x4000` ("16 KB page alignment"; Google Play rejects 4 KB alignment). Both read `$RUNNER_TEMP/pc/<target>/release/libmarmot_flutter.so` and pass with a notice when the target was already published and nothing was built. A failed check means the bad assets are already in the release: delete that target's assets from `precompiled_<hash>` and re-run. Same after an upload that failed halfway: an asset name that already exists can't be uploaded again.
 
@@ -111,11 +112,25 @@ Build release binaries with `MARMOT_RELAY_TELEMETRY_OTLP_ENDPOINT` and `MARMOT_P
 
 The tag hash is cargokit's crate hash (`cargokit/build_tool/lib/src/crate_hash.dart`): `rust/src/**/*.rs`, `Cargo.toml`, `Cargo.lock`, `build.rs` and `cargokit.yaml`. A new Rust toolchain or Odin pin alone doesn't change it; to republish after one, also touch one of those files. An app build computes the same hash from the sources it ships and downloads `precompiled_<hash>`; without a matching release it builds from source.
 
-cargokit passes `PRIVATE_KEY` and the write-scoped `GITHUB_TOKEN` through to `cargo build`, so dependency build scripts can read them. Fine here: every dependency is pinned by the upstream-seeded `Cargo.lock`, and the workflow only runs on push and dispatch, never on forks or PRs.
+cargokit passes `PRIVATE_KEY` and the write-scoped `GITHUB_TOKEN` through to `cargo build`, so dependency build scripts can read them. Fine here: every dependency is pinned by the upstream-seeded `Cargo.lock`, and the workflow only runs on pushes to `main` and on dispatch, never on forks, PRs or other branches. Once environment `precompile` only admits `main`, a dispatch from another branch can't reach the key either.
 
 `example/cargokit_options.yaml` sets `use_precompiled_binaries: false`, so the example app and CI always build from source. Apps get patch 7's default: precompiled when published, source otherwise (see the README).
 
 Releases published before patch 8 hold uncompressed `<target>_<library>` assets only. The current cargokit asks for `.gz` and builds those crate hashes from source. To serve one again, delete its assets and dispatch Precompile on a branch with that commit's `rust/` and the current `cargokit/` (`cargokit/` isn't part of the hash).
+
+## CI
+
+`.github/workflows/ci.yml` runs on pushes and PRs to `main` and on dispatch. A new push to the same ref cancels the run in progress.
+
+- `paths-ignore` skips `**.md`, `docs/**` and `LICENSE`, so a docs-only PR gets no CI run. If CI becomes a required check, that PR can't merge: switch to a job that filters paths itself and reports success.
+- `linux` runs `just check`, `just lint`, the host and Rust unit tests and `open_test.dart` on a headless desktop. `parity` runs the bridgegen tests and `just parity`. `macos` covers CocoaPods and Swift Package Manager (see above). `windows` runs `open_test.dart` and `messaging_test.dart` (two accounts) against a local relay.
+- `Swatinem/rust-cache` caches the cargo registry and the `target` dirs of `rust/`, `tool/bridgegen` and `tool/test-relay`. `linux` and `parity` share one cache (`shared-key: dev`); `macos` and `windows` keep their own. App builds through cargokit (`flutter build`, `flutter test -d`) use their own target dir and aren't cached.
+- flutter_rust_bridge_codegen comes as a prebuilt binary through `taiki-e/install-action` (`flutter_rust_bridge_codegen@2.13.0`), in CI and in upstream watch.
+- Every `uses:` is pinned to a full commit SHA with the tag in a trailing comment. In-repo `./.github/actions/setup-odin` carries `# zizmor: ignore[self-repository]`: actionlint rejects the `$/` form zizmor suggests.
+- `setup-odin` downloads the Odin release named by `odin=` in `MARMOT_VERSION`, then fails unless `odin version` prints the first 7 hex of `odin-commit` (it prints `dev-2026-10-nightly:84bc3fc`). A release re-uploaded under the same tag stops there.
+- Check the workflows with `actionlint` and `uvx zizmor .github/` (no findings).
+
+Dependabot (`.github/dependabot.yml`) opens weekly PRs for GitHub Actions and for the `pub` packages of the plugin and `example/`, each held back 7 days after release. It ignores `flutter_rust_bridge`: the Dart package must equal the Rust crate and the codegen (`tool/check_pin.sh` fails otherwise), so move all three by hand. No `cargo` entries: `rust/Cargo.lock` follows upstream's lock, and the `tool/*` crates pin uniffi to that lock.
 
 ## Swift Package Manager
 
@@ -132,6 +147,8 @@ Releases published before patch 8 hold uncompressed `<target>_<library>` assets 
 
 ## Signing precompiled binaries
 
-The private key is the repository secret `CARGOKIT_PRIVATE_KEY`; the public key is in `rust/cargokit.yaml`.
+The private key is the secret `CARGOKIT_PRIVATE_KEY`; the public key is in `rust/cargokit.yaml`. Precompile's jobs run in environment `precompile`, so the secret resolves from that environment when it holds one, and from the repository otherwise.
+
+The first push that runs Precompile creates environment `precompile` with no protection rules. Then, in Settings → Environments → `precompile`: limit deployment branches to `main`, add `CARGOKIT_PRIVATE_KEY` as an environment secret, and delete the repository secret. Until then the jobs read the repository secret, and any branch can dispatch them.
 
 To rotate: generate a new pair with `cd cargokit/build_tool && dart pub get && dart run bin/build_tool.dart gen-key` (it prints both keys), replace the public key in `rust/cargokit.yaml` and the `CARGOKIT_PRIVATE_KEY` secret, and push. `cargokit.yaml` is part of the crate hash, so the new binaries publish under a new `precompiled_<hash>` tag; app builds made with the old sources keep using the old assets and the old key.

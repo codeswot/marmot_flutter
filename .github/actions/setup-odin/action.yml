@@ -1,5 +1,5 @@
 name: Set up Odin
-description: Install the Odin compiler pinned in MARMOT_VERSION and export ODIN (needs the repo checked out).
+description: Install the Odin compiler pinned in MARMOT_VERSION, check it is the pinned commit, and export ODIN (needs the repo checked out).
 inputs:
   token:
     description: Token for downloading the release
@@ -12,23 +12,30 @@ runs:
       shell: bash
       env:
         GH_TOKEN: ${{ inputs.token }}
-      run: |
+      run: | # zizmor: ignore[github-env] value is a $RUNNER_TEMP path
         v=$(sed -n 's/^odin=//p' MARMOT_VERSION)
         os=linux; [ "$RUNNER_OS" = macOS ] && os=macos
         arch=amd64; [ "$RUNNER_ARCH" = ARM64 ] && arch=arm64
         gh release download "$v" -R odin-lang/Odin -p "odin-$os-$arch-$v.tar.gz" -D "$RUNNER_TEMP"
         mkdir -p "$RUNNER_TEMP/odin" && tar xzf "$RUNNER_TEMP/odin-$os-$arch-$v.tar.gz" -C "$RUNNER_TEMP/odin" --strip-components=1
-        "$RUNNER_TEMP/odin/odin" version
+        # the release tag can move; the commit is the pin (`odin version` prints `<tag>-nightly:<7 hex>`)
+        c=$(sed -n 's/^odin-commit=//p' MARMOT_VERSION)
+        out=$("$RUNNER_TEMP/odin/odin" version)
+        echo "$out"
+        [[ $out == *":${c:0:7}"* ]] || { echo "setup-odin: odin reports '$out', expected commit ${c:0:7}" >&2; exit 1; }
         echo "ODIN=$RUNNER_TEMP/odin/odin" >> "$GITHUB_ENV"
     - name: Odin (windows)
       if: runner.os == 'Windows'
       shell: pwsh
       env:
         GH_TOKEN: ${{ inputs.token }}
-      run: |
+      run: | # zizmor: ignore[github-env] value is a $RUNNER_TEMP path
         $v = ((Get-Content MARMOT_VERSION) | Where-Object { $_ -like 'odin=*' }) -replace '^odin=', ''
         gh release download $v -R odin-lang/Odin -p "odin-windows-amd64-$v.zip" -D $env:RUNNER_TEMP
         Expand-Archive "$env:RUNNER_TEMP\odin-windows-amd64-$v.zip" -DestinationPath "$env:RUNNER_TEMP\odin"
         $odin = Get-ChildItem -Recurse "$env:RUNNER_TEMP\odin" -Filter odin.exe | Select-Object -First 1
-        & $odin.FullName version
+        $c = ((Get-Content MARMOT_VERSION) | Where-Object { $_ -like 'odin-commit=*' }) -replace '^odin-commit=', ''
+        $out = (& $odin.FullName version | Out-String).Trim()
+        Write-Output $out
+        if (-not $out.Contains(":$($c.Substring(0, 7))")) { Write-Error "setup-odin: odin reports '$out', expected commit $($c.Substring(0, 7))"; exit 1 }
         "ODIN=$($odin.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append

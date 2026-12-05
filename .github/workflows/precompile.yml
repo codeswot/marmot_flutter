@@ -1,10 +1,10 @@
 name: Precompile
 # Builds, signs and uploads the Rust library for every platform to the release `precompiled_<crate hash>`
-# (cargokit's scheme, see MAINTAINING.md). Runs from the pushed ref: workflow_dispatch only exists once this file
-# is on the default branch, until then a push to a v* branch is the trigger.
+# (cargokit's scheme, see MAINTAINING.md). Every job runs in environment `precompile`: once the signing key lives
+# there and the environment only admits `main`, no other ref can sign.
 on:
   push:
-    branches: [main, 'v[0-9]*']
+    branches: [main]
     paths:
       - 'rust/**'
       - MARMOT_VERSION
@@ -35,10 +35,11 @@ jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment: precompile
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
@@ -62,6 +63,7 @@ jobs:
     name: ${{ matrix.target }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 180
+    environment: precompile
     permissions:
       contents: write
     strategy:
@@ -84,7 +86,7 @@ jobs:
           - { os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu }
           - { os: windows-latest, target: x86_64-pc-windows-msvc }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - run: echo "CARGOKIT_TOOL_TEMP_DIR=$RUNNER_TEMP/cargokit_tool" >> "$GITHUB_ENV"
@@ -94,7 +96,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build pkg-config
-      - uses: ./.github/actions/setup-odin
+      - uses: ./.github/actions/setup-odin # zizmor: ignore[self-repository] actionlint doesn't know `$/` yet
       # flutter-action has no linux arm64 SDK, so non-Windows jobs only need a Dart on PATH
       # (run_build_tool.sh falls back to `dart` when FLUTTER_ROOT is unset). Windows needs FLUTTER_ROOT for the .cmd.
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
@@ -171,14 +173,15 @@ jobs:
           [ "$aligns" = 0x4000 ] || { echo "::error::$TARGET: LOAD segments not all aligned to 0x4000"; exit 1; }
       - name: Build, sign and upload (windows)
         if: runner.os == 'Windows'
-        shell: cmd
+        shell: cmd # zizmor: ignore[misfeature] cargokit's Windows runner is a .cmd
         env:
           PRIVATE_KEY: ${{ secrets.CARGOKIT_PRIVATE_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENSSL_SRC_PERL: C:\Strawberry\perl\bin\perl.exe
+          TARGET: ${{ matrix.target }}
         run: |
           rem a short temp dir keeps vendored OpenSSL under MAX_PATH
-          "%GITHUB_WORKSPACE%\cargokit\run_build_tool.cmd" precompile-binaries --manifest-dir="%GITHUB_WORKSPACE%\rust" --repository="%GITHUB_REPOSITORY%" --target=${{ matrix.target }} --temp-dir=C:\pc
+          "%GITHUB_WORKSPACE%\cargokit\run_build_tool.cmd" precompile-binaries --manifest-dir="%GITHUB_WORKSPACE%\rust" --repository="%GITHUB_REPOSITORY%" --target=%TARGET% --temp-dir=C:\pc
 
   # SPM can't run cargo, so Swift packages get the Apple dylibs as one MarmotFlutterRust.xcframework.zip in the
   # same release. Runs when a non-Apple build fails too; it needs only the 5 Apple dylibs.
