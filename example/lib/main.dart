@@ -156,8 +156,9 @@ class _ExampleAppState extends State<ExampleApp> {
     });
   }
 
-  /// Drops the instance, so the pages let go of their windows, then closes storage and releases
-  /// the root.
+  /// Drops the instance, then closes storage and releases the root. Flutter draws no frames while
+  /// paused, so the pages are torn down only after resume, and their windows are dead handles by
+  /// then.
   Future<void> _close() async {
     final marmot = _marmot;
     if (marmot == null) return;
