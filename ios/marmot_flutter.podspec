@@ -15,10 +15,8 @@ Pod::Spec.new do |s|
   s.author           = { 'codeswot' => 'https://github.com/codeswot' }
   s.module_name      = 'marmot_flutter'
 
-  # This will ensure the source files in Classes/ are included in the native
-  # builds of apps using this FFI plugin. Podspec does not support relative
-  # paths, so Classes contains a forwarder C file that relatively imports
-  # `../src/*` so that the C sources can be shared among all target platforms.
+  # No native sources of our own: the dummy C file makes CocoaPods create a
+  # framework, and the script phase below builds the Rust library.
   s.source           = { :path => '.' }
   s.source_files = 'marmot_flutter/Sources/marmot_flutter/**/*'
   s.dependency 'Flutter'

@@ -1,4 +1,4 @@
-//! Where generated code polls upstream's async exports (ruling R11).
+//! Where generated code polls upstream's async exports.
 //!
 //! frb polls async exports on its own Tokio runtime. Upstream's `tokio_runtime::handle()` takes
 //! the caller's runtime when one is entered, so polling there would move MDK onto frb's runtime.

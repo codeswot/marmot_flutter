@@ -18,7 +18,7 @@ pub struct Surface {
     pub records: Vec<RecordMetadata>,
     pub enums: Vec<EnumMetadata>,
     pub trait_methods: Vec<TraitMethodMetadata>,
-    // Stored, not dropped: later tasks decide (Task 3 errors on custom types).
+    // Kept, not dropped: `classify` stops with an error on any custom type.
     pub custom_types: Vec<CustomTypeMetadata>,
 }
 
@@ -32,7 +32,7 @@ pub fn route(items: Vec<Metadata>) -> Result<Surface> {
         if !item.module_path().starts_with("marmot_uniffi") {
             continue;
         }
-        // Exhaustive on purpose: a new Metadata variant in a uniffi bump breaks the build here.
+        // Exhaustive: a new Metadata variant in a uniffi bump breaks the build here.
         match item {
             Metadata::Namespace(n) => {
                 if n.crate_name != "marmot_uniffi" {

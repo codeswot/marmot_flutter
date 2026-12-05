@@ -29,11 +29,8 @@ dev_dependencies:
   integration_test:
     sdk: flutter
 
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
-
-# This is an FFI plugin: the Rust layer is compiled and linked by cargokit
-# through flutter_rust_bridge. Android adds one small Kotlin class (keyring Context hook).
+# FFI plugin: cargokit builds and links the Rust layer, flutter_rust_bridge binds it.
+# Android adds one Kotlin class (the keyring Context hook).
 flutter:
   plugin:
     platforms:

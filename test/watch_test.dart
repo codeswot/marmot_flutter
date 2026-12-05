@@ -20,8 +20,7 @@ Future<Marmot> open(String root) async => Marmot.open(
 void main() {
   late Directory root;
 
-  // The host test library is not on the default search path, so load it explicitly; Marmot.open
-  // then leaves the already-initialised RustLib alone.
+  // The host test library isn't on the default search path, so load it explicitly.
   setUpAll(() async {
     final lib = Platform.environment['MARMOT_LIB'];
     if (lib == null) fail('set MARMOT_LIB to rust/target/debug/libmarmot_flutter.{dylib,so}');

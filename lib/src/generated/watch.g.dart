@@ -128,11 +128,11 @@ extension MarmotWatch on Marmot {
   Stream<BlockListSnapshotFfi> watchBlockedUsers({required String accountRef}) =>
       watchStream<BlockListSubscription, BlockListSnapshotFfi>(() => subscribeBlockedUsers(accountRef: accountRef), (s) => s.cancel(), (s) => s.next(), snapshot: (s) => s.snapshot(), release: (s) => s.dispose());
 
-  /// [subscribeChatList] then `ChatListSubscription.watch()`; does NOT emit `snapshot()` (its type differs from the stream's; use the subscribe call, `snapshot()` and `.watch()`), only every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
+  /// [subscribeChatList] then `ChatListSubscription.watch()`; doesn't emit `snapshot()` (its type differs from the stream's; use the subscribe call, `snapshot()` and `.watch()`), only every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
   Stream<ChatListRowFfi> watchChatList({required String accountRef, required bool includeArchived}) =>
       watchStream<ChatListSubscription, ChatListRowFfi>(() => subscribeChatList(accountRef: accountRef, includeArchived: includeArchived), (s) => s.cancel(), (s) => s.next(), release: (s) => s.dispose());
 
-  /// [subscribeChats] then `ChatsSubscription.watch()`; does NOT emit `snapshot()` (its type differs from the stream's; use the subscribe call, `snapshot()` and `.watch()`), only every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
+  /// [subscribeChats] then `ChatsSubscription.watch()`; doesn't emit `snapshot()` (its type differs from the stream's; use the subscribe call, `snapshot()` and `.watch()`), only every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
   Stream<AppGroupRecordFfi> watchChats({required String accountRef, required bool includeArchived}) =>
       watchStream<ChatsSubscription, AppGroupRecordFfi>(() => subscribeChats(accountRef: accountRef, includeArchived: includeArchived), (s) => s.cancel(), (s) => s.next(), release: (s) => s.dispose());
 
@@ -144,7 +144,7 @@ extension MarmotWatch on Marmot {
   Stream<AppGroupRecordFfi> watchGroupState({required String accountRef, required String groupIdHex}) =>
       watchStream<GroupStateSubscription, AppGroupRecordFfi>(() => subscribeGroupState(accountRef: accountRef, groupIdHex: groupIdHex), (s) => s.cancel(), (s) => s.next(), snapshot: (s) => s.snapshot(), release: (s) => s.dispose());
 
-  /// [subscribeMessages] then `MessagesSubscription.watch()`; does NOT emit `snapshot()` (its type differs from the stream's; use the subscribe call, `snapshot()` and `.watch()`), only every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
+  /// [subscribeMessages] then `MessagesSubscription.watch()`; doesn't emit `snapshot()` (its type differs from the stream's; use the subscribe call, `snapshot()` and `.watch()`), only every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
   Stream<MessageUpdateFfi> watchMessages({required String accountRef, String? groupIdHex, int? limit, Uint64List? kinds}) =>
       watchStream<MessagesSubscription, MessageUpdateFfi>(() => subscribeMessages(accountRef: accountRef, groupIdHex: groupIdHex, limit: limit, kinds: kinds), (s) => s.cancel(), (s) => s.next(), release: (s) => s.dispose());
 

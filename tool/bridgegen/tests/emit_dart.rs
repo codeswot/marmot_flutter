@@ -97,5 +97,5 @@ fn marmot_watch_skips_snapshot_when_types_differ() {
     let mut s = surface();
     s.methods.iter_mut().find(|m| m.name == "snapshot").unwrap().return_type = Some(Type::Sequence { inner_type: Box::new(rec_t("TimelinePageFfi")) });
     let d = emit(&s, "v0.20.0").unwrap();
-    assert!(!d.contains("snapshot: (s)") && d.contains("does NOT emit `snapshot()`"), "{d}");
+    assert!(!d.contains("snapshot: (s)") && d.contains("doesn't emit `snapshot()`"), "{d}");
 }

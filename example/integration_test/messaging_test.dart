@@ -25,8 +25,7 @@ Future<void> waitUntil(String stage, Future<bool> Function() ready) async {
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  // marmotDeploymentNeutral() and buildSecretStore() run before Marmot.open, which would otherwise
-  // load the library.
+  // marmotDeploymentNeutral(), buildSecretStore() and Marmot.open all need the library loaded.
   setUpAll(RustLib.init);
 
   test('two accounts create, accept, send, receive and leave over a local relay', () async {

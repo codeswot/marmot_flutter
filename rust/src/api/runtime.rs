@@ -1,7 +1,7 @@
 //! Hot-restart-safe open. A Dart hot restart kills the isolate that opened an instance but leaves
-//! the Rust side alive, with Dart callbacks that can never answer. The registry remembers each
-//! instance's owner isolate (a port the opener keeps alive) so a later open can tell a stale
-//! instance (owner gone) from a genuinely busy one (owner alive).
+//! the Rust side alive, with Dart callbacks that can never answer. The registry remembers the
+//! isolate that opened each instance (a port it keeps alive), so a later open can tell a stale
+//! instance (isolate gone) from a busy one (isolate alive).
 
 use std::collections::HashMap;
 use std::path::{Component, Path, PathBuf};
@@ -48,7 +48,7 @@ fn registry_key(path: &str) -> PathBuf {
 }
 
 fn owner_alive(port: i64) -> bool {
-    // A closed port makes the post fail. The owner ignores the message.
+    // Posting to a closed port fails. A live isolate ignores the message.
     allo_isolate::Isolate::new(port).post(0i64)
 }
 

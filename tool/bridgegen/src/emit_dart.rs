@@ -104,7 +104,7 @@ fn marmot_watch(o: &mut String, s: &Surface) -> Result<()> {
         let (first, extra) = if snap.is_some() {
             ("emits `snapshot()` first, then", ", snapshot: (s) => s.snapshot()")
         } else if s.methods.iter().any(|n| n.self_name == *sub && n.name == "snapshot") {
-            ("does NOT emit `snapshot()` (its type differs from the stream's; use the subscribe call, `snapshot()` and `.watch()`), only", "")
+            ("doesn't emit `snapshot()` (its type differs from the stream's; use the subscribe call, `snapshot()` and `.watch()`), only", "")
         } else {
             ("emits", "")
         };

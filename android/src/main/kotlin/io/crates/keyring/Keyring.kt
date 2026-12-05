@@ -1,5 +1,5 @@
-// Copied verbatim from marmot-uniffi kotlin-support at the pinned tag (see MARMOT_VERSION); the only
-// change is System.loadLibrary("marmot_uniffi") -> "marmot_flutter". tool/bump.sh will redo the copy.
+// Copied from marmot-uniffi kotlin-support at the pinned tag (see MARMOT_VERSION), with
+// System.loadLibrary("marmot_uniffi") changed to "marmot_flutter". tool/bump.sh re-copies it.
 package io.crates.keyring
 
 import android.content.Context

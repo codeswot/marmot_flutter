@@ -3813,7 +3813,7 @@ abstract class Marmot implements RustOpaqueInterface {
     required String pollEventId,
   });
 
-  /// Opens the Marmot app at `rootPath`, initialising the native library first if the app has not.
+  /// Opens the Marmot app at `rootPath`. Call `await RustLib.init()` first.
   static Future<Marmot> open({
     required String rootPath,
     required List<String> relayUrls,

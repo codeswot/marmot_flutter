@@ -1,6 +1,6 @@
 # Precompiled binary sizes
 
-Hand-maintained. Update this file after each precompile run that publishes a new `precompiled_<hash>` release.
+Updated by hand after each precompile run that publishes a new `precompiled_<hash>` release.
 
 Current: marmot-uniffi `v0.20.0` with features `otlp-export`, `product-analytics-export` and `app-performance-telemetry`. Release `precompiled_25661e4d8fcbc9ec4a0d4f46f68b821a`, built 2026-12-04 with Rust 1.97.1.
 
@@ -21,7 +21,7 @@ Current: marmot-uniffi `v0.20.0` with features `otlp-export`, `product-analytics
 
 Sizes are of the downloaded artifacts, in decimal MB, from the GitHub release assets. A build downloads only the artifacts for its own targets.
 
-These artifacts are not stripped. The release profile copies upstream's `strip = "none"`, and upstream's own MarmotKit assets are the same: `marmotkit-android-0.20.0.zip` is 112 MB.
+The artifacts aren't stripped. The release profile copies upstream's `strip = "none"`, and upstream's own MarmotKit assets aren't stripped either: `marmotkit-android-0.20.0.zip` is 112 MB.
 
 What ships inside an app is smaller:
 - Apple: the `.a` files are static libraries. The linker keeps only the code the app uses, and Xcode strips the app for release.

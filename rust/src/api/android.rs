@@ -1,7 +1,7 @@
 use flutter_rust_bridge::frb;
 
 /// Whether the Android keyring Context was handed over (always true elsewhere).
-// R1 exception: touches no upstream code.
+// Written by hand, not generated: it touches no upstream code.
 #[frb(sync)]
 pub fn android_context_ready() -> bool {
     #[cfg(target_os = "android")]

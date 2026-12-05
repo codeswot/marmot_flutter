@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Moves the pin to an upstream marmot-protocol/mdk tag: everything copied from upstream is re-copied
-# from upstream's own files at that tag, nothing is hand-maintained.
+# Moves the pin to an upstream marmot-protocol/mdk tag. Everything copied from upstream is copied
+# again from upstream's own files at that tag.
 #   tool/bump.sh <tag> [--pin-only]
 # --pin-only stops after rewriting the pin files (CI then installs the new Rust and Odin from
 # MARMOT_VERSION and runs the full script again, which finds the pin files already current).
@@ -81,8 +81,8 @@ kt=android/src/main/kotlin/io/crates/keyring/Keyring.kt
 src=$up/crates/marmot-uniffi/kotlin-support/io/crates/keyring/Keyring.kt
 [ "$(grep -cF 'System.loadLibrary("marmot_uniffi")' "$src")" = 1 ] || die 'Keyring.kt: System.loadLibrary("marmot_uniffi") not found exactly once'
 {
-  echo '// Copied verbatim from marmot-uniffi kotlin-support at the pinned tag (see MARMOT_VERSION); the only'
-  echo '// change is System.loadLibrary("marmot_uniffi") -> "marmot_flutter". tool/bump.sh will redo the copy.'
+  echo '// Copied from marmot-uniffi kotlin-support at the pinned tag (see MARMOT_VERSION), with'
+  echo '// System.loadLibrary("marmot_uniffi") changed to "marmot_flutter". tool/bump.sh re-copies it.'
   sed 's/System.loadLibrary("marmot_uniffi")/System.loadLibrary("marmot_flutter")/' "$src"
 } > $kt
 # Privacy manifests: rendered by upstream's own script with product analytics on (matches the features in rust/Cargo.toml)

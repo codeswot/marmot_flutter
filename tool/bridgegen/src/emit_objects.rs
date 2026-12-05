@@ -12,7 +12,7 @@ const RECEIVE: [&str; 2] = ["next", "next_update"];
 /// `Marmot.open(...)`, the entry point: a real static on the generated Dart class (an extension's
 /// static is only reachable as `MarmotOpen.open`). The import comes from `dart_preamble` in
 /// flutter_rust_bridge.yaml; the work is in lib/src/open.dart.
-const MARMOT_OPEN: &str = "/// Opens the Marmot app at `rootPath`, initialising the native library first if the app has not.\\n  static Future<Marmot> open({required String rootPath, required List<String> relayUrls, required MarmotOptions options}) =>\\n      openMarmotRuntime(rootPath: rootPath, relayUrls: relayUrls, options: options);";
+const MARMOT_OPEN: &str = "/// Opens the Marmot app at `rootPath`. Call `await RustLib.init()` first.\\n  static Future<Marmot> open({required String rootPath, required List<String> relayUrls, required MarmotOptions options}) =>\\n      openMarmotRuntime(rootPath: rootPath, relayUrls: relayUrls, options: options);";
 
 fn is_subscription(name: &str) -> bool {
     name.ends_with("Subscription")
@@ -108,7 +108,7 @@ fn method(o: &mut String, m: &MethodMetadata, rules: &Rules, not_carried: &mut V
     let Params { decls, args, lets } = params(&format!("{}.{}", m.self_name, m.name), &m.inputs, rules, m.is_async, not_carried)?;
     let sig_params = std::iter::once("&self".to_string()).chain(decls).collect::<Vec<_>>().join(", ");
     let ret = ret_ty(&m.return_type, &m.throws)?;
-    // R11: polled outside any Tokio runtime (api/executor.rs), so upstream uses its own runtime.
+    // Polled outside any Tokio runtime (api/executor.rs), so upstream uses its own runtime.
     let ffi = format!("crate::api::executor::run(async move {{ inner.__ffi_{}({args}).await }})", m.name);
     let call = match (m.is_async, m.takes_self_by_arc) {
         (true, false) => format!("{ffi}.await"),
