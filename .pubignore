@@ -49,3 +49,10 @@ migrate_working_dir/
 /ios/Flutter/
 /ios/Runner/
 /macos/Flutter/
+/android/app/
+**/android/build/
+/linux/flutter/
+
+# Repo tooling, not part of the package
+/tool/
+/.github/
