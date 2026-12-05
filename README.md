@@ -52,7 +52,16 @@ Source builds need:
 
 If the Android context is missing, `Marmot.open` throws `StateError('marmot_flutter: Android context not initialised; is the plugin registered?')`.
 
-**Apple keychain.** The default secret store is the OS keychain. A sandboxed macOS debug app needs only the `network.client` / `network.server` entitlements. Signed or notarized release builds may also need `keychain-access-groups` (not tried yet). On iOS the default keychain has only been tried on an iOS 27.2 simulator. The plugin links `Security` and `SystemConfiguration` and ships upstream's privacy manifest (rendered with product analytics on, see Diagnostics and analytics) as the resource bundle `marmot_flutter_privacy`.
+**Swift Package Manager or CocoaPods (iOS, macOS).** Both work. With Swift Package Manager (Flutter's default) the plugin's Swift package pulls in a prebuilt `MarmotFlutterRust.xcframework` from the `precompiled_<hash>` release; Swift packages can't run cargo, so there is no source build in that mode. With CocoaPods the build downloads the precompiled binary or compiles from source, as described under Install. To build from source, switch your app to CocoaPods:
+
+```yaml
+flutter:
+  disable-swift-package-manager: true
+```
+
+In a path or git checkout of this repo, `just xcframework` builds the xcframework from source instead (needs `ODIN`). It builds macOS arm64 and the arm64 simulator unless you name the Rust targets, for example `just xcframework aarch64-apple-ios` for an iPhone. A local `MarmotFlutterRust.xcframework` in `ios/marmot_flutter` or `macos/marmot_flutter` wins over the download.
+
+**Apple keychain.** The default secret store is the OS keychain. A sandboxed macOS debug app needs only the `network.client` / `network.server` entitlements. Signed or notarized release builds may also need `keychain-access-groups` (not tried yet). On iOS the default keychain has only been tried on an iOS 27.2 simulator. The plugin links `Security` and `SystemConfiguration` and ships upstream's privacy manifest (rendered with product analytics on, see Diagnostics and analytics) as the plugin's resource bundle in both modes (`marmot_flutter_privacy` with CocoaPods, `marmot_flutter_marmot_flutter` with Swift Package Manager).
 
 **Notification service extension (iOS).** An extension runs in its own process and wakes briefly. Open the account with `cursorPersistence: CursorPersistenceFfi.frozen` so it doesn't advance the app's relay cursor, then call `collectNotificationsAfterWake(maxWaitMs: ..., source: NotificationWakeSourceFfi.apnsNse)`, as upstream's guide says. The extension itself is native code outside Flutter. Upstream's guide covers how it shares the root.
 

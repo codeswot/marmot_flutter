@@ -18,15 +18,11 @@ Pod::Spec.new do |s|
   # No native sources of our own: the dummy C file makes CocoaPods create a
   # framework, and the script phase below builds the Rust library.
   s.source           = { :path => '.' }
-  s.source_files = 'marmot_flutter/Sources/marmot_flutter/**/*'
+  s.source_files = 'marmot_flutter/Sources/marmot_flutter/**/*.c'
   s.dependency 'Flutter'
   s.platform = :ios, '18.0'
   s.frameworks = 'Security', 'SystemConfiguration'
-  s.resource_bundles = { 'marmot_flutter_privacy' => ['Resources/PrivacyInfo.xcprivacy'] }
-
-  # Flutter.framework does not contain a i386 slice.
-  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
-  s.swift_version = '5.0'
+  s.resource_bundles = { 'marmot_flutter_privacy' => ['marmot_flutter/Sources/marmot_flutter/PrivacyInfo.xcprivacy'] }
 
   s.script_phase = {
     :name => 'Build Rust library',

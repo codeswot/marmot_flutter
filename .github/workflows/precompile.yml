@@ -48,16 +48,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # same computation cargokit uses for the tag; the script is a scratch file of this run only
-          cd cargokit/build_tool
-          dart pub get
-          cat > bin/crate_hash_tool.dart <<'DART'
-          import 'package:build_tool/src/crate_hash.dart';
-          void main(List<String> a) => print(CrateHash.compute(a.first));
-          DART
-          hash=$(dart run bin/crate_hash_tool.dart "$GITHUB_WORKSPACE/rust")
-          rm bin/crate_hash_tool.dart
-          [[ $hash =~ ^[0-9a-f]{32}$ ]] || { echo "bad crate hash: $hash" >&2; exit 1; }
+          hash=$(tool/crate_hash.sh)
           tag="precompiled_$hash"
           # a push to another ref with the same hash may create it first: tolerate losing that race
           gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
@@ -146,6 +137,13 @@ jobs:
           "$GITHUB_WORKSPACE/cargokit/run_build_tool.sh" precompile-binaries \
             --manifest-dir="$GITHUB_WORKSPACE/rust" --repository="$GITHUB_REPOSITORY" --target="$TARGET" \
             --temp-dir="$RUNNER_TEMP/pc" "${args[@]}"
+      # For the xcframework job: cargo builds the dylib next to the .a (crate-type lists cdylib).
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: contains(matrix.target, '-apple-')
+        with:
+          name: dylib-${{ matrix.target }}
+          path: ${{ runner.temp }}/pc/${{ matrix.target }}/release/libmarmot_flutter.dylib
+          if-no-files-found: ignore
       # Both checks see a library only when this run built it; a target that was already published is skipped.
       - name: JNI exports
         if: matrix.android
@@ -181,3 +179,49 @@ jobs:
         run: |
           rem a short temp dir keeps vendored OpenSSL under MAX_PATH
           "%GITHUB_WORKSPACE%\cargokit\run_build_tool.cmd" precompile-binaries --manifest-dir="%GITHUB_WORKSPACE%\rust" --repository="%GITHUB_REPOSITORY%" --target=${{ matrix.target }} --temp-dir=C:\pc
+
+  # SPM can't run cargo, so Swift packages get the Apple dylibs as one MarmotFlutterRust.xcframework.zip in the
+  # same release. Runs when a non-Apple build fails too; it needs only the 5 Apple dylibs.
+  xcframework:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: macos-latest
+    timeout-minutes: 30
+    environment: precompile
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+      - name: Release tag
+        id: tag
+        run: |
+          tag="precompiled_$(tool/crate_hash.sh)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -qx MarmotFlutterRust.xcframework.zip; then
+            echo "::notice::$tag already has MarmotFlutterRust.xcframework.zip"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.tag.outputs.skip != 'true'
+        with:
+          pattern: dylib-*
+          path: ${{ runner.temp }}/dylibs
+      - name: Build and upload MarmotFlutterRust.xcframework.zip
+        if: steps.tag.outputs.skip != 'true'
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          d="$RUNNER_TEMP/dylibs"
+          targets=(aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios aarch64-apple-darwin x86_64-apple-darwin)
+          for t in "${targets[@]}"; do
+            # a target published by an earlier run built nothing here
+            [ -f "$d/dylib-$t/libmarmot_flutter.dylib" ] || { echo "::error::xcframework: missing dylib-$t; re-run the Apple jobs"; exit 1; }
+            mv "$d/dylib-$t" "$d/$t"
+          done
+          tool/xcframework.sh --dylibs "$d" "${targets[@]}"
+          gh release upload "$TAG" build/spm/MarmotFlutterRust.xcframework.zip -R "$GITHUB_REPOSITORY"

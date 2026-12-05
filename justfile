@@ -69,6 +69,14 @@ e2e-app:
 e2e-apple DEVICE='macos':
     just _with-relay 'cd example && flutter test integration_test/open_test.dart -d "{{DEVICE}}" --dart-define=MARMOT_TEST_RELAY="$MARMOT_TEST_RELAY"'
 
+# Builds MarmotFlutterRust.xcframework (debug) for the Swift packages and copies it into ios/ and macos/marmot_flutter, where it wins over the stamped URL. Needs ODIN.
+xcframework *TARGETS='aarch64-apple-darwin aarch64-apple-ios-sim':
+    bash tool/xcframework.sh {{TARGETS}}
+
+# Stamps both Package.swift files with the URL and checksum of the published xcframework for the current crate hash; --check only compares. Needs gh.
+stamp-spm *ARGS:
+    bash tool/stamp_spm.sh {{ARGS}}
+
 _reference:
     #!/usr/bin/env bash
     set -eo pipefail

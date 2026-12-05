@@ -89,7 +89,7 @@ src=$up/crates/marmot-uniffi/kotlin-support/io/crates/keyring/Keyring.kt
 priv=$up/crates/marmot-uniffi
 [ -f "$priv/apple-privacy.py" ] || die "upstream $tag has no crates/marmot-uniffi/apple-privacy.py"
 [ -d "$priv/apple-privacy" ] || die "upstream $tag has no crates/marmot-uniffi/apple-privacy/"
-for p in ios macos; do python3 -I "$priv/apple-privacy.py" $p/Resources/PrivacyInfo.xcprivacy --privacy-dir "$priv/apple-privacy" --product-analytics 1 || die "apple-privacy.py failed for $p"; done
+for p in ios macos; do python3 -I "$priv/apple-privacy.py" $p/marmot_flutter/Sources/marmot_flutter/PrivacyInfo.xcprivacy --privacy-dir "$priv/apple-privacy" --product-analytics 1 || die "apple-privacy.py failed for $p"; done
 
 # Build profiles: workspace profiles do not apply to a dependency, so rust/Cargo.toml copies them.
 # Warn when an upstream setting is missing from ours (ours may add settings, e.g. strip = "none").

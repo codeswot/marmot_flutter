@@ -31,6 +31,9 @@ migrate_working_dir/
 # Swift Package Manager
 .build/
 .swiftpm/
+# Local builds of the SPM binary target (just xcframework)
+/ios/marmot_flutter/MarmotFlutterRust.xcframework/
+/macos/marmot_flutter/MarmotFlutterRust.xcframework/
 .build-rust.log
 /tool/bridgegen/target
 /tool/test-relay/target
