@@ -166,7 +166,7 @@ void main() {
   }, timeout: const Timeout(Duration(minutes: 2)));
 
   // Upstream folds any other variant into an opaque store failure, keeping its message.
-  test('other_marmot_error_reaches_upstream_as_that_variant', () async {
+  test('other_marmot_error_reaches_upstream_unchanged', () async {
     final error = await revealWhenLoadThrows(
       const MarmotKitError.runtime(details: 'disk on fire'),
     );
@@ -186,6 +186,8 @@ void main() {
   test('throwable_with_throwing_toString_becomes_error', () async {
     final error = await revealWhenLoadThrows(BadToString());
     expect(error, isA<MarmotKitError_KeystoreUnavailable>());
+    final details = (error! as MarmotKitError_KeystoreUnavailable).details;
+    expect(details, contains('BadToString'));
   }, timeout: const Timeout(Duration(minutes: 2)));
 
   // Logs in with [signer] on a fresh root; returns the error, or null.
