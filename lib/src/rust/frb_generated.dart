@@ -268,6 +268,7 @@ abstract class RustLibApi extends BaseApi {
     required FutureOr<CallbackResult> Function(String, String) nip04Decrypt,
     required FutureOr<CallbackResult> Function(String, String) nip44Encrypt,
     required FutureOr<CallbackResult> Function(String, String) nip44Decrypt,
+    required int ownerPort,
   });
 
   Future<DartSecretStore> crateApiCallbacksDartSecretStoreNew({
@@ -277,6 +278,7 @@ abstract class RustLibApi extends BaseApi {
     writeSecret,
     required FutureOr<CallbackResult> Function(String, String) loadSecret,
     required FutureOr<CallbackResult> Function(String, String) removeSecret,
+    required int ownerPort,
   });
 
   Future<void> crateApiGeneratedObjectsEmojiSetInstallControlFfiCancel({
@@ -4887,6 +4889,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     required FutureOr<CallbackResult> Function(String, String) nip04Decrypt,
     required FutureOr<CallbackResult> Function(String, String) nip44Encrypt,
     required FutureOr<CallbackResult> Function(String, String) nip44Decrypt,
+    required int ownerPort,
   }) {
     return handler.executeNormal(
       NormalTask(
@@ -4916,6 +4919,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             nip44Decrypt,
             serializer,
           );
+          sse_encode_CastedPrimitive_i_64(ownerPort, serializer);
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
@@ -4936,6 +4940,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           nip04Decrypt,
           nip44Encrypt,
           nip44Decrypt,
+          ownerPort,
         ],
         apiImpl: this,
       ),
@@ -4952,6 +4957,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           "nip04Decrypt",
           "nip44Encrypt",
           "nip44Decrypt",
+          "ownerPort",
         ],
       );
 
@@ -4963,6 +4969,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     writeSecret,
     required FutureOr<CallbackResult> Function(String, String) loadSecret,
     required FutureOr<CallbackResult> Function(String, String) removeSecret,
+    required int ownerPort,
   }) {
     return handler.executeNormal(
       NormalTask(
@@ -4988,6 +4995,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             removeSecret,
             serializer,
           );
+          sse_encode_CastedPrimitive_i_64(ownerPort, serializer);
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
@@ -5007,6 +5015,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           writeSecret,
           loadSecret,
           removeSecret,
+          ownerPort,
         ],
         apiImpl: this,
       ),
@@ -5022,6 +5031,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           "writeSecret",
           "loadSecret",
           "removeSecret",
+          "ownerPort",
         ],
       );
 

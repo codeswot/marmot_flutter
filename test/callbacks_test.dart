@@ -1,5 +1,6 @@
 // Secret-store callbacks against the host debug library (MARMOT_LIB) and a local relay
 // (MARMOT_TEST_RELAY, started by `just test`).
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
@@ -70,51 +71,70 @@ void main() {
     await m.shutdownAndClose();
   }, timeout: const Timeout(Duration(minutes: 2)));
 
-  test('external_signer_throw_becomes_rejected', () async {
+  // Logs in with a signer whose publicKey() runs [publicKey]; returns the error, or null.
+  Future<Object?> loginWith(Future<String> Function() publicKey) async {
     final m = await open(MapStore());
-    final signer = await buildExternalSigner(_ThrowingSigner());
-    await expectLater(
-      m.loginExternalSigner(
-        publicKey: '0' * 64,
-        signer: signer,
-        defaultRelays: [relay],
-        bootstrapRelays: [relay],
-        inboxRelays: [relay],
-      ),
-      throwsA(isA<MarmotKitError_ExternalSignerRejected>()),
-    );
+    final signer = await buildExternalSigner(FnSigner(publicKey));
+    final error = await m
+        .loginExternalSigner(
+          publicKey: '0' * 64,
+          signer: signer,
+          defaultRelays: [relay],
+          bootstrapRelays: [relay],
+          inboxRelays: [relay],
+        )
+        .then<Object?>((_) => null, onError: (Object e) => e);
     await m.shutdownAndClose();
+    return error;
+  }
+
+  test('external_signer_rejection_is_rejected', () async {
+    final error = await loginWith(() async => throw const MarmotKitError.externalSignerRejected());
+    expect(error, isA<MarmotKitError_ExternalSignerRejected>());
   }, timeout: const Timeout(Duration(minutes: 2)));
 
-  test('secret_store_hang_times_out_without_blocking_other_root', () async {
+  test('external_signer_failure_keeps_its_message', () async {
+    final error = await loginWith(() async => throw StateError('amber not installed'));
+    expect(error, isA<MarmotKitError>());
+    expect(error, isNot(isA<MarmotKitError_ExternalSignerRejected>()));
+    expect(error.toString(), contains('amber not installed'));
+  }, timeout: const Timeout(Duration(minutes: 2)));
+
+  test('external_signer_waits_past_ten_seconds', () async {
+    final sw = Stopwatch()..start();
+    final error = await loginWith(() async {
+      await Future<void>.delayed(const Duration(seconds: 12));
+      throw const MarmotKitError.externalSignerRejected();
+    });
+    expect(error, isA<MarmotKitError_ExternalSignerRejected>());
+    expect(sw.elapsed, greaterThanOrEqualTo(const Duration(seconds: 12)));
+  }, timeout: const Timeout(Duration(minutes: 1)));
+
+  test('secret_store_waits_past_ten_seconds', () async {
     final store = MapStore();
     final m = await open(store);
     final acct = await create(m);
-    store.loadMode = Mode.hang;
-    final hung = m.revealNsec(accountRef: acct.accountIdHex).then<Object?>((_) => null, onError: (Object e) => e);
+    store.loadGate = Future<void>.delayed(const Duration(seconds: 12));
+    expect(await m.revealNsec(accountRef: acct.accountIdHex), startsWith('nsec1'));
+    await m.shutdownAndClose();
+  }, timeout: const Timeout(Duration(minutes: 1)));
+
+  test('secret_store_hang_does_not_block_other_root', () async {
+    final store = MapStore();
+    final m = await open(store);
+    final acct = await create(m);
+    final gate = Completer<void>();
+    store.loadGate = gate.future;
+    final pending = m.revealNsec(accountRef: acct.accountIdHex);
 
     final m2 = await open(MapStore());
     final sw = Stopwatch()..start();
     await create(m2);
     expect(sw.elapsed, lessThan(const Duration(seconds: 8)), reason: 'other root must not wait for the hung store');
 
-    expect(await hung, isA<MarmotKitError_KeystoreUnavailable>());
+    gate.complete();
+    expect(await pending, startsWith('nsec1'));
     await m.shutdownAndClose();
     await m2.shutdownAndClose();
   }, timeout: const Timeout(Duration(minutes: 2)));
-}
-
-class _ThrowingSigner implements MarmotExternalSigner {
-  @override
-  Future<String> publicKey() async => throw StateError('no key');
-  @override
-  Future<String> signEvent(String unsignedEventJson) async => throw StateError('no');
-  @override
-  Future<String> nip04Encrypt(String publicKey, String content) async => throw StateError('no');
-  @override
-  Future<String> nip04Decrypt(String publicKey, String encryptedContent) async => throw StateError('no');
-  @override
-  Future<String> nip44Encrypt(String publicKey, String content) async => throw StateError('no');
-  @override
-  Future<String> nip44Decrypt(String publicKey, String payload) async => throw StateError('no');
 }

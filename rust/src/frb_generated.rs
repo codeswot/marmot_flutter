@@ -1813,6 +1813,7 @@ fn wire__crate__api__callbacks__DartExternalAccountSigner_new_impl(
                 decode_DartFn_Inputs_String_String_Output_callback_result_AnyhowException(
                     <flutter_rust_bridge::DartOpaque>::sse_decode(&mut deserializer),
                 );
+            let api_owner_port = <i64>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
@@ -1824,6 +1825,7 @@ fn wire__crate__api__callbacks__DartExternalAccountSigner_new_impl(
                             api_nip04_decrypt,
                             api_nip44_encrypt,
                             api_nip44_decrypt,
+                            api_owner_port,
                         ))?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -1873,6 +1875,7 @@ fn wire__crate__api__callbacks__DartSecretStore_new_impl(
                 decode_DartFn_Inputs_String_String_Output_callback_result_AnyhowException(
                     <flutter_rust_bridge::DartOpaque>::sse_decode(&mut deserializer),
                 );
+            let api_owner_port = <i64>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
@@ -1882,6 +1885,7 @@ fn wire__crate__api__callbacks__DartSecretStore_new_impl(
                         api_write_secret,
                         api_load_secret,
                         api_remove_secret,
+                        api_owner_port,
                     ))?;
                     std::result::Result::Ok(output_ok)
                 })())

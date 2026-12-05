@@ -5,13 +5,15 @@
 
 use std::collections::HashMap;
 use std::path::{Component, Path, PathBuf};
-use std::sync::{Arc, LazyLock, Mutex};
+use std::sync::{Arc, LazyLock, Mutex, Weak};
 
 use super::generated::objects::Marmot;
 use super::generated::types::{MarmotKitError, MarmotOptions};
 
+// Weak: upstream holds the root until the last handle drops, so a strong ref here would keep a
+// disposed instance (and its root) alive.
 struct Entry {
-    marmot: Arc<upstream::Marmot>,
+    marmot: Weak<upstream::Marmot>,
     owner_port: i64,
 }
 
@@ -47,7 +49,7 @@ fn registry_key(path: &str) -> PathBuf {
     base
 }
 
-fn owner_alive(port: i64) -> bool {
+pub(crate) fn owner_alive(port: i64) -> bool {
     // Posting to a closed port fails. A live isolate ignores the message.
     allo_isolate::Isolate::new(port).post(0i64)
 }
@@ -64,13 +66,15 @@ fn owner_alive(port: i64) -> bool {
 pub fn open_marmot(root_path: String, relay_urls: Vec<String>, options: MarmotOptions, owner_port: i64) -> Result<Marmot, MarmotKitError> {
     let slot = REGISTRY.lock().unwrap_or_else(|e| e.into_inner()).entry(registry_key(&root_path)).or_default().clone();
     let mut live = slot.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(old) = live.take_if(|e| !e.marmot.storage_is_closed() && !owner_alive(e.owner_port)) {
+    // An entry that no longer upgrades was dropped: nothing to shut down, just replace it.
+    let stale = live.as_ref().and_then(|e| e.marmot.upgrade().filter(|m| !m.storage_is_closed() && !owner_alive(e.owner_port)));
+    if let Some(old) = stale {
         // Stale: its Dart callbacks died with the old isolate. Result ignored; upstream closes every
         // database even on error.
-        let _ = futures::executor::block_on(super::executor::run(async move { old.marmot.__ffi_shutdown_and_close().await }));
+        let _ = futures::executor::block_on(super::executor::run(async move { old.__ffi_shutdown_and_close().await }));
     }
     let marmot = upstream::Marmot::new_with_configuration(root_path, relay_urls, options.into())?;
-    *live = Some(Entry { marmot: marmot.clone(), owner_port });
+    *live = Some(Entry { marmot: Arc::downgrade(&marmot), owner_port });
     Ok(Marmot::from(marmot))
 }
 

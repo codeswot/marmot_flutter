@@ -135,7 +135,8 @@ Notes:
 - Handles you open yourself (`subscribeX`, `openChatListWindow`, `openConversationWindow`) are yours to `dispose()` when you're done — after `cancel()` and after any `watch()` stream on them has finished. Otherwise the upstream subscription stays registered until the garbage collector finalises the handle.
 - `openChatListWindow` and `openConversationWindow` are upstream's prepared screens. API-GUIDE.md marks the raw `subscribeChats`, `subscribeMessages`, `messages` and `chatList` calls "Lower-level". Use them for custom clients only.
 - To keep keys somewhere other than the OS keychain, implement `MarmotSecretStore` and pass `MarmotOptions(secretStore: await buildSecretStore(store))`. For an external signer (Amber, NIP-55), implement `MarmotExternalSigner`, wrap it with `buildExternalSigner` and call `loginExternalSigner`. The store or signer moves into the call that receives it, so use one instance per open.
-- Your `MarmotSecretStore` must not block. Upstream calls it on its own runtime and cuts off a call that hasn't returned after 10 seconds. Dart exceptions thrown inside callbacks are caught and returned to Rust as failures.
+- Upstream calls your store and signer on its own runtime, and each call waits as long as it takes, so a biometric or Amber prompt can stay open. Dart exceptions thrown inside callbacks are caught and returned to Rust as failures. A signer throws `MarmotKitError.externalSignerRejected()` when the user cancels; any other exception reaches your app with its message.
+- A store or signer call ends early only if the isolate that built it has died (hot restart, exited isolate).
 - Failures are `MarmotKitError`, one sealed exception with a case per upstream variant.
 - The example app in `example/` is a complete two-account chat built on the same calls.
 

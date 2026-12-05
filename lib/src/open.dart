@@ -10,6 +10,9 @@ import 'rust/api/runtime.dart';
 // isolate), so it must exist as long as the isolate does, but must not keep the isolate running.
 final RawReceivePort _owner = RawReceivePort((_) {}, 'marmot_flutter owner')..keepIsolateAlive = false;
 
+/// Native port of this isolate's owner port, passed to Rust with every callback object.
+int get ownerNativePort => _owner.sendPort.nativePort;
+
 /// Opens (or, after a hot restart, replaces) the Marmot app at [rootPath]; reached as
 /// `Marmot.open`, the documented entry point. `await RustLib.init()` must have run first.
 Future<Marmot> openMarmotRuntime({
@@ -26,6 +29,6 @@ Future<Marmot> openMarmotRuntime({
     rootPath: rootPath,
     relayUrls: relayUrls,
     options: options,
-    ownerPort: _owner.sendPort.nativePort,
+    ownerPort: ownerNativePort,
   );
 }
