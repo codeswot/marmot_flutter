@@ -184,7 +184,7 @@ pub(crate) fn conv(e: &str, t: &Type, rules: &Rules, d: Dir) -> Result<Option<St
             Dir::Up => bail!("cannot convert upstream callback `{name}` back to a Dart adapter"),
             // `blocking_read`: only on frb's worker threads, never in an async call (see `emit`).
             Dir::Down => Some(format!(
-                "std::sync::Arc::new({e}.blocking_read().clone()) as std::sync::Arc<dyn {}>",
+                "Arc::new({e}.blocking_read().clone()) as Arc<dyn {}>",
                 upstream_path(module_path, name)
             )),
         },
@@ -535,7 +535,7 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
             .collect::<Result<Vec<_>>>()?;
         writeln!(
             o,
-            "use crate::api::callbacks::{{{}}};\nuse crate::frb_generated::RustAutoOpaque;",
+            "use crate::api::callbacks::{{{}}};\nuse crate::frb_generated::RustAutoOpaque;\nuse std::sync::Arc;",
             names.join(", ")
         )
         .unwrap();

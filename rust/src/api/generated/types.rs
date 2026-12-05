@@ -3,6 +3,7 @@ use super::upstream;
 use flutter_rust_bridge::frb;
 use crate::api::callbacks::{DartSecretStore};
 use crate::frb_generated::RustAutoOpaque;
+use std::sync::Arc;
 use super::objects::{AccountAttachmentCursor, AccountAttachmentVersion, AttachmentHistoryCursor, AttachmentHistoryVersion, ChatListDraftVersionFfi, ChatStorageCursor, MessageDraftRevisionFfi, RetainedAttachmentsCursor};
 
 #[frb(non_opaque)]
@@ -3032,7 +3033,7 @@ impl From<MarmotOptions> for upstream::MarmotOptions {
             cursor_persistence: v.cursor_persistence,
             client_name: v.client_name,
             device_platform: v.device_platform,
-            secret_store: v.secret_store.map(|v| std::sync::Arc::new(v.blocking_read().clone()) as std::sync::Arc<dyn upstream::SecretStore>),
+            secret_store: v.secret_store.map(|v| Arc::new(v.blocking_read().clone()) as Arc<dyn upstream::SecretStore>),
             attachment_acquisition_mode: v.attachment_acquisition_mode,
             disable_public_avatar_acquisition: v.disable_public_avatar_acquisition,
             moderation_report_config: v.moderation_report_config,

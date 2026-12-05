@@ -191,11 +191,11 @@ fn callback_field_is_an_explicit_handle_read_without_a_move() {
         "{t}"
     );
     assert!(
-        t.contains("secret_store: v.secret_store.map(|v| std::sync::Arc::new(v.blocking_read().clone()) as std::sync::Arc<dyn upstream::SecretStore>),"),
+        t.contains("secret_store: v.secret_store.map(|v| Arc::new(v.blocking_read().clone()) as Arc<dyn upstream::SecretStore>),"),
         "{t}"
     );
     assert!(
-        t.contains("use crate::frb_generated::RustAutoOpaque;"),
+        t.contains("use crate::frb_generated::RustAutoOpaque;\nuse std::sync::Arc;"),
         "{t}"
     );
 }
