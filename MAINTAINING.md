@@ -54,7 +54,7 @@ PRs opened with `GITHUB_TOKEN` don't trigger `ci.yml`, so the watch job runs the
 5. Check the copied files in the diff: `Keyring.kt` (the JNI symbols, via `tool/check_android_symbols.sh`), the privacy manifests, `[patch.crates-io]`.
 6. Re-run the 64-bit checks below. In this repo: `grep -o "[a-z_0-9]*: \(Option<\)\?u64" api/surface.txt | sort -u` and `grep -n -- "-> u64\|\[u64\]" api/surface.txt`; any new name that could be a hash, a random id or a bit set needs a closer look. In upstream at the new tag: `grep -rn "u64::MAX" crates/marmot-uniffi/src crates/marmot-app/src | grep -v test`, for new producers.
 7. Run `just parity` and `just e2e` locally (and `just e2e-apple` for a device if the keychain or Android code changed).
-8. Update `CHANGELOG.md` and the version in `pubspec.yaml`, merge, wait for the Precompile workflow run on the merge commit to finish green (about an hour; until the binaries exist, app builds fall back to source and fail without Rust and Odin), then tag and `flutter pub publish`.
+8. Update `CHANGELOG.md` and the version in `pubspec.yaml`, merge, then follow [Publishing](#publishing).
 
 ## 64-bit integers
 
@@ -96,10 +96,11 @@ At v0.20.0 that never matters:
 ## Publishing
 
 1. Before the first publish from `v1`, merge `v1` into `main`. pana's repository check reads the default branch.
-2. After a change to `rust/` (anything in the crate hash, see [Precompiled binaries](#precompiled-binaries)): wait for the Precompile run on `main` to finish green, run `just stamp-spm` and commit `chore: stamp SPM binary for precompiled_<hash>`. The stamp commit doesn't change the crate hash, so it doesn't start another Precompile run.
+2. After a change to `rust/` (anything in the crate hash, see [Precompiled binaries](#precompiled-binaries)): wait for the Precompile run on `main` to finish green (about an hour; until the binaries exist, app builds fall back to source and fail without Rust and Odin), run `just stamp-spm` and commit `chore: stamp SPM binary for precompiled_<hash>`. The stamp commit doesn't change the crate hash, so it doesn't start another Precompile run.
 3. Note Windows-only failures in the CHANGELOG. They don't block a release.
 4. Commit everything, then run `bash tool/publish_check.sh` (exit 0). It runs `flutter pub publish --dry-run` and allows only the warning that `flutter_rust_bridge` is pinned to exactly `2.13.0` (the Rust crate must match). It fails when the archive holds `tool/`, `android/app/`, `linux/flutter/`, `example/android/build/`, `MarmotFlutterRust.xcframework`, `.superpowers/` or `docs/`, and it runs `just stamp-spm --check`. CI runs it with `--no-stamp`, since a PR's crate hash has no published xcframework yet.
-5. `flutter pub publish`.
+5. Tag the release: `git tag vX.Y.Z && git push --tags`.
+6. `flutter pub publish`.
 
 `.pubignore` replaces `.gitignore` for pub, so keep its copy of the ignore rules in sync. It also leaves out `tool/` and `.github/`.
 
