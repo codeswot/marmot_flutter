@@ -51,7 +51,7 @@ jobs:
         run: |
           hash=$(tool/crate_hash.sh)
           tag="precompiled_$hash"
-          # a push to another ref with the same hash may create it first: tolerate losing that race
+          # a dispatch from another branch with the same hash may create it first: tolerate losing that race
           gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
             || gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
               --title "Precompiled binaries ${hash:0:8}" \
@@ -187,7 +187,7 @@ jobs:
   # same release. Runs when a non-Apple build fails too; it needs only the 5 Apple dylibs.
   xcframework:
     needs: build
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.build.result != 'skipped' }}
     runs-on: macos-latest
     timeout-minutes: 30
     environment: precompile
@@ -223,7 +223,7 @@ jobs:
           targets=(aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios aarch64-apple-darwin x86_64-apple-darwin)
           for t in "${targets[@]}"; do
             # a target published by an earlier run built nothing here
-            [ -f "$d/dylib-$t/libmarmot_flutter.dylib" ] || { echo "::error::xcframework: missing dylib-$t; re-run the Apple jobs"; exit 1; }
+            [ -f "$d/dylib-$t/libmarmot_flutter.dylib" ] || { echo "::error::xcframework: missing dylib-$t; delete that target's assets from $TAG, then re-run"; exit 1; }
             mv "$d/dylib-$t" "$d/$t"
           done
           tool/xcframework.sh --dylibs "$d" "${targets[@]}"
