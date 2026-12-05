@@ -12,7 +12,10 @@ const RECEIVE: [&str; 2] = ["next", "next_update"];
 /// `Marmot.open(...)`, the entry point: a real static on the generated Dart class (an extension's
 /// static is only reachable as `MarmotOpen.open`). The import comes from `dart_preamble` in
 /// flutter_rust_bridge.yaml; the work is in lib/src/open.dart.
-const MARMOT_OPEN: &str = "/// Opens the Marmot app at `rootPath`. Call `await RustLib.init()` first.\\n  static Future<Marmot> open({required String rootPath, required List<String> relayUrls, required MarmotOptions options}) =>\\n      openMarmotRuntime(rootPath: rootPath, relayUrls: relayUrls, options: options);";
+const MARMOT_OPEN: &str = "/// Opens (or, after a hot restart, replaces) the Marmot app at `rootPath`.\\n  /// `await RustLib.init()` must have run first. Same as `newWithConfiguration`,\\n  /// plus hot-restart safety and the Android context check.\\n  static Future<Marmot> open({required String rootPath, required List<String> relayUrls, required MarmotOptions options}) =>\\n      openMarmotRuntime(rootPath: rootPath, relayUrls: relayUrls, options: options);";
+
+/// Last doc line of every `Marmot` constructor; frb copies it to the Dart constructor.
+const MARMOT_CTOR_NOTE: &str = "    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.\n";
 
 fn is_subscription(name: &str) -> bool {
     name.ends_with("Subscription")
@@ -227,6 +230,12 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
             // Upstream constructors return `Self` or `Arc<Self>`; `Arc::from` takes either.
             let call = format!("Arc::<{up}>::from({up}::{}({args}){})", c.name, if c.throws.is_some() { "?" } else { "" });
             docs(&mut o, "    ", &c.docstring);
+            if x.name == "Marmot" {
+                if c.docstring.is_some() {
+                    o.push_str("    ///\n");
+                }
+                o.push_str(MARMOT_CTOR_NOTE);
+            }
             writeln!(o, "    pub fn {}({}){ret} {{", c.name, decls.join(", ")).unwrap();
             let v = format!("{}::from({call})", x.name);
             writeln!(o, "        {}\n    }}", if c.throws.is_some() { format!("Ok({v})") } else { v }).unwrap();

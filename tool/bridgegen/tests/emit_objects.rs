@@ -170,3 +170,23 @@ fn marmot_gets_the_open_entry_point() {
     let o = objects_rs();
     assert!(o.contains("#[frb(opaque, dart_code = \"") && o.contains("static Future<Marmot> open("), "{o}");
 }
+
+#[test]
+fn marmot_open_doc_requires_rustlib_init() {
+    let o = objects_rs();
+    assert!(o.contains("`await RustLib.init()` must have run first"), "{o}");
+    assert!(!o.contains("initialising the native library first"), "{o}");
+}
+
+#[test]
+fn marmot_constructors_point_at_open() {
+    let (mut s, rules) = fixture();
+    let mut other = s.constructors[0].clone();
+    other.self_name = "EventsSubscription".into();
+    other.name = "new_detached".into();
+    s.constructors.push(other);
+    let o = emit(&s, &rules, "v0.20.0").unwrap().files.into_iter().find(|(n, _)| *n == "objects.rs").unwrap().1;
+    let prefer = "    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.\n";
+    assert!(o.contains(&format!("{prefer}    pub fn new_with_configuration(")), "{o}");
+    assert!(o.contains("pub fn new_detached(") && o.matches(prefer).count() == 1, "{o}");
+}

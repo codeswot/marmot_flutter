@@ -4,12 +4,13 @@ use camino::Utf8PathBuf;
 
 const MARMOT_VERSION: &str = include_str!("../../../MARMOT_VERSION");
 
-/// Output sink: writes files, or with `check` records files that differ. `wanted` collects every path emitted.
+/// Output sink: writes files, or with `check` records files that differ. `wanted` collects every path
+/// emitted; `Path` compares by component, so `dir//a.rs` (from `--rust-out dir/`) equals `dir/a.rs`.
 #[derive(Default)]
 struct Out {
     check: bool,
     stale: Vec<String>,
-    wanted: std::collections::BTreeSet<String>,
+    wanted: std::collections::BTreeSet<std::path::PathBuf>,
 }
 
 impl Out {
@@ -30,10 +31,10 @@ impl Out {
             return Ok(());
         }
         for f in std::fs::read_dir(dir)? {
-            let path = f?.path().to_string_lossy().into_owned();
+            let path = f?.path();
             if !self.wanted.contains(&path) {
                 if self.check {
-                    self.stale.push(format!("{path} (orphan)"));
+                    self.stale.push(format!("{} (orphan)", path.display()));
                 } else {
                     std::fs::remove_file(&path)?;
                 }
@@ -130,4 +131,23 @@ fn main() -> Result<()> {
         return Err(e);
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Out;
+
+    #[test]
+    fn sweep_keeps_emitted_files_when_dir_has_trailing_slash() -> anyhow::Result<()> {
+        let dir = std::env::temp_dir().join(format!("bridgegen-sweep-{}", std::process::id()));
+        std::fs::create_dir_all(&dir)?;
+        let d = format!("{}/", dir.display());
+        let mut out = Out::default();
+        out.put(&format!("{d}/a.rs"), "x")?;
+        out.sweep(&d)?;
+        let kept = dir.join("a.rs").exists();
+        std::fs::remove_dir_all(&dir)?;
+        assert!(kept, "sweep removed a file it just wrote");
+        Ok(())
+    }
 }

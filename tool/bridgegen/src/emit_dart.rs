@@ -1,6 +1,6 @@
 use crate::emit_types::header;
 use crate::load::Surface;
-use anyhow::{bail, Result};
+use anyhow::{bail, Context, Result};
 use std::fmt::Write;
 use uniffi_meta::{FnParamMetadata, MethodMetadata, Type};
 
@@ -139,5 +139,26 @@ pub fn emit(s: &Surface, tag: &str) -> Result<String> {
         }
     }
     marmot_watch(&mut o, s)?;
-    Ok(o)
+    dart_format(&o)
+}
+
+/// Runs `dart format` (needs the Dart SDK on PATH). The stdin name places the text at
+/// lib/src/generated/watch.g.dart, so the package's language version and formatter settings apply.
+fn dart_format(src: &str) -> Result<String> {
+    use std::io::Write as _;
+    use std::process::{Command, Stdio};
+    let name = concat!(env!("CARGO_MANIFEST_DIR"), "/../../lib/src/generated/watch.g.dart");
+    let mut child = Command::new("dart")
+        .args(["format", "--stdin-name", name])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .context("running `dart format` (is the Dart SDK on PATH?)")?;
+    child.stdin.take().unwrap().write_all(src.as_bytes())?;
+    let out = child.wait_with_output()?;
+    if !out.status.success() {
+        bail!("dart format failed on watch.g.dart:\n{}", String::from_utf8_lossy(&out.stderr));
+    }
+    Ok(String::from_utf8(out.stdout)?)
 }

@@ -71,10 +71,10 @@ fn emits_marmot_watch_with_subscribe_arguments() {
     let d = emit(&surface(), "v0.20.0").unwrap();
     assert!(d.contains("extension MarmotWatch on Marmot {"), "{d}");
     assert!(
-        d.contains("Stream<TimelinePageFfi> watchTimelineMessages({required String accountRef, int? limit, Uint64List? kinds})"),
+        d.contains("Stream<TimelinePageFfi> watchTimelineMessages({\n    required String accountRef,\n    int? limit,\n    Uint64List? kinds,\n  })"),
         "{d}"
     );
-    assert!(d.contains("subscribeTimelineMessages(accountRef: accountRef, limit: limit, kinds: kinds)"), "{d}");
+    assert!(d.contains("subscribeTimelineMessages(\n      accountRef: accountRef,\n      limit: limit,\n      kinds: kinds,\n    )"), "{d}");
     assert!(!d.contains("watchUsers") && !d.contains("watchSearchUsers"), "{d}");
 }
 
@@ -89,7 +89,7 @@ fn watch_name_colliding_with_a_marmot_method_errors() {
 #[test]
 fn marmot_watch_emits_snapshot_when_types_match_and_releases_the_handle() {
     let d = emit(&surface(), "v0.20.0").unwrap();
-    assert!(d.contains("s.next(), snapshot: (s) => s.snapshot(), release: (s) => s.dispose())"), "{d}");
+    assert!(d.contains("(s) => s.next(),\n    snapshot: (s) => s.snapshot(),\n    release: (s) => s.dispose(),\n  );"), "{d}");
 }
 
 #[test]
@@ -98,4 +98,15 @@ fn marmot_watch_skips_snapshot_when_types_differ() {
     s.methods.iter_mut().find(|m| m.name == "snapshot").unwrap().return_type = Some(Type::Sequence { inner_type: Box::new(rec_t("TimelinePageFfi")) });
     let d = emit(&s, "v0.20.0").unwrap();
     assert!(!d.contains("snapshot: (s)") && d.contains("doesn't emit `snapshot()`"), "{d}");
+}
+
+#[test]
+fn watch_output_is_dart_format_clean() {
+    let dir = std::env::temp_dir().join(format!("bridgegen-fmt-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("watch.g.dart");
+    std::fs::write(&file, emit(&surface(), "v0.20.0").unwrap()).unwrap();
+    let status = std::process::Command::new("dart").args(["format", "--output=none", "--set-exit-if-changed"]).arg(&file).status().unwrap();
+    std::fs::remove_dir_all(&dir).unwrap();
+    assert!(status.success(), "dart format would change the emitted watch.g.dart");
 }
