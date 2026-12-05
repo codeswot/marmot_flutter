@@ -75,6 +75,40 @@ void main() {
     await m.shutdownAndClose();
   }, timeout: const Timeout(Duration(minutes: 2)));
 
+  test('copyWith_changes_only_the_named_field', () {
+    final base = marmotDeploymentWhiteNoise();
+    final copy = base.copyWith(keychainService: 'com.example.app');
+    expect(copy.keychainService, 'com.example.app');
+    expect(copy.copyWith(keychainService: base.keychainService), base);
+    expect(copy.relayEventLimits, base.relayEventLimits);
+    expect(copy.recoveryOperatedRelays, base.recoveryOperatedRelays);
+    expect(base.keychainService, isNot('com.example.app'));
+  });
+
+  test('options_copyWith_keeps_the_store_handle_usable', () async {
+    final handle = DartSecretStore.of(MapStore());
+    final options = MarmotOptions(
+      relayPolicy: RelayPolicyFfi.allowLoopback,
+      deployment: marmotDeploymentNeutral(),
+      secretStore: handle,
+    );
+    final copy = options.copyWith(clientName: 'copy');
+    expect(copy.secretStore, same(handle));
+    expect(handle.isDisposed, isFalse);
+    final m = await Marmot.newWithConfiguration(
+      rootPath: newRoot().path,
+      relayUrls: [relay],
+      options: copy,
+    );
+    final acct = await create(m);
+    expect(
+      await m.revealNsec(accountRef: acct.accountIdHex),
+      startsWith('nsec1'),
+    );
+    await m.shutdownAndClose();
+    expect(handle.isDisposed, isFalse);
+  }, timeout: const Timeout(Duration(minutes: 2)));
+
   test('one_store_handle_survives_close_and_reopen', () async {
     final store = MapStore();
     final handle = DartSecretStore.of(store);

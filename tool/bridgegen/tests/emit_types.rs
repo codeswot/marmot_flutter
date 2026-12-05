@@ -219,3 +219,15 @@ fn callback_record_as_async_argument_errors() {
     );
     assert!(e.contains("`Rule`") && e.contains("blocking_read"), "{e}");
 }
+
+#[test]
+fn records_are_freezed() {
+    let s = surface();
+    let e = emit(&s, &classify(&s).unwrap(), "v0.20.0").unwrap();
+    let types = &e.files.iter().find(|(n, _)| *n == "types.rs").unwrap().1;
+    assert!(
+        types.contains("#[frb(dart_metadata = (\"freezed\"))]\npub struct Rule {")
+            || types.contains("#[frb(dart_metadata = (\"freezed\"))]\npub struct _Rule {"),
+        "{types}"
+    );
+}

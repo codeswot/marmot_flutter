@@ -21,62 +21,23 @@ part 'types.freezed.dart';
 
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`
 
-class AccountAttachmentEntryFfi {
-  final bool metadataLimited;
-  final String groupIdHex;
-  final AttachmentEntryFfi entry;
-
-  const AccountAttachmentEntryFfi({
-    required this.metadataLimited,
-    required this.groupIdHex,
-    required this.entry,
-  });
-
-  @override
-  int get hashCode =>
-      metadataLimited.hashCode ^ groupIdHex.hashCode ^ entry.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AccountAttachmentEntryFfi &&
-          runtimeType == other.runtimeType &&
-          metadataLimited == other.metadataLimited &&
-          groupIdHex == other.groupIdHex &&
-          entry == other.entry;
+@freezed
+sealed class AccountAttachmentEntryFfi with _$AccountAttachmentEntryFfi {
+  const factory AccountAttachmentEntryFfi({
+    required bool metadataLimited,
+    required String groupIdHex,
+    required AttachmentEntryFfi entry,
+  }) = _AccountAttachmentEntryFfi;
 }
 
-class AccountAttachmentPageFfi {
-  final List<AccountAttachmentEntryFfi> entries;
-  final AccountAttachmentVersion version;
-
-  /// Continue while present, including when this filtered page has no entries.
-  final AccountAttachmentCursor? nextCursor;
-  final int? nextExpiry;
-
-  const AccountAttachmentPageFfi({
-    required this.entries,
-    required this.version,
-    this.nextCursor,
-    this.nextExpiry,
-  });
-
-  @override
-  int get hashCode =>
-      entries.hashCode ^
-      version.hashCode ^
-      nextCursor.hashCode ^
-      nextExpiry.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AccountAttachmentPageFfi &&
-          runtimeType == other.runtimeType &&
-          entries == other.entries &&
-          version == other.version &&
-          nextCursor == other.nextCursor &&
-          nextExpiry == other.nextExpiry;
+@freezed
+sealed class AccountAttachmentPageFfi with _$AccountAttachmentPageFfi {
+  const factory AccountAttachmentPageFfi({
+    required List<AccountAttachmentEntryFfi> entries,
+    required AccountAttachmentVersion version,
+    AccountAttachmentCursor? nextCursor,
+    int? nextExpiry,
+  }) = _AccountAttachmentPageFfi;
 }
 
 @freezed
@@ -96,85 +57,31 @@ sealed class AccountAttachmentPageReadFfi with _$AccountAttachmentPageReadFfi {
       AccountAttachmentPageReadFfi_InvalidLimit;
 }
 
-class AccountAttachmentQueryFfi {
-  final List<String> groups;
-  final List<String> senders;
-
-  /// Inclusive lower timeline timestamp bound; absent means unbounded.
-  final int? minTimelineAt;
-
-  /// Inclusive upper timeline timestamp bound; absent means unbounded.
-  final int? maxTimelineAt;
-
-  const AccountAttachmentQueryFfi({
-    required this.groups,
-    required this.senders,
-    this.minTimelineAt,
-    this.maxTimelineAt,
-  });
-
-  @override
-  int get hashCode =>
-      groups.hashCode ^
-      senders.hashCode ^
-      minTimelineAt.hashCode ^
-      maxTimelineAt.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AccountAttachmentQueryFfi &&
-          runtimeType == other.runtimeType &&
-          groups == other.groups &&
-          senders == other.senders &&
-          minTimelineAt == other.minTimelineAt &&
-          maxTimelineAt == other.maxTimelineAt;
+@freezed
+sealed class AccountAttachmentQueryFfi with _$AccountAttachmentQueryFfi {
+  const factory AccountAttachmentQueryFfi({
+    required List<String> groups,
+    required List<String> senders,
+    int? minTimelineAt,
+    int? maxTimelineAt,
+  }) = _AccountAttachmentQueryFfi;
 }
 
-class AccountAttentionEntryFfi {
-  final String accountIdHex;
-  final AccountAttentionStateFfi state;
-
-  const AccountAttentionEntryFfi({
-    required this.accountIdHex,
-    required this.state,
-  });
-
-  @override
-  int get hashCode => accountIdHex.hashCode ^ state.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AccountAttentionEntryFfi &&
-          runtimeType == other.runtimeType &&
-          accountIdHex == other.accountIdHex &&
-          state == other.state;
+@freezed
+sealed class AccountAttentionEntryFfi with _$AccountAttentionEntryFfi {
+  const factory AccountAttentionEntryFfi({
+    required String accountIdHex,
+    required AccountAttentionStateFfi state,
+  }) = _AccountAttentionEntryFfi;
 }
 
-class AccountAttentionSnapshotFfi {
-  final String subscriptionGeneration;
-  final int sequence;
-  final List<AccountAttentionEntryFfi> accounts;
-
-  const AccountAttentionSnapshotFfi({
-    required this.subscriptionGeneration,
-    required this.sequence,
-    required this.accounts,
-  });
-
-  @override
-  int get hashCode =>
-      subscriptionGeneration.hashCode ^ sequence.hashCode ^ accounts.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AccountAttentionSnapshotFfi &&
-          runtimeType == other.runtimeType &&
-          subscriptionGeneration == other.subscriptionGeneration &&
-          sequence == other.sequence &&
-          accounts == other.accounts;
+@freezed
+sealed class AccountAttentionSnapshotFfi with _$AccountAttentionSnapshotFfi {
+  const factory AccountAttentionSnapshotFfi({
+    required String subscriptionGeneration,
+    required int sequence,
+    required List<AccountAttentionEntryFfi> accounts,
+  }) = _AccountAttentionSnapshotFfi;
 }
 
 @freezed
@@ -192,35 +99,14 @@ sealed class AccountAttentionStateFfi with _$AccountAttentionStateFfi {
 /// Account/application badge counters; archived and departed/departing chats are excluded.
 /// Pending invitations add one attention-only item each, with no unread messages or mentions.
 /// The application badge is `unread_count + attention_only_conversations`.
-class AccountAttentionTotalFfi {
-  final int unreadCount;
-  final int unreadMentionCount;
-  final int unreadConversations;
-  final int attentionOnlyConversations;
-
-  const AccountAttentionTotalFfi({
-    required this.unreadCount,
-    required this.unreadMentionCount,
-    required this.unreadConversations,
-    required this.attentionOnlyConversations,
-  });
-
-  @override
-  int get hashCode =>
-      unreadCount.hashCode ^
-      unreadMentionCount.hashCode ^
-      unreadConversations.hashCode ^
-      attentionOnlyConversations.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AccountAttentionTotalFfi &&
-          runtimeType == other.runtimeType &&
-          unreadCount == other.unreadCount &&
-          unreadMentionCount == other.unreadMentionCount &&
-          unreadConversations == other.unreadConversations &&
-          attentionOnlyConversations == other.attentionOnlyConversations;
+@freezed
+sealed class AccountAttentionTotalFfi with _$AccountAttentionTotalFfi {
+  const factory AccountAttentionTotalFfi({
+    required int unreadCount,
+    required int unreadMentionCount,
+    required int unreadConversations,
+    required int attentionOnlyConversations,
+  }) = _AccountAttentionTotalFfi;
 }
 
 enum AccountAttentionUnavailableFfi { preparing, readFailed, resetting }
@@ -270,137 +156,51 @@ enum AccountDevicesBlockFfi {
 }
 
 /// One account that holds account-devices activation back.
-class AccountDevicesBlockerFfi {
-  final String accountIdHex;
-  final AccountDevicesBlockFfi block;
-
-  const AccountDevicesBlockerFfi({
-    required this.accountIdHex,
-    required this.block,
-  });
-
-  @override
-  int get hashCode => accountIdHex.hashCode ^ block.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AccountDevicesBlockerFfi &&
-          runtimeType == other.runtimeType &&
-          accountIdHex == other.accountIdHex &&
-          block == other.block;
+@freezed
+sealed class AccountDevicesBlockerFfi with _$AccountDevicesBlockerFfi {
+  const factory AccountDevicesBlockerFfi({
+    required String accountIdHex,
+    required AccountDevicesBlockFfi block,
+  }) = _AccountDevicesBlockerFfi;
 }
 
 /// What turning on account-devices in a group waits on, as this account may
 /// be told: the group's reason for every member, this account's own reason
 /// when its devices hold it back, and every blocking account only for an
 /// active admin. Never which of an account's devices, or how many.
-class AccountDevicesReadinessFfi {
-  /// The group's reason, the same whoever asks.
-  final AccountDevicesActivationFfi activation;
-
-  /// Why this account's own devices hold activation back, when they do.
-  final AccountDevicesBlockFfi? ownAccount;
-
-  /// Each account that holds activation back, with one reason, so an admin
-  /// knows whom to ask. Empty unless this account is an active admin.
-  final List<AccountDevicesBlockerFfi> blockingAccounts;
-
-  const AccountDevicesReadinessFfi({
-    required this.activation,
-    this.ownAccount,
-    required this.blockingAccounts,
-  });
-
-  @override
-  int get hashCode =>
-      activation.hashCode ^ ownAccount.hashCode ^ blockingAccounts.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AccountDevicesReadinessFfi &&
-          runtimeType == other.runtimeType &&
-          activation == other.activation &&
-          ownAccount == other.ownAccount &&
-          blockingAccounts == other.blockingAccounts;
+@freezed
+sealed class AccountDevicesReadinessFfi with _$AccountDevicesReadinessFfi {
+  const factory AccountDevicesReadinessFfi({
+    required AccountDevicesActivationFfi activation,
+    AccountDevicesBlockFfi? ownAccount,
+    required List<AccountDevicesBlockerFfi> blockingAccounts,
+  }) = _AccountDevicesReadinessFfi;
 }
 
-class AccountKeyPackageFfi {
-  final String? accountRef;
-  final String accountIdHex;
-  final String keyPackageId;
-  final String keyPackageRefHex;
-  final String eventIdHex;
-  final int publishedAt;
-  final int keyPackageBytes;
-  final List<String> sourceRelays;
-  final bool local;
-  final bool relay;
-
-  const AccountKeyPackageFfi({
-    this.accountRef,
-    required this.accountIdHex,
-    required this.keyPackageId,
-    required this.keyPackageRefHex,
-    required this.eventIdHex,
-    required this.publishedAt,
-    required this.keyPackageBytes,
-    required this.sourceRelays,
-    required this.local,
-    required this.relay,
-  });
-
-  @override
-  int get hashCode =>
-      accountRef.hashCode ^
-      accountIdHex.hashCode ^
-      keyPackageId.hashCode ^
-      keyPackageRefHex.hashCode ^
-      eventIdHex.hashCode ^
-      publishedAt.hashCode ^
-      keyPackageBytes.hashCode ^
-      sourceRelays.hashCode ^
-      local.hashCode ^
-      relay.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AccountKeyPackageFfi &&
-          runtimeType == other.runtimeType &&
-          accountRef == other.accountRef &&
-          accountIdHex == other.accountIdHex &&
-          keyPackageId == other.keyPackageId &&
-          keyPackageRefHex == other.keyPackageRefHex &&
-          eventIdHex == other.eventIdHex &&
-          publishedAt == other.publishedAt &&
-          keyPackageBytes == other.keyPackageBytes &&
-          sourceRelays == other.sourceRelays &&
-          local == other.local &&
-          relay == other.relay;
+@freezed
+sealed class AccountKeyPackageFfi with _$AccountKeyPackageFfi {
+  const factory AccountKeyPackageFfi({
+    String? accountRef,
+    required String accountIdHex,
+    required String keyPackageId,
+    required String keyPackageRefHex,
+    required String eventIdHex,
+    required int publishedAt,
+    required int keyPackageBytes,
+    required List<String> sourceRelays,
+    required bool local,
+    required bool relay,
+  }) = _AccountKeyPackageFfi;
 }
 
 /// One KeyPackage inventory row plus its typed local provenance.
-class AccountKeyPackageInventoryEntryFfi {
-  final AccountKeyPackageFfi record;
-  final AccountKeyPackageLocalStateFfi localState;
-
-  const AccountKeyPackageInventoryEntryFfi({
-    required this.record,
-    required this.localState,
-  });
-
-  @override
-  int get hashCode => record.hashCode ^ localState.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AccountKeyPackageInventoryEntryFfi &&
-          runtimeType == other.runtimeType &&
-          record == other.record &&
-          localState == other.localState;
+@freezed
+sealed class AccountKeyPackageInventoryEntryFfi
+    with _$AccountKeyPackageInventoryEntryFfi {
+  const factory AccountKeyPackageInventoryEntryFfi({
+    required AccountKeyPackageFfi record,
+    required AccountKeyPackageLocalStateFfi localState,
+  }) = _AccountKeyPackageInventoryEntryFfi;
 }
 
 /// Durable ownership classification for one inventory row.
@@ -420,208 +220,67 @@ enum AccountKeyPackageLocalStateFfi {
 /// This is not another Published inventory: it includes current and
 /// superseded events from one validated fetch window. `is_current` is the
 /// winner only among those observed valid events.
-class AccountKeyPackageRelayEventFfi {
-  final String accountIdHex;
-  final String keyPackageId;
-  final String keyPackageRefHex;
-  final String eventIdHex;
-  final int createdAt;
-  final int keyPackageBytes;
-  final List<String> sourceRelays;
-  final bool isCurrent;
-
-  const AccountKeyPackageRelayEventFfi({
-    required this.accountIdHex,
-    required this.keyPackageId,
-    required this.keyPackageRefHex,
-    required this.eventIdHex,
-    required this.createdAt,
-    required this.keyPackageBytes,
-    required this.sourceRelays,
-    required this.isCurrent,
-  });
-
-  @override
-  int get hashCode =>
-      accountIdHex.hashCode ^
-      keyPackageId.hashCode ^
-      keyPackageRefHex.hashCode ^
-      eventIdHex.hashCode ^
-      createdAt.hashCode ^
-      keyPackageBytes.hashCode ^
-      sourceRelays.hashCode ^
-      isCurrent.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AccountKeyPackageRelayEventFfi &&
-          runtimeType == other.runtimeType &&
-          accountIdHex == other.accountIdHex &&
-          keyPackageId == other.keyPackageId &&
-          keyPackageRefHex == other.keyPackageRefHex &&
-          eventIdHex == other.eventIdHex &&
-          createdAt == other.createdAt &&
-          keyPackageBytes == other.keyPackageBytes &&
-          sourceRelays == other.sourceRelays &&
-          isCurrent == other.isCurrent;
+@freezed
+sealed class AccountKeyPackageRelayEventFfi
+    with _$AccountKeyPackageRelayEventFfi {
+  const factory AccountKeyPackageRelayEventFfi({
+    required String accountIdHex,
+    required String keyPackageId,
+    required String keyPackageRefHex,
+    required String eventIdHex,
+    required int createdAt,
+    required int keyPackageBytes,
+    required List<String> sourceRelays,
+    required bool isCurrent,
+  }) = _AccountKeyPackageRelayEventFfi;
 }
 
 /// The account's recovery: what is still being fetched, and every "history
 /// may be incomplete" notice. Re-read on `RecoveryStatusChanged`; the recovery
 /// runner supplies the groups and inbox whose history it is still fetching.
-class AccountRecoveryStatusFfi {
-  /// Groups whose history is still being fetched, as lowercase hex group
-  /// ids, sorted.
-  final List<String> catchingUpGroupIdsHex;
-
-  /// The account inbox's history (Welcomes) is still being fetched.
-  final bool inboxCatchingUp;
-
-  /// Every current notice, as `history_notices` lists them.
-  final List<HistoryNoticeFfi> notices;
-
-  const AccountRecoveryStatusFfi({
-    required this.catchingUpGroupIdsHex,
-    required this.inboxCatchingUp,
-    required this.notices,
-  });
-
-  @override
-  int get hashCode =>
-      catchingUpGroupIdsHex.hashCode ^
-      inboxCatchingUp.hashCode ^
-      notices.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AccountRecoveryStatusFfi &&
-          runtimeType == other.runtimeType &&
-          catchingUpGroupIdsHex == other.catchingUpGroupIdsHex &&
-          inboxCatchingUp == other.inboxCatchingUp &&
-          notices == other.notices;
+@freezed
+sealed class AccountRecoveryStatusFfi with _$AccountRecoveryStatusFfi {
+  const factory AccountRecoveryStatusFfi({
+    required List<String> catchingUpGroupIdsHex,
+    required bool inboxCatchingUp,
+    required List<HistoryNoticeFfi> notices,
+  }) = _AccountRecoveryStatusFfi;
 }
 
 /// The account's relay health from its held lists, the relay policy and this
 /// process's inbox checks.
-class AccountRelayHealthFfi {
-  /// Inbox warnings need a published inbox list; `Unknown` raises none.
-  final RelayListPresenceFfi inboxList;
-
-  /// One per relay, ordered by URL.
-  final List<RelayHealthRowFfi> rows;
-
-  /// Ordered from the most severe.
-  final List<AccountRelayWarningFfi> warnings;
-
-  /// `None` without warnings.
-  final RelayWarningSeverityFfi? highestSeverity;
-
-  /// The inbox route MDK builds from the held lists is the configured
-  /// defaults, because no inbox relay it holds is allowed. Also true while
-  /// `inbox_list` is `Unknown`, so on its own it says nothing about
-  /// invitations; the warnings do.
-  final bool fallsBackToDefaults;
-
-  const AccountRelayHealthFfi({
-    required this.inboxList,
-    required this.rows,
-    required this.warnings,
-    this.highestSeverity,
-    required this.fallsBackToDefaults,
-  });
-
-  @override
-  int get hashCode =>
-      inboxList.hashCode ^
-      rows.hashCode ^
-      warnings.hashCode ^
-      highestSeverity.hashCode ^
-      fallsBackToDefaults.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AccountRelayHealthFfi &&
-          runtimeType == other.runtimeType &&
-          inboxList == other.inboxList &&
-          rows == other.rows &&
-          warnings == other.warnings &&
-          highestSeverity == other.highestSeverity &&
-          fallsBackToDefaults == other.fallsBackToDefaults;
+@freezed
+sealed class AccountRelayHealthFfi with _$AccountRelayHealthFfi {
+  const factory AccountRelayHealthFfi({
+    required RelayListPresenceFfi inboxList,
+    required List<RelayHealthRowFfi> rows,
+    required List<AccountRelayWarningFfi> warnings,
+    RelayWarningSeverityFfi? highestSeverity,
+    required bool fallsBackToDefaults,
+  }) = _AccountRelayHealthFfi;
 }
 
-class AccountRelayListsFfi {
-  final bool complete;
-  final List<MissingRelayListKindFfi> missing;
-  final List<String> defaultRelays;
-  final List<String> bootstrapRelays;
-  final RelayListFfi nip65;
-  final RelayListFfi inbox;
-
-  const AccountRelayListsFfi({
-    required this.complete,
-    required this.missing,
-    required this.defaultRelays,
-    required this.bootstrapRelays,
-    required this.nip65,
-    required this.inbox,
-  });
-
-  @override
-  int get hashCode =>
-      complete.hashCode ^
-      missing.hashCode ^
-      defaultRelays.hashCode ^
-      bootstrapRelays.hashCode ^
-      nip65.hashCode ^
-      inbox.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AccountRelayListsFfi &&
-          runtimeType == other.runtimeType &&
-          complete == other.complete &&
-          missing == other.missing &&
-          defaultRelays == other.defaultRelays &&
-          bootstrapRelays == other.bootstrapRelays &&
-          nip65 == other.nip65 &&
-          inbox == other.inbox;
+@freezed
+sealed class AccountRelayListsFfi with _$AccountRelayListsFfi {
+  const factory AccountRelayListsFfi({
+    required bool complete,
+    required List<MissingRelayListKindFfi> missing,
+    required List<String> defaultRelays,
+    required List<String> bootstrapRelays,
+    required RelayListFfi nip65,
+    required RelayListFfi inbox,
+  }) = _AccountRelayListsFfi;
 }
 
 /// A problem with the account's relay setup.
-class AccountRelayWarningFfi {
-  final RelayWarningKindFfi kind;
-  final RelayWarningSeverityFfi severity;
-
-  /// The relays it is about, as row URLs.
-  final List<String> relays;
-
-  /// What would fix it, in order.
-  final List<RelayRepairActionFfi> actions;
-
-  const AccountRelayWarningFfi({
-    required this.kind,
-    required this.severity,
-    required this.relays,
-    required this.actions,
-  });
-
-  @override
-  int get hashCode =>
-      kind.hashCode ^ severity.hashCode ^ relays.hashCode ^ actions.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AccountRelayWarningFfi &&
-          runtimeType == other.runtimeType &&
-          kind == other.kind &&
-          severity == other.severity &&
-          relays == other.relays &&
-          actions == other.actions;
+@freezed
+sealed class AccountRelayWarningFfi with _$AccountRelayWarningFfi {
+  const factory AccountRelayWarningFfi({
+    required RelayWarningKindFfi kind,
+    required RelayWarningSeverityFfi severity,
+    required List<String> relays,
+    required List<RelayRepairActionFfi> actions,
+  }) = _AccountRelayWarningFfi;
 }
 
 enum AccountSetupReadinessFfi {
@@ -632,102 +291,32 @@ enum AccountSetupReadinessFfi {
   recoveryRequired,
 }
 
-class AccountSummaryFfi {
-  final String label;
-  final String accountIdHex;
-  final bool localSigning;
-  final bool externalSigning;
-  final bool signedOut;
-  final bool running;
-
-  /// The account's device group removed this device after its link was
-  /// made; the account stays signed out here. Show that this device was
-  /// unlinked and offer `sign_out_and_wipe` (mdk#2628 D67).
-  final bool unlinked;
-
-  const AccountSummaryFfi({
-    required this.label,
-    required this.accountIdHex,
-    required this.localSigning,
-    required this.externalSigning,
-    required this.signedOut,
-    required this.running,
-    required this.unlinked,
-  });
-
-  @override
-  int get hashCode =>
-      label.hashCode ^
-      accountIdHex.hashCode ^
-      localSigning.hashCode ^
-      externalSigning.hashCode ^
-      signedOut.hashCode ^
-      running.hashCode ^
-      unlinked.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AccountSummaryFfi &&
-          runtimeType == other.runtimeType &&
-          label == other.label &&
-          accountIdHex == other.accountIdHex &&
-          localSigning == other.localSigning &&
-          externalSigning == other.externalSigning &&
-          signedOut == other.signedOut &&
-          running == other.running &&
-          unlinked == other.unlinked;
+@freezed
+sealed class AccountSummaryFfi with _$AccountSummaryFfi {
+  const factory AccountSummaryFfi({
+    required String label,
+    required String accountIdHex,
+    required bool localSigning,
+    required bool externalSigning,
+    required bool signedOut,
+    required bool running,
+    required bool unlinked,
+  }) = _AccountSummaryFfi;
 }
 
 /// Per-account unread aggregate for the account-switcher and application
 /// badge (mdk#461, mdk#1460). Computed from each account's materialized
 /// chat-list projection without loading a full session/timeline, so accounts
 /// that are not the active/running one are reported too.
-class AccountUnreadFfi {
-  final String accountIdHex;
-
-  /// Unread messages in eligible active, accepted, unarchived conversations.
-  final int unreadCount;
-
-  /// Active unarchived conversations with unread messages, a manual reminder,
-  /// or a pending invitation. Departed/departing groups are excluded.
-  final int unreadConversations;
-
-  /// Active unarchived pending invitations (one each) and accepted manual
-  /// reminders with no unread messages. Invite message counts stay suppressed.
-  /// `unread_count + attention_only_conversations` is the application badge.
-  final int attentionOnlyConversations;
-
-  /// Whether the account has any badge-worthy conversation, including a
-  /// pending invitation or manual-only reminder with no unread messages.
-  final bool hasUnread;
-
-  const AccountUnreadFfi({
-    required this.accountIdHex,
-    required this.unreadCount,
-    required this.unreadConversations,
-    required this.attentionOnlyConversations,
-    required this.hasUnread,
-  });
-
-  @override
-  int get hashCode =>
-      accountIdHex.hashCode ^
-      unreadCount.hashCode ^
-      unreadConversations.hashCode ^
-      attentionOnlyConversations.hashCode ^
-      hasUnread.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AccountUnreadFfi &&
-          runtimeType == other.runtimeType &&
-          accountIdHex == other.accountIdHex &&
-          unreadCount == other.unreadCount &&
-          unreadConversations == other.unreadConversations &&
-          attentionOnlyConversations == other.attentionOnlyConversations &&
-          hasUnread == other.hasUnread;
+@freezed
+sealed class AccountUnreadFfi with _$AccountUnreadFfi {
+  const factory AccountUnreadFfi({
+    required String accountIdHex,
+    required int unreadCount,
+    required int unreadConversations,
+    required int attentionOnlyConversations,
+    required bool hasUnread,
+  }) = _AccountUnreadFfi;
 }
 
 /// The latest version of an agent item (kind 1201) on its timeline row: the
@@ -735,158 +324,48 @@ class AccountUnreadFfi {
 /// row's `plaintext` is the item's plain rendering and its `tags` are that
 /// version's tags, including the ones MDK passes on unread (`native`,
 /// `left_out`, `cut`). Render the item from `item_type` and `fields_json`.
-class AgentItemFfi {
-  /// The item's version, from 1.
-  final int version;
-  final AgentItemStateFfi state;
-
-  /// A few words: "Allow this command?".
-  final String title;
-
-  /// The harness's name, such as `codex`.
-  final String harness;
-
-  /// The harness's own id for the item.
-  final String itemId;
-
-  /// This version's place among its session's events. The row is ordered by
-  /// the first event's.
-  final int seq;
-
-  /// `turn`, `message`, `reasoning`, `tool`, `approval`, `question`, `plan`,
-  /// `task`, `notice`, `error` or `session`.
-  final String itemType;
-
-  /// The item type and its own fields, as JSON: `{"type": ..., "body": ...}`.
-  final String fieldsJson;
-  final String? session;
-  final String? turn;
-
-  /// On a turn: the chat message that started it.
-  final String? startedByMessageIdHex;
-
-  /// The answers and controls (kind 1202) whose effect this version shows.
-  /// A pressed answer stays pending until an item's version settles it.
-  final List<String> settles;
-
-  /// Whether this version alerts: an approval or a question while it is
-  /// waiting, or a turn that ended failed.
-  final bool alerts;
-
-  const AgentItemFfi({
-    required this.version,
-    required this.state,
-    required this.title,
-    required this.harness,
-    required this.itemId,
-    required this.seq,
-    required this.itemType,
-    required this.fieldsJson,
-    this.session,
-    this.turn,
-    this.startedByMessageIdHex,
-    required this.settles,
-    required this.alerts,
-  });
-
-  @override
-  int get hashCode =>
-      version.hashCode ^
-      state.hashCode ^
-      title.hashCode ^
-      harness.hashCode ^
-      itemId.hashCode ^
-      seq.hashCode ^
-      itemType.hashCode ^
-      fieldsJson.hashCode ^
-      session.hashCode ^
-      turn.hashCode ^
-      startedByMessageIdHex.hashCode ^
-      settles.hashCode ^
-      alerts.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AgentItemFfi &&
-          runtimeType == other.runtimeType &&
-          version == other.version &&
-          state == other.state &&
-          title == other.title &&
-          harness == other.harness &&
-          itemId == other.itemId &&
-          seq == other.seq &&
-          itemType == other.itemType &&
-          fieldsJson == other.fieldsJson &&
-          session == other.session &&
-          turn == other.turn &&
-          startedByMessageIdHex == other.startedByMessageIdHex &&
-          settles == other.settles &&
-          alerts == other.alerts;
+@freezed
+sealed class AgentItemFfi with _$AgentItemFfi {
+  const factory AgentItemFfi({
+    required int version,
+    required AgentItemStateFfi state,
+    required String title,
+    required String harness,
+    required String itemId,
+    required int seq,
+    required String itemType,
+    required String fieldsJson,
+    String? session,
+    String? turn,
+    String? startedByMessageIdHex,
+    required List<String> settles,
+    required bool alerts,
+  }) = _AgentItemFfi;
 }
 
 /// An agent item's state (kind 1201).
 enum AgentItemStateFfi { running, waiting, done, failed, declined, cancelled }
 
-class AppBlobEndpointFfi {
-  final String locatorKind;
-  final String baseUrl;
-
-  const AppBlobEndpointFfi({required this.locatorKind, required this.baseUrl});
-
-  @override
-  int get hashCode => locatorKind.hashCode ^ baseUrl.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AppBlobEndpointFfi &&
-          runtimeType == other.runtimeType &&
-          locatorKind == other.locatorKind &&
-          baseUrl == other.baseUrl;
+@freezed
+sealed class AppBlobEndpointFfi with _$AppBlobEndpointFfi {
+  const factory AppBlobEndpointFfi({
+    required String locatorKind,
+    required String baseUrl,
+  }) = _AppBlobEndpointFfi;
 }
 
-class AppGroupEncryptedMediaComponentFfi {
-  final int componentId;
-  final String component;
-  final bool required;
-  final EncryptedMediaVersionFfi? version;
-  final String mediaFormat;
-  final List<String> allowedLocatorKinds;
-  final List<AppBlobEndpointFfi> defaultBlobEndpoints;
-
-  const AppGroupEncryptedMediaComponentFfi({
-    required this.componentId,
-    required this.component,
-    required this.required,
-    this.version,
-    required this.mediaFormat,
-    required this.allowedLocatorKinds,
-    required this.defaultBlobEndpoints,
-  });
-
-  @override
-  int get hashCode =>
-      componentId.hashCode ^
-      component.hashCode ^
-      required.hashCode ^
-      version.hashCode ^
-      mediaFormat.hashCode ^
-      allowedLocatorKinds.hashCode ^
-      defaultBlobEndpoints.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AppGroupEncryptedMediaComponentFfi &&
-          runtimeType == other.runtimeType &&
-          componentId == other.componentId &&
-          component == other.component &&
-          required == other.required &&
-          version == other.version &&
-          mediaFormat == other.mediaFormat &&
-          allowedLocatorKinds == other.allowedLocatorKinds &&
-          defaultBlobEndpoints == other.defaultBlobEndpoints;
+@freezed
+sealed class AppGroupEncryptedMediaComponentFfi
+    with _$AppGroupEncryptedMediaComponentFfi {
+  const factory AppGroupEncryptedMediaComponentFfi({
+    required int componentId,
+    required String component,
+    required bool required,
+    EncryptedMediaVersionFfi? version,
+    required String mediaFormat,
+    required List<String> allowedLocatorKinds,
+    required List<AppBlobEndpointFfi> defaultBlobEndpoints,
+  }) = _AppGroupEncryptedMediaComponentFfi;
 }
 
 /// Coarse, privacy-safe reason a stored group failed session-open hydration and
@@ -917,444 +396,113 @@ enum AppGroupHydrationQuarantineReasonFfi {
   rewindRestoreFailed,
 }
 
-class AppGroupMemberIdsFfi {
-  final String groupIdHex;
-  final List<String> memberIdsHex;
-  final List<String> adminIdsHex;
-
-  const AppGroupMemberIdsFfi({
-    required this.groupIdHex,
-    required this.memberIdsHex,
-    required this.adminIdsHex,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^ memberIdsHex.hashCode ^ adminIdsHex.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AppGroupMemberIdsFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          memberIdsHex == other.memberIdsHex &&
-          adminIdsHex == other.adminIdsHex;
+@freezed
+sealed class AppGroupMemberIdsFfi with _$AppGroupMemberIdsFfi {
+  const factory AppGroupMemberIdsFfi({
+    required String groupIdHex,
+    required List<String> memberIdsHex,
+    required List<String> adminIdsHex,
+  }) = _AppGroupMemberIdsFfi;
 }
 
 /// One member account. An account with several devices in the group is one
 /// record.
-class AppGroupMemberRecordFfi {
-  final String memberIdHex;
-  final String? account;
-  final bool local;
-
-  /// How many of this account's devices are in the group.
-  final int deviceCount;
-
-  const AppGroupMemberRecordFfi({
-    required this.memberIdHex,
-    this.account,
-    required this.local,
-    this.deviceCount = 1,
-  });
-
-  @override
-  int get hashCode =>
-      memberIdHex.hashCode ^
-      account.hashCode ^
-      local.hashCode ^
-      deviceCount.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AppGroupMemberRecordFfi &&
-          runtimeType == other.runtimeType &&
-          memberIdHex == other.memberIdHex &&
-          account == other.account &&
-          local == other.local &&
-          deviceCount == other.deviceCount;
+@freezed
+sealed class AppGroupMemberRecordFfi with _$AppGroupMemberRecordFfi {
+  const factory AppGroupMemberRecordFfi({
+    required String memberIdHex,
+    String? account,
+    required bool local,
+    @Default(1) int deviceCount,
+  }) = _AppGroupMemberRecordFfi;
 }
 
 /// MLS-level group state for the conversation's developer/debug view: the
 /// current epoch, live member count, and the app components the group requires.
-class AppGroupMlsStateFfi {
-  final String groupIdHex;
-  final AppProtocolProfileFfi protocolProfile;
-  final GroupLifecycleStateFfi lifecycleState;
-  final int epoch;
-  final int memberCount;
-  final bool unrecoverable;
-  final Uint16List requiredAppComponents;
-  final bool disbandingEnabled;
-
-  /// True while application messages and all other ordinary outbound group
-  /// work are gated pending terminal convergence.
-  final bool disbanding;
-
-  /// Some account's devices do not support disbanding yet, so it cannot be
-  /// turned on. Every member sees this.
-  final bool hasDisbandingBlockers;
-
-  /// This account's own devices are among them, so updating them helps.
-  final bool ownAccountBlocksDisbanding;
-
-  /// The accounts whose devices do not support disbanding yet, so an admin
-  /// knows whom to ask. Empty unless this account is an active admin.
-  final List<String> disbandingBlockers;
-  final DisbandRequestFfi? disbandRequest;
-
-  /// Convergence stopped retrying a batch that kept failing. New input from
-  /// another member or `retry_group_convergence` resumes it; sends stay
-  /// queued meanwhile.
-  final bool convergenceParked;
-
-  const AppGroupMlsStateFfi({
-    required this.groupIdHex,
-    required this.protocolProfile,
-    required this.lifecycleState,
-    required this.epoch,
-    required this.memberCount,
-    required this.unrecoverable,
-    required this.requiredAppComponents,
-    required this.disbandingEnabled,
-    required this.disbanding,
-    this.hasDisbandingBlockers = false,
-    this.ownAccountBlocksDisbanding = false,
-    required this.disbandingBlockers,
-    this.disbandRequest,
-    this.convergenceParked = false,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      protocolProfile.hashCode ^
-      lifecycleState.hashCode ^
-      epoch.hashCode ^
-      memberCount.hashCode ^
-      unrecoverable.hashCode ^
-      requiredAppComponents.hashCode ^
-      disbandingEnabled.hashCode ^
-      disbanding.hashCode ^
-      hasDisbandingBlockers.hashCode ^
-      ownAccountBlocksDisbanding.hashCode ^
-      disbandingBlockers.hashCode ^
-      disbandRequest.hashCode ^
-      convergenceParked.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AppGroupMlsStateFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          protocolProfile == other.protocolProfile &&
-          lifecycleState == other.lifecycleState &&
-          epoch == other.epoch &&
-          memberCount == other.memberCount &&
-          unrecoverable == other.unrecoverable &&
-          requiredAppComponents == other.requiredAppComponents &&
-          disbandingEnabled == other.disbandingEnabled &&
-          disbanding == other.disbanding &&
-          hasDisbandingBlockers == other.hasDisbandingBlockers &&
-          ownAccountBlocksDisbanding == other.ownAccountBlocksDisbanding &&
-          disbandingBlockers == other.disbandingBlockers &&
-          disbandRequest == other.disbandRequest &&
-          convergenceParked == other.convergenceParked;
+@freezed
+sealed class AppGroupMlsStateFfi with _$AppGroupMlsStateFfi {
+  const factory AppGroupMlsStateFfi({
+    required String groupIdHex,
+    required AppProtocolProfileFfi protocolProfile,
+    required GroupLifecycleStateFfi lifecycleState,
+    required int epoch,
+    required int memberCount,
+    required bool unrecoverable,
+    required Uint16List requiredAppComponents,
+    required bool disbandingEnabled,
+    required bool disbanding,
+    @Default(false) bool hasDisbandingBlockers,
+    @Default(false) bool ownAccountBlocksDisbanding,
+    required List<String> disbandingBlockers,
+    DisbandRequestFfi? disbandRequest,
+    @Default(false) bool convergenceParked,
+  }) = _AppGroupMlsStateFfi;
 }
 
-class AppGroupRecordFfi {
-  final String groupIdHex;
-  final AppProtocolProfileFfi protocolProfile;
-  final String endpoint;
-
-  /// Whether `marmot.group.profile.v1` is present. A present profile may still
-  /// carry empty `name` and `description` fields.
-  final bool profilePresent;
-  final String name;
-  final String description;
-  final List<String> admins;
-  final List<String> relays;
-  final String nostrGroupIdHex;
-
-  /// URL-based group avatar (`marmot.group.avatar-url.v1`), `None` when absent.
-  /// Used when no valid encrypted Blossom image is available. See the shared
-  /// [presentation contract](https://github.com/marmot-protocol/mdk/blob/master/docs/marmot-architecture/further-context/conversation-presentation.md#sources-and-ownership).
-  final String? avatarUrl;
-  final String? avatarDim;
-  final String? avatarThumbhash;
-
-  /// Content hash of the encrypted Blossom avatar
-  /// (`marmot.group.blossom.image.v1`), `None` when absent. Doubles as a
-  /// cache key; fetch + decrypt via `Marmot::download_group_blossom_image`.
-  final String? imageHashHex;
-  final AppGroupEncryptedMediaComponentFfi encryptedMedia;
-
-  /// Per-group disappearing-message retention in seconds
-  /// (`marmot.group.message-retention.v1`). `0` means messages never expire.
-  final int disappearingMessageSecs;
-  final bool archived;
-  final bool pendingConfirmation;
-
-  /// Whether this local group copy is frozen pending verified repair.
-  final bool unrecoverable;
-
-  /// Whether the local account is still a member of this group, and if not,
-  /// whether it left voluntarily or was removed.
-  final SelfMembershipFfi selfMembership;
-
-  /// The local account asked to leave this group and the request has not
-  /// resolved yet. Orthogonal to `self_membership`, which records the locally
-  /// classified departure rather than whether the request resolved — see
-  /// `ChatListRowFfi::leave_request_pending` for the full state table.
-  ///
-  /// Always equal to `leave_requested_at_ms != null`.
-  final bool leaveRequestPending;
-
-  /// When the local account asked to leave, in milliseconds since the Unix
-  /// epoch; `null` when no leave is pending.
-  final int? leaveRequestedAtMs;
-
-  /// The pending leave is blocked: this account is the group's last active
-  /// admin, so the leave cannot finish. Keep rendering it as leaving, and
-  /// offer `Marmot::cancel_leave`. Only true while `leave_request_pending`.
-  final bool leaveBlocked;
-
-  /// Hide/disable the message composer while this is true. It includes both
-  /// this account's durable request and another admin's authenticated
-  /// terminal candidate awaiting convergence.
-  final bool disbanding;
-
-  /// This account's durable request outcome, if any. Another admin's pending
-  /// candidate can make `disbanding` true while this remains `null`.
-  final DisbandRequestFfi? disbandRequest;
-
-  /// Hide the composer permanently for this group id when terminal.
-  final bool disbanded;
-  final String? welcomerAccountIdHex;
-  final String? viaWelcomeMessageIdHex;
-
-  const AppGroupRecordFfi({
-    required this.groupIdHex,
-    required this.protocolProfile,
-    required this.endpoint,
-    required this.profilePresent,
-    required this.name,
-    required this.description,
-    required this.admins,
-    required this.relays,
-    required this.nostrGroupIdHex,
-    this.avatarUrl,
-    this.avatarDim,
-    this.avatarThumbhash,
-    this.imageHashHex,
-    required this.encryptedMedia,
-    required this.disappearingMessageSecs,
-    required this.archived,
-    required this.pendingConfirmation,
-    required this.unrecoverable,
-    required this.selfMembership,
-    required this.leaveRequestPending,
-    this.leaveRequestedAtMs,
-    required this.leaveBlocked,
-    required this.disbanding,
-    this.disbandRequest,
-    required this.disbanded,
-    this.welcomerAccountIdHex,
-    this.viaWelcomeMessageIdHex,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      protocolProfile.hashCode ^
-      endpoint.hashCode ^
-      profilePresent.hashCode ^
-      name.hashCode ^
-      description.hashCode ^
-      admins.hashCode ^
-      relays.hashCode ^
-      nostrGroupIdHex.hashCode ^
-      avatarUrl.hashCode ^
-      avatarDim.hashCode ^
-      avatarThumbhash.hashCode ^
-      imageHashHex.hashCode ^
-      encryptedMedia.hashCode ^
-      disappearingMessageSecs.hashCode ^
-      archived.hashCode ^
-      pendingConfirmation.hashCode ^
-      unrecoverable.hashCode ^
-      selfMembership.hashCode ^
-      leaveRequestPending.hashCode ^
-      leaveRequestedAtMs.hashCode ^
-      leaveBlocked.hashCode ^
-      disbanding.hashCode ^
-      disbandRequest.hashCode ^
-      disbanded.hashCode ^
-      welcomerAccountIdHex.hashCode ^
-      viaWelcomeMessageIdHex.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AppGroupRecordFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          protocolProfile == other.protocolProfile &&
-          endpoint == other.endpoint &&
-          profilePresent == other.profilePresent &&
-          name == other.name &&
-          description == other.description &&
-          admins == other.admins &&
-          relays == other.relays &&
-          nostrGroupIdHex == other.nostrGroupIdHex &&
-          avatarUrl == other.avatarUrl &&
-          avatarDim == other.avatarDim &&
-          avatarThumbhash == other.avatarThumbhash &&
-          imageHashHex == other.imageHashHex &&
-          encryptedMedia == other.encryptedMedia &&
-          disappearingMessageSecs == other.disappearingMessageSecs &&
-          archived == other.archived &&
-          pendingConfirmation == other.pendingConfirmation &&
-          unrecoverable == other.unrecoverable &&
-          selfMembership == other.selfMembership &&
-          leaveRequestPending == other.leaveRequestPending &&
-          leaveRequestedAtMs == other.leaveRequestedAtMs &&
-          leaveBlocked == other.leaveBlocked &&
-          disbanding == other.disbanding &&
-          disbandRequest == other.disbandRequest &&
-          disbanded == other.disbanded &&
-          welcomerAccountIdHex == other.welcomerAccountIdHex &&
-          viaWelcomeMessageIdHex == other.viaWelcomeMessageIdHex;
+@freezed
+sealed class AppGroupRecordFfi with _$AppGroupRecordFfi {
+  const factory AppGroupRecordFfi({
+    required String groupIdHex,
+    required AppProtocolProfileFfi protocolProfile,
+    required String endpoint,
+    required bool profilePresent,
+    required String name,
+    required String description,
+    required List<String> admins,
+    required List<String> relays,
+    required String nostrGroupIdHex,
+    String? avatarUrl,
+    String? avatarDim,
+    String? avatarThumbhash,
+    String? imageHashHex,
+    required AppGroupEncryptedMediaComponentFfi encryptedMedia,
+    required int disappearingMessageSecs,
+    required bool archived,
+    required bool pendingConfirmation,
+    required bool unrecoverable,
+    required SelfMembershipFfi selfMembership,
+    required bool leaveRequestPending,
+    int? leaveRequestedAtMs,
+    required bool leaveBlocked,
+    required bool disbanding,
+    DisbandRequestFfi? disbandRequest,
+    required bool disbanded,
+    String? welcomerAccountIdHex,
+    String? viaWelcomeMessageIdHex,
+  }) = _AppGroupRecordFfi;
 }
 
-class AppMessageRecordFfi {
-  final String messageIdHex;
-  final String direction;
-  final String groupIdHex;
-  final String sender;
-  final String plaintext;
-  final MarkdownDocumentFfi contentTokens;
-
-  /// Nostr `kind` of the inner Marmot app event (9 chat, 7 reaction, …).
-  final int kind;
-
-  /// Nostr `tags` of the inner Marmot app event.
-  final List<MessageTagFfi> tags;
-  final StickerRefFfi? sticker;
-  final int? sourceEpoch;
-
-  /// `None` means no recoverable source-epoch decision (legacy/safe retain).
-  /// `Some(0)` means retention was explicitly disabled.
-  final int? retentionSeconds;
-  final int? retentionExpiresAt;
-
-  /// Sender-authenticated inner app-event timestamp.
-  final int recordedAt;
-
-  /// Local wall-clock time when this device observed the delivery.
-  final int receivedAt;
-
-  /// True when this raw row is retained only as an invalidated tombstone.
-  final bool invalidated;
-
-  const AppMessageRecordFfi({
-    required this.messageIdHex,
-    required this.direction,
-    required this.groupIdHex,
-    required this.sender,
-    required this.plaintext,
-    required this.contentTokens,
-    required this.kind,
-    required this.tags,
-    this.sticker,
-    this.sourceEpoch,
-    this.retentionSeconds,
-    this.retentionExpiresAt,
-    required this.recordedAt,
-    required this.receivedAt,
-    required this.invalidated,
-  });
-
-  @override
-  int get hashCode =>
-      messageIdHex.hashCode ^
-      direction.hashCode ^
-      groupIdHex.hashCode ^
-      sender.hashCode ^
-      plaintext.hashCode ^
-      contentTokens.hashCode ^
-      kind.hashCode ^
-      tags.hashCode ^
-      sticker.hashCode ^
-      sourceEpoch.hashCode ^
-      retentionSeconds.hashCode ^
-      retentionExpiresAt.hashCode ^
-      recordedAt.hashCode ^
-      receivedAt.hashCode ^
-      invalidated.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AppMessageRecordFfi &&
-          runtimeType == other.runtimeType &&
-          messageIdHex == other.messageIdHex &&
-          direction == other.direction &&
-          groupIdHex == other.groupIdHex &&
-          sender == other.sender &&
-          plaintext == other.plaintext &&
-          contentTokens == other.contentTokens &&
-          kind == other.kind &&
-          tags == other.tags &&
-          sticker == other.sticker &&
-          sourceEpoch == other.sourceEpoch &&
-          retentionSeconds == other.retentionSeconds &&
-          retentionExpiresAt == other.retentionExpiresAt &&
-          recordedAt == other.recordedAt &&
-          receivedAt == other.receivedAt &&
-          invalidated == other.invalidated;
+@freezed
+sealed class AppMessageRecordFfi with _$AppMessageRecordFfi {
+  const factory AppMessageRecordFfi({
+    required String messageIdHex,
+    required String direction,
+    required String groupIdHex,
+    required String sender,
+    required String plaintext,
+    required MarkdownDocumentFfi contentTokens,
+    required int kind,
+    required List<MessageTagFfi> tags,
+    StickerRefFfi? sticker,
+    int? sourceEpoch,
+    int? retentionSeconds,
+    int? retentionExpiresAt,
+    required int recordedAt,
+    required int receivedAt,
+    required bool invalidated,
+  }) = _AppMessageRecordFfi;
 }
 
 /// Cumulative counters and duration histogram for one reviewed operation.
-class AppPerformanceOperationSnapshotFfi {
-  /// Operation attempts since process start.
-  final int attempts;
-
-  /// Successful operations since process start.
-  final int successes;
-
-  /// Failed operations since process start.
-  final int failures;
-
-  /// Duration histogram in local monotonic milliseconds.
-  final DurationHistogramSnapshotFfi durationMs;
-
-  const AppPerformanceOperationSnapshotFfi({
-    required this.attempts,
-    required this.successes,
-    required this.failures,
-    required this.durationMs,
-  });
-
-  @override
-  int get hashCode =>
-      attempts.hashCode ^
-      successes.hashCode ^
-      failures.hashCode ^
-      durationMs.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AppPerformanceOperationSnapshotFfi &&
-          runtimeType == other.runtimeType &&
-          attempts == other.attempts &&
-          successes == other.successes &&
-          failures == other.failures &&
-          durationMs == other.durationMs;
+@freezed
+sealed class AppPerformanceOperationSnapshotFfi
+    with _$AppPerformanceOperationSnapshotFfi {
+  const factory AppPerformanceOperationSnapshotFfi({
+    required int attempts,
+    required int successes,
+    required int failures,
+    required DurationHistogramSnapshotFfi durationMs,
+  }) = _AppPerformanceOperationSnapshotFfi;
 }
 
 /// Process-wide app-performance snapshot for host debug/diagnostics surfaces.
@@ -1366,372 +514,93 @@ class AppPerformanceOperationSnapshotFfi {
 /// `marmot_app::AppPerformanceSnapshot` exactly, so adding a phase to the app
 /// telemetry fails this conversion's exhaustive struct literal until the FFI
 /// surface is reviewed and updated in lockstep.
-class AppPerformanceSnapshotFfi {
-  final List<RuntimePerformanceSnapshotFfi> runtimeOperations;
-  final AppPerformanceOperationSnapshotFfi appStart;
-  final AppPerformanceOperationSnapshotFfi directorySubscriptionSync;
-  final AppPerformanceOperationSnapshotFfi accountReconcile;
-  final AppPerformanceOperationSnapshotFfi accountOpen;
-  final AppPerformanceOperationSnapshotFfi accountWorkerReadiness;
-  final AppPerformanceOperationSnapshotFfi accountSessionOpen;
-  final AppPerformanceOperationSnapshotFfi accountGroupHydration;
-  final AppPerformanceOperationSnapshotFfi accountProfileLoad;
-  final AppPerformanceOperationSnapshotFfi accountTransportActivation;
-  final AppPerformanceOperationSnapshotFfi accountSubscriptionRegistration;
-  final AppPerformanceOperationSnapshotFfi accountCatchUp;
-  final AppPerformanceOperationSnapshotFfi accountSync;
-  final AppPerformanceOperationSnapshotFfi accountSetupAdvisoryStep;
-  final AppPerformanceOperationSnapshotFfi
-  accountBootstrapRelayAndFollowPublish;
-  final AppPerformanceOperationSnapshotFfi accountDefaultProfilePublish;
-  final AppPerformanceOperationSnapshotFfi accountInitialKeyPackagePublish;
-
-  /// Overlap between initial KeyPackage publication and initial sync. A
-  /// successful zero-duration sample means publication completed before
-  /// sync began; it is not a missing duration sample.
-  final AppPerformanceOperationSnapshotFfi accountInitialSyncOverlap;
-  final AppPerformanceOperationSnapshotFfi accountSetupIdentityLocal;
-  final AppPerformanceOperationSnapshotFfi accountSetupStorageLocal;
-  final AppPerformanceOperationSnapshotFfi accountSetupProfileLocal;
-  final AppPerformanceOperationSnapshotFfi accountSetupKeyPackageLocal;
-  final AppPerformanceOperationSnapshotFfi accountSetupLocalReadyHandoff;
-  final AppPerformanceOperationSnapshotFfi accountSetupNetworkReady;
-
-  /// Interrupted-migration recovery probes executed since process start.
-  /// Process-wide aggregate: no account, path, or key information.
-  final int sqlcipherMigrationProbeRuns;
-
-  /// Existing-database opens that skipped the recovery probe via a cached
-  /// verdict since process start.
-  final int sqlcipherMigrationProbeSkips;
-  final AppPerformanceOperationSnapshotFfi inboundDeliveryProjection;
-  final AppPerformanceOperationSnapshotFfi outboundMessageSend;
-  final AppPerformanceOperationSnapshotFfi outboundMessageQueueWait;
-  final AppPerformanceOperationSnapshotFfi outboundMessageLocalProjection;
-  final AppPerformanceOperationSnapshotFfi outboundMessageLocalAccept;
-  final AppPerformanceOperationSnapshotFfi outboundMessagePublish;
-  final AppPerformanceOperationSnapshotFfi outboundMessageResponse;
-  final AppPerformanceOperationSnapshotFfi hostOutboundMessageVisible;
-  final AppPerformanceOperationSnapshotFfi hostInboundMessageVisible;
-  final AppPerformanceOperationSnapshotFfi groupCreateQueueWait;
-  final AppPerformanceOperationSnapshotFfi groupCreateKeyPackageLookup;
-  final AppPerformanceOperationSnapshotFfi groupMemberKeyPackagePrewarm;
-  final AppPerformanceOperationSnapshotFfi groupCreateKeyPackageCacheReuse;
-  final AppPerformanceOperationSnapshotFfi
-  groupCreateKeyPackageNetworkResolution;
-  final AppPerformanceOperationSnapshotFfi groupCreateImagePreprocess;
-  final AppPerformanceOperationSnapshotFfi groupCreateImageUpload;
-  final AppPerformanceOperationSnapshotFfi groupCreateMlsPreparePersist;
-  final AppPerformanceOperationSnapshotFfi groupCreatePendingWelcomeIndex;
-  final AppPerformanceOperationSnapshotFfi groupCreateWelcomePublish;
-  final AppPerformanceOperationSnapshotFfi groupCreateLocalProjectionSave;
-  final AppPerformanceOperationSnapshotFfi groupCreateResponseHandoff;
-  final AppPerformanceOperationSnapshotFfi groupCreateSubscriptionRefresh;
-  final AppPerformanceOperationSnapshotFfi groupCreatePostMutationCatchUp;
-  final AppPerformanceOperationSnapshotFfi groupCreateTotalCallerLatency;
-  final AppPerformanceOperationSnapshotFfi groupInviteMembers;
-  final AppPerformanceOperationSnapshotFfi groupInviteKeyPackageLookup;
-  final AppPerformanceOperationSnapshotFfi groupInviteRoutingRefresh;
-  final AppPerformanceOperationSnapshotFfi groupInvitePreSendSync;
-  final AppPerformanceOperationSnapshotFfi groupInviteEnginePublish;
-  final AppPerformanceOperationSnapshotFfi groupInviteLocalRefresh;
-  final AppPerformanceOperationSnapshotFfi groupInviteNotificationTrigger;
-  final AppPerformanceOperationSnapshotFfi groupInviteWelcomePublish;
-  final AppPerformanceOperationSnapshotFfi groupInvitePostMutationCatchUp;
-  final AppPerformanceOperationSnapshotFfi groupPromoteAdmin;
-  final AppPerformanceOperationSnapshotFfi groupDetailsRead;
-  final AppPerformanceOperationSnapshotFfi groupConversationSnapshotRead;
-  final AppPerformanceOperationSnapshotFfi chatListRowRead;
-  final AppPerformanceOperationSnapshotFfi existingDirectConversationRead;
-  final AppPerformanceOperationSnapshotFfi groupMlsStateRead;
-  final AppPerformanceOperationSnapshotFfi groupRosterRead;
-  final AppPerformanceOperationSnapshotFfi groupAcceptInvite;
-  final AppPerformanceOperationSnapshotFfi mediaUpload;
-  final AppPerformanceOperationSnapshotFfi mediaDownload;
-  final AppPerformanceOperationSnapshotFfi mediaDownloadQueueWait;
-  final AppPerformanceOperationSnapshotFfi mediaDownloadPreparation;
-  final AppPerformanceOperationSnapshotFfi mediaDownloadHostSetup;
-  final AppPerformanceOperationSnapshotFfi mediaDownloadResponseHeaders;
-  final AppPerformanceOperationSnapshotFfi mediaDownloadFirstByte;
-  final AppPerformanceOperationSnapshotFfi mediaDownloadBodyTransfer;
-  final AppPerformanceOperationSnapshotFfi mediaDownloadLocatorFailover;
-  final AppPerformanceOperationSnapshotFfi mediaDownloadCiphertextVerify;
-  final AppPerformanceOperationSnapshotFfi mediaDownloadDecrypt;
-  final AppPerformanceOperationSnapshotFfi mediaDownloadPlaintextVerify;
-  final AppPerformanceOperationSnapshotFfi hostSplashReady;
-  final AppPerformanceOperationSnapshotFfi hostForegroundLocalReady;
-
-  const AppPerformanceSnapshotFfi({
-    required this.runtimeOperations,
-    required this.appStart,
-    required this.directorySubscriptionSync,
-    required this.accountReconcile,
-    required this.accountOpen,
-    required this.accountWorkerReadiness,
-    required this.accountSessionOpen,
-    required this.accountGroupHydration,
-    required this.accountProfileLoad,
-    required this.accountTransportActivation,
-    required this.accountSubscriptionRegistration,
-    required this.accountCatchUp,
-    required this.accountSync,
-    required this.accountSetupAdvisoryStep,
-    required this.accountBootstrapRelayAndFollowPublish,
-    required this.accountDefaultProfilePublish,
-    required this.accountInitialKeyPackagePublish,
-    required this.accountInitialSyncOverlap,
-    required this.accountSetupIdentityLocal,
-    required this.accountSetupStorageLocal,
-    required this.accountSetupProfileLocal,
-    required this.accountSetupKeyPackageLocal,
-    required this.accountSetupLocalReadyHandoff,
-    required this.accountSetupNetworkReady,
-    required this.sqlcipherMigrationProbeRuns,
-    required this.sqlcipherMigrationProbeSkips,
-    required this.inboundDeliveryProjection,
-    required this.outboundMessageSend,
-    required this.outboundMessageQueueWait,
-    required this.outboundMessageLocalProjection,
-    required this.outboundMessageLocalAccept,
-    required this.outboundMessagePublish,
-    required this.outboundMessageResponse,
-    required this.hostOutboundMessageVisible,
-    required this.hostInboundMessageVisible,
-    required this.groupCreateQueueWait,
-    required this.groupCreateKeyPackageLookup,
-    required this.groupMemberKeyPackagePrewarm,
-    required this.groupCreateKeyPackageCacheReuse,
-    required this.groupCreateKeyPackageNetworkResolution,
-    required this.groupCreateImagePreprocess,
-    required this.groupCreateImageUpload,
-    required this.groupCreateMlsPreparePersist,
-    required this.groupCreatePendingWelcomeIndex,
-    required this.groupCreateWelcomePublish,
-    required this.groupCreateLocalProjectionSave,
-    required this.groupCreateResponseHandoff,
-    required this.groupCreateSubscriptionRefresh,
-    required this.groupCreatePostMutationCatchUp,
-    required this.groupCreateTotalCallerLatency,
-    required this.groupInviteMembers,
-    required this.groupInviteKeyPackageLookup,
-    required this.groupInviteRoutingRefresh,
-    required this.groupInvitePreSendSync,
-    required this.groupInviteEnginePublish,
-    required this.groupInviteLocalRefresh,
-    required this.groupInviteNotificationTrigger,
-    required this.groupInviteWelcomePublish,
-    required this.groupInvitePostMutationCatchUp,
-    required this.groupPromoteAdmin,
-    required this.groupDetailsRead,
-    required this.groupConversationSnapshotRead,
-    required this.chatListRowRead,
-    required this.existingDirectConversationRead,
-    required this.groupMlsStateRead,
-    required this.groupRosterRead,
-    required this.groupAcceptInvite,
-    required this.mediaUpload,
-    required this.mediaDownload,
-    required this.mediaDownloadQueueWait,
-    required this.mediaDownloadPreparation,
-    required this.mediaDownloadHostSetup,
-    required this.mediaDownloadResponseHeaders,
-    required this.mediaDownloadFirstByte,
-    required this.mediaDownloadBodyTransfer,
-    required this.mediaDownloadLocatorFailover,
-    required this.mediaDownloadCiphertextVerify,
-    required this.mediaDownloadDecrypt,
-    required this.mediaDownloadPlaintextVerify,
-    required this.hostSplashReady,
-    required this.hostForegroundLocalReady,
-  });
-
-  @override
-  int get hashCode =>
-      runtimeOperations.hashCode ^
-      appStart.hashCode ^
-      directorySubscriptionSync.hashCode ^
-      accountReconcile.hashCode ^
-      accountOpen.hashCode ^
-      accountWorkerReadiness.hashCode ^
-      accountSessionOpen.hashCode ^
-      accountGroupHydration.hashCode ^
-      accountProfileLoad.hashCode ^
-      accountTransportActivation.hashCode ^
-      accountSubscriptionRegistration.hashCode ^
-      accountCatchUp.hashCode ^
-      accountSync.hashCode ^
-      accountSetupAdvisoryStep.hashCode ^
-      accountBootstrapRelayAndFollowPublish.hashCode ^
-      accountDefaultProfilePublish.hashCode ^
-      accountInitialKeyPackagePublish.hashCode ^
-      accountInitialSyncOverlap.hashCode ^
-      accountSetupIdentityLocal.hashCode ^
-      accountSetupStorageLocal.hashCode ^
-      accountSetupProfileLocal.hashCode ^
-      accountSetupKeyPackageLocal.hashCode ^
-      accountSetupLocalReadyHandoff.hashCode ^
-      accountSetupNetworkReady.hashCode ^
-      sqlcipherMigrationProbeRuns.hashCode ^
-      sqlcipherMigrationProbeSkips.hashCode ^
-      inboundDeliveryProjection.hashCode ^
-      outboundMessageSend.hashCode ^
-      outboundMessageQueueWait.hashCode ^
-      outboundMessageLocalProjection.hashCode ^
-      outboundMessageLocalAccept.hashCode ^
-      outboundMessagePublish.hashCode ^
-      outboundMessageResponse.hashCode ^
-      hostOutboundMessageVisible.hashCode ^
-      hostInboundMessageVisible.hashCode ^
-      groupCreateQueueWait.hashCode ^
-      groupCreateKeyPackageLookup.hashCode ^
-      groupMemberKeyPackagePrewarm.hashCode ^
-      groupCreateKeyPackageCacheReuse.hashCode ^
-      groupCreateKeyPackageNetworkResolution.hashCode ^
-      groupCreateImagePreprocess.hashCode ^
-      groupCreateImageUpload.hashCode ^
-      groupCreateMlsPreparePersist.hashCode ^
-      groupCreatePendingWelcomeIndex.hashCode ^
-      groupCreateWelcomePublish.hashCode ^
-      groupCreateLocalProjectionSave.hashCode ^
-      groupCreateResponseHandoff.hashCode ^
-      groupCreateSubscriptionRefresh.hashCode ^
-      groupCreatePostMutationCatchUp.hashCode ^
-      groupCreateTotalCallerLatency.hashCode ^
-      groupInviteMembers.hashCode ^
-      groupInviteKeyPackageLookup.hashCode ^
-      groupInviteRoutingRefresh.hashCode ^
-      groupInvitePreSendSync.hashCode ^
-      groupInviteEnginePublish.hashCode ^
-      groupInviteLocalRefresh.hashCode ^
-      groupInviteNotificationTrigger.hashCode ^
-      groupInviteWelcomePublish.hashCode ^
-      groupInvitePostMutationCatchUp.hashCode ^
-      groupPromoteAdmin.hashCode ^
-      groupDetailsRead.hashCode ^
-      groupConversationSnapshotRead.hashCode ^
-      chatListRowRead.hashCode ^
-      existingDirectConversationRead.hashCode ^
-      groupMlsStateRead.hashCode ^
-      groupRosterRead.hashCode ^
-      groupAcceptInvite.hashCode ^
-      mediaUpload.hashCode ^
-      mediaDownload.hashCode ^
-      mediaDownloadQueueWait.hashCode ^
-      mediaDownloadPreparation.hashCode ^
-      mediaDownloadHostSetup.hashCode ^
-      mediaDownloadResponseHeaders.hashCode ^
-      mediaDownloadFirstByte.hashCode ^
-      mediaDownloadBodyTransfer.hashCode ^
-      mediaDownloadLocatorFailover.hashCode ^
-      mediaDownloadCiphertextVerify.hashCode ^
-      mediaDownloadDecrypt.hashCode ^
-      mediaDownloadPlaintextVerify.hashCode ^
-      hostSplashReady.hashCode ^
-      hostForegroundLocalReady.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AppPerformanceSnapshotFfi &&
-          runtimeType == other.runtimeType &&
-          runtimeOperations == other.runtimeOperations &&
-          appStart == other.appStart &&
-          directorySubscriptionSync == other.directorySubscriptionSync &&
-          accountReconcile == other.accountReconcile &&
-          accountOpen == other.accountOpen &&
-          accountWorkerReadiness == other.accountWorkerReadiness &&
-          accountSessionOpen == other.accountSessionOpen &&
-          accountGroupHydration == other.accountGroupHydration &&
-          accountProfileLoad == other.accountProfileLoad &&
-          accountTransportActivation == other.accountTransportActivation &&
-          accountSubscriptionRegistration ==
-              other.accountSubscriptionRegistration &&
-          accountCatchUp == other.accountCatchUp &&
-          accountSync == other.accountSync &&
-          accountSetupAdvisoryStep == other.accountSetupAdvisoryStep &&
-          accountBootstrapRelayAndFollowPublish ==
-              other.accountBootstrapRelayAndFollowPublish &&
-          accountDefaultProfilePublish == other.accountDefaultProfilePublish &&
-          accountInitialKeyPackagePublish ==
-              other.accountInitialKeyPackagePublish &&
-          accountInitialSyncOverlap == other.accountInitialSyncOverlap &&
-          accountSetupIdentityLocal == other.accountSetupIdentityLocal &&
-          accountSetupStorageLocal == other.accountSetupStorageLocal &&
-          accountSetupProfileLocal == other.accountSetupProfileLocal &&
-          accountSetupKeyPackageLocal == other.accountSetupKeyPackageLocal &&
-          accountSetupLocalReadyHandoff ==
-              other.accountSetupLocalReadyHandoff &&
-          accountSetupNetworkReady == other.accountSetupNetworkReady &&
-          sqlcipherMigrationProbeRuns == other.sqlcipherMigrationProbeRuns &&
-          sqlcipherMigrationProbeSkips == other.sqlcipherMigrationProbeSkips &&
-          inboundDeliveryProjection == other.inboundDeliveryProjection &&
-          outboundMessageSend == other.outboundMessageSend &&
-          outboundMessageQueueWait == other.outboundMessageQueueWait &&
-          outboundMessageLocalProjection ==
-              other.outboundMessageLocalProjection &&
-          outboundMessageLocalAccept == other.outboundMessageLocalAccept &&
-          outboundMessagePublish == other.outboundMessagePublish &&
-          outboundMessageResponse == other.outboundMessageResponse &&
-          hostOutboundMessageVisible == other.hostOutboundMessageVisible &&
-          hostInboundMessageVisible == other.hostInboundMessageVisible &&
-          groupCreateQueueWait == other.groupCreateQueueWait &&
-          groupCreateKeyPackageLookup == other.groupCreateKeyPackageLookup &&
-          groupMemberKeyPackagePrewarm == other.groupMemberKeyPackagePrewarm &&
-          groupCreateKeyPackageCacheReuse ==
-              other.groupCreateKeyPackageCacheReuse &&
-          groupCreateKeyPackageNetworkResolution ==
-              other.groupCreateKeyPackageNetworkResolution &&
-          groupCreateImagePreprocess == other.groupCreateImagePreprocess &&
-          groupCreateImageUpload == other.groupCreateImageUpload &&
-          groupCreateMlsPreparePersist == other.groupCreateMlsPreparePersist &&
-          groupCreatePendingWelcomeIndex ==
-              other.groupCreatePendingWelcomeIndex &&
-          groupCreateWelcomePublish == other.groupCreateWelcomePublish &&
-          groupCreateLocalProjectionSave ==
-              other.groupCreateLocalProjectionSave &&
-          groupCreateResponseHandoff == other.groupCreateResponseHandoff &&
-          groupCreateSubscriptionRefresh ==
-              other.groupCreateSubscriptionRefresh &&
-          groupCreatePostMutationCatchUp ==
-              other.groupCreatePostMutationCatchUp &&
-          groupCreateTotalCallerLatency ==
-              other.groupCreateTotalCallerLatency &&
-          groupInviteMembers == other.groupInviteMembers &&
-          groupInviteKeyPackageLookup == other.groupInviteKeyPackageLookup &&
-          groupInviteRoutingRefresh == other.groupInviteRoutingRefresh &&
-          groupInvitePreSendSync == other.groupInvitePreSendSync &&
-          groupInviteEnginePublish == other.groupInviteEnginePublish &&
-          groupInviteLocalRefresh == other.groupInviteLocalRefresh &&
-          groupInviteNotificationTrigger ==
-              other.groupInviteNotificationTrigger &&
-          groupInviteWelcomePublish == other.groupInviteWelcomePublish &&
-          groupInvitePostMutationCatchUp ==
-              other.groupInvitePostMutationCatchUp &&
-          groupPromoteAdmin == other.groupPromoteAdmin &&
-          groupDetailsRead == other.groupDetailsRead &&
-          groupConversationSnapshotRead ==
-              other.groupConversationSnapshotRead &&
-          chatListRowRead == other.chatListRowRead &&
-          existingDirectConversationRead ==
-              other.existingDirectConversationRead &&
-          groupMlsStateRead == other.groupMlsStateRead &&
-          groupRosterRead == other.groupRosterRead &&
-          groupAcceptInvite == other.groupAcceptInvite &&
-          mediaUpload == other.mediaUpload &&
-          mediaDownload == other.mediaDownload &&
-          mediaDownloadQueueWait == other.mediaDownloadQueueWait &&
-          mediaDownloadPreparation == other.mediaDownloadPreparation &&
-          mediaDownloadHostSetup == other.mediaDownloadHostSetup &&
-          mediaDownloadResponseHeaders == other.mediaDownloadResponseHeaders &&
-          mediaDownloadFirstByte == other.mediaDownloadFirstByte &&
-          mediaDownloadBodyTransfer == other.mediaDownloadBodyTransfer &&
-          mediaDownloadLocatorFailover == other.mediaDownloadLocatorFailover &&
-          mediaDownloadCiphertextVerify ==
-              other.mediaDownloadCiphertextVerify &&
-          mediaDownloadDecrypt == other.mediaDownloadDecrypt &&
-          mediaDownloadPlaintextVerify == other.mediaDownloadPlaintextVerify &&
-          hostSplashReady == other.hostSplashReady &&
-          hostForegroundLocalReady == other.hostForegroundLocalReady;
+@freezed
+sealed class AppPerformanceSnapshotFfi with _$AppPerformanceSnapshotFfi {
+  const factory AppPerformanceSnapshotFfi({
+    required List<RuntimePerformanceSnapshotFfi> runtimeOperations,
+    required AppPerformanceOperationSnapshotFfi appStart,
+    required AppPerformanceOperationSnapshotFfi directorySubscriptionSync,
+    required AppPerformanceOperationSnapshotFfi accountReconcile,
+    required AppPerformanceOperationSnapshotFfi accountOpen,
+    required AppPerformanceOperationSnapshotFfi accountWorkerReadiness,
+    required AppPerformanceOperationSnapshotFfi accountSessionOpen,
+    required AppPerformanceOperationSnapshotFfi accountGroupHydration,
+    required AppPerformanceOperationSnapshotFfi accountProfileLoad,
+    required AppPerformanceOperationSnapshotFfi accountTransportActivation,
+    required AppPerformanceOperationSnapshotFfi accountSubscriptionRegistration,
+    required AppPerformanceOperationSnapshotFfi accountCatchUp,
+    required AppPerformanceOperationSnapshotFfi accountSync,
+    required AppPerformanceOperationSnapshotFfi accountSetupAdvisoryStep,
+    required AppPerformanceOperationSnapshotFfi
+    accountBootstrapRelayAndFollowPublish,
+    required AppPerformanceOperationSnapshotFfi accountDefaultProfilePublish,
+    required AppPerformanceOperationSnapshotFfi accountInitialKeyPackagePublish,
+    required AppPerformanceOperationSnapshotFfi accountInitialSyncOverlap,
+    required AppPerformanceOperationSnapshotFfi accountSetupIdentityLocal,
+    required AppPerformanceOperationSnapshotFfi accountSetupStorageLocal,
+    required AppPerformanceOperationSnapshotFfi accountSetupProfileLocal,
+    required AppPerformanceOperationSnapshotFfi accountSetupKeyPackageLocal,
+    required AppPerformanceOperationSnapshotFfi accountSetupLocalReadyHandoff,
+    required AppPerformanceOperationSnapshotFfi accountSetupNetworkReady,
+    required int sqlcipherMigrationProbeRuns,
+    required int sqlcipherMigrationProbeSkips,
+    required AppPerformanceOperationSnapshotFfi inboundDeliveryProjection,
+    required AppPerformanceOperationSnapshotFfi outboundMessageSend,
+    required AppPerformanceOperationSnapshotFfi outboundMessageQueueWait,
+    required AppPerformanceOperationSnapshotFfi outboundMessageLocalProjection,
+    required AppPerformanceOperationSnapshotFfi outboundMessageLocalAccept,
+    required AppPerformanceOperationSnapshotFfi outboundMessagePublish,
+    required AppPerformanceOperationSnapshotFfi outboundMessageResponse,
+    required AppPerformanceOperationSnapshotFfi hostOutboundMessageVisible,
+    required AppPerformanceOperationSnapshotFfi hostInboundMessageVisible,
+    required AppPerformanceOperationSnapshotFfi groupCreateQueueWait,
+    required AppPerformanceOperationSnapshotFfi groupCreateKeyPackageLookup,
+    required AppPerformanceOperationSnapshotFfi groupMemberKeyPackagePrewarm,
+    required AppPerformanceOperationSnapshotFfi groupCreateKeyPackageCacheReuse,
+    required AppPerformanceOperationSnapshotFfi
+    groupCreateKeyPackageNetworkResolution,
+    required AppPerformanceOperationSnapshotFfi groupCreateImagePreprocess,
+    required AppPerformanceOperationSnapshotFfi groupCreateImageUpload,
+    required AppPerformanceOperationSnapshotFfi groupCreateMlsPreparePersist,
+    required AppPerformanceOperationSnapshotFfi groupCreatePendingWelcomeIndex,
+    required AppPerformanceOperationSnapshotFfi groupCreateWelcomePublish,
+    required AppPerformanceOperationSnapshotFfi groupCreateLocalProjectionSave,
+    required AppPerformanceOperationSnapshotFfi groupCreateResponseHandoff,
+    required AppPerformanceOperationSnapshotFfi groupCreateSubscriptionRefresh,
+    required AppPerformanceOperationSnapshotFfi groupCreatePostMutationCatchUp,
+    required AppPerformanceOperationSnapshotFfi groupCreateTotalCallerLatency,
+    required AppPerformanceOperationSnapshotFfi groupInviteMembers,
+    required AppPerformanceOperationSnapshotFfi groupInviteKeyPackageLookup,
+    required AppPerformanceOperationSnapshotFfi groupInviteRoutingRefresh,
+    required AppPerformanceOperationSnapshotFfi groupInvitePreSendSync,
+    required AppPerformanceOperationSnapshotFfi groupInviteEnginePublish,
+    required AppPerformanceOperationSnapshotFfi groupInviteLocalRefresh,
+    required AppPerformanceOperationSnapshotFfi groupInviteNotificationTrigger,
+    required AppPerformanceOperationSnapshotFfi groupInviteWelcomePublish,
+    required AppPerformanceOperationSnapshotFfi groupInvitePostMutationCatchUp,
+    required AppPerformanceOperationSnapshotFfi groupPromoteAdmin,
+    required AppPerformanceOperationSnapshotFfi groupDetailsRead,
+    required AppPerformanceOperationSnapshotFfi groupConversationSnapshotRead,
+    required AppPerformanceOperationSnapshotFfi chatListRowRead,
+    required AppPerformanceOperationSnapshotFfi existingDirectConversationRead,
+    required AppPerformanceOperationSnapshotFfi groupMlsStateRead,
+    required AppPerformanceOperationSnapshotFfi groupRosterRead,
+    required AppPerformanceOperationSnapshotFfi groupAcceptInvite,
+    required AppPerformanceOperationSnapshotFfi mediaUpload,
+    required AppPerformanceOperationSnapshotFfi mediaDownload,
+    required AppPerformanceOperationSnapshotFfi mediaDownloadQueueWait,
+    required AppPerformanceOperationSnapshotFfi mediaDownloadPreparation,
+    required AppPerformanceOperationSnapshotFfi mediaDownloadHostSetup,
+    required AppPerformanceOperationSnapshotFfi mediaDownloadResponseHeaders,
+    required AppPerformanceOperationSnapshotFfi mediaDownloadFirstByte,
+    required AppPerformanceOperationSnapshotFfi mediaDownloadBodyTransfer,
+    required AppPerformanceOperationSnapshotFfi mediaDownloadLocatorFailover,
+    required AppPerformanceOperationSnapshotFfi mediaDownloadCiphertextVerify,
+    required AppPerformanceOperationSnapshotFfi mediaDownloadDecrypt,
+    required AppPerformanceOperationSnapshotFfi mediaDownloadPlaintextVerify,
+    required AppPerformanceOperationSnapshotFfi hostSplashReady,
+    required AppPerformanceOperationSnapshotFfi hostForegroundLocalReady,
+  }) = _AppPerformanceSnapshotFfi;
 }
 
 enum AppProtocolProfileFfi { legacy, current }
@@ -1740,125 +609,50 @@ enum AppProtocolProfileFfi { legacy, current }
 /// rest of the account could open (mdk#151 / #417). Surfaced so the app
 /// can present a per-group recovery flow (mdk#426) distinct from healthy
 /// and archived groups, and offer a non-destructive re-hydration retry.
-class AppQuarantinedGroupFfi {
-  final String groupIdHex;
-  final AppGroupHydrationQuarantineReasonFfi reason;
-
-  const AppQuarantinedGroupFfi({
-    required this.groupIdHex,
-    required this.reason,
-  });
-
-  @override
-  int get hashCode => groupIdHex.hashCode ^ reason.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AppQuarantinedGroupFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          reason == other.reason;
+@freezed
+sealed class AppQuarantinedGroupFfi with _$AppQuarantinedGroupFfi {
+  const factory AppQuarantinedGroupFfi({
+    required String groupIdHex,
+    required AppGroupHydrationQuarantineReasonFfi reason,
+  }) = _AppQuarantinedGroupFfi;
 }
 
 /// Select before runtime startup; HostManaged never discovers demand autonomously.
 enum AttachmentAcquisitionModeFfi { nativeAutomatic, hostManaged }
 
-class AttachmentAutomaticPermissionFfi {
-  final bool images;
-  final bool videos;
-  final bool audio;
-  final bool files;
-
-  const AttachmentAutomaticPermissionFfi({
-    required this.images,
-    required this.videos,
-    required this.audio,
-    required this.files,
-  });
-
-  @override
-  int get hashCode =>
-      images.hashCode ^ videos.hashCode ^ audio.hashCode ^ files.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AttachmentAutomaticPermissionFfi &&
-          runtimeType == other.runtimeType &&
-          images == other.images &&
-          videos == other.videos &&
-          audio == other.audio &&
-          files == other.files;
+@freezed
+sealed class AttachmentAutomaticPermissionFfi
+    with _$AttachmentAutomaticPermissionFfi {
+  const factory AttachmentAutomaticPermissionFfi({
+    required bool images,
+    required bool videos,
+    required bool audio,
+    required bool files,
+  }) = _AttachmentAutomaticPermissionFfi;
 }
 
 /// Original source-slot identity for evicting host-owned attachment derivatives.
-class AttachmentBodyRemovalFfi {
-  final String groupIdHex;
-  final String messageIdHex;
-  final String sourceMessageIdHex;
-  final int attachmentIndex;
-  final AttachmentBodyRemovalStateFfi state;
-
-  const AttachmentBodyRemovalFfi({
-    required this.groupIdHex,
-    required this.messageIdHex,
-    required this.sourceMessageIdHex,
-    required this.attachmentIndex,
-    required this.state,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      messageIdHex.hashCode ^
-      sourceMessageIdHex.hashCode ^
-      attachmentIndex.hashCode ^
-      state.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AttachmentBodyRemovalFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          messageIdHex == other.messageIdHex &&
-          sourceMessageIdHex == other.sourceMessageIdHex &&
-          attachmentIndex == other.attachmentIndex &&
-          state == other.state;
+@freezed
+sealed class AttachmentBodyRemovalFfi with _$AttachmentBodyRemovalFfi {
+  const factory AttachmentBodyRemovalFfi({
+    required String groupIdHex,
+    required String messageIdHex,
+    required String sourceMessageIdHex,
+    required int attachmentIndex,
+    required AttachmentBodyRemovalStateFfi state,
+  }) = _AttachmentBodyRemovalFfi;
 }
 
 /// Bounded durable removal page. Persist `next_cursor` only after processing
 /// removals, or after reconciling the cache when `reset_required` is true.
-class AttachmentBodyRemovalPageFfi {
-  final List<AttachmentBodyRemovalFfi> removals;
-  final String nextCursor;
-  final bool resetRequired;
-  final bool hasMore;
-
-  const AttachmentBodyRemovalPageFfi({
-    required this.removals,
-    required this.nextCursor,
-    required this.resetRequired,
-    required this.hasMore,
-  });
-
-  @override
-  int get hashCode =>
-      removals.hashCode ^
-      nextCursor.hashCode ^
-      resetRequired.hashCode ^
-      hasMore.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AttachmentBodyRemovalPageFfi &&
-          runtimeType == other.runtimeType &&
-          removals == other.removals &&
-          nextCursor == other.nextCursor &&
-          resetRequired == other.resetRequired &&
-          hasMore == other.hasMore;
+@freezed
+sealed class AttachmentBodyRemovalPageFfi with _$AttachmentBodyRemovalPageFfi {
+  const factory AttachmentBodyRemovalPageFfi({
+    required List<AttachmentBodyRemovalFfi> removals,
+    required String nextCursor,
+    required bool resetRequired,
+    required bool hasMore,
+  }) = _AttachmentBodyRemovalPageFfi;
 }
 
 /// Historical reason an attachment's retained body became unavailable.
@@ -1874,135 +668,43 @@ enum AttachmentCategoryFfi { image, video, audio, file, rejected }
 
 enum AttachmentControlFfi { cancel, retry, remove }
 
-class AttachmentDownloadPolicyFfi {
-  final bool automatic;
-  final int retainedBytes;
-  final int diskReserve;
-  final int transferLimit;
-
-  const AttachmentDownloadPolicyFfi({
-    required this.automatic,
-    required this.retainedBytes,
-    required this.diskReserve,
-    required this.transferLimit,
-  });
-
-  @override
-  int get hashCode =>
-      automatic.hashCode ^
-      retainedBytes.hashCode ^
-      diskReserve.hashCode ^
-      transferLimit.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AttachmentDownloadPolicyFfi &&
-          runtimeType == other.runtimeType &&
-          automatic == other.automatic &&
-          retainedBytes == other.retainedBytes &&
-          diskReserve == other.diskReserve &&
-          transferLimit == other.transferLimit;
+@freezed
+sealed class AttachmentDownloadPolicyFfi with _$AttachmentDownloadPolicyFfi {
+  const factory AttachmentDownloadPolicyFfi({
+    required bool automatic,
+    required int retainedBytes,
+    required int diskReserve,
+    required int transferLimit,
+  }) = _AttachmentDownloadPolicyFfi;
 }
 
-class AttachmentEntryFfi {
-  final String messageIdHex;
-  final String sourceMessageIdHex;
-  final String sender;
-  final int timelineAt;
-  final int receivedAt;
-  final int? sourceEpoch;
-  final AttachmentCategoryFfi category;
-
-  /// Exclude InlineEmoji from shared galleries; keep original slots and acquisition intact.
-  final AttachmentRoleFfi role;
-
-  /// Accepted or rejected in original album order, with its original attachment index.
-  final MediaAttachmentOutcomeFfi attachment;
-
-  const AttachmentEntryFfi({
-    required this.messageIdHex,
-    required this.sourceMessageIdHex,
-    required this.sender,
-    required this.timelineAt,
-    required this.receivedAt,
-    this.sourceEpoch,
-    required this.category,
-    required this.role,
-    required this.attachment,
-  });
-
-  @override
-  int get hashCode =>
-      messageIdHex.hashCode ^
-      sourceMessageIdHex.hashCode ^
-      sender.hashCode ^
-      timelineAt.hashCode ^
-      receivedAt.hashCode ^
-      sourceEpoch.hashCode ^
-      category.hashCode ^
-      role.hashCode ^
-      attachment.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AttachmentEntryFfi &&
-          runtimeType == other.runtimeType &&
-          messageIdHex == other.messageIdHex &&
-          sourceMessageIdHex == other.sourceMessageIdHex &&
-          sender == other.sender &&
-          timelineAt == other.timelineAt &&
-          receivedAt == other.receivedAt &&
-          sourceEpoch == other.sourceEpoch &&
-          category == other.category &&
-          role == other.role &&
-          attachment == other.attachment;
+@freezed
+sealed class AttachmentEntryFfi with _$AttachmentEntryFfi {
+  const factory AttachmentEntryFfi({
+    required String messageIdHex,
+    required String sourceMessageIdHex,
+    required String sender,
+    required int timelineAt,
+    required int receivedAt,
+    int? sourceEpoch,
+    required AttachmentCategoryFfi category,
+    required AttachmentRoleFfi role,
+    required MediaAttachmentOutcomeFfi attachment,
+  }) = _AttachmentEntryFfi;
 }
 
 /// A plaintext copy of a retained attachment lent to the host (a handoff
 /// lease). Pass `path` to the OS surface that needs a file, then call
 /// `release_attachment_handoff` with `lease` when it is done.
-class AttachmentHandoffFfi {
-  /// Opaque lease id for `release_attachment_handoff`.
-  final String lease;
-
-  /// Absolute path of the private plaintext copy under the account's
-  /// `handoff/` directory. Valid until the lease is released.
-  final String path;
-  final int byteCount;
-  final String mediaType;
-
-  /// The file's name: the attachment's own name made safe, with an
-  /// extension from the media type when it had none.
-  final String fileName;
-
-  const AttachmentHandoffFfi({
-    required this.lease,
-    required this.path,
-    required this.byteCount,
-    required this.mediaType,
-    required this.fileName,
-  });
-
-  @override
-  int get hashCode =>
-      lease.hashCode ^
-      path.hashCode ^
-      byteCount.hashCode ^
-      mediaType.hashCode ^
-      fileName.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AttachmentHandoffFfi &&
-          runtimeType == other.runtimeType &&
-          lease == other.lease &&
-          path == other.path &&
-          byteCount == other.byteCount &&
-          mediaType == other.mediaType &&
-          fileName == other.fileName;
+@freezed
+sealed class AttachmentHandoffFfi with _$AttachmentHandoffFfi {
+  const factory AttachmentHandoffFfi({
+    required String lease,
+    required String path,
+    required int byteCount,
+    required String mediaType,
+    required String fileName,
+  }) = _AttachmentHandoffFfi;
 }
 
 enum AttachmentHistoryChangeFfi { unchanged, additions, restartRequired }
@@ -2026,74 +728,29 @@ enum AttachmentKeepMediaFfi {
   thirtyDays,
 }
 
-class AttachmentLocalAssetFfi {
-  /// None means no readable retained bytes. It does not mean a download is queued.
-  /// Opaque, account/store/source-bound locator; do not parse or persist it.
-  final String? reference;
-
-  /// Verified full plaintext length, including zero for an available empty file.
-  /// Zero also accompanies an unavailable reference; inspect reference first.
-  final int byteCount;
-
-  const AttachmentLocalAssetFfi({this.reference, required this.byteCount});
-
-  @override
-  int get hashCode => reference.hashCode ^ byteCount.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AttachmentLocalAssetFfi &&
-          runtimeType == other.runtimeType &&
-          reference == other.reference &&
-          byteCount == other.byteCount;
+@freezed
+sealed class AttachmentLocalAssetFfi with _$AttachmentLocalAssetFfi {
+  const factory AttachmentLocalAssetFfi({
+    String? reference,
+    required int byteCount,
+  }) = _AttachmentLocalAssetFfi;
 }
 
-class AttachmentLocalBytesFfi {
-  /// False means discard any partially assembled host result. True with empty
-  /// bytes means EOF, including a verified zero-byte attachment.
-  final bool available;
-  final Uint8List bytes;
-
-  const AttachmentLocalBytesFfi({required this.available, required this.bytes});
-
-  @override
-  int get hashCode => available.hashCode ^ bytes.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AttachmentLocalBytesFfi &&
-          runtimeType == other.runtimeType &&
-          available == other.available &&
-          bytes == other.bytes;
+@freezed
+sealed class AttachmentLocalBytesFfi with _$AttachmentLocalBytesFfi {
+  const factory AttachmentLocalBytesFfi({
+    required bool available,
+    required Uint8List bytes,
+  }) = _AttachmentLocalBytesFfi;
 }
 
-class AttachmentLocalTargetFfi {
-  final String messageIdHex;
-  final String sourceMessageIdHex;
-  final int attachmentIndex;
-
-  const AttachmentLocalTargetFfi({
-    required this.messageIdHex,
-    required this.sourceMessageIdHex,
-    required this.attachmentIndex,
-  });
-
-  @override
-  int get hashCode =>
-      messageIdHex.hashCode ^
-      sourceMessageIdHex.hashCode ^
-      attachmentIndex.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AttachmentLocalTargetFfi &&
-          runtimeType == other.runtimeType &&
-          messageIdHex == other.messageIdHex &&
-          sourceMessageIdHex == other.sourceMessageIdHex &&
-          attachmentIndex == other.attachmentIndex;
+@freezed
+sealed class AttachmentLocalTargetFfi with _$AttachmentLocalTargetFfi {
+  const factory AttachmentLocalTargetFfi({
+    required String messageIdHex,
+    required String sourceMessageIdHex,
+    required int attachmentIndex,
+  }) = _AttachmentLocalTargetFfi;
 }
 
 /// Where moving legacy attachment bodies out of the account database into
@@ -2120,35 +777,14 @@ enum AttachmentMigrationStateFfi {
   compacting,
 }
 
-class AttachmentPageFfi {
-  final List<AttachmentEntryFfi> entries;
-  final AttachmentHistoryVersion version;
-  final AttachmentHistoryCursor? nextCursor;
-  final bool hasMore;
-
-  const AttachmentPageFfi({
-    required this.entries,
-    required this.version,
-    this.nextCursor,
-    required this.hasMore,
-  });
-
-  @override
-  int get hashCode =>
-      entries.hashCode ^
-      version.hashCode ^
-      nextCursor.hashCode ^
-      hasMore.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AttachmentPageFfi &&
-          runtimeType == other.runtimeType &&
-          entries == other.entries &&
-          version == other.version &&
-          nextCursor == other.nextCursor &&
-          hasMore == other.hasMore;
+@freezed
+sealed class AttachmentPageFfi with _$AttachmentPageFfi {
+  const factory AttachmentPageFfi({
+    required List<AttachmentEntryFfi> entries,
+    required AttachmentHistoryVersion version,
+    AttachmentHistoryCursor? nextCursor,
+    required bool hasMore,
+  }) = _AttachmentPageFfi;
 }
 
 @freezed
@@ -2169,94 +805,27 @@ sealed class AttachmentPageReadFfi with _$AttachmentPageReadFfi {
 enum AttachmentRoleFfi { shared, inlineEmoji }
 
 /// Account-wide attachment storage across both body layouts.
-class AttachmentStorageUsageFfi {
-  /// Media-store files, each counted once however many attachments share
-  /// it.
-  final int mediaBytes;
-
-  /// Bodies still in the account database (the legacy layout). They move
-  /// to the media store in the background; their space returns to the
-  /// filesystem only after the database is compacted.
-  final int legacyBytes;
-
-  /// Attachments that read locally now.
-  final int attachmentCount;
-
-  /// The account database file, and the part of it that is free pages.
-  final int databaseBytes;
-  final int databaseFreeBytes;
-
-  /// Moving legacy bodies into the media store.
-  final AttachmentMigrationStateFfi migration;
-
-  /// With `Running`, the legacy bytes still to move; with `Paused`, how
-  /// many more bytes must be free before the move resumes. Otherwise 0.
-  final int migrationBytes;
-
-  /// The avatar and group-image cache, each stored image once. Unlike
-  /// attachments it can be cleared (`clear_avatar_cache`) and is fetched
-  /// again on demand.
-  final int cacheBytes;
-
-  /// Composer-draft attachments staged as media-store files. Freed when
-  /// the draft drops them, is cleared, or is sent.
-  final int draftBytes;
-
-  const AttachmentStorageUsageFfi({
-    required this.mediaBytes,
-    required this.legacyBytes,
-    required this.attachmentCount,
-    required this.databaseBytes,
-    required this.databaseFreeBytes,
-    required this.migration,
-    required this.migrationBytes,
-    required this.cacheBytes,
-    this.draftBytes = 0,
-  });
-
-  @override
-  int get hashCode =>
-      mediaBytes.hashCode ^
-      legacyBytes.hashCode ^
-      attachmentCount.hashCode ^
-      databaseBytes.hashCode ^
-      databaseFreeBytes.hashCode ^
-      migration.hashCode ^
-      migrationBytes.hashCode ^
-      cacheBytes.hashCode ^
-      draftBytes.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AttachmentStorageUsageFfi &&
-          runtimeType == other.runtimeType &&
-          mediaBytes == other.mediaBytes &&
-          legacyBytes == other.legacyBytes &&
-          attachmentCount == other.attachmentCount &&
-          databaseBytes == other.databaseBytes &&
-          databaseFreeBytes == other.databaseFreeBytes &&
-          migration == other.migration &&
-          migrationBytes == other.migrationBytes &&
-          cacheBytes == other.cacheBytes &&
-          draftBytes == other.draftBytes;
+@freezed
+sealed class AttachmentStorageUsageFfi with _$AttachmentStorageUsageFfi {
+  const factory AttachmentStorageUsageFfi({
+    required int mediaBytes,
+    required int legacyBytes,
+    required int attachmentCount,
+    required int databaseBytes,
+    required int databaseFreeBytes,
+    required AttachmentMigrationStateFfi migration,
+    required int migrationBytes,
+    required int cacheBytes,
+    @Default(0) int draftBytes,
+  }) = _AttachmentStorageUsageFfi;
 }
 
-class AttachmentTransferSnapshotFfi {
-  /// Complete replacement in target order, including duplicates; at most 64 entries.
-  final List<AttachmentTransferStatusFfi> items;
-
-  const AttachmentTransferSnapshotFfi({required this.items});
-
-  @override
-  int get hashCode => items.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AttachmentTransferSnapshotFfi &&
-          runtimeType == other.runtimeType &&
-          items == other.items;
+@freezed
+sealed class AttachmentTransferSnapshotFfi
+    with _$AttachmentTransferSnapshotFfi {
+  const factory AttachmentTransferSnapshotFfi({
+    required List<AttachmentTransferStatusFfi> items,
+  }) = _AttachmentTransferSnapshotFfi;
 }
 
 enum AttachmentTransferStateFfi {
@@ -2288,84 +857,28 @@ enum AttachmentTransferStateFfi {
   cleanedBySetting,
 }
 
-class AttachmentTransferStatusFfi {
-  /// Opaque job reference, usable before bytes are ready. Account/store/source-bound.
-  final String? reference;
-  final AttachmentTransferStateFfi state;
-
-  /// A new HTTP body advances this generation; byte counters may then reset.
-  final int attempt;
-  final int received;
-  final int? total;
-  final int? retryAt;
-
-  const AttachmentTransferStatusFfi({
-    this.reference,
-    required this.state,
-    required this.attempt,
-    required this.received,
-    this.total,
-    this.retryAt,
-  });
-
-  @override
-  int get hashCode =>
-      reference.hashCode ^
-      state.hashCode ^
-      attempt.hashCode ^
-      received.hashCode ^
-      total.hashCode ^
-      retryAt.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AttachmentTransferStatusFfi &&
-          runtimeType == other.runtimeType &&
-          reference == other.reference &&
-          state == other.state &&
-          attempt == other.attempt &&
-          received == other.received &&
-          total == other.total &&
-          retryAt == other.retryAt;
+@freezed
+sealed class AttachmentTransferStatusFfi with _$AttachmentTransferStatusFfi {
+  const factory AttachmentTransferStatusFfi({
+    String? reference,
+    required AttachmentTransferStateFfi state,
+    required int attempt,
+    required int received,
+    int? total,
+    int? retryAt,
+  }) = _AttachmentTransferStatusFfi;
 }
 
 /// Undelivered local v5 audit data, as measured at `observed_at_ms`.
-class AuditDeliveryBacklogV5Ffi {
-  final int undeliveredBytes;
-  final int undeliveredSegments;
-  final int gaps;
-
-  /// Recorder wall time (Unix milliseconds) of the oldest undelivered record.
-  final int? oldestUndeliveredAtMs;
-  final int observedAtMs;
-
-  const AuditDeliveryBacklogV5Ffi({
-    required this.undeliveredBytes,
-    required this.undeliveredSegments,
-    required this.gaps,
-    this.oldestUndeliveredAtMs,
-    required this.observedAtMs,
-  });
-
-  @override
-  int get hashCode =>
-      undeliveredBytes.hashCode ^
-      undeliveredSegments.hashCode ^
-      gaps.hashCode ^
-      oldestUndeliveredAtMs.hashCode ^
-      observedAtMs.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AuditDeliveryBacklogV5Ffi &&
-          runtimeType == other.runtimeType &&
-          undeliveredBytes == other.undeliveredBytes &&
-          undeliveredSegments == other.undeliveredSegments &&
-          gaps == other.gaps &&
-          oldestUndeliveredAtMs == other.oldestUndeliveredAtMs &&
-          observedAtMs == other.observedAtMs;
+@freezed
+sealed class AuditDeliveryBacklogV5Ffi with _$AuditDeliveryBacklogV5Ffi {
+  const factory AuditDeliveryBacklogV5Ffi({
+    required int undeliveredBytes,
+    required int undeliveredSegments,
+    required int gaps,
+    int? oldestUndeliveredAtMs,
+    required int observedAtMs,
+  }) = _AuditDeliveryBacklogV5Ffi;
 }
 
 /// Why the most recent v5 delivery attempt for an account failed.
@@ -2400,318 +913,115 @@ enum AuditDeliveryFailureKindV5Ffi {
   internal,
 }
 
-class AuditDeliveryFailureV5Ffi {
-  final AuditDeliveryFailureKindV5Ffi kind;
-
-  /// The receiver's HTTP status, when it answered.
-  final int? httpStatus;
-
-  /// Unix milliseconds.
-  final int atMs;
-
-  const AuditDeliveryFailureV5Ffi({
-    required this.kind,
-    this.httpStatus,
-    required this.atMs,
-  });
-
-  @override
-  int get hashCode => kind.hashCode ^ httpStatus.hashCode ^ atMs.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AuditDeliveryFailureV5Ffi &&
-          runtimeType == other.runtimeType &&
-          kind == other.kind &&
-          httpStatus == other.httpStatus &&
-          atMs == other.atMs;
+@freezed
+sealed class AuditDeliveryFailureV5Ffi with _$AuditDeliveryFailureV5Ffi {
+  const factory AuditDeliveryFailureV5Ffi({
+    required AuditDeliveryFailureKindV5Ffi kind,
+    int? httpStatus,
+    required int atMs,
+  }) = _AuditDeliveryFailureV5Ffi;
 }
 
 /// Per-account v5 OTLP audit delivery status.
-class AuditDeliveryStatusV5Ffi {
-  final String accountRef;
-  final bool destinationConfigured;
-
-  /// Unix milliseconds of the last attempt that delivered or found nothing left.
-  final int? lastSuccessAtMs;
-  final AuditDeliveryFailureV5Ffi? lastFailure;
-  final int consecutiveFailures;
-  final int rejectedBatches;
-
-  /// Automatic delivery is paused after a receiver block until the host
-  /// changes the configuration or runs a manual tracker update.
-  final bool paused;
-  final AuditDeliveryBacklogV5Ffi? backlog;
-
-  const AuditDeliveryStatusV5Ffi({
-    required this.accountRef,
-    required this.destinationConfigured,
-    this.lastSuccessAtMs,
-    this.lastFailure,
-    required this.consecutiveFailures,
-    required this.rejectedBatches,
-    required this.paused,
-    this.backlog,
-  });
-
-  @override
-  int get hashCode =>
-      accountRef.hashCode ^
-      destinationConfigured.hashCode ^
-      lastSuccessAtMs.hashCode ^
-      lastFailure.hashCode ^
-      consecutiveFailures.hashCode ^
-      rejectedBatches.hashCode ^
-      paused.hashCode ^
-      backlog.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AuditDeliveryStatusV5Ffi &&
-          runtimeType == other.runtimeType &&
-          accountRef == other.accountRef &&
-          destinationConfigured == other.destinationConfigured &&
-          lastSuccessAtMs == other.lastSuccessAtMs &&
-          lastFailure == other.lastFailure &&
-          consecutiveFailures == other.consecutiveFailures &&
-          rejectedBatches == other.rejectedBatches &&
-          paused == other.paused &&
-          backlog == other.backlog;
+@freezed
+sealed class AuditDeliveryStatusV5Ffi with _$AuditDeliveryStatusV5Ffi {
+  const factory AuditDeliveryStatusV5Ffi({
+    required String accountRef,
+    required bool destinationConfigured,
+    int? lastSuccessAtMs,
+    AuditDeliveryFailureV5Ffi? lastFailure,
+    required int consecutiveFailures,
+    required int rejectedBatches,
+    required bool paused,
+    AuditDeliveryBacklogV5Ffi? backlog,
+  }) = _AuditDeliveryStatusV5Ffi;
 }
 
-class AuditLogDeleteResultFfi {
-  /// `true` when a live recorder was rotated and is already recording to a
-  /// fresh file; `false` when the file was simply removed (no live recorder,
-  /// or audit logging off).
-  final bool stillRecording;
-
-  const AuditLogDeleteResultFfi({required this.stillRecording});
-
-  @override
-  int get hashCode => stillRecording.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AuditLogDeleteResultFfi &&
-          runtimeType == other.runtimeType &&
-          stillRecording == other.stillRecording;
+@freezed
+sealed class AuditLogDeleteResultFfi with _$AuditLogDeleteResultFfi {
+  const factory AuditLogDeleteResultFfi({required bool stillRecording}) =
+      _AuditLogDeleteResultFfi;
 }
 
-class AuditLogFileFfi {
-  final String accountRef;
-  final String path;
-  final String fileName;
-  final int sizeBytes;
-  final int? modifiedAtMs;
-
-  const AuditLogFileFfi({
-    required this.accountRef,
-    required this.path,
-    required this.fileName,
-    required this.sizeBytes,
-    this.modifiedAtMs,
-  });
-
-  @override
-  int get hashCode =>
-      accountRef.hashCode ^
-      path.hashCode ^
-      fileName.hashCode ^
-      sizeBytes.hashCode ^
-      modifiedAtMs.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AuditLogFileFfi &&
-          runtimeType == other.runtimeType &&
-          accountRef == other.accountRef &&
-          path == other.path &&
-          fileName == other.fileName &&
-          sizeBytes == other.sizeBytes &&
-          modifiedAtMs == other.modifiedAtMs;
+@freezed
+sealed class AuditLogFileFfi with _$AuditLogFileFfi {
+  const factory AuditLogFileFfi({
+    required String accountRef,
+    required String path,
+    required String fileName,
+    required int sizeBytes,
+    int? modifiedAtMs,
+  }) = _AuditLogFileFfi;
 }
 
 /// Local audit-log retention. Files older than `max_age_days` (1 to 30) are
 /// deleted, delivered or not. Above `max_bytes_per_account` (at least 16 MiB),
 /// the oldest sealed segments are deleted only once v5 delivery accepted them,
 /// or when the account has no v5 delivery to wait for.
-class AuditLogRetentionFfi {
-  final int maxAgeDays;
-  final int maxBytesPerAccount;
-
-  const AuditLogRetentionFfi({
-    required this.maxAgeDays,
-    required this.maxBytesPerAccount,
-  });
-
-  @override
-  int get hashCode => maxAgeDays.hashCode ^ maxBytesPerAccount.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AuditLogRetentionFfi &&
-          runtimeType == other.runtimeType &&
-          maxAgeDays == other.maxAgeDays &&
-          maxBytesPerAccount == other.maxBytesPerAccount;
+@freezed
+sealed class AuditLogRetentionFfi with _$AuditLogRetentionFfi {
+  const factory AuditLogRetentionFfi({
+    required int maxAgeDays,
+    required int maxBytesPerAccount,
+  }) = _AuditLogRetentionFfi;
 }
 
-class AuditLogSettingsFfi {
-  final bool enabled;
-
-  const AuditLogSettingsFfi({required this.enabled});
-
-  @override
-  int get hashCode => enabled.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AuditLogSettingsFfi &&
-          runtimeType == other.runtimeType &&
-          enabled == other.enabled;
+@freezed
+sealed class AuditLogSettingsFfi with _$AuditLogSettingsFfi {
+  const factory AuditLogSettingsFfi({required bool enabled}) =
+      _AuditLogSettingsFfi;
 }
 
 /// Source metadata recorded in each new audit recorder's `source_context`
 /// row. Every field is optional and trimmed; blank becomes `None`.
-class AuditLogSourceFfi {
-  /// System model identifier (for example `iPhone17,3`); never a
-  /// user-assigned device name, hostname, or serial number.
-  final String? hardwareModel;
-  final String? platform;
-  final String? appVersion;
-
-  const AuditLogSourceFfi({this.hardwareModel, this.platform, this.appVersion});
-
-  @override
-  int get hashCode =>
-      hardwareModel.hashCode ^ platform.hashCode ^ appVersion.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AuditLogSourceFfi &&
-          runtimeType == other.runtimeType &&
-          hardwareModel == other.hardwareModel &&
-          platform == other.platform &&
-          appVersion == other.appVersion;
+@freezed
+sealed class AuditLogSourceFfi with _$AuditLogSourceFfi {
+  const factory AuditLogSourceFfi({
+    String? hardwareModel,
+    String? platform,
+    String? appVersion,
+  }) = _AuditLogSourceFfi;
 }
 
 /// Result of one manual tracker pass.
-class AuditLogTrackerUpdateResultV5Ffi {
-  /// Whether audit logging is enabled.
-  final bool enabled;
-
-  /// The v5 OTLP delivery pass; `None` when no destination is configured.
-  final AuditOtlpTrackerResultV5Ffi? v5;
-
-  const AuditLogTrackerUpdateResultV5Ffi({required this.enabled, this.v5});
-
-  @override
-  int get hashCode => enabled.hashCode ^ v5.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AuditLogTrackerUpdateResultV5Ffi &&
-          runtimeType == other.runtimeType &&
-          enabled == other.enabled &&
-          v5 == other.v5;
+@freezed
+sealed class AuditLogTrackerUpdateResultV5Ffi
+    with _$AuditLogTrackerUpdateResultV5Ffi {
+  const factory AuditLogTrackerUpdateResultV5Ffi({
+    required bool enabled,
+    AuditOtlpTrackerResultV5Ffi? v5,
+  }) = _AuditLogTrackerUpdateResultV5Ffi;
 }
 
-class AuditOtlpConfigV5Ffi {
-  final bool enabled;
-  final String? destination;
-  final String? endpoint;
-  final String? authorizationBearerToken;
-  final bool allowLoopbackDev;
-
-  const AuditOtlpConfigV5Ffi({
-    required this.enabled,
-    this.destination,
-    this.endpoint,
-    this.authorizationBearerToken,
-    required this.allowLoopbackDev,
-  });
-
-  @override
-  int get hashCode =>
-      enabled.hashCode ^
-      destination.hashCode ^
-      endpoint.hashCode ^
-      authorizationBearerToken.hashCode ^
-      allowLoopbackDev.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AuditOtlpConfigV5Ffi &&
-          runtimeType == other.runtimeType &&
-          enabled == other.enabled &&
-          destination == other.destination &&
-          endpoint == other.endpoint &&
-          authorizationBearerToken == other.authorizationBearerToken &&
-          allowLoopbackDev == other.allowLoopbackDev;
+@freezed
+sealed class AuditOtlpConfigV5Ffi with _$AuditOtlpConfigV5Ffi {
+  const factory AuditOtlpConfigV5Ffi({
+    required bool enabled,
+    String? destination,
+    String? endpoint,
+    String? authorizationBearerToken,
+    required bool allowLoopbackDev,
+  }) = _AuditOtlpConfigV5Ffi;
 }
 
-class AuditOtlpTrackerResultV5Ffi {
-  final int acceptedBatches;
-  final int pendingAccounts;
-  final int blockedAccounts;
-  final int idleAccounts;
-  final String? skippedReason;
-
-  const AuditOtlpTrackerResultV5Ffi({
-    required this.acceptedBatches,
-    required this.pendingAccounts,
-    required this.blockedAccounts,
-    required this.idleAccounts,
-    this.skippedReason,
-  });
-
-  @override
-  int get hashCode =>
-      acceptedBatches.hashCode ^
-      pendingAccounts.hashCode ^
-      blockedAccounts.hashCode ^
-      idleAccounts.hashCode ^
-      skippedReason.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AuditOtlpTrackerResultV5Ffi &&
-          runtimeType == other.runtimeType &&
-          acceptedBatches == other.acceptedBatches &&
-          pendingAccounts == other.pendingAccounts &&
-          blockedAccounts == other.blockedAccounts &&
-          idleAccounts == other.idleAccounts &&
-          skippedReason == other.skippedReason;
+@freezed
+sealed class AuditOtlpTrackerResultV5Ffi with _$AuditOtlpTrackerResultV5Ffi {
+  const factory AuditOtlpTrackerResultV5Ffi({
+    required int acceptedBatches,
+    required int pendingAccounts,
+    required int blockedAccounts,
+    required int idleAccounts,
+    String? skippedReason,
+  }) = _AuditOtlpTrackerResultV5Ffi;
 }
 
-class AutomaticAttachmentRequestFfi {
-  final AttachmentTransferStatusFfi status;
-  final bool newlyQueued;
-
-  const AutomaticAttachmentRequestFfi({
-    required this.status,
-    required this.newlyQueued,
-  });
-
-  @override
-  int get hashCode => status.hashCode ^ newlyQueued.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AutomaticAttachmentRequestFfi &&
-          runtimeType == other.runtimeType &&
-          status == other.status &&
-          newlyQueued == other.newlyQueued;
+@freezed
+sealed class AutomaticAttachmentRequestFfi
+    with _$AutomaticAttachmentRequestFfi {
+  const factory AutomaticAttachmentRequestFfi({
+    required AttachmentTransferStatusFfi status,
+    required bool newlyQueued,
+  }) = _AutomaticAttachmentRequestFfi;
 }
 
 enum AvatarAcquisitionStateFfi {
@@ -2722,186 +1032,68 @@ enum AvatarAcquisitionStateFfi {
   blocked,
 }
 
-class AvatarAssetFfi {
-  final String target;
-  final String? reference;
-  final AvatarAvailabilityFfi availability;
-  final AvatarAcquisitionStateFfi? acquisition;
-  final int contentRevision;
-  final int byteCount;
-
-  const AvatarAssetFfi({
-    required this.target,
-    this.reference,
-    required this.availability,
-    this.acquisition,
-    required this.contentRevision,
-    required this.byteCount,
-  });
-
-  @override
-  int get hashCode =>
-      target.hashCode ^
-      reference.hashCode ^
-      availability.hashCode ^
-      acquisition.hashCode ^
-      contentRevision.hashCode ^
-      byteCount.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AvatarAssetFfi &&
-          runtimeType == other.runtimeType &&
-          target == other.target &&
-          reference == other.reference &&
-          availability == other.availability &&
-          acquisition == other.acquisition &&
-          contentRevision == other.contentRevision &&
-          byteCount == other.byteCount;
+@freezed
+sealed class AvatarAssetFfi with _$AvatarAssetFfi {
+  const factory AvatarAssetFfi({
+    required String target,
+    String? reference,
+    required AvatarAvailabilityFfi availability,
+    AvatarAcquisitionStateFfi? acquisition,
+    required int contentRevision,
+    required int byteCount,
+  }) = _AvatarAssetFfi;
 }
 
 enum AvatarAvailabilityFfi { missing, ready, stale, invalidated }
 
-class AvatarBytesFfi {
-  final String reference;
-  final AvatarAvailabilityFfi availability;
-  final int contentRevision;
-  final int byteCount;
-  final bool deferred;
-
-  /// Empty unless a complete validated cache entry fit the batch budget.
-  final Uint8List bytes;
-  final String? mediaType;
-  final int width;
-  final int height;
-
-  const AvatarBytesFfi({
-    required this.reference,
-    required this.availability,
-    required this.contentRevision,
-    required this.byteCount,
-    required this.deferred,
-    required this.bytes,
-    this.mediaType,
-    required this.width,
-    required this.height,
-  });
-
-  @override
-  int get hashCode =>
-      reference.hashCode ^
-      availability.hashCode ^
-      contentRevision.hashCode ^
-      byteCount.hashCode ^
-      deferred.hashCode ^
-      bytes.hashCode ^
-      mediaType.hashCode ^
-      width.hashCode ^
-      height.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AvatarBytesFfi &&
-          runtimeType == other.runtimeType &&
-          reference == other.reference &&
-          availability == other.availability &&
-          contentRevision == other.contentRevision &&
-          byteCount == other.byteCount &&
-          deferred == other.deferred &&
-          bytes == other.bytes &&
-          mediaType == other.mediaType &&
-          width == other.width &&
-          height == other.height;
+@freezed
+sealed class AvatarBytesFfi with _$AvatarBytesFfi {
+  const factory AvatarBytesFfi({
+    required String reference,
+    required AvatarAvailabilityFfi availability,
+    required int contentRevision,
+    required int byteCount,
+    required bool deferred,
+    required Uint8List bytes,
+    String? mediaType,
+    required int width,
+    required int height,
+  }) = _AvatarBytesFfi;
 }
 
 /// Completion of one existing or newly admitted due pass, not a publication receipt.
 enum BackgroundBackupOutcomeFfi { notStarted, finishedAttempt }
 
-class BackgroundNotificationCollectionFfi {
-  final NotificationCollectionStatusFfi status;
-  final List<NotificationUpdateFfi> notifications;
-  final String? error;
-
-  const BackgroundNotificationCollectionFfi({
-    required this.status,
-    required this.notifications,
-    this.error,
-  });
-
-  @override
-  int get hashCode => status.hashCode ^ notifications.hashCode ^ error.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is BackgroundNotificationCollectionFfi &&
-          runtimeType == other.runtimeType &&
-          status == other.status &&
-          notifications == other.notifications &&
-          error == other.error;
+@freezed
+sealed class BackgroundNotificationCollectionFfi
+    with _$BackgroundNotificationCollectionFfi {
+  const factory BackgroundNotificationCollectionFfi({
+    required NotificationCollectionStatusFfi status,
+    required List<NotificationUpdateFfi> notifications,
+    String? error,
+  }) = _BackgroundNotificationCollectionFfi;
 }
 
 /// Private availability metadata for a current chat, not proof that any
 /// blob remains downloadable or that account history is complete.
-class BackupHistoryAvailabilityFfi {
-  final String recoveryPublicKeyHex;
-  final int newestWrittenAt;
-  final int backups;
-
-  const BackupHistoryAvailabilityFfi({
-    required this.recoveryPublicKeyHex,
-    required this.newestWrittenAt,
-    required this.backups,
-  });
-
-  @override
-  int get hashCode =>
-      recoveryPublicKeyHex.hashCode ^
-      newestWrittenAt.hashCode ^
-      backups.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is BackupHistoryAvailabilityFfi &&
-          runtimeType == other.runtimeType &&
-          recoveryPublicKeyHex == other.recoveryPublicKeyHex &&
-          newestWrittenAt == other.newestWrittenAt &&
-          backups == other.backups;
+@freezed
+sealed class BackupHistoryAvailabilityFfi with _$BackupHistoryAvailabilityFfi {
+  const factory BackupHistoryAvailabilityFfi({
+    required String recoveryPublicKeyHex,
+    required int newestWrittenAt,
+    required int backups,
+  }) = _BackupHistoryAvailabilityFfi;
 }
 
 /// Identity of an archive, not proof of original writer/authorship or past membership.
-class BackupHistorySourceFfi {
-  final String recoveryPublicKeyHex;
-  final String backupIdHex;
-  final String headSha256Hex;
-  final int writtenAt;
-
-  const BackupHistorySourceFfi({
-    required this.recoveryPublicKeyHex,
-    required this.backupIdHex,
-    required this.headSha256Hex,
-    required this.writtenAt,
-  });
-
-  @override
-  int get hashCode =>
-      recoveryPublicKeyHex.hashCode ^
-      backupIdHex.hashCode ^
-      headSha256Hex.hashCode ^
-      writtenAt.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is BackupHistorySourceFfi &&
-          runtimeType == other.runtimeType &&
-          recoveryPublicKeyHex == other.recoveryPublicKeyHex &&
-          backupIdHex == other.backupIdHex &&
-          headSha256Hex == other.headSha256Hex &&
-          writtenAt == other.writtenAt;
+@freezed
+sealed class BackupHistorySourceFfi with _$BackupHistorySourceFfi {
+  const factory BackupHistorySourceFfi({
+    required String recoveryPublicKeyHex,
+    required String backupIdHex,
+    required String headSha256Hex,
+    required int writtenAt,
+  }) = _BackupHistorySourceFfi;
 }
 
 enum BackupRestorePhaseFfi {
@@ -2915,115 +1107,43 @@ enum BackupRestorePhaseFfi {
 }
 
 /// Aggregate facts, never words, keys, content or a restore receipt.
-class BackupRestoreStatusFfi {
-  final String? operation;
-  final BackupRestorePhaseFfi phase;
-  final int importedBundles;
-  final int importedEvents;
-  final int failedArchives;
-  final int failedBundles;
-  final int skippedBundles;
-  final int revision;
-
-  const BackupRestoreStatusFfi({
-    this.operation,
-    required this.phase,
-    required this.importedBundles,
-    required this.importedEvents,
-    required this.failedArchives,
-    required this.failedBundles,
-    required this.skippedBundles,
-    required this.revision,
-  });
-
-  @override
-  int get hashCode =>
-      operation.hashCode ^
-      phase.hashCode ^
-      importedBundles.hashCode ^
-      importedEvents.hashCode ^
-      failedArchives.hashCode ^
-      failedBundles.hashCode ^
-      skippedBundles.hashCode ^
-      revision.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is BackupRestoreStatusFfi &&
-          runtimeType == other.runtimeType &&
-          operation == other.operation &&
-          phase == other.phase &&
-          importedBundles == other.importedBundles &&
-          importedEvents == other.importedEvents &&
-          failedArchives == other.failedArchives &&
-          failedBundles == other.failedBundles &&
-          skippedBundles == other.skippedBundles &&
-          revision == other.revision;
+@freezed
+sealed class BackupRestoreStatusFfi with _$BackupRestoreStatusFfi {
+  const factory BackupRestoreStatusFfi({
+    String? operation,
+    required BackupRestorePhaseFfi phase,
+    required int importedBundles,
+    required int importedEvents,
+    required int failedArchives,
+    required int failedBundles,
+    required int skippedBundles,
+    required int revision,
+  }) = _BackupRestoreStatusFfi;
 }
 
-class BackupSettingsFfi {
-  final bool enabled;
-  final bool thisDeviceWrites;
-
-  const BackupSettingsFfi({
-    required this.enabled,
-    required this.thisDeviceWrites,
-  });
-
-  @override
-  int get hashCode => enabled.hashCode ^ thisDeviceWrites.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is BackupSettingsFfi &&
-          runtimeType == other.runtimeType &&
-          enabled == other.enabled &&
-          thisDeviceWrites == other.thisDeviceWrites;
+@freezed
+sealed class BackupSettingsFfi with _$BackupSettingsFfi {
+  const factory BackupSettingsFfi({
+    required bool enabled,
+    required bool thisDeviceWrites,
+  }) = _BackupSettingsFfi;
 }
 
-class BlockListSnapshotFfi {
-  final int revision;
-  final List<BlockedUserFfi> users;
-
-  const BlockListSnapshotFfi({required this.revision, required this.users});
-
-  @override
-  int get hashCode => revision.hashCode ^ users.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is BlockListSnapshotFfi &&
-          runtimeType == other.runtimeType &&
-          revision == other.revision &&
-          users == other.users;
+@freezed
+sealed class BlockListSnapshotFfi with _$BlockListSnapshotFfi {
+  const factory BlockListSnapshotFfi({
+    required int revision,
+    required List<BlockedUserFfi> users,
+  }) = _BlockListSnapshotFfi;
 }
 
-class BlockedUserFfi {
-  final String publicKey;
-  final bool isPrivate;
-  final int createdAtMs;
-
-  const BlockedUserFfi({
-    required this.publicKey,
-    required this.isPrivate,
-    required this.createdAtMs,
-  });
-
-  @override
-  int get hashCode =>
-      publicKey.hashCode ^ isPrivate.hashCode ^ createdAtMs.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is BlockedUserFfi &&
-          runtimeType == other.runtimeType &&
-          publicKey == other.publicKey &&
-          isPrivate == other.isPrivate &&
-          createdAtMs == other.createdAtMs;
+@freezed
+sealed class BlockedUserFfi with _$BlockedUserFfi {
+  const factory BlockedUserFfi({
+    required String publicKey,
+    required bool isPrivate,
+    required int createdAtMs,
+  }) = _BlockedUserFfi;
 }
 
 /// One row of [`crate::Marmot::cached_identity_projections`].
@@ -3031,96 +1151,40 @@ class BlockedUserFfi {
 /// `profile` is the only signal that remotely cached kind:0 metadata is
 /// available. `resolved_name` may come from a local account label and must not
 /// be treated as remote identity.
-class CachedIdentityProjectionFfi {
-  final String requestedId;
-  final String? accountIdHex;
-  final UserProfileMetadataFfi? profile;
-  final String? localLabel;
-  final String? resolvedName;
-
-  const CachedIdentityProjectionFfi({
-    required this.requestedId,
-    this.accountIdHex,
-    this.profile,
-    this.localLabel,
-    this.resolvedName,
-  });
-
-  @override
-  int get hashCode =>
-      requestedId.hashCode ^
-      accountIdHex.hashCode ^
-      profile.hashCode ^
-      localLabel.hashCode ^
-      resolvedName.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is CachedIdentityProjectionFfi &&
-          runtimeType == other.runtimeType &&
-          requestedId == other.requestedId &&
-          accountIdHex == other.accountIdHex &&
-          profile == other.profile &&
-          localLabel == other.localLabel &&
-          resolvedName == other.resolvedName;
+@freezed
+sealed class CachedIdentityProjectionFfi with _$CachedIdentityProjectionFfi {
+  const factory CachedIdentityProjectionFfi({
+    required String requestedId,
+    String? accountIdHex,
+    UserProfileMetadataFfi? profile,
+    String? localLabel,
+    String? resolvedName,
+  }) = _CachedIdentityProjectionFfi;
 }
 
 /// One chat's retained attachment storage. A stored file counts once per
 /// chat however many of its attachments share it; content shared with other
 /// chats counts in each.
-class ChatAttachmentUsageFfi {
-  final String groupIdHex;
-  final int bytes;
-  final int attachmentCount;
-
-  const ChatAttachmentUsageFfi({
-    required this.groupIdHex,
-    required this.bytes,
-    required this.attachmentCount,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^ bytes.hashCode ^ attachmentCount.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ChatAttachmentUsageFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          bytes == other.bytes &&
-          attachmentCount == other.attachmentCount;
+@freezed
+sealed class ChatAttachmentUsageFfi with _$ChatAttachmentUsageFfi {
+  const factory ChatAttachmentUsageFfi({
+    required String groupIdHex,
+    required int bytes,
+    required int attachmentCount,
+  }) = _ChatAttachmentUsageFfi;
 }
 
 /// One of this device's chats that takes no device of this account.
 /// `activation` is the `activation` of the chat's `account_devices_activation`
 /// answer: what an `AccountDevicesOff` chat waits on, `AlreadyEnabled` for the
 /// others.
-class ChatClosedToLinkedDevicesFfi {
-  final String groupIdHex;
-  final ChatClosedToLinkedDevicesReasonFfi reason;
-  final AccountDevicesActivationFfi activation;
-
-  const ChatClosedToLinkedDevicesFfi({
-    required this.groupIdHex,
-    required this.reason,
-    required this.activation,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^ reason.hashCode ^ activation.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ChatClosedToLinkedDevicesFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          reason == other.reason &&
-          activation == other.activation;
+@freezed
+sealed class ChatClosedToLinkedDevicesFfi with _$ChatClosedToLinkedDevicesFfi {
+  const factory ChatClosedToLinkedDevicesFfi({
+    required String groupIdHex,
+    required ChatClosedToLinkedDevicesReasonFfi reason,
+    required AccountDevicesActivationFfi activation,
+  }) = _ChatClosedToLinkedDevicesFfi;
 }
 
 /// Why a chat takes no device of this account.
@@ -3141,22 +1205,12 @@ enum ChatConversationKindFfi { unknown, direct, group }
 
 /// A held chat whose history from another device is arriving or has
 /// arrived.
-class ChatHistoryImportFfi {
-  final String groupIdHex;
-  final ChatHistoryImportStateFfi state;
-
-  const ChatHistoryImportFfi({required this.groupIdHex, required this.state});
-
-  @override
-  int get hashCode => groupIdHex.hashCode ^ state.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ChatHistoryImportFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          state == other.state;
+@freezed
+sealed class ChatHistoryImportFfi with _$ChatHistoryImportFfi {
+  const factory ChatHistoryImportFfi({
+    required String groupIdHex,
+    required ChatHistoryImportStateFfi state,
+  }) = _ChatHistoryImportFfi;
 }
 
 @freezed
@@ -3205,39 +1259,15 @@ enum ChatListAttachmentKindFfi { photo, video, audio, file, mixed }
 /// record types (e.g. Kotlin data classes) whose default `toString` prints
 /// all fields, and `#[uniffi::export(Debug)]` on records requires uniffi
 /// &gt;= 0.29. Host apps must not log this record until that upgrade lands.
-class ChatListAvatarFfi {
-  final String imageHashHex;
-  final String imageKeyHex;
-  final String imageNonceHex;
-  final String imageUploadKeyHex;
-  final String? mediaType;
-
-  const ChatListAvatarFfi({
-    required this.imageHashHex,
-    required this.imageKeyHex,
-    required this.imageNonceHex,
-    required this.imageUploadKeyHex,
-    this.mediaType,
-  });
-
-  @override
-  int get hashCode =>
-      imageHashHex.hashCode ^
-      imageKeyHex.hashCode ^
-      imageNonceHex.hashCode ^
-      imageUploadKeyHex.hashCode ^
-      mediaType.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ChatListAvatarFfi &&
-          runtimeType == other.runtimeType &&
-          imageHashHex == other.imageHashHex &&
-          imageKeyHex == other.imageKeyHex &&
-          imageNonceHex == other.imageNonceHex &&
-          imageUploadKeyHex == other.imageUploadKeyHex &&
-          mediaType == other.mediaType;
+@freezed
+sealed class ChatListAvatarFfi with _$ChatListAvatarFfi {
+  const factory ChatListAvatarFfi({
+    required String imageHashHex,
+    required String imageKeyHex,
+    required String imageNonceHex,
+    required String imageUploadKeyHex,
+    String? mediaType,
+  }) = _ChatListAvatarFfi;
 }
 
 /// Chat facts a filter can test. Each matches what the presented row shows.
@@ -3293,35 +1323,14 @@ enum ChatListConditionFfi {
   muted,
 }
 
-class ChatListDraftPreviewFfi {
-  final String text;
-  final bool textTruncated;
-  final int attachmentCount;
-  final ChatListAttachmentKindFfi? attachmentKind;
-
-  const ChatListDraftPreviewFfi({
-    required this.text,
-    required this.textTruncated,
-    required this.attachmentCount,
-    this.attachmentKind,
-  });
-
-  @override
-  int get hashCode =>
-      text.hashCode ^
-      textTruncated.hashCode ^
-      attachmentCount.hashCode ^
-      attachmentKind.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ChatListDraftPreviewFfi &&
-          runtimeType == other.runtimeType &&
-          text == other.text &&
-          textTruncated == other.textTruncated &&
-          attachmentCount == other.attachmentCount &&
-          attachmentKind == other.attachmentKind;
+@freezed
+sealed class ChatListDraftPreviewFfi with _$ChatListDraftPreviewFfi {
+  const factory ChatListDraftPreviewFfi({
+    required String text,
+    required bool textTruncated,
+    required int attachmentCount,
+    ChatListAttachmentKindFfi? attachmentKind,
+  }) = _ChatListDraftPreviewFfi;
 }
 
 @freezed
@@ -3375,90 +1384,26 @@ enum ChatListMessageDeliveryStateFfi {
   failed,
 }
 
-class ChatListMessagePreviewFfi {
-  final GroupSystemEventFfi? groupSystem;
-  final String messageIdHex;
-  final String sender;
-  final String? senderDisplayName;
-  final String plaintext;
-  final MarkdownDocumentFfi contentTokens;
-  final int kind;
-  final StickerRefFfi? sticker;
-  final int timelineAt;
-
-  /// This message's pinned source-epoch retention. `None` is unknown (safe
-  /// retain); `Some(0)` means retention was explicitly disabled.
-  final int? retentionSeconds;
-
-  /// Exact pinned expiration in Unix seconds. Hide expired previews when
-  /// `now >= retention_expires_at`. `None` means no finite expiry, including
-  /// overflow; do not derive one from `timeline_at` or current group policy.
-  final int? retentionExpiresAt;
-  final bool deleted;
-  final DeletionSourceFfi deletionSource;
-  final ChatListAttachmentKindFfi? attachmentKind;
-  final int attachmentCount;
-  final ChatListMessageDeliveryStateFfi deliveryState;
-
-  const ChatListMessagePreviewFfi({
-    this.groupSystem,
-    required this.messageIdHex,
-    required this.sender,
-    this.senderDisplayName,
-    required this.plaintext,
-    required this.contentTokens,
-    required this.kind,
-    this.sticker,
-    required this.timelineAt,
-    this.retentionSeconds,
-    this.retentionExpiresAt,
-    required this.deleted,
-    required this.deletionSource,
-    this.attachmentKind,
-    required this.attachmentCount,
-    required this.deliveryState,
-  });
-
-  @override
-  int get hashCode =>
-      groupSystem.hashCode ^
-      messageIdHex.hashCode ^
-      sender.hashCode ^
-      senderDisplayName.hashCode ^
-      plaintext.hashCode ^
-      contentTokens.hashCode ^
-      kind.hashCode ^
-      sticker.hashCode ^
-      timelineAt.hashCode ^
-      retentionSeconds.hashCode ^
-      retentionExpiresAt.hashCode ^
-      deleted.hashCode ^
-      deletionSource.hashCode ^
-      attachmentKind.hashCode ^
-      attachmentCount.hashCode ^
-      deliveryState.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ChatListMessagePreviewFfi &&
-          runtimeType == other.runtimeType &&
-          groupSystem == other.groupSystem &&
-          messageIdHex == other.messageIdHex &&
-          sender == other.sender &&
-          senderDisplayName == other.senderDisplayName &&
-          plaintext == other.plaintext &&
-          contentTokens == other.contentTokens &&
-          kind == other.kind &&
-          sticker == other.sticker &&
-          timelineAt == other.timelineAt &&
-          retentionSeconds == other.retentionSeconds &&
-          retentionExpiresAt == other.retentionExpiresAt &&
-          deleted == other.deleted &&
-          deletionSource == other.deletionSource &&
-          attachmentKind == other.attachmentKind &&
-          attachmentCount == other.attachmentCount &&
-          deliveryState == other.deliveryState;
+@freezed
+sealed class ChatListMessagePreviewFfi with _$ChatListMessagePreviewFfi {
+  const factory ChatListMessagePreviewFfi({
+    GroupSystemEventFfi? groupSystem,
+    required String messageIdHex,
+    required String sender,
+    String? senderDisplayName,
+    required String plaintext,
+    required MarkdownDocumentFfi contentTokens,
+    required int kind,
+    StickerRefFfi? sticker,
+    required int timelineAt,
+    int? retentionSeconds,
+    int? retentionExpiresAt,
+    required bool deleted,
+    required DeletionSourceFfi deletionSource,
+    ChatListAttachmentKindFfi? attachmentKind,
+    required int attachmentCount,
+    required ChatListMessageDeliveryStateFfi deliveryState,
+  }) = _ChatListMessagePreviewFfi;
 }
 
 enum ChatListPageDirectionFfi { forward, backward }
@@ -3496,246 +1441,57 @@ enum ChatListQueryErrorFfi {
 
 /// Advisory row gestures. Starting leave still requires authoritative preflight,
 /// including admin demotion/disband decisions; this is not permission to send SelfRemove.
-class ChatListRowActionsFfi {
-  final bool canMarkRead;
-  final bool canMarkUnread;
-  final bool canPin;
-  final bool canUnpin;
-  final bool canMute;
-  final bool canUnmute;
-  final bool canArchive;
-  final bool canRestore;
-  final bool canStartLeave;
-  final bool canDeleteLocal;
-
-  const ChatListRowActionsFfi({
-    required this.canMarkRead,
-    required this.canMarkUnread,
-    required this.canPin,
-    required this.canUnpin,
-    required this.canMute,
-    required this.canUnmute,
-    required this.canArchive,
-    required this.canRestore,
-    required this.canStartLeave,
-    required this.canDeleteLocal,
-  });
-
-  @override
-  int get hashCode =>
-      canMarkRead.hashCode ^
-      canMarkUnread.hashCode ^
-      canPin.hashCode ^
-      canUnpin.hashCode ^
-      canMute.hashCode ^
-      canUnmute.hashCode ^
-      canArchive.hashCode ^
-      canRestore.hashCode ^
-      canStartLeave.hashCode ^
-      canDeleteLocal.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ChatListRowActionsFfi &&
-          runtimeType == other.runtimeType &&
-          canMarkRead == other.canMarkRead &&
-          canMarkUnread == other.canMarkUnread &&
-          canPin == other.canPin &&
-          canUnpin == other.canUnpin &&
-          canMute == other.canMute &&
-          canUnmute == other.canUnmute &&
-          canArchive == other.canArchive &&
-          canRestore == other.canRestore &&
-          canStartLeave == other.canStartLeave &&
-          canDeleteLocal == other.canDeleteLocal;
+@freezed
+sealed class ChatListRowActionsFfi with _$ChatListRowActionsFfi {
+  const factory ChatListRowActionsFfi({
+    required bool canMarkRead,
+    required bool canMarkUnread,
+    required bool canPin,
+    required bool canUnpin,
+    required bool canMute,
+    required bool canUnmute,
+    required bool canArchive,
+    required bool canRestore,
+    required bool canStartLeave,
+    required bool canDeleteLocal,
+  }) = _ChatListRowActionsFfi;
 }
 
-class ChatListRowFfi {
-  final String groupIdHex;
-  final bool pinned;
-  final int? pinnedPosition;
-  final bool archived;
-  final bool pendingConfirmation;
-  final GroupLifecycleStateFfi lifecycleState;
-
-  /// Hide/disable the message composer while terminal convergence is in
-  /// progress. This also covers another admin's inbound candidate.
-  final bool disbanding;
-
-  /// This account's durable request outcome, if any.
-  final DisbandRequestFfi? disbandRequest;
-  final String title;
-  final String groupName;
-  final String? avatarUrl;
-  final ChatListAvatarFfi? avatar;
-  final ChatListMessagePreviewFfi? lastMessage;
-  final int unreadCount;
-  final bool hasUnread;
-
-  /// User-created unread reminder independent of unread incoming messages.
-  final bool manuallyMarkedUnread;
-  final int unreadMentionCount;
-  final bool unreadMention;
-  final String? firstUnreadMessageIdHex;
-  final String? lastReadMessageIdHex;
-  final int? lastReadTimelineAt;
-  final int conversationCreatedAt;
-  final int activitySortAt;
-  final int updatedAt;
-
-  /// Whether the local account is still a member of this group, and if not,
-  /// whether it left voluntarily or was removed.
-  final SelfMembershipFfi selfMembership;
-  final ChatConversationKindFfi conversationKind;
-
-  /// Effective MDK mute state. This is separate from host notification modes
-  /// such as all/mentions/nothing.
-  final bool muted;
-
-  /// Absolute Unix epoch milliseconds for a finite mute. `None` is
-  /// indefinite when `muted` is true and unmuted when it is false.
-  final int? mutedUntilMs;
-
-  /// The local account asked to leave this group and the request has not
-  /// resolved yet. Render the conversation as leaving, and do not offer Leave
-  /// again — see `GroupManagementStateFfi::can_leave`.
-  ///
-  /// Durable unresolved *intent*, which survives a failed publish and app
-  /// termination — so a cold launch can rediscover it. Read this rather than
-  /// `self_membership` to decide whether to show a leave in progress.
-  ///
-  /// This is orthogonal to `self_membership`, not a precursor to it. The two
-  /// answer different questions and combine freely:
-  ///
-  /// | `self_membership` | this flag | meaning |
-  /// |---|---|---|
-  /// | `Member` | `true`  | leave requested, publish failed or was interrupted |
-  /// | `Left`   | `true`  | leave published, still waiting for a member to commit it |
-  /// | `Left`   | `false` | leave resolved |
-  /// | `Removed`| `false` | removed by someone else |
-  ///
-  /// `self_membership` is the locally *classified departure* — `Left` is
-  /// recorded as soon as the SelfRemove proposal publishes, so it does **not**
-  /// imply a commit removed the member, and `Removed` marks an involuntary
-  /// removal. This flag is about whether the request is still outstanding.
-  ///
-  /// Always equal to `leave_requested_at_ms != null`.
-  final bool leaveRequestPending;
-
-  /// When the local account asked to leave, in milliseconds since the Unix
-  /// epoch; `null` when no leave is pending.
-  final int? leaveRequestedAtMs;
-
-  /// The pending leave is blocked: this account is the group's last active
-  /// admin, so the leave cannot finish until the user cancels it
-  /// (`Marmot::cancel_leave`). Only true while `leave_request_pending`.
-  final bool leaveBlocked;
-
-  const ChatListRowFfi({
-    required this.groupIdHex,
-    required this.pinned,
-    this.pinnedPosition,
-    required this.archived,
-    required this.pendingConfirmation,
-    required this.lifecycleState,
-    required this.disbanding,
-    this.disbandRequest,
-    required this.title,
-    required this.groupName,
-    this.avatarUrl,
-    this.avatar,
-    this.lastMessage,
-    required this.unreadCount,
-    required this.hasUnread,
-    required this.manuallyMarkedUnread,
-    required this.unreadMentionCount,
-    required this.unreadMention,
-    this.firstUnreadMessageIdHex,
-    this.lastReadMessageIdHex,
-    this.lastReadTimelineAt,
-    required this.conversationCreatedAt,
-    required this.activitySortAt,
-    required this.updatedAt,
-    required this.selfMembership,
-    required this.conversationKind,
-    required this.muted,
-    this.mutedUntilMs,
-    required this.leaveRequestPending,
-    this.leaveRequestedAtMs,
-    required this.leaveBlocked,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      pinned.hashCode ^
-      pinnedPosition.hashCode ^
-      archived.hashCode ^
-      pendingConfirmation.hashCode ^
-      lifecycleState.hashCode ^
-      disbanding.hashCode ^
-      disbandRequest.hashCode ^
-      title.hashCode ^
-      groupName.hashCode ^
-      avatarUrl.hashCode ^
-      avatar.hashCode ^
-      lastMessage.hashCode ^
-      unreadCount.hashCode ^
-      hasUnread.hashCode ^
-      manuallyMarkedUnread.hashCode ^
-      unreadMentionCount.hashCode ^
-      unreadMention.hashCode ^
-      firstUnreadMessageIdHex.hashCode ^
-      lastReadMessageIdHex.hashCode ^
-      lastReadTimelineAt.hashCode ^
-      conversationCreatedAt.hashCode ^
-      activitySortAt.hashCode ^
-      updatedAt.hashCode ^
-      selfMembership.hashCode ^
-      conversationKind.hashCode ^
-      muted.hashCode ^
-      mutedUntilMs.hashCode ^
-      leaveRequestPending.hashCode ^
-      leaveRequestedAtMs.hashCode ^
-      leaveBlocked.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ChatListRowFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          pinned == other.pinned &&
-          pinnedPosition == other.pinnedPosition &&
-          archived == other.archived &&
-          pendingConfirmation == other.pendingConfirmation &&
-          lifecycleState == other.lifecycleState &&
-          disbanding == other.disbanding &&
-          disbandRequest == other.disbandRequest &&
-          title == other.title &&
-          groupName == other.groupName &&
-          avatarUrl == other.avatarUrl &&
-          avatar == other.avatar &&
-          lastMessage == other.lastMessage &&
-          unreadCount == other.unreadCount &&
-          hasUnread == other.hasUnread &&
-          manuallyMarkedUnread == other.manuallyMarkedUnread &&
-          unreadMentionCount == other.unreadMentionCount &&
-          unreadMention == other.unreadMention &&
-          firstUnreadMessageIdHex == other.firstUnreadMessageIdHex &&
-          lastReadMessageIdHex == other.lastReadMessageIdHex &&
-          lastReadTimelineAt == other.lastReadTimelineAt &&
-          conversationCreatedAt == other.conversationCreatedAt &&
-          activitySortAt == other.activitySortAt &&
-          updatedAt == other.updatedAt &&
-          selfMembership == other.selfMembership &&
-          conversationKind == other.conversationKind &&
-          muted == other.muted &&
-          mutedUntilMs == other.mutedUntilMs &&
-          leaveRequestPending == other.leaveRequestPending &&
-          leaveRequestedAtMs == other.leaveRequestedAtMs &&
-          leaveBlocked == other.leaveBlocked;
+@freezed
+sealed class ChatListRowFfi with _$ChatListRowFfi {
+  const factory ChatListRowFfi({
+    required String groupIdHex,
+    required bool pinned,
+    int? pinnedPosition,
+    required bool archived,
+    required bool pendingConfirmation,
+    required GroupLifecycleStateFfi lifecycleState,
+    required bool disbanding,
+    DisbandRequestFfi? disbandRequest,
+    required String title,
+    required String groupName,
+    String? avatarUrl,
+    ChatListAvatarFfi? avatar,
+    ChatListMessagePreviewFfi? lastMessage,
+    required int unreadCount,
+    required bool hasUnread,
+    required bool manuallyMarkedUnread,
+    required int unreadMentionCount,
+    required bool unreadMention,
+    String? firstUnreadMessageIdHex,
+    String? lastReadMessageIdHex,
+    int? lastReadTimelineAt,
+    required int conversationCreatedAt,
+    required int activitySortAt,
+    required int updatedAt,
+    required SelfMembershipFfi selfMembership,
+    required ChatConversationKindFfi conversationKind,
+    required bool muted,
+    int? mutedUntilMs,
+    required bool leaveRequestPending,
+    int? leaveRequestedAtMs,
+    required bool leaveBlocked,
+  }) = _ChatListRowFfi;
 }
 
 @freezed
@@ -3785,189 +1541,65 @@ enum ChatListViewFfi { chats, unread, archived, left }
 /// A chat-list query: a native view narrowed by an optional filter, matched in
 /// SQL over every chat in the view before paging. The live window, select-all
 /// IDs and revalidation all take it, so list, count and selection agree.
-class ChatListViewQueryFfi {
-  final ChatListViewFfi view;
-
-  /// The filter as a flat node list. Empty means no filter (the whole view).
-  /// Node 0 is the root; every other node is the child of exactly one node
-  /// listed before it. At most 64 nodes, 8 levels, 500 group IDs and 1024
-  /// bytes of search text in all.
-  final List<ChatListFilterNodeFfi> filter;
-
-  const ChatListViewQueryFfi({required this.view, required this.filter});
-
-  @override
-  int get hashCode => view.hashCode ^ filter.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ChatListViewQueryFfi &&
-          runtimeType == other.runtimeType &&
-          view == other.view &&
-          filter == other.filter;
+@freezed
+sealed class ChatListViewQueryFfi with _$ChatListViewQueryFfi {
+  const factory ChatListViewQueryFfi({
+    required ChatListViewFfi view,
+    required List<ChatListFilterNodeFfi> filter,
+  }) = _ChatListViewQueryFfi;
 }
 
-class ChatListWindowSnapshotFfi {
-  final String subscriptionGeneration;
-  final int sequence;
-  final ChatListViewFfi view;
-  final List<PresentedChatRowFfi> rows;
-  final bool hasMoreBefore;
-  final bool hasMoreAfter;
-  final ChatListAnchorOutcomeFfi anchor;
-
-  const ChatListWindowSnapshotFfi({
-    required this.subscriptionGeneration,
-    required this.sequence,
-    required this.view,
-    required this.rows,
-    required this.hasMoreBefore,
-    required this.hasMoreAfter,
-    required this.anchor,
-  });
-
-  @override
-  int get hashCode =>
-      subscriptionGeneration.hashCode ^
-      sequence.hashCode ^
-      view.hashCode ^
-      rows.hashCode ^
-      hasMoreBefore.hashCode ^
-      hasMoreAfter.hashCode ^
-      anchor.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ChatListWindowSnapshotFfi &&
-          runtimeType == other.runtimeType &&
-          subscriptionGeneration == other.subscriptionGeneration &&
-          sequence == other.sequence &&
-          view == other.view &&
-          rows == other.rows &&
-          hasMoreBefore == other.hasMoreBefore &&
-          hasMoreAfter == other.hasMoreAfter &&
-          anchor == other.anchor;
+@freezed
+sealed class ChatListWindowSnapshotFfi with _$ChatListWindowSnapshotFfi {
+  const factory ChatListWindowSnapshotFfi({
+    required String subscriptionGeneration,
+    required int sequence,
+    required ChatListViewFfi view,
+    required List<PresentedChatRowFfi> rows,
+    required bool hasMoreBefore,
+    required bool hasMoreAfter,
+    required ChatListAnchorOutcomeFfi anchor,
+  }) = _ChatListWindowSnapshotFfi;
 }
 
-class ChatNotificationSettingsFfi {
-  final String accountRef;
-  final String accountIdHex;
-  final String groupIdHex;
-  final bool muted;
-  final int? mutedUntilMs;
-  final int updatedAtMs;
-
-  const ChatNotificationSettingsFfi({
-    required this.accountRef,
-    required this.accountIdHex,
-    required this.groupIdHex,
-    required this.muted,
-    this.mutedUntilMs,
-    required this.updatedAtMs,
-  });
-
-  @override
-  int get hashCode =>
-      accountRef.hashCode ^
-      accountIdHex.hashCode ^
-      groupIdHex.hashCode ^
-      muted.hashCode ^
-      mutedUntilMs.hashCode ^
-      updatedAtMs.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ChatNotificationSettingsFfi &&
-          runtimeType == other.runtimeType &&
-          accountRef == other.accountRef &&
-          accountIdHex == other.accountIdHex &&
-          groupIdHex == other.groupIdHex &&
-          muted == other.muted &&
-          mutedUntilMs == other.mutedUntilMs &&
-          updatedAtMs == other.updatedAtMs;
+@freezed
+sealed class ChatNotificationSettingsFfi with _$ChatNotificationSettingsFfi {
+  const factory ChatNotificationSettingsFfi({
+    required String accountRef,
+    required String accountIdHex,
+    required String groupIdHex,
+    required bool muted,
+    int? mutedUntilMs,
+    required int updatedAtMs,
+  }) = _ChatNotificationSettingsFfi;
 }
 
 /// Authoritative device-local order of every currently pinned chat.
-class ChatPinStateFfi {
-  /// Group ids in normalized zero-based display order.
-  final List<String> orderedGroupIds;
-
-  const ChatPinStateFfi({required this.orderedGroupIds});
-
-  @override
-  int get hashCode => orderedGroupIds.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ChatPinStateFfi &&
-          runtimeType == other.runtimeType &&
-          orderedGroupIds == other.orderedGroupIds;
+@freezed
+sealed class ChatPinStateFfi with _$ChatPinStateFfi {
+  const factory ChatPinStateFfi({required List<String> orderedGroupIds}) =
+      _ChatPinStateFfi;
 }
 
 /// Chats by storage, largest first. Continue while `next_cursor` is present;
 /// the last page may be empty.
-class ChatStoragePageFfi {
-  final List<ChatAttachmentUsageFfi> chats;
-  final ChatStorageCursor? nextCursor;
-
-  const ChatStoragePageFfi({required this.chats, this.nextCursor});
-
-  @override
-  int get hashCode => chats.hashCode ^ nextCursor.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ChatStoragePageFfi &&
-          runtimeType == other.runtimeType &&
-          chats == other.chats &&
-          nextCursor == other.nextCursor;
+@freezed
+sealed class ChatStoragePageFfi with _$ChatStoragePageFfi {
+  const factory ChatStoragePageFfi({
+    required List<ChatAttachmentUsageFfi> chats,
+    ChatStorageCursor? nextCursor,
+  }) = _ChatStoragePageFfi;
 }
 
 /// One thing the open compromise warning gathers.
-class CompromiseWarningItemFfi {
-  final CompromiseWarningReasonFfi reason;
-
-  /// The KeyPackage slot the item names: the rejected sign-in's, or this
-  /// device's own for a KeyPackage found there. 64 lowercase hex
-  /// characters.
-  final String slotIdHex;
-
-  /// The found KeyPackage's `KeyPackageRef` in lowercase hex, for
-  /// `ForeignOwnSlotKeyPackage`; `None` otherwise.
-  final String? keyPackageRefHex;
-
-  /// In Unix seconds: when the rejection was made, as the device that made
-  /// it wrote it, or when this device found the KeyPackage.
-  final int occurredAt;
-
-  const CompromiseWarningItemFfi({
-    required this.reason,
-    required this.slotIdHex,
-    this.keyPackageRefHex,
-    required this.occurredAt,
-  });
-
-  @override
-  int get hashCode =>
-      reason.hashCode ^
-      slotIdHex.hashCode ^
-      keyPackageRefHex.hashCode ^
-      occurredAt.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is CompromiseWarningItemFfi &&
-          runtimeType == other.runtimeType &&
-          reason == other.reason &&
-          slotIdHex == other.slotIdHex &&
-          keyPackageRefHex == other.keyPackageRefHex &&
-          occurredAt == other.occurredAt;
+@freezed
+sealed class CompromiseWarningItemFfi with _$CompromiseWarningItemFfi {
+  const factory CompromiseWarningItemFfi({
+    required CompromiseWarningReasonFfi reason,
+    required String slotIdHex,
+    String? keyPackageRefHex,
+    required int occurredAt,
+  }) = _CompromiseWarningItemFfi;
 }
 
 /// Why something is in the compromise warning. Later releases add reasons;
@@ -3981,69 +1613,26 @@ enum CompromiseWarningReasonFfi {
   foreignOwnSlotKeyPackage,
 }
 
-class ContentReportFfi {
-  final String reportIdHex;
-  final String messageIdHex;
-  final String messageAuthor;
-  final String reporter;
-  final ReportReasonFfi reason;
-  final String explanation;
-  final int reportedAt;
-  final bool dismissed;
-
-  const ContentReportFfi({
-    required this.reportIdHex,
-    required this.messageIdHex,
-    required this.messageAuthor,
-    required this.reporter,
-    required this.reason,
-    required this.explanation,
-    required this.reportedAt,
-    required this.dismissed,
-  });
-
-  @override
-  int get hashCode =>
-      reportIdHex.hashCode ^
-      messageIdHex.hashCode ^
-      messageAuthor.hashCode ^
-      reporter.hashCode ^
-      reason.hashCode ^
-      explanation.hashCode ^
-      reportedAt.hashCode ^
-      dismissed.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ContentReportFfi &&
-          runtimeType == other.runtimeType &&
-          reportIdHex == other.reportIdHex &&
-          messageIdHex == other.messageIdHex &&
-          messageAuthor == other.messageAuthor &&
-          reporter == other.reporter &&
-          reason == other.reason &&
-          explanation == other.explanation &&
-          reportedAt == other.reportedAt &&
-          dismissed == other.dismissed;
+@freezed
+sealed class ContentReportFfi with _$ContentReportFfi {
+  const factory ContentReportFfi({
+    required String reportIdHex,
+    required String messageIdHex,
+    required String messageAuthor,
+    required String reporter,
+    required ReportReasonFfi reason,
+    required String explanation,
+    required int reportedAt,
+    required bool dismissed,
+  }) = _ContentReportFfi;
 }
 
-class ContentReportPageFfi {
-  final List<ContentReportFfi> reports;
-  final String? nextCursor;
-
-  const ContentReportPageFfi({required this.reports, this.nextCursor});
-
-  @override
-  int get hashCode => reports.hashCode ^ nextCursor.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ContentReportPageFfi &&
-          runtimeType == other.runtimeType &&
-          reports == other.reports &&
-          nextCursor == other.nextCursor;
+@freezed
+sealed class ContentReportPageFfi with _$ContentReportPageFfi {
+  const factory ContentReportPageFfi({
+    required List<ContentReportFfi> reports,
+    String? nextCursor,
+  }) = _ContentReportPageFfi;
 }
 
 enum ConversationAnchorKindFfi {
@@ -4056,290 +1645,97 @@ enum ConversationAnchorKindFfi {
   recoveredPrevious,
 }
 
-class ConversationAnchorOutcomeFfi {
-  final ConversationAnchorKindFfi kind;
-  final int? index;
-
-  const ConversationAnchorOutcomeFfi({required this.kind, this.index});
-
-  @override
-  int get hashCode => kind.hashCode ^ index.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ConversationAnchorOutcomeFfi &&
-          runtimeType == other.runtimeType &&
-          kind == other.kind &&
-          index == other.index;
+@freezed
+sealed class ConversationAnchorOutcomeFfi with _$ConversationAnchorOutcomeFfi {
+  const factory ConversationAnchorOutcomeFfi({
+    required ConversationAnchorKindFfi kind,
+    int? index,
+  }) = _ConversationAnchorOutcomeFfi;
 }
 
-class ConversationCapabilitiesFfi {
-  final ConversationParticipationFfi participation;
-  final bool isSelfAdmin;
-  final bool isLastAdmin;
-  final bool canSend;
-  final bool canInvite;
-  final bool canEditGroup;
-  final bool canLeave;
-  final bool requiresSelfDemoteBeforeLeave;
-
-  /// Offer Cancel on a blocked leave (`Marmot::cancel_leave`).
-  final bool canCancelLeave;
-  final bool canEnableDisbanding;
-  final bool canDisband;
-
-  const ConversationCapabilitiesFfi({
-    required this.participation,
-    required this.isSelfAdmin,
-    required this.isLastAdmin,
-    required this.canSend,
-    required this.canInvite,
-    required this.canEditGroup,
-    required this.canLeave,
-    required this.requiresSelfDemoteBeforeLeave,
-    required this.canCancelLeave,
-    required this.canEnableDisbanding,
-    required this.canDisband,
-  });
-
-  @override
-  int get hashCode =>
-      participation.hashCode ^
-      isSelfAdmin.hashCode ^
-      isLastAdmin.hashCode ^
-      canSend.hashCode ^
-      canInvite.hashCode ^
-      canEditGroup.hashCode ^
-      canLeave.hashCode ^
-      requiresSelfDemoteBeforeLeave.hashCode ^
-      canCancelLeave.hashCode ^
-      canEnableDisbanding.hashCode ^
-      canDisband.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ConversationCapabilitiesFfi &&
-          runtimeType == other.runtimeType &&
-          participation == other.participation &&
-          isSelfAdmin == other.isSelfAdmin &&
-          isLastAdmin == other.isLastAdmin &&
-          canSend == other.canSend &&
-          canInvite == other.canInvite &&
-          canEditGroup == other.canEditGroup &&
-          canLeave == other.canLeave &&
-          requiresSelfDemoteBeforeLeave ==
-              other.requiresSelfDemoteBeforeLeave &&
-          canCancelLeave == other.canCancelLeave &&
-          canEnableDisbanding == other.canEnableDisbanding &&
-          canDisband == other.canDisband;
+@freezed
+sealed class ConversationCapabilitiesFfi with _$ConversationCapabilitiesFfi {
+  const factory ConversationCapabilitiesFfi({
+    required ConversationParticipationFfi participation,
+    required bool isSelfAdmin,
+    required bool isLastAdmin,
+    required bool canSend,
+    required bool canInvite,
+    required bool canEditGroup,
+    required bool canLeave,
+    required bool requiresSelfDemoteBeforeLeave,
+    required bool canCancelLeave,
+    required bool canEnableDisbanding,
+    required bool canDisband,
+  }) = _ConversationCapabilitiesFfi;
 }
 
-class ConversationHeaderFfi {
-  final ConversationPresentationFfi selected;
-  final int? memberCount;
-  final bool archived;
-  final int? epoch;
-  final GroupLifecycleStateFfi lifecycle;
-  final bool disbanding;
-  final bool unrecoverable;
-  final ConversationCapabilitiesFfi capabilities;
-  final AvatarAssetFfi? avatarAsset;
-
-  const ConversationHeaderFfi({
-    required this.selected,
-    this.memberCount,
-    required this.archived,
-    this.epoch,
-    required this.lifecycle,
-    required this.disbanding,
-    required this.unrecoverable,
-    required this.capabilities,
-    this.avatarAsset,
-  });
-
-  @override
-  int get hashCode =>
-      selected.hashCode ^
-      memberCount.hashCode ^
-      archived.hashCode ^
-      epoch.hashCode ^
-      lifecycle.hashCode ^
-      disbanding.hashCode ^
-      unrecoverable.hashCode ^
-      capabilities.hashCode ^
-      avatarAsset.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ConversationHeaderFfi &&
-          runtimeType == other.runtimeType &&
-          selected == other.selected &&
-          memberCount == other.memberCount &&
-          archived == other.archived &&
-          epoch == other.epoch &&
-          lifecycle == other.lifecycle &&
-          disbanding == other.disbanding &&
-          unrecoverable == other.unrecoverable &&
-          capabilities == other.capabilities &&
-          avatarAsset == other.avatarAsset;
+@freezed
+sealed class ConversationHeaderFfi with _$ConversationHeaderFfi {
+  const factory ConversationHeaderFfi({
+    required ConversationPresentationFfi selected,
+    int? memberCount,
+    required bool archived,
+    int? epoch,
+    required GroupLifecycleStateFfi lifecycle,
+    required bool disbanding,
+    required bool unrecoverable,
+    required ConversationCapabilitiesFfi capabilities,
+    AvatarAssetFfi? avatarAsset,
+  }) = _ConversationHeaderFfi;
 }
 
-class ConversationIdentityFfi {
-  final String accountIdHex;
-  final String displayName;
-  final SelectedAvatarFfi avatar;
-  final bool hasCachedProfile;
-  final AvatarAssetFfi? avatarAsset;
-
-  const ConversationIdentityFfi({
-    required this.accountIdHex,
-    required this.displayName,
-    required this.avatar,
-    required this.hasCachedProfile,
-    this.avatarAsset,
-  });
-
-  @override
-  int get hashCode =>
-      accountIdHex.hashCode ^
-      displayName.hashCode ^
-      avatar.hashCode ^
-      hasCachedProfile.hashCode ^
-      avatarAsset.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ConversationIdentityFfi &&
-          runtimeType == other.runtimeType &&
-          accountIdHex == other.accountIdHex &&
-          displayName == other.displayName &&
-          avatar == other.avatar &&
-          hasCachedProfile == other.hasCachedProfile &&
-          avatarAsset == other.avatarAsset;
+@freezed
+sealed class ConversationIdentityFfi with _$ConversationIdentityFfi {
+  const factory ConversationIdentityFfi({
+    required String accountIdHex,
+    required String displayName,
+    required SelectedAvatarFfi avatar,
+    required bool hasCachedProfile,
+    AvatarAssetFfi? avatarAsset,
+  }) = _ConversationIdentityFfi;
 }
 
 /// Timeline content plus bounded display references. Use references.reactions for UI;
 /// custom-event tags and NIP-30 `emoji` tags on chats are preserved; other typed-row tags use
 /// structured fields and reactions use references.
-class ConversationMessageFfi {
-  final TimelineMessageRecordFfi timeline;
-  final ConversationMessageReferencesFfi references;
-
-  const ConversationMessageFfi({
-    required this.timeline,
-    required this.references,
-  });
-
-  @override
-  int get hashCode => timeline.hashCode ^ references.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ConversationMessageFfi &&
-          runtimeType == other.runtimeType &&
-          timeline == other.timeline &&
-          references == other.references;
+@freezed
+sealed class ConversationMessageFfi with _$ConversationMessageFfi {
+  const factory ConversationMessageFfi({
+    required TimelineMessageRecordFfi timeline,
+    required ConversationMessageReferencesFfi references,
+  }) = _ConversationMessageFfi;
 }
 
-class ConversationMessageReferencesFfi {
-  final String messageIdHex;
-  final String? sender;
-  final String? replyAuthor;
-  final List<String> mentions;
-  final bool mentionsTruncated;
-  final List<String> replyMentions;
-  final bool replyMentionsTruncated;
-  final ConversationSystemReferencesFfi? system;
-  final ConversationReactionsFfi reactions;
-
-  const ConversationMessageReferencesFfi({
-    required this.messageIdHex,
-    this.sender,
-    this.replyAuthor,
-    required this.mentions,
-    required this.mentionsTruncated,
-    required this.replyMentions,
-    required this.replyMentionsTruncated,
-    this.system,
-    required this.reactions,
-  });
-
-  @override
-  int get hashCode =>
-      messageIdHex.hashCode ^
-      sender.hashCode ^
-      replyAuthor.hashCode ^
-      mentions.hashCode ^
-      mentionsTruncated.hashCode ^
-      replyMentions.hashCode ^
-      replyMentionsTruncated.hashCode ^
-      system.hashCode ^
-      reactions.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ConversationMessageReferencesFfi &&
-          runtimeType == other.runtimeType &&
-          messageIdHex == other.messageIdHex &&
-          sender == other.sender &&
-          replyAuthor == other.replyAuthor &&
-          mentions == other.mentions &&
-          mentionsTruncated == other.mentionsTruncated &&
-          replyMentions == other.replyMentions &&
-          replyMentionsTruncated == other.replyMentionsTruncated &&
-          system == other.system &&
-          reactions == other.reactions;
+@freezed
+sealed class ConversationMessageReferencesFfi
+    with _$ConversationMessageReferencesFfi {
+  const factory ConversationMessageReferencesFfi({
+    required String messageIdHex,
+    String? sender,
+    String? replyAuthor,
+    required List<String> mentions,
+    required bool mentionsTruncated,
+    required List<String> replyMentions,
+    required bool replyMentionsTruncated,
+    ConversationSystemReferencesFfi? system,
+    required ConversationReactionsFfi reactions,
+  }) = _ConversationMessageReferencesFfi;
 }
 
 enum ConversationOpenModeFfi { automatic, latest, message }
 
-class ConversationOpenReadStateFfi {
-  final bool initialized;
-  final String? lastReadMessageIdHex;
-  final int? lastReadTimelineAt;
-  final bool manuallyMarkedUnread;
-  final int unreadCount;
-  final int unreadMentionCount;
-  final String? firstUnreadMessageIdHex;
-
-  const ConversationOpenReadStateFfi({
-    required this.initialized,
-    this.lastReadMessageIdHex,
-    this.lastReadTimelineAt,
-    required this.manuallyMarkedUnread,
-    required this.unreadCount,
-    required this.unreadMentionCount,
-    this.firstUnreadMessageIdHex,
-  });
-
-  @override
-  int get hashCode =>
-      initialized.hashCode ^
-      lastReadMessageIdHex.hashCode ^
-      lastReadTimelineAt.hashCode ^
-      manuallyMarkedUnread.hashCode ^
-      unreadCount.hashCode ^
-      unreadMentionCount.hashCode ^
-      firstUnreadMessageIdHex.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ConversationOpenReadStateFfi &&
-          runtimeType == other.runtimeType &&
-          initialized == other.initialized &&
-          lastReadMessageIdHex == other.lastReadMessageIdHex &&
-          lastReadTimelineAt == other.lastReadTimelineAt &&
-          manuallyMarkedUnread == other.manuallyMarkedUnread &&
-          unreadCount == other.unreadCount &&
-          unreadMentionCount == other.unreadMentionCount &&
-          firstUnreadMessageIdHex == other.firstUnreadMessageIdHex;
+@freezed
+sealed class ConversationOpenReadStateFfi with _$ConversationOpenReadStateFfi {
+  const factory ConversationOpenReadStateFfi({
+    required bool initialized,
+    String? lastReadMessageIdHex,
+    int? lastReadTimelineAt,
+    required bool manuallyMarkedUnread,
+    required int unreadCount,
+    required int unreadMentionCount,
+    String? firstUnreadMessageIdHex,
+  }) = _ConversationOpenReadStateFfi;
 }
 
 enum ConversationPageDirectionFfi { older, newer }
@@ -4359,265 +1755,91 @@ enum ConversationParticipationFfi {
   deviceRemoved,
 }
 
-class ConversationPresentationFfi {
-  final PresentationTextFfi title;
-  final SelectedAvatarFfi avatar;
-  final PresentationSourceFfi titleSource;
-  final PresentationSourceFfi avatarSource;
-  final String? peerId;
-  final PresentationResolutionFfi resolution;
-
-  const ConversationPresentationFfi({
-    required this.title,
-    required this.avatar,
-    required this.titleSource,
-    required this.avatarSource,
-    this.peerId,
-    required this.resolution,
-  });
-
-  @override
-  int get hashCode =>
-      title.hashCode ^
-      avatar.hashCode ^
-      titleSource.hashCode ^
-      avatarSource.hashCode ^
-      peerId.hashCode ^
-      resolution.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ConversationPresentationFfi &&
-          runtimeType == other.runtimeType &&
-          title == other.title &&
-          avatar == other.avatar &&
-          titleSource == other.titleSource &&
-          avatarSource == other.avatarSource &&
-          peerId == other.peerId &&
-          resolution == other.resolution;
+@freezed
+sealed class ConversationPresentationFfi with _$ConversationPresentationFfi {
+  const factory ConversationPresentationFfi({
+    required PresentationTextFfi title,
+    required SelectedAvatarFfi avatar,
+    required PresentationSourceFfi titleSource,
+    required PresentationSourceFfi avatarSource,
+    String? peerId,
+    required PresentationResolutionFfi resolution,
+  }) = _ConversationPresentationFfi;
 }
 
-class ConversationReactionFfi {
-  final String emoji;
-  final int count;
-  final List<String> reactors;
-
-  /// Active reaction by the viewing account; independent of reactor previews.
-  final bool viewerReacted;
-
-  /// Earliest active kind-7 with this emoji. For a NIP-30 `:shortcode:`
-  /// reaction, `list_media` returns its image under this message id.
-  final String? reactionMessageIdHex;
-
-  const ConversationReactionFfi({
-    required this.emoji,
-    required this.count,
-    required this.reactors,
-    required this.viewerReacted,
-    this.reactionMessageIdHex,
-  });
-
-  @override
-  int get hashCode =>
-      emoji.hashCode ^
-      count.hashCode ^
-      reactors.hashCode ^
-      viewerReacted.hashCode ^
-      reactionMessageIdHex.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ConversationReactionFfi &&
-          runtimeType == other.runtimeType &&
-          emoji == other.emoji &&
-          count == other.count &&
-          reactors == other.reactors &&
-          viewerReacted == other.viewerReacted &&
-          reactionMessageIdHex == other.reactionMessageIdHex;
+@freezed
+sealed class ConversationReactionFfi with _$ConversationReactionFfi {
+  const factory ConversationReactionFfi({
+    required String emoji,
+    required int count,
+    required List<String> reactors,
+    required bool viewerReacted,
+    String? reactionMessageIdHex,
+  }) = _ConversationReactionFfi;
 }
 
-class ConversationReactionsFfi {
-  final int totalCount;
-  final int totalKinds;
-  final List<ConversationReactionFfi> items;
-  final int omittedKinds;
-
-  const ConversationReactionsFfi({
-    required this.totalCount,
-    required this.totalKinds,
-    required this.items,
-    required this.omittedKinds,
-  });
-
-  @override
-  int get hashCode =>
-      totalCount.hashCode ^
-      totalKinds.hashCode ^
-      items.hashCode ^
-      omittedKinds.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ConversationReactionsFfi &&
-          runtimeType == other.runtimeType &&
-          totalCount == other.totalCount &&
-          totalKinds == other.totalKinds &&
-          items == other.items &&
-          omittedKinds == other.omittedKinds;
+@freezed
+sealed class ConversationReactionsFfi with _$ConversationReactionsFfi {
+  const factory ConversationReactionsFfi({
+    required int totalCount,
+    required int totalKinds,
+    required List<ConversationReactionFfi> items,
+    required int omittedKinds,
+  }) = _ConversationReactionsFfi;
 }
 
-class ConversationSystemReferencesFfi {
-  final String systemType;
-  final String? actor;
-  final String? subject;
-
-  const ConversationSystemReferencesFfi({
-    required this.systemType,
-    this.actor,
-    this.subject,
-  });
-
-  @override
-  int get hashCode => systemType.hashCode ^ actor.hashCode ^ subject.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ConversationSystemReferencesFfi &&
-          runtimeType == other.runtimeType &&
-          systemType == other.systemType &&
-          actor == other.actor &&
-          subject == other.subject;
+@freezed
+sealed class ConversationSystemReferencesFfi
+    with _$ConversationSystemReferencesFfi {
+  const factory ConversationSystemReferencesFfi({
+    required String systemType,
+    String? actor,
+    String? subject,
+  }) = _ConversationSystemReferencesFfi;
 }
 
-class ConversationWindowRevisionFfi {
-  final String generation;
-  final int sequence;
-
-  const ConversationWindowRevisionFfi({
-    required this.generation,
-    required this.sequence,
-  });
-
-  @override
-  int get hashCode => generation.hashCode ^ sequence.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ConversationWindowRevisionFfi &&
-          runtimeType == other.runtimeType &&
-          generation == other.generation &&
-          sequence == other.sequence;
+@freezed
+sealed class ConversationWindowRevisionFfi
+    with _$ConversationWindowRevisionFfi {
+  const factory ConversationWindowRevisionFfi({
+    required String generation,
+    required int sequence,
+  }) = _ConversationWindowRevisionFfi;
 }
 
-class ConversationWindowSnapshotFfi {
-  final ConversationWindowRevisionFfi revision;
-  final ConversationHeaderFfi header;
-  final List<ConversationMessageFfi> messages;
-
-  /// One entry per identity required by the bounded display references, keyed by account_id_hex.
-  final List<ConversationIdentityFfi> identities;
-  final ConversationOpenReadStateFfi readState;
-  final SelectedMessageDraftFfi draft;
-  final bool pendingConfirmation;
-  final ConversationAnchorOutcomeFfi anchor;
-  final bool hasMoreBefore;
-  final bool hasMoreAfter;
-
-  const ConversationWindowSnapshotFfi({
-    required this.revision,
-    required this.header,
-    required this.messages,
-    required this.identities,
-    required this.readState,
-    required this.draft,
-    required this.pendingConfirmation,
-    required this.anchor,
-    required this.hasMoreBefore,
-    required this.hasMoreAfter,
-  });
-
-  @override
-  int get hashCode =>
-      revision.hashCode ^
-      header.hashCode ^
-      messages.hashCode ^
-      identities.hashCode ^
-      readState.hashCode ^
-      draft.hashCode ^
-      pendingConfirmation.hashCode ^
-      anchor.hashCode ^
-      hasMoreBefore.hashCode ^
-      hasMoreAfter.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ConversationWindowSnapshotFfi &&
-          runtimeType == other.runtimeType &&
-          revision == other.revision &&
-          header == other.header &&
-          messages == other.messages &&
-          identities == other.identities &&
-          readState == other.readState &&
-          draft == other.draft &&
-          pendingConfirmation == other.pendingConfirmation &&
-          anchor == other.anchor &&
-          hasMoreBefore == other.hasMoreBefore &&
-          hasMoreAfter == other.hasMoreAfter;
+@freezed
+sealed class ConversationWindowSnapshotFfi
+    with _$ConversationWindowSnapshotFfi {
+  const factory ConversationWindowSnapshotFfi({
+    required ConversationWindowRevisionFfi revision,
+    required ConversationHeaderFfi header,
+    required List<ConversationMessageFfi> messages,
+    required List<ConversationIdentityFfi> identities,
+    required ConversationOpenReadStateFfi readState,
+    required SelectedMessageDraftFfi draft,
+    required bool pendingConfirmation,
+    required ConversationAnchorOutcomeFfi anchor,
+    required bool hasMoreBefore,
+    required bool hasMoreAfter,
+  }) = _ConversationWindowSnapshotFfi;
 }
 
-class CreateGroupOptionsFfi {
-  final String? description;
-  final InitialGroupImageFfi? initialImage;
-
-  /// Zero preserves the compatibility behavior: disappearing messages are
-  /// disabled and retention is not a founding capability requirement.
-  final int disappearingMessageSecs;
-
-  const CreateGroupOptionsFfi({
-    this.description,
-    this.initialImage,
-    required this.disappearingMessageSecs,
-  });
-
-  @override
-  int get hashCode =>
-      description.hashCode ^
-      initialImage.hashCode ^
-      disappearingMessageSecs.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is CreateGroupOptionsFfi &&
-          runtimeType == other.runtimeType &&
-          description == other.description &&
-          initialImage == other.initialImage &&
-          disappearingMessageSecs == other.disappearingMessageSecs;
+@freezed
+sealed class CreateGroupOptionsFfi with _$CreateGroupOptionsFfi {
+  const factory CreateGroupOptionsFfi({
+    String? description,
+    InitialGroupImageFfi? initialImage,
+    required int disappearingMessageSecs,
+  }) = _CreateGroupOptionsFfi;
 }
 
 /// Canonical create result carrying the exact durable chat-list projection.
-class CreatedGroupFfi {
-  final String groupIdHex;
-  final ChatListRowFfi chatListRow;
-
-  const CreatedGroupFfi({required this.groupIdHex, required this.chatListRow});
-
-  @override
-  int get hashCode => groupIdHex.hashCode ^ chatListRow.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is CreatedGroupFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          chatListRow == other.chatListRow;
+@freezed
+sealed class CreatedGroupFfi with _$CreatedGroupFfi {
+  const factory CreatedGroupFfi({
+    required String groupIdHex,
+    required ChatListRowFfi chatListRow,
+  }) = _CreatedGroupFfi;
 }
 
 /// Durable transport-cursor persistence policy, chosen at [`crate::Marmot`]
@@ -4637,107 +1859,45 @@ enum CursorPersistenceFfi { advance, frozen }
 /// Accepted deletion origin; consult only when `deleted` is true.
 enum DeletionSourceFfi { unknown, author, admin }
 
-class DetailedGroupCreationResultFfi {
-  final CreatedGroupFfi? created;
-  final List<MemberResolutionOutcomeFfi> memberOutcomes;
-
-  const DetailedGroupCreationResultFfi({
-    this.created,
-    required this.memberOutcomes,
-  });
-
-  @override
-  int get hashCode => created.hashCode ^ memberOutcomes.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is DetailedGroupCreationResultFfi &&
-          runtimeType == other.runtimeType &&
-          created == other.created &&
-          memberOutcomes == other.memberOutcomes;
+@freezed
+sealed class DetailedGroupCreationResultFfi
+    with _$DetailedGroupCreationResultFfi {
+  const factory DetailedGroupCreationResultFfi({
+    CreatedGroupFfi? created,
+    required List<MemberResolutionOutcomeFfi> memberOutcomes,
+  }) = _DetailedGroupCreationResultFfi;
 }
 
 /// Previously linked sibling guidance, never authority to Add or trust it.
-class DeviceGroupMoveSiblingFfi {
-  final String slotIdHex;
-  final String label;
-  final bool questionSuppressed;
-
-  const DeviceGroupMoveSiblingFfi({
-    required this.slotIdHex,
-    required this.label,
-    required this.questionSuppressed,
-  });
-
-  @override
-  int get hashCode =>
-      slotIdHex.hashCode ^ label.hashCode ^ questionSuppressed.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is DeviceGroupMoveSiblingFfi &&
-          runtimeType == other.runtimeType &&
-          slotIdHex == other.slotIdHex &&
-          label == other.label &&
-          questionSuppressed == other.questionSuppressed;
+@freezed
+sealed class DeviceGroupMoveSiblingFfi with _$DeviceGroupMoveSiblingFfi {
+  const factory DeviceGroupMoveSiblingFfi({
+    required String slotIdHex,
+    required String label,
+    required bool questionSuppressed,
+  }) = _DeviceGroupMoveSiblingFfi;
 }
 
 /// Local move progress. Welcome admission alone is Joining, not Made.
 enum DeviceGroupMoveStateFfi { waitingForWelcome, joining, made, failed }
 
-class DeviceGroupMoveViewFfi {
-  final String moveId;
-  final DeviceGroupMoveStateFfi state;
-  final List<DeviceGroupMoveSiblingFfi> oldSiblings;
-  final List<String> overriddenRejectionSlots;
-
-  const DeviceGroupMoveViewFfi({
-    required this.moveId,
-    required this.state,
-    required this.oldSiblings,
-    required this.overriddenRejectionSlots,
-  });
-
-  @override
-  int get hashCode =>
-      moveId.hashCode ^
-      state.hashCode ^
-      oldSiblings.hashCode ^
-      overriddenRejectionSlots.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is DeviceGroupMoveViewFfi &&
-          runtimeType == other.runtimeType &&
-          moveId == other.moveId &&
-          state == other.state &&
-          oldSiblings == other.oldSiblings &&
-          overriddenRejectionSlots == other.overriddenRejectionSlots;
+@freezed
+sealed class DeviceGroupMoveViewFfi with _$DeviceGroupMoveViewFfi {
+  const factory DeviceGroupMoveViewFfi({
+    required String moveId,
+    required DeviceGroupMoveStateFfi state,
+    required List<DeviceGroupMoveSiblingFfi> oldSiblings,
+    required List<String> overriddenRejectionSlots,
+  }) = _DeviceGroupMoveViewFfi;
 }
 
 /// One emoji of the code.
-class DeviceLinkEmojiFfi {
-  final String emoji;
-
-  /// The emoji's English description, for screen readers. Users compare
-  /// the pictures, not the descriptions.
-  final String description;
-
-  const DeviceLinkEmojiFfi({required this.emoji, required this.description});
-
-  @override
-  int get hashCode => emoji.hashCode ^ description.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is DeviceLinkEmojiFfi &&
-          runtimeType == other.runtimeType &&
-          emoji == other.emoji &&
-          description == other.description;
+@freezed
+sealed class DeviceLinkEmojiFfi with _$DeviceLinkEmojiFfi {
+  const factory DeviceLinkEmojiFfi({
+    required String emoji,
+    required String description,
+  }) = _DeviceLinkEmojiFfi;
 }
 
 /// Why a device link attempt ended.
@@ -4773,41 +1933,14 @@ enum DeviceLinkEndReasonFfi {
 }
 
 /// A new sign-in this device can link, as its prompt shows it.
-class DeviceLinkPromptFfi {
-  /// Opaque local id that `link_device` and `decline_device_link` take.
-  final String promptId;
-
-  /// The sign-in's KeyPackage slot, 64 lowercase hex characters, once its
-  /// KeyPackage was found.
-  final String? slotIdHex;
-
-  /// When the request arrived, in Unix seconds.
-  final int requestedAt;
-  final DeviceLinkPromptStateFfi state;
-
-  const DeviceLinkPromptFfi({
-    required this.promptId,
-    this.slotIdHex,
-    required this.requestedAt,
-    required this.state,
-  });
-
-  @override
-  int get hashCode =>
-      promptId.hashCode ^
-      slotIdHex.hashCode ^
-      requestedAt.hashCode ^
-      state.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is DeviceLinkPromptFfi &&
-          runtimeType == other.runtimeType &&
-          promptId == other.promptId &&
-          slotIdHex == other.slotIdHex &&
-          requestedAt == other.requestedAt &&
-          state == other.state;
+@freezed
+sealed class DeviceLinkPromptFfi with _$DeviceLinkPromptFfi {
+  const factory DeviceLinkPromptFfi({
+    required String promptId,
+    String? slotIdHex,
+    required int requestedAt,
+    required DeviceLinkPromptStateFfi state,
+  }) = _DeviceLinkPromptFfi;
 }
 
 @freezed
@@ -4867,42 +2000,15 @@ sealed class DeviceLinkPromptStateFfi with _$DeviceLinkPromptStateFfi {
 
 /// Linking as this device shows it: its own new-device link, if any, and
 /// the prompts for sign-ins it can link.
-class DeviceLinkSnapshotFfi {
-  final NewDeviceLinkStateFfi? newDevice;
-  final List<DeviceLinkPromptFfi> prompts;
-  final List<DeviceGroupMoveViewFfi> moves;
-
-  /// This device can no longer catch up with its device group; offer
-  /// `reset_device_group_for_repair` followed by fresh pairing.
-  final bool deviceGroupStalled;
-  final List<LinkChatProgressFfi> chatProgress;
-
-  const DeviceLinkSnapshotFfi({
-    this.newDevice,
-    required this.prompts,
-    required this.moves,
-    this.deviceGroupStalled = false,
-    this.chatProgress = const [],
-  });
-
-  @override
-  int get hashCode =>
-      newDevice.hashCode ^
-      prompts.hashCode ^
-      moves.hashCode ^
-      deviceGroupStalled.hashCode ^
-      chatProgress.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is DeviceLinkSnapshotFfi &&
-          runtimeType == other.runtimeType &&
-          newDevice == other.newDevice &&
-          prompts == other.prompts &&
-          moves == other.moves &&
-          deviceGroupStalled == other.deviceGroupStalled &&
-          chatProgress == other.chatProgress;
+@freezed
+sealed class DeviceLinkSnapshotFfi with _$DeviceLinkSnapshotFfi {
+  const factory DeviceLinkSnapshotFfi({
+    NewDeviceLinkStateFfi? newDevice,
+    required List<DeviceLinkPromptFfi> prompts,
+    required List<DeviceGroupMoveViewFfi> moves,
+    @Default(false) bool deviceGroupStalled,
+    @Default(const []) List<LinkChatProgressFfi> chatProgress,
+  }) = _DeviceLinkSnapshotFfi;
 }
 
 enum DiagnosticsExporterStatusFfi {
@@ -4916,23 +2022,11 @@ enum DiagnosticsExporterStatusFfi {
 
 /// Founding options for a new direct conversation. They never change a
 /// reused or retried conversation.
-class DirectConversationOptionsFfi {
-  /// Disappearing-message retention written into the founding MLS state
-  /// and Welcome. Zero disables it and adds no founding capability
-  /// requirement.
-  final int disappearingMessageSecs;
-
-  const DirectConversationOptionsFfi({required this.disappearingMessageSecs});
-
-  @override
-  int get hashCode => disappearingMessageSecs.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is DirectConversationOptionsFfi &&
-          runtimeType == other.runtimeType &&
-          disappearingMessageSecs == other.disappearingMessageSecs;
+@freezed
+sealed class DirectConversationOptionsFfi with _$DirectConversationOptionsFfi {
+  const factory DirectConversationOptionsFfi({
+    required int disappearingMessageSecs,
+  }) = _DirectConversationOptionsFfi;
 }
 
 enum DisbandFailureReasonFfi { noLongerAdmin, noLongerMember }
@@ -4962,385 +2056,136 @@ enum DiscardFailedSendOutcomeFfi {
   notFailedSend,
 }
 
-class DiscardFailedSendResultFfi {
-  final DiscardFailedSendOutcomeFfi outcome;
-
-  /// Ciphertext hashes of the discarded send's encrypted media, for purging
-  /// a decrypted-media cache. Empty unless the send was discarded.
-  final List<String> mediaCiphertextSha256;
-
-  /// True when the send was discarded but secure WAL truncation remains
-  /// pending. The next secure delete in this group retries it.
-  final bool erasurePending;
-
-  const DiscardFailedSendResultFfi({
-    required this.outcome,
-    required this.mediaCiphertextSha256,
-    required this.erasurePending,
-  });
-
-  @override
-  int get hashCode =>
-      outcome.hashCode ^
-      mediaCiphertextSha256.hashCode ^
-      erasurePending.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is DiscardFailedSendResultFfi &&
-          runtimeType == other.runtimeType &&
-          outcome == other.outcome &&
-          mediaCiphertextSha256 == other.mediaCiphertextSha256 &&
-          erasurePending == other.erasurePending;
+@freezed
+sealed class DiscardFailedSendResultFfi with _$DiscardFailedSendResultFfi {
+  const factory DiscardFailedSendResultFfi({
+    required DiscardFailedSendOutcomeFfi outcome,
+    required List<String> mediaCiphertextSha256,
+    required bool erasurePending,
+  }) = _DiscardFailedSendResultFfi;
 }
 
 /// One fixed-bucket duration histogram bucket.
-class DurationHistogramBucketFfi {
-  /// Inclusive upper bound of the bucket, in milliseconds.
-  final int upperBoundMs;
-
-  /// Samples whose duration fell in this bucket.
-  final int count;
-
-  const DurationHistogramBucketFfi({
-    required this.upperBoundMs,
-    required this.count,
-  });
-
-  @override
-  int get hashCode => upperBoundMs.hashCode ^ count.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is DurationHistogramBucketFfi &&
-          runtimeType == other.runtimeType &&
-          upperBoundMs == other.upperBoundMs &&
-          count == other.count;
+@freezed
+sealed class DurationHistogramBucketFfi with _$DurationHistogramBucketFfi {
+  const factory DurationHistogramBucketFfi({
+    required int upperBoundMs,
+    required int count,
+  }) = _DurationHistogramBucketFfi;
 }
 
 /// Aggregate duration histogram: counts, bounds, and a saturating
 /// millisecond sum only.
-class DurationHistogramSnapshotFfi {
-  /// Buckets ordered by ascending upper bound.
-  final List<DurationHistogramBucketFfi> buckets;
-
-  /// Samples whose duration exceeded the largest bucket bound.
-  final int overflowCount;
-
-  /// Saturating sum of all observed durations, in milliseconds.
-  final int sumMs;
-
-  const DurationHistogramSnapshotFfi({
-    required this.buckets,
-    required this.overflowCount,
-    required this.sumMs,
-  });
-
-  @override
-  int get hashCode =>
-      buckets.hashCode ^ overflowCount.hashCode ^ sumMs.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is DurationHistogramSnapshotFfi &&
-          runtimeType == other.runtimeType &&
-          buckets == other.buckets &&
-          overflowCount == other.overflowCount &&
-          sumMs == other.sumMs;
+@freezed
+sealed class DurationHistogramSnapshotFfi with _$DurationHistogramSnapshotFfi {
+  const factory DurationHistogramSnapshotFfi({
+    required List<DurationHistogramBucketFfi> buckets,
+    required int overflowCount,
+    required int sumMs,
+  }) = _DurationHistogramSnapshotFfi;
 }
 
 /// A validated preview image of one emoji. Not stored.
-class EmojiSetAssetFfi {
-  final String setCoordinate;
-  final String shortcode;
-  final String mime;
-  final int width;
-  final int height;
-  final int frames;
-  final String sha256;
-  final Uint8List bytes;
-
-  const EmojiSetAssetFfi({
-    required this.setCoordinate,
-    required this.shortcode,
-    required this.mime,
-    required this.width,
-    required this.height,
-    required this.frames,
-    required this.sha256,
-    required this.bytes,
-  });
-
-  @override
-  int get hashCode =>
-      setCoordinate.hashCode ^
-      shortcode.hashCode ^
-      mime.hashCode ^
-      width.hashCode ^
-      height.hashCode ^
-      frames.hashCode ^
-      sha256.hashCode ^
-      bytes.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is EmojiSetAssetFfi &&
-          runtimeType == other.runtimeType &&
-          setCoordinate == other.setCoordinate &&
-          shortcode == other.shortcode &&
-          mime == other.mime &&
-          width == other.width &&
-          height == other.height &&
-          frames == other.frames &&
-          sha256 == other.sha256 &&
-          bytes == other.bytes;
+@freezed
+sealed class EmojiSetAssetFfi with _$EmojiSetAssetFfi {
+  const factory EmojiSetAssetFfi({
+    required String setCoordinate,
+    required String shortcode,
+    required String mime,
+    required int width,
+    required int height,
+    required int frames,
+    required String sha256,
+    required Uint8List bytes,
+  }) = _EmojiSetAssetFfi;
 }
 
 /// A set's validated cover image (its `image` tag). Not stored.
-class EmojiSetCoverFfi {
-  final String setCoordinate;
-  final String mime;
-  final int width;
-  final int height;
-  final int frames;
-  final String sha256;
-  final Uint8List bytes;
-
-  const EmojiSetCoverFfi({
-    required this.setCoordinate,
-    required this.mime,
-    required this.width,
-    required this.height,
-    required this.frames,
-    required this.sha256,
-    required this.bytes,
-  });
-
-  @override
-  int get hashCode =>
-      setCoordinate.hashCode ^
-      mime.hashCode ^
-      width.hashCode ^
-      height.hashCode ^
-      frames.hashCode ^
-      sha256.hashCode ^
-      bytes.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is EmojiSetCoverFfi &&
-          runtimeType == other.runtimeType &&
-          setCoordinate == other.setCoordinate &&
-          mime == other.mime &&
-          width == other.width &&
-          height == other.height &&
-          frames == other.frames &&
-          sha256 == other.sha256 &&
-          bytes == other.bytes;
+@freezed
+sealed class EmojiSetCoverFfi with _$EmojiSetCoverFfi {
+  const factory EmojiSetCoverFfi({
+    required String setCoordinate,
+    required String mime,
+    required int width,
+    required int height,
+    required int frames,
+    required String sha256,
+    required Uint8List bytes,
+  }) = _EmojiSetCoverFfi;
 }
 
 /// One valid entry of a discovered set. Show `url`'s host to disclose where
 /// images load from; load the image only through `fetch_emoji_set_asset`.
-class EmojiSetEmojiFfi {
-  final String shortcode;
-  final String url;
-
-  const EmojiSetEmojiFfi({required this.shortcode, required this.url});
-
-  @override
-  int get hashCode => shortcode.hashCode ^ url.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is EmojiSetEmojiFfi &&
-          runtimeType == other.runtimeType &&
-          shortcode == other.shortcode &&
-          url == other.url;
+@freezed
+sealed class EmojiSetEmojiFfi with _$EmojiSetEmojiFfi {
+  const factory EmojiSetEmojiFfi({
+    required String shortcode,
+    required String url,
+  }) = _EmojiSetEmojiFfi;
 }
 
 /// A NIP-51 emoji set (kind 30030), or the account's kind-10030 list read
 /// as the set of its loose emoji (`kind` 10030, empty `identifier`).
-class EmojiSetFfi {
-  final String coordinate;
-  final int kind;
-  final String authorPubkeyHex;
-  final String identifier;
-  final String eventIdHex;
-  final int createdAt;
-  final String? title;
-  final String? description;
-
-  /// The cover's URL, for disclosure; load it only through
-  /// `fetch_emoji_set_cover`.
-  final String? imageUrl;
-  final List<EmojiSetEmojiFfi> emoji;
-
-  /// At most 64 entries; `skipped_count` counts every skipped entry.
-  final List<EmojiSkipFfi> skipped;
-  final int skippedCount;
-  final InstalledEmojiSetStateFfi? installed;
-
-  const EmojiSetFfi({
-    required this.coordinate,
-    required this.kind,
-    required this.authorPubkeyHex,
-    required this.identifier,
-    required this.eventIdHex,
-    required this.createdAt,
-    this.title,
-    this.description,
-    this.imageUrl,
-    required this.emoji,
-    required this.skipped,
-    required this.skippedCount,
-    this.installed,
-  });
-
-  @override
-  int get hashCode =>
-      coordinate.hashCode ^
-      kind.hashCode ^
-      authorPubkeyHex.hashCode ^
-      identifier.hashCode ^
-      eventIdHex.hashCode ^
-      createdAt.hashCode ^
-      title.hashCode ^
-      description.hashCode ^
-      imageUrl.hashCode ^
-      emoji.hashCode ^
-      skipped.hashCode ^
-      skippedCount.hashCode ^
-      installed.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is EmojiSetFfi &&
-          runtimeType == other.runtimeType &&
-          coordinate == other.coordinate &&
-          kind == other.kind &&
-          authorPubkeyHex == other.authorPubkeyHex &&
-          identifier == other.identifier &&
-          eventIdHex == other.eventIdHex &&
-          createdAt == other.createdAt &&
-          title == other.title &&
-          description == other.description &&
-          imageUrl == other.imageUrl &&
-          emoji == other.emoji &&
-          skipped == other.skipped &&
-          skippedCount == other.skippedCount &&
-          installed == other.installed;
+@freezed
+sealed class EmojiSetFfi with _$EmojiSetFfi {
+  const factory EmojiSetFfi({
+    required String coordinate,
+    required int kind,
+    required String authorPubkeyHex,
+    required String identifier,
+    required String eventIdHex,
+    required int createdAt,
+    String? title,
+    String? description,
+    String? imageUrl,
+    required List<EmojiSetEmojiFfi> emoji,
+    required List<EmojiSkipFfi> skipped,
+    required int skippedCount,
+    InstalledEmojiSetStateFfi? installed,
+  }) = _EmojiSetFfi;
 }
 
 /// Progress of one install. `completed_emoji` reaches `total_emoji` when
 /// every entry has been stored, skipped or given up on; `total_emoji` is 0
 /// until the install has read the stored version. `transferred_bytes`
 /// counts response bytes from image hosts as each download finishes.
-class EmojiSetInstallProgressFfi {
-  final int completedEmoji;
-  final int totalEmoji;
-  final int transferredBytes;
-
-  const EmojiSetInstallProgressFfi({
-    required this.completedEmoji,
-    required this.totalEmoji,
-    required this.transferredBytes,
-  });
-
-  @override
-  int get hashCode =>
-      completedEmoji.hashCode ^ totalEmoji.hashCode ^ transferredBytes.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is EmojiSetInstallProgressFfi &&
-          runtimeType == other.runtimeType &&
-          completedEmoji == other.completedEmoji &&
-          totalEmoji == other.totalEmoji &&
-          transferredBytes == other.transferredBytes;
+@freezed
+sealed class EmojiSetInstallProgressFfi with _$EmojiSetInstallProgressFfi {
+  const factory EmojiSetInstallProgressFfi({
+    required int completedEmoji,
+    required int totalEmoji,
+    required int transferredBytes,
+  }) = _EmojiSetInstallProgressFfi;
 }
 
-class EmojiSetInstallResultFfi {
-  final EmojiSetFfi set;
-  final int installedCount;
-
-  /// Parse-time skips first, then install-time ones.
-  final List<EmojiSkipFfi> skipped;
-
-  const EmojiSetInstallResultFfi({
-    required this.set,
-    required this.installedCount,
-    required this.skipped,
-  });
-
-  @override
-  int get hashCode => set.hashCode ^ installedCount.hashCode ^ skipped.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is EmojiSetInstallResultFfi &&
-          runtimeType == other.runtimeType &&
-          set == other.set &&
-          installedCount == other.installedCount &&
-          skipped == other.skipped;
+@freezed
+sealed class EmojiSetInstallResultFfi with _$EmojiSetInstallResultFfi {
+  const factory EmojiSetInstallResultFfi({
+    required EmojiSetFfi set,
+    required int installedCount,
+    required List<EmojiSkipFfi> skipped,
+  }) = _EmojiSetInstallResultFfi;
 }
 
-class EmojiSetSyncResultFfi {
-  final int discovered;
-  final int updated;
-
-  /// Whether every relay answered in full.
-  final bool complete;
-
-  const EmojiSetSyncResultFfi({
-    required this.discovered,
-    required this.updated,
-    required this.complete,
-  });
-
-  @override
-  int get hashCode =>
-      discovered.hashCode ^ updated.hashCode ^ complete.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is EmojiSetSyncResultFfi &&
-          runtimeType == other.runtimeType &&
-          discovered == other.discovered &&
-          updated == other.updated &&
-          complete == other.complete;
+@freezed
+sealed class EmojiSetSyncResultFfi with _$EmojiSetSyncResultFfi {
+  const factory EmojiSetSyncResultFfi({
+    required int discovered,
+    required int updated,
+    required bool complete,
+  }) = _EmojiSetSyncResultFfi;
 }
 
 /// One skipped entry. `position` (the entry's index among the event's
 /// `emoji` tags) is set for entries dropped when the set was read;
 /// `shortcode` is set whenever it is valid.
-class EmojiSkipFfi {
-  final int? position;
-  final String? shortcode;
-  final EmojiSkipReasonFfi reason;
-
-  const EmojiSkipFfi({this.position, this.shortcode, required this.reason});
-
-  @override
-  int get hashCode => position.hashCode ^ shortcode.hashCode ^ reason.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is EmojiSkipFfi &&
-          runtimeType == other.runtimeType &&
-          position == other.position &&
-          shortcode == other.shortcode &&
-          reason == other.reason;
+@freezed
+sealed class EmojiSkipFfi with _$EmojiSkipFfi {
+  const factory EmojiSkipFfi({
+    int? position,
+    String? shortcode,
+    required EmojiSkipReasonFfi reason,
+  }) = _EmojiSkipFfi;
 }
 
 /// Why an emoji entry was not offered or not installed.
@@ -5391,112 +2236,40 @@ enum EventSizeClassFfi {
 /// Returned by [`crate::Marmot::existing_direct_conversation`]. `reusable` is
 /// true only when MDK policy says this group can be opened instead of creating
 /// another direct conversation with the same peer.
-class ExistingDirectConversationFfi {
-  final String groupIdHex;
-  final bool reusable;
-  final GroupLifecycleStateFfi lifecycleState;
-  final SelfMembershipFfi selfMembership;
-  final bool pendingConfirmation;
-  final bool leaveRequestPending;
-  final bool disbanding;
-  final bool archived;
-  final int activitySortAt;
-
-  const ExistingDirectConversationFfi({
-    required this.groupIdHex,
-    required this.reusable,
-    required this.lifecycleState,
-    required this.selfMembership,
-    required this.pendingConfirmation,
-    required this.leaveRequestPending,
-    required this.disbanding,
-    required this.archived,
-    required this.activitySortAt,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      reusable.hashCode ^
-      lifecycleState.hashCode ^
-      selfMembership.hashCode ^
-      pendingConfirmation.hashCode ^
-      leaveRequestPending.hashCode ^
-      disbanding.hashCode ^
-      archived.hashCode ^
-      activitySortAt.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ExistingDirectConversationFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          reusable == other.reusable &&
-          lifecycleState == other.lifecycleState &&
-          selfMembership == other.selfMembership &&
-          pendingConfirmation == other.pendingConfirmation &&
-          leaveRequestPending == other.leaveRequestPending &&
-          disbanding == other.disbanding &&
-          archived == other.archived &&
-          activitySortAt == other.activitySortAt;
+@freezed
+sealed class ExistingDirectConversationFfi
+    with _$ExistingDirectConversationFfi {
+  const factory ExistingDirectConversationFfi({
+    required String groupIdHex,
+    required bool reusable,
+    required GroupLifecycleStateFfi lifecycleState,
+    required SelfMembershipFfi selfMembership,
+    required bool pendingConfirmation,
+    required bool leaveRequestPending,
+    required bool disbanding,
+    required bool archived,
+    required int activitySortAt,
+  }) = _ExistingDirectConversationFfi;
 }
 
-class FollowAvailabilityFfi {
-  final String accountIdHex;
-  final FollowAvailabilityStateFfi state;
-  final int? checkedAt;
-  final int? freshUntil;
-  final String? keyPackageEventId;
-  final FollowAvailabilitySourceFfi source;
-
-  const FollowAvailabilityFfi({
-    required this.accountIdHex,
-    required this.state,
-    this.checkedAt,
-    this.freshUntil,
-    this.keyPackageEventId,
-    required this.source,
-  });
-
-  @override
-  int get hashCode =>
-      accountIdHex.hashCode ^
-      state.hashCode ^
-      checkedAt.hashCode ^
-      freshUntil.hashCode ^
-      keyPackageEventId.hashCode ^
-      source.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is FollowAvailabilityFfi &&
-          runtimeType == other.runtimeType &&
-          accountIdHex == other.accountIdHex &&
-          state == other.state &&
-          checkedAt == other.checkedAt &&
-          freshUntil == other.freshUntil &&
-          keyPackageEventId == other.keyPackageEventId &&
-          source == other.source;
+@freezed
+sealed class FollowAvailabilityFfi with _$FollowAvailabilityFfi {
+  const factory FollowAvailabilityFfi({
+    required String accountIdHex,
+    required FollowAvailabilityStateFfi state,
+    int? checkedAt,
+    int? freshUntil,
+    String? keyPackageEventId,
+    required FollowAvailabilitySourceFfi source,
+  }) = _FollowAvailabilityFfi;
 }
 
-class FollowAvailabilityPageFfi {
-  final List<FollowAvailabilityFfi> rows;
-  final String? nextCursor;
-
-  const FollowAvailabilityPageFfi({required this.rows, this.nextCursor});
-
-  @override
-  int get hashCode => rows.hashCode ^ nextCursor.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is FollowAvailabilityPageFfi &&
-          runtimeType == other.runtimeType &&
-          rows == other.rows &&
-          nextCursor == other.nextCursor;
+@freezed
+sealed class FollowAvailabilityPageFfi with _$FollowAvailabilityPageFfi {
+  const factory FollowAvailabilityPageFfi({
+    required List<FollowAvailabilityFfi> rows,
+    String? nextCursor,
+  }) = _FollowAvailabilityPageFfi;
 }
 
 enum FollowAvailabilityRefreshPhaseFfi {
@@ -5509,55 +2282,20 @@ enum FollowAvailabilityRefreshPhaseFfi {
   failed,
 }
 
-class FollowAvailabilityRefreshStatusFfi {
-  final int? operationId;
-  final FollowAvailabilityRefreshPhaseFfi phase;
-  final int total;
-  final int completed;
-  final int ready;
-  final int unknown;
-  final int notFound;
-  final int failed;
-  final bool truncated;
-
-  const FollowAvailabilityRefreshStatusFfi({
-    this.operationId,
-    required this.phase,
-    required this.total,
-    required this.completed,
-    required this.ready,
-    required this.unknown,
-    required this.notFound,
-    required this.failed,
-    required this.truncated,
-  });
-
-  @override
-  int get hashCode =>
-      operationId.hashCode ^
-      phase.hashCode ^
-      total.hashCode ^
-      completed.hashCode ^
-      ready.hashCode ^
-      unknown.hashCode ^
-      notFound.hashCode ^
-      failed.hashCode ^
-      truncated.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is FollowAvailabilityRefreshStatusFfi &&
-          runtimeType == other.runtimeType &&
-          operationId == other.operationId &&
-          phase == other.phase &&
-          total == other.total &&
-          completed == other.completed &&
-          ready == other.ready &&
-          unknown == other.unknown &&
-          notFound == other.notFound &&
-          failed == other.failed &&
-          truncated == other.truncated;
+@freezed
+sealed class FollowAvailabilityRefreshStatusFfi
+    with _$FollowAvailabilityRefreshStatusFfi {
+  const factory FollowAvailabilityRefreshStatusFfi({
+    int? operationId,
+    required FollowAvailabilityRefreshPhaseFfi phase,
+    required int total,
+    required int completed,
+    required int ready,
+    required int unknown,
+    required int notFound,
+    required int failed,
+    required bool truncated,
+  }) = _FollowAvailabilityRefreshStatusFfi;
 }
 
 enum FollowAvailabilitySourceFfi { none, network }
@@ -5565,22 +2303,12 @@ enum FollowAvailabilitySourceFfi { none, network }
 enum FollowAvailabilityStateFfi { ready, unknown, notFound }
 
 /// Opaque application-owned state. Empty data is present state.
-class GroupAppComponentFfi {
-  final int componentId;
-  final Uint8List data;
-
-  const GroupAppComponentFfi({required this.componentId, required this.data});
-
-  @override
-  int get hashCode => componentId.hashCode ^ data.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupAppComponentFfi &&
-          runtimeType == other.runtimeType &&
-          componentId == other.componentId &&
-          data == other.data;
+@freezed
+sealed class GroupAppComponentFfi with _$GroupAppComponentFfi {
+  const factory GroupAppComponentFfi({
+    required int componentId,
+    required Uint8List data,
+  }) = _GroupAppComponentFfi;
 }
 
 /// A group change of yours that was not applied (mdk#2332): its call
@@ -5589,54 +2317,16 @@ class GroupAppComponentFfi {
 /// again. It names the change only by `commit_id_hex` (and, for a queued
 /// change, the `queued_intent_id_hex` that `QueuedIntentRefused` carried):
 /// tell the user which kind of change failed, in which group, and when.
-class GroupChangeNotDeliveredFfi {
-  final String groupIdHex;
-
-  /// What `acknowledge_change_not_delivered` takes.
-  final String commitIdHex;
-
-  /// Present for a change that was queued; absent for a direct one.
-  final String? queuedIntentIdHex;
-
-  /// Stable name of the change, such as `update_group_data`.
-  final String intentKind;
-
-  /// `not_delivered` (no relay received it), `event_too_large` (it fits none
-  /// of the group's relays) or `refused` (every relay refused it).
-  final String reason;
-
-  /// When MDK gave it up, in Unix seconds.
-  final int at;
-
-  const GroupChangeNotDeliveredFfi({
-    required this.groupIdHex,
-    required this.commitIdHex,
-    this.queuedIntentIdHex,
-    required this.intentKind,
-    required this.reason,
-    required this.at,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      commitIdHex.hashCode ^
-      queuedIntentIdHex.hashCode ^
-      intentKind.hashCode ^
-      reason.hashCode ^
-      at.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupChangeNotDeliveredFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          commitIdHex == other.commitIdHex &&
-          queuedIntentIdHex == other.queuedIntentIdHex &&
-          intentKind == other.intentKind &&
-          reason == other.reason &&
-          at == other.at;
+@freezed
+sealed class GroupChangeNotDeliveredFfi with _$GroupChangeNotDeliveredFfi {
+  const factory GroupChangeNotDeliveredFfi({
+    required String groupIdHex,
+    required String commitIdHex,
+    String? queuedIntentIdHex,
+    required String intentKind,
+    required String reason,
+    required int at,
+  }) = _GroupChangeNotDeliveredFfi;
 }
 
 /// A change of yours that some group relays have not accepted yet (mdk#2255),
@@ -5645,49 +2335,15 @@ class GroupChangeNotDeliveredFfi {
 /// relays with the exact event; a refusal is final. The change named is the
 /// oldest one a relay refused, until the refusal is acknowledged, or else the
 /// oldest one still owed. A newer change can be owed to other relays as well.
-class GroupCommitDeliveryFfi {
-  final String groupIdHex;
-
-  /// Relays that have not accepted the change yet.
-  final List<String> owedRelayUrls;
-
-  /// Relays the change was published to.
-  final int relayCount;
-
-  /// When the first relay accepted the change, in Unix seconds.
-  final int since;
-
-  /// Relays that refused the change for good, until acknowledged. MDK will
-  /// not deliver it there; members who read only those relays may not have
-  /// it. A refusal never says the relay lacks the change.
-  final List<GroupCommitRefusedRelayFfi> refusedRelays;
-
-  const GroupCommitDeliveryFfi({
-    required this.groupIdHex,
-    required this.owedRelayUrls,
-    required this.relayCount,
-    required this.since,
-    this.refusedRelays = const [],
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      owedRelayUrls.hashCode ^
-      relayCount.hashCode ^
-      since.hashCode ^
-      refusedRelays.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupCommitDeliveryFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          owedRelayUrls == other.owedRelayUrls &&
-          relayCount == other.relayCount &&
-          since == other.since &&
-          refusedRelays == other.refusedRelays;
+@freezed
+sealed class GroupCommitDeliveryFfi with _$GroupCommitDeliveryFfi {
+  const factory GroupCommitDeliveryFfi({
+    required String groupIdHex,
+    required List<String> owedRelayUrls,
+    required int relayCount,
+    required int since,
+    @Default(const []) List<GroupCommitRefusedRelayFfi> refusedRelays,
+  }) = _GroupCommitDeliveryFfi;
 }
 
 /// Why a group relay refused a change for good.
@@ -5701,31 +2357,13 @@ enum GroupCommitRefusalCauseFfi {
 }
 
 /// A group relay that refused a change of yours for good (mdk#2333).
-class GroupCommitRefusedRelayFfi {
-  final String relayUrl;
-  final GroupCommitRefusalCauseFfi cause;
-
-  /// The change's coarse size, for `TooLarge` only, and only when known:
-  /// absent after an earlier attempt that may have reached the relay.
-  final EventSizeClassFfi? sizeClass;
-
-  const GroupCommitRefusedRelayFfi({
-    required this.relayUrl,
-    required this.cause,
-    this.sizeClass,
-  });
-
-  @override
-  int get hashCode => relayUrl.hashCode ^ cause.hashCode ^ sizeClass.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupCommitRefusedRelayFfi &&
-          runtimeType == other.runtimeType &&
-          relayUrl == other.relayUrl &&
-          cause == other.cause &&
-          sizeClass == other.sizeClass;
+@freezed
+sealed class GroupCommitRefusedRelayFfi with _$GroupCommitRefusedRelayFfi {
+  const factory GroupCommitRefusedRelayFfi({
+    required String relayUrl,
+    required GroupCommitRefusalCauseFfi cause,
+    EventSizeClassFfi? sizeClass,
+  }) = _GroupCommitRefusedRelayFfi;
 }
 
 /// Conversation-loading projections derived from one worker snapshot.
@@ -5734,67 +2372,29 @@ class GroupCommitRefusedRelayFfi {
 /// same group state/epoch and local projection frontier. `management_state` is
 /// derived synchronously from those exact returned details, with no await or
 /// queue re-entry between the two projections.
-class GroupConversationSnapshotFfi {
-  final GroupDetailsFfi details;
-  final GroupManagementStateFfi managementState;
-
-  const GroupConversationSnapshotFfi({
-    required this.details,
-    required this.managementState,
-  });
-
-  @override
-  int get hashCode => details.hashCode ^ managementState.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupConversationSnapshotFfi &&
-          runtimeType == other.runtimeType &&
-          details == other.details &&
-          managementState == other.managementState;
+@freezed
+sealed class GroupConversationSnapshotFfi with _$GroupConversationSnapshotFfi {
+  const factory GroupConversationSnapshotFfi({
+    required GroupDetailsFfi details,
+    required GroupManagementStateFfi managementState,
+  }) = _GroupConversationSnapshotFfi;
 }
 
-class GroupCreationResultFfi {
-  final String? groupIdHex;
-  final List<MemberResolutionOutcomeFfi> memberOutcomes;
-
-  const GroupCreationResultFfi({this.groupIdHex, required this.memberOutcomes});
-
-  @override
-  int get hashCode => groupIdHex.hashCode ^ memberOutcomes.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupCreationResultFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          memberOutcomes == other.memberOutcomes;
+@freezed
+sealed class GroupCreationResultFfi with _$GroupCreationResultFfi {
+  const factory GroupCreationResultFfi({
+    String? groupIdHex,
+    required List<MemberResolutionOutcomeFfi> memberOutcomes,
+  }) = _GroupCreationResultFfi;
 }
 
-class GroupDetailsFfi {
-  final AppGroupRecordFfi group;
-  final List<GroupMemberDetailsFfi> members;
-  final AppGroupMlsStateFfi mlsState;
-
-  const GroupDetailsFfi({
-    required this.group,
-    required this.members,
-    required this.mlsState,
-  });
-
-  @override
-  int get hashCode => group.hashCode ^ members.hashCode ^ mlsState.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupDetailsFfi &&
-          runtimeType == other.runtimeType &&
-          group == other.group &&
-          members == other.members &&
-          mlsState == other.mlsState;
+@freezed
+sealed class GroupDetailsFfi with _$GroupDetailsFfi {
+  const factory GroupDetailsFfi({
+    required AppGroupRecordFfi group,
+    required List<GroupMemberDetailsFfi> members,
+    required AppGroupMlsStateFfi mlsState,
+  }) = _GroupDetailsFfi;
 }
 
 @freezed
@@ -5922,103 +2522,40 @@ enum GroupEvolutionPhaseFfi {
   supersededByConvergence,
 }
 
-class GroupEvolutionStatusFfi {
-  final String idHex;
-  final GroupEvolutionPhaseFfi phase;
-  final int sourceEpoch;
-  final int targetEpoch;
-  final String? signedMessageIdHex;
-
-  const GroupEvolutionStatusFfi({
-    required this.idHex,
-    required this.phase,
-    required this.sourceEpoch,
-    required this.targetEpoch,
-    this.signedMessageIdHex,
-  });
-
-  @override
-  int get hashCode =>
-      idHex.hashCode ^
-      phase.hashCode ^
-      sourceEpoch.hashCode ^
-      targetEpoch.hashCode ^
-      signedMessageIdHex.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupEvolutionStatusFfi &&
-          runtimeType == other.runtimeType &&
-          idHex == other.idHex &&
-          phase == other.phase &&
-          sourceEpoch == other.sourceEpoch &&
-          targetEpoch == other.targetEpoch &&
-          signedMessageIdHex == other.signedMessageIdHex;
+@freezed
+sealed class GroupEvolutionStatusFfi with _$GroupEvolutionStatusFfi {
+  const factory GroupEvolutionStatusFfi({
+    required String idHex,
+    required GroupEvolutionPhaseFfi phase,
+    required int sourceEpoch,
+    required int targetEpoch,
+    String? signedMessageIdHex,
+  }) = _GroupEvolutionStatusFfi;
 }
 
-class GroupInviteDeclineResultFfi {
-  final AppGroupRecordFfi group;
-  final SendSummaryFfi summary;
-
-  const GroupInviteDeclineResultFfi({
-    required this.group,
-    required this.summary,
-  });
-
-  @override
-  int get hashCode => group.hashCode ^ summary.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupInviteDeclineResultFfi &&
-          runtimeType == other.runtimeType &&
-          group == other.group &&
-          summary == other.summary;
+@freezed
+sealed class GroupInviteDeclineResultFfi with _$GroupInviteDeclineResultFfi {
+  const factory GroupInviteDeclineResultFfi({
+    required AppGroupRecordFfi group,
+    required SendSummaryFfi summary,
+  }) = _GroupInviteDeclineResultFfi;
 }
 
-class GroupInviteResultFfi {
-  final InviteMembersResultFfi invite;
-  final GroupDetailsFfi details;
-  final GroupManagementStateFfi managementState;
-
-  const GroupInviteResultFfi({
-    required this.invite,
-    required this.details,
-    required this.managementState,
-  });
-
-  @override
-  int get hashCode =>
-      invite.hashCode ^ details.hashCode ^ managementState.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupInviteResultFfi &&
-          runtimeType == other.runtimeType &&
-          invite == other.invite &&
-          details == other.details &&
-          managementState == other.managementState;
+@freezed
+sealed class GroupInviteResultFfi with _$GroupInviteResultFfi {
+  const factory GroupInviteResultFfi({
+    required InviteMembersResultFfi invite,
+    required GroupDetailsFfi details,
+    required GroupManagementStateFfi managementState,
+  }) = _GroupInviteResultFfi;
 }
 
-class GroupLeaveFailureFfi {
-  final String groupIdHex;
-  final String reason;
-
-  const GroupLeaveFailureFfi({required this.groupIdHex, required this.reason});
-
-  @override
-  int get hashCode => groupIdHex.hashCode ^ reason.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupLeaveFailureFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          reason == other.reason;
+@freezed
+sealed class GroupLeaveFailureFfi with _$GroupLeaveFailureFfi {
+  const factory GroupLeaveFailureFfi({
+    required String groupIdHex,
+    required String reason,
+  }) = _GroupLeaveFailureFfi;
 }
 
 enum GroupLifecycleStateFfi {
@@ -6030,305 +2567,82 @@ enum GroupLifecycleStateFfi {
   disbanded,
 }
 
-class GroupMaintenanceStatusFfi {
-  final String groupIdHex;
-  final int? enrolledAt;
-  final bool periodicEnrolled;
-  final int? lastOwnLeafRotationAt;
-  final int? nextPeriodicRotationAt;
-  final List<MaintenanceObligationFfi> obligations;
-  final List<GroupEvolutionStatusFfi> evolutions;
-  final List<TransportFanoutStatusFfi> fanouts;
-  final bool paused;
-
-  const GroupMaintenanceStatusFfi({
-    required this.groupIdHex,
-    this.enrolledAt,
-    required this.periodicEnrolled,
-    this.lastOwnLeafRotationAt,
-    this.nextPeriodicRotationAt,
-    required this.obligations,
-    required this.evolutions,
-    required this.fanouts,
-    required this.paused,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      enrolledAt.hashCode ^
-      periodicEnrolled.hashCode ^
-      lastOwnLeafRotationAt.hashCode ^
-      nextPeriodicRotationAt.hashCode ^
-      obligations.hashCode ^
-      evolutions.hashCode ^
-      fanouts.hashCode ^
-      paused.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupMaintenanceStatusFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          enrolledAt == other.enrolledAt &&
-          periodicEnrolled == other.periodicEnrolled &&
-          lastOwnLeafRotationAt == other.lastOwnLeafRotationAt &&
-          nextPeriodicRotationAt == other.nextPeriodicRotationAt &&
-          obligations == other.obligations &&
-          evolutions == other.evolutions &&
-          fanouts == other.fanouts &&
-          paused == other.paused;
+@freezed
+sealed class GroupMaintenanceStatusFfi with _$GroupMaintenanceStatusFfi {
+  const factory GroupMaintenanceStatusFfi({
+    required String groupIdHex,
+    int? enrolledAt,
+    required bool periodicEnrolled,
+    int? lastOwnLeafRotationAt,
+    int? nextPeriodicRotationAt,
+    required List<MaintenanceObligationFfi> obligations,
+    required List<GroupEvolutionStatusFfi> evolutions,
+    required List<TransportFanoutStatusFfi> fanouts,
+    required bool paused,
+  }) = _GroupMaintenanceStatusFfi;
 }
 
-class GroupManagementStateFfi {
-  final String myAccountIdHex;
-  final bool isSelfAdmin;
-  final bool isLastAdmin;
-  final bool canInvite;
-
-  /// Whether to offer Leave in the selected state. False for an admin
-  /// (demote first, see `requires_self_demote_before_leave`), a pending
-  /// Leave or invitation, inactive membership, or a
-  /// disbanding/disbanded/unrecoverable group. With device groups on (the
-  /// default), core demotes an eligible nonlast admin account itself, so
-  /// such an admin may leave directly. The command rechecks current policy
-  /// and membership before acting.
-  final bool canLeave;
-
-  /// Whether an admin must demote itself (`self_demote_admin`) before
-  /// Leave or declining a pending invitation, which otherwise return
-  /// `AdminCannotSelfRemove`. A last admin first makes another member an
-  /// admin. False while device groups are on (the default; core demotes),
-  /// and when disbanding or a terminal lifecycle hides ordinary actions.
-  final bool requiresSelfDemoteBeforeLeave;
-
-  /// A leave is already in flight for this group; `Marmot::leave_group` would
-  /// return `MarmotKitError::LeaveAlreadyRequested`. Render progress rather
-  /// than a Leave affordance.
-  final bool leaveRequestPending;
-
-  /// When the local account asked to leave, in milliseconds since the Unix
-  /// epoch; `null` when no leave is pending.
-  final int? leaveRequestedAtMs;
-
-  /// The pending leave is blocked: this account is the group's last active
-  /// admin, so the leave cannot finish. Show "Can't leave: you're the only
-  /// admin" with a Cancel action while `can_cancel_leave` holds.
-  final bool leaveBlocked;
-
-  /// Whether to offer Cancel on the blocked leave (`Marmot::cancel_leave`),
-  /// which makes the chat joined again. The command rechecks the state.
-  final bool canCancelLeave;
-  final GroupLifecycleStateFfi lifecycleState;
-  final bool disbandingEnabled;
-
-  /// Whether terminal convergence currently blocks all ordinary outbound
-  /// group work. Hosts should hide the message composer while true.
-  final bool disbanding;
-  final bool canEnableDisbanding;
-  final bool canDisband;
-
-  /// Some account's devices do not support disbanding yet. Every member
-  /// sees this.
-  final bool hasDisbandingBlockers;
-
-  /// This account's own devices are among them.
-  final bool ownAccountBlocksDisbanding;
-
-  /// The accounts whose devices do not support disbanding yet. Empty unless
-  /// this account is an active admin.
-  final List<String> disbandingBlockers;
-  final DisbandRequestFfi? disbandRequest;
-  final List<GroupMemberActionStateFfi> memberActions;
-
-  const GroupManagementStateFfi({
-    required this.myAccountIdHex,
-    required this.isSelfAdmin,
-    required this.isLastAdmin,
-    required this.canInvite,
-    required this.canLeave,
-    required this.requiresSelfDemoteBeforeLeave,
-    required this.leaveRequestPending,
-    this.leaveRequestedAtMs,
-    required this.leaveBlocked,
-    required this.canCancelLeave,
-    required this.lifecycleState,
-    required this.disbandingEnabled,
-    required this.disbanding,
-    required this.canEnableDisbanding,
-    required this.canDisband,
-    this.hasDisbandingBlockers = false,
-    this.ownAccountBlocksDisbanding = false,
-    required this.disbandingBlockers,
-    this.disbandRequest,
-    required this.memberActions,
-  });
-
-  @override
-  int get hashCode =>
-      myAccountIdHex.hashCode ^
-      isSelfAdmin.hashCode ^
-      isLastAdmin.hashCode ^
-      canInvite.hashCode ^
-      canLeave.hashCode ^
-      requiresSelfDemoteBeforeLeave.hashCode ^
-      leaveRequestPending.hashCode ^
-      leaveRequestedAtMs.hashCode ^
-      leaveBlocked.hashCode ^
-      canCancelLeave.hashCode ^
-      lifecycleState.hashCode ^
-      disbandingEnabled.hashCode ^
-      disbanding.hashCode ^
-      canEnableDisbanding.hashCode ^
-      canDisband.hashCode ^
-      hasDisbandingBlockers.hashCode ^
-      ownAccountBlocksDisbanding.hashCode ^
-      disbandingBlockers.hashCode ^
-      disbandRequest.hashCode ^
-      memberActions.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupManagementStateFfi &&
-          runtimeType == other.runtimeType &&
-          myAccountIdHex == other.myAccountIdHex &&
-          isSelfAdmin == other.isSelfAdmin &&
-          isLastAdmin == other.isLastAdmin &&
-          canInvite == other.canInvite &&
-          canLeave == other.canLeave &&
-          requiresSelfDemoteBeforeLeave ==
-              other.requiresSelfDemoteBeforeLeave &&
-          leaveRequestPending == other.leaveRequestPending &&
-          leaveRequestedAtMs == other.leaveRequestedAtMs &&
-          leaveBlocked == other.leaveBlocked &&
-          canCancelLeave == other.canCancelLeave &&
-          lifecycleState == other.lifecycleState &&
-          disbandingEnabled == other.disbandingEnabled &&
-          disbanding == other.disbanding &&
-          canEnableDisbanding == other.canEnableDisbanding &&
-          canDisband == other.canDisband &&
-          hasDisbandingBlockers == other.hasDisbandingBlockers &&
-          ownAccountBlocksDisbanding == other.ownAccountBlocksDisbanding &&
-          disbandingBlockers == other.disbandingBlockers &&
-          disbandRequest == other.disbandRequest &&
-          memberActions == other.memberActions;
+@freezed
+sealed class GroupManagementStateFfi with _$GroupManagementStateFfi {
+  const factory GroupManagementStateFfi({
+    required String myAccountIdHex,
+    required bool isSelfAdmin,
+    required bool isLastAdmin,
+    required bool canInvite,
+    required bool canLeave,
+    required bool requiresSelfDemoteBeforeLeave,
+    required bool leaveRequestPending,
+    int? leaveRequestedAtMs,
+    required bool leaveBlocked,
+    required bool canCancelLeave,
+    required GroupLifecycleStateFfi lifecycleState,
+    required bool disbandingEnabled,
+    required bool disbanding,
+    required bool canEnableDisbanding,
+    required bool canDisband,
+    @Default(false) bool hasDisbandingBlockers,
+    @Default(false) bool ownAccountBlocksDisbanding,
+    required List<String> disbandingBlockers,
+    DisbandRequestFfi? disbandRequest,
+    required List<GroupMemberActionStateFfi> memberActions,
+  }) = _GroupManagementStateFfi;
 }
 
-class GroupMemberActionStateFfi {
-  final String memberIdHex;
-  final bool isSelf;
-  final bool isAdmin;
-  final bool canRemove;
-  final bool canPromote;
-  final bool canDemote;
-
-  const GroupMemberActionStateFfi({
-    required this.memberIdHex,
-    required this.isSelf,
-    required this.isAdmin,
-    required this.canRemove,
-    required this.canPromote,
-    required this.canDemote,
-  });
-
-  @override
-  int get hashCode =>
-      memberIdHex.hashCode ^
-      isSelf.hashCode ^
-      isAdmin.hashCode ^
-      canRemove.hashCode ^
-      canPromote.hashCode ^
-      canDemote.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupMemberActionStateFfi &&
-          runtimeType == other.runtimeType &&
-          memberIdHex == other.memberIdHex &&
-          isSelf == other.isSelf &&
-          isAdmin == other.isAdmin &&
-          canRemove == other.canRemove &&
-          canPromote == other.canPromote &&
-          canDemote == other.canDemote;
+@freezed
+sealed class GroupMemberActionStateFfi with _$GroupMemberActionStateFfi {
+  const factory GroupMemberActionStateFfi({
+    required String memberIdHex,
+    required bool isSelf,
+    required bool isAdmin,
+    required bool canRemove,
+    required bool canPromote,
+    required bool canDemote,
+  }) = _GroupMemberActionStateFfi;
 }
 
 /// One member account. An account with several devices in the group is one
 /// entry.
-class GroupMemberDetailsFfi {
-  final String memberIdHex;
-  final String? account;
-  final bool local;
-  final bool isAdmin;
-  final bool isSelf;
-  final String npub;
-  final String? displayName;
-
-  /// How many of this account's devices are in the group.
-  final int deviceCount;
-
-  const GroupMemberDetailsFfi({
-    required this.memberIdHex,
-    this.account,
-    required this.local,
-    required this.isAdmin,
-    required this.isSelf,
-    required this.npub,
-    this.displayName,
-    this.deviceCount = 1,
-  });
-
-  @override
-  int get hashCode =>
-      memberIdHex.hashCode ^
-      account.hashCode ^
-      local.hashCode ^
-      isAdmin.hashCode ^
-      isSelf.hashCode ^
-      npub.hashCode ^
-      displayName.hashCode ^
-      deviceCount.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupMemberDetailsFfi &&
-          runtimeType == other.runtimeType &&
-          memberIdHex == other.memberIdHex &&
-          account == other.account &&
-          local == other.local &&
-          isAdmin == other.isAdmin &&
-          isSelf == other.isSelf &&
-          npub == other.npub &&
-          displayName == other.displayName &&
-          deviceCount == other.deviceCount;
+@freezed
+sealed class GroupMemberDetailsFfi with _$GroupMemberDetailsFfi {
+  const factory GroupMemberDetailsFfi({
+    required String memberIdHex,
+    String? account,
+    required bool local,
+    required bool isAdmin,
+    required bool isSelf,
+    required String npub,
+    String? displayName,
+    @Default(1) int deviceCount,
+  }) = _GroupMemberDetailsFfi;
 }
 
-class GroupMutationResultFfi {
-  final SendSummaryFfi summary;
-  final GroupDetailsFfi details;
-  final GroupManagementStateFfi managementState;
-
-  const GroupMutationResultFfi({
-    required this.summary,
-    required this.details,
-    required this.managementState,
-  });
-
-  @override
-  int get hashCode =>
-      summary.hashCode ^ details.hashCode ^ managementState.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupMutationResultFfi &&
-          runtimeType == other.runtimeType &&
-          summary == other.summary &&
-          details == other.details &&
-          managementState == other.managementState;
+@freezed
+sealed class GroupMutationResultFfi with _$GroupMutationResultFfi {
+  const factory GroupMutationResultFfi({
+    required SendSummaryFfi summary,
+    required GroupDetailsFfi details,
+    required GroupManagementStateFfi managementState,
+  }) = _GroupMutationResultFfi;
 }
 
 /// The group's own commit that has not confirmed yet (mdk#2332). While it is
@@ -6337,80 +2651,20 @@ class GroupMutationResultFfi {
 /// it. It ends by confirming, which no event announces, or by being given up,
 /// which a `GroupChangeNotDeliveredFfi` record reports for a change of yours.
 /// Poll while showing it.
-class GroupPendingCommitFfi {
-  final String groupIdHex;
-
-  /// The commit, which a not-delivered record names if it is given up.
-  final String commitIdHex;
-
-  /// Present for a change of yours that was queued.
-  final String? queuedIntentIdHex;
-
-  /// Stable name of the change, such as `update_group_data`. Present for a
-  /// change of yours; absent for a commit MDK made on its own, such as a
-  /// scheduled self-update.
-  final String? intentKind;
-
-  /// When the first send attempt started, in Unix seconds; absent before
-  /// any has.
-  final int? firstAttemptAt;
-  final GroupPendingCommitStateFfi state;
-
-  /// Relays that may hold the commit without having acknowledged it. While
-  /// any does, MDK never gives the commit up: members may have seen it.
-  final List<String> unconfirmedRelayUrls;
-
-  /// Relays still owed the commit that it never reached.
-  final List<String> owedRelayUrls;
-
-  /// Each relay whose latest answer was final, and why. Such a relay can
-  /// also be unconfirmed, from an earlier attempt.
-  final List<GroupCommitRefusedRelayFfi> refusedRelays;
-
-  /// Relays the commit was published to.
-  final int relayCount;
-
-  const GroupPendingCommitFfi({
-    required this.groupIdHex,
-    required this.commitIdHex,
-    this.queuedIntentIdHex,
-    this.intentKind,
-    this.firstAttemptAt,
-    required this.state,
-    required this.unconfirmedRelayUrls,
-    required this.owedRelayUrls,
-    required this.refusedRelays,
-    required this.relayCount,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      commitIdHex.hashCode ^
-      queuedIntentIdHex.hashCode ^
-      intentKind.hashCode ^
-      firstAttemptAt.hashCode ^
-      state.hashCode ^
-      unconfirmedRelayUrls.hashCode ^
-      owedRelayUrls.hashCode ^
-      refusedRelays.hashCode ^
-      relayCount.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupPendingCommitFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          commitIdHex == other.commitIdHex &&
-          queuedIntentIdHex == other.queuedIntentIdHex &&
-          intentKind == other.intentKind &&
-          firstAttemptAt == other.firstAttemptAt &&
-          state == other.state &&
-          unconfirmedRelayUrls == other.unconfirmedRelayUrls &&
-          owedRelayUrls == other.owedRelayUrls &&
-          refusedRelays == other.refusedRelays &&
-          relayCount == other.relayCount;
+@freezed
+sealed class GroupPendingCommitFfi with _$GroupPendingCommitFfi {
+  const factory GroupPendingCommitFfi({
+    required String groupIdHex,
+    required String commitIdHex,
+    String? queuedIntentIdHex,
+    String? intentKind,
+    int? firstAttemptAt,
+    required GroupPendingCommitStateFfi state,
+    required List<String> unconfirmedRelayUrls,
+    required List<String> owedRelayUrls,
+    required List<GroupCommitRefusedRelayFfi> refusedRelays,
+    required int relayCount,
+  }) = _GroupPendingCommitFfi;
 }
 
 /// Where a pending commit stands (mdk#2332).
@@ -6426,303 +2680,86 @@ enum GroupPendingCommitStateFfi {
   stuck,
 }
 
-class GroupPushDebugInfoFfi {
-  final int totalTokenCount;
-  final int activeTokenCount;
-  final int staleTokenCount;
-  final int missingRelayHintCount;
-  final int? lastTokenListUpdatedAtMs;
-  final LocalPushRegistrationDebugFfi localRegistration;
-  final List<GroupPushTokenDebugEntryFfi> tokens;
-
-  const GroupPushDebugInfoFfi({
-    required this.totalTokenCount,
-    required this.activeTokenCount,
-    required this.staleTokenCount,
-    required this.missingRelayHintCount,
-    this.lastTokenListUpdatedAtMs,
-    required this.localRegistration,
-    required this.tokens,
-  });
-
-  @override
-  int get hashCode =>
-      totalTokenCount.hashCode ^
-      activeTokenCount.hashCode ^
-      staleTokenCount.hashCode ^
-      missingRelayHintCount.hashCode ^
-      lastTokenListUpdatedAtMs.hashCode ^
-      localRegistration.hashCode ^
-      tokens.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupPushDebugInfoFfi &&
-          runtimeType == other.runtimeType &&
-          totalTokenCount == other.totalTokenCount &&
-          activeTokenCount == other.activeTokenCount &&
-          staleTokenCount == other.staleTokenCount &&
-          missingRelayHintCount == other.missingRelayHintCount &&
-          lastTokenListUpdatedAtMs == other.lastTokenListUpdatedAtMs &&
-          localRegistration == other.localRegistration &&
-          tokens == other.tokens;
+@freezed
+sealed class GroupPushDebugInfoFfi with _$GroupPushDebugInfoFfi {
+  const factory GroupPushDebugInfoFfi({
+    required int totalTokenCount,
+    required int activeTokenCount,
+    required int staleTokenCount,
+    required int missingRelayHintCount,
+    int? lastTokenListUpdatedAtMs,
+    required LocalPushRegistrationDebugFfi localRegistration,
+    required List<GroupPushTokenDebugEntryFfi> tokens,
+  }) = _GroupPushDebugInfoFfi;
 }
 
-class GroupPushTokenDebugEntryFfi {
-  final String memberIdHex;
-  final int leafIndex;
-  final PushPlatformFfi platform;
-  final String tokenFingerprint;
-  final String serverPubkeyHex;
-  final bool hasRelayHint;
-  final bool activeLeaf;
-  final bool memberMatchesActiveLeaf;
-  final bool isLocalMember;
-  final int updatedAtMs;
-
-  const GroupPushTokenDebugEntryFfi({
-    required this.memberIdHex,
-    required this.leafIndex,
-    required this.platform,
-    required this.tokenFingerprint,
-    required this.serverPubkeyHex,
-    required this.hasRelayHint,
-    required this.activeLeaf,
-    required this.memberMatchesActiveLeaf,
-    required this.isLocalMember,
-    required this.updatedAtMs,
-  });
-
-  @override
-  int get hashCode =>
-      memberIdHex.hashCode ^
-      leafIndex.hashCode ^
-      platform.hashCode ^
-      tokenFingerprint.hashCode ^
-      serverPubkeyHex.hashCode ^
-      hasRelayHint.hashCode ^
-      activeLeaf.hashCode ^
-      memberMatchesActiveLeaf.hashCode ^
-      isLocalMember.hashCode ^
-      updatedAtMs.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupPushTokenDebugEntryFfi &&
-          runtimeType == other.runtimeType &&
-          memberIdHex == other.memberIdHex &&
-          leafIndex == other.leafIndex &&
-          platform == other.platform &&
-          tokenFingerprint == other.tokenFingerprint &&
-          serverPubkeyHex == other.serverPubkeyHex &&
-          hasRelayHint == other.hasRelayHint &&
-          activeLeaf == other.activeLeaf &&
-          memberMatchesActiveLeaf == other.memberMatchesActiveLeaf &&
-          isLocalMember == other.isLocalMember &&
-          updatedAtMs == other.updatedAtMs;
+@freezed
+sealed class GroupPushTokenDebugEntryFfi with _$GroupPushTokenDebugEntryFfi {
+  const factory GroupPushTokenDebugEntryFfi({
+    required String memberIdHex,
+    required int leafIndex,
+    required PushPlatformFfi platform,
+    required String tokenFingerprint,
+    required String serverPubkeyHex,
+    required bool hasRelayHint,
+    required bool activeLeaf,
+    required bool memberMatchesActiveLeaf,
+    required bool isLocalMember,
+    required int updatedAtMs,
+  }) = _GroupPushTokenDebugEntryFfi;
 }
 
-class GroupRecoveryStatusFfi {
-  final String groupIdHex;
-
-  /// Repeated completed replays failed to restore synchronization; not membership evidence.
-  final bool automaticRecoveryFailed;
-
-  /// Lost invitations awaiting fresh material on this inviter device.
-  final int pendingReinvites;
-
-  /// Exhausted recovery attempts requiring a new user-initiated invitation.
-  final int failedReinvites;
-  final List<GroupRejoinInvitationFfi> rejoinInvitations;
-
-  /// Automatic recovery parked on this group's own history: show "history
-  /// may be incomplete". Account-wide occurrences are only in `history_notices`.
-  final bool historyMayBeIncomplete;
-
-  /// Ids of those occurrences, oldest first, for `dismiss_history_notice`.
-  final List<String> historyNoticeIds;
-
-  const GroupRecoveryStatusFfi({
-    required this.groupIdHex,
-    required this.automaticRecoveryFailed,
-    required this.pendingReinvites,
-    required this.failedReinvites,
-    required this.rejoinInvitations,
-    this.historyMayBeIncomplete = false,
-    this.historyNoticeIds = const [],
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      automaticRecoveryFailed.hashCode ^
-      pendingReinvites.hashCode ^
-      failedReinvites.hashCode ^
-      rejoinInvitations.hashCode ^
-      historyMayBeIncomplete.hashCode ^
-      historyNoticeIds.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupRecoveryStatusFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          automaticRecoveryFailed == other.automaticRecoveryFailed &&
-          pendingReinvites == other.pendingReinvites &&
-          failedReinvites == other.failedReinvites &&
-          rejoinInvitations == other.rejoinInvitations &&
-          historyMayBeIncomplete == other.historyMayBeIncomplete &&
-          historyNoticeIds == other.historyNoticeIds;
+@freezed
+sealed class GroupRecoveryStatusFfi with _$GroupRecoveryStatusFfi {
+  const factory GroupRecoveryStatusFfi({
+    required String groupIdHex,
+    required bool automaticRecoveryFailed,
+    required int pendingReinvites,
+    required int failedReinvites,
+    required List<GroupRejoinInvitationFfi> rejoinInvitations,
+    @Default(false) bool historyMayBeIncomplete,
+    @Default(const []) List<String> historyNoticeIds,
+  }) = _GroupRecoveryStatusFfi;
 }
 
-class GroupRejoinInvitationFfi {
-  final String welcomeIdHex;
-  final String welcomerAccountIdHex;
-  final int epoch;
-  final String localStateToken;
-
-  const GroupRejoinInvitationFfi({
-    required this.welcomeIdHex,
-    required this.welcomerAccountIdHex,
-    required this.epoch,
-    required this.localStateToken,
-  });
-
-  @override
-  int get hashCode =>
-      welcomeIdHex.hashCode ^
-      welcomerAccountIdHex.hashCode ^
-      epoch.hashCode ^
-      localStateToken.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupRejoinInvitationFfi &&
-          runtimeType == other.runtimeType &&
-          welcomeIdHex == other.welcomeIdHex &&
-          welcomerAccountIdHex == other.welcomerAccountIdHex &&
-          epoch == other.epoch &&
-          localStateToken == other.localStateToken;
+@freezed
+sealed class GroupRejoinInvitationFfi with _$GroupRejoinInvitationFfi {
+  const factory GroupRejoinInvitationFfi({
+    required String welcomeIdHex,
+    required String welcomerAccountIdHex,
+    required int epoch,
+    required String localStateToken,
+  }) = _GroupRejoinInvitationFfi;
 }
 
-class GroupRosterFfi {
-  final String groupIdHex;
-  final List<GroupMemberDetailsFfi> members;
-  final int epoch;
-
-  /// Monotonic change token for MLS roster state plus caller membership.
-  /// Non-roster MLS commits may bump this revision; directory-only
-  /// display-name changes do not.
-  final int rosterRevision;
-  final SelfMembershipFfi selfMembership;
-  final int memberCount;
-  final GroupLifecycleStateFfi lifecycleState;
-
-  const GroupRosterFfi({
-    required this.groupIdHex,
-    required this.members,
-    required this.epoch,
-    required this.rosterRevision,
-    required this.selfMembership,
-    required this.memberCount,
-    required this.lifecycleState,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      members.hashCode ^
-      epoch.hashCode ^
-      rosterRevision.hashCode ^
-      selfMembership.hashCode ^
-      memberCount.hashCode ^
-      lifecycleState.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupRosterFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          members == other.members &&
-          epoch == other.epoch &&
-          rosterRevision == other.rosterRevision &&
-          selfMembership == other.selfMembership &&
-          memberCount == other.memberCount &&
-          lifecycleState == other.lifecycleState;
+@freezed
+sealed class GroupRosterFfi with _$GroupRosterFfi {
+  const factory GroupRosterFfi({
+    required String groupIdHex,
+    required List<GroupMemberDetailsFfi> members,
+    required int epoch,
+    required int rosterRevision,
+    required SelfMembershipFfi selfMembership,
+    required int memberCount,
+    required GroupLifecycleStateFfi lifecycleState,
+  }) = _GroupRosterFfi;
 }
 
-class GroupSystemEventFfi {
-  final GroupSystemEventProvenanceFfi provenance;
-
-  /// MDK-prepared labels on chat previews; clients own localized wording.
-  final String? actorDisplayName;
-  final String? subjectDisplayName;
-  final String systemType;
-
-  /// Human-readable fallback from the row content. Prefer rendering from
-  /// `system_type` plus the structured fields so clients can localize and
-  /// render the local account as "you".
-  final String text;
-  final String? actorAccountIdHex;
-  final String? subjectAccountIdHex;
-  final String? name;
-  final String? oldName;
-
-  /// Previous disappearing-message retention in seconds; `0` means off.
-  final int? oldRetentionSeconds;
-
-  /// New disappearing-message retention in seconds; `0` means off.
-  final int? newRetentionSeconds;
-
-  const GroupSystemEventFfi({
-    required this.provenance,
-    this.actorDisplayName,
-    this.subjectDisplayName,
-    required this.systemType,
-    required this.text,
-    this.actorAccountIdHex,
-    this.subjectAccountIdHex,
-    this.name,
-    this.oldName,
-    this.oldRetentionSeconds,
-    this.newRetentionSeconds,
-  });
-
-  @override
-  int get hashCode =>
-      provenance.hashCode ^
-      actorDisplayName.hashCode ^
-      subjectDisplayName.hashCode ^
-      systemType.hashCode ^
-      text.hashCode ^
-      actorAccountIdHex.hashCode ^
-      subjectAccountIdHex.hashCode ^
-      name.hashCode ^
-      oldName.hashCode ^
-      oldRetentionSeconds.hashCode ^
-      newRetentionSeconds.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GroupSystemEventFfi &&
-          runtimeType == other.runtimeType &&
-          provenance == other.provenance &&
-          actorDisplayName == other.actorDisplayName &&
-          subjectDisplayName == other.subjectDisplayName &&
-          systemType == other.systemType &&
-          text == other.text &&
-          actorAccountIdHex == other.actorAccountIdHex &&
-          subjectAccountIdHex == other.subjectAccountIdHex &&
-          name == other.name &&
-          oldName == other.oldName &&
-          oldRetentionSeconds == other.oldRetentionSeconds &&
-          newRetentionSeconds == other.newRetentionSeconds;
+@freezed
+sealed class GroupSystemEventFfi with _$GroupSystemEventFfi {
+  const factory GroupSystemEventFfi({
+    required GroupSystemEventProvenanceFfi provenance,
+    String? actorDisplayName,
+    String? subjectDisplayName,
+    required String systemType,
+    required String text,
+    String? actorAccountIdHex,
+    String? subjectAccountIdHex,
+    String? name,
+    String? oldName,
+    int? oldRetentionSeconds,
+    int? newRetentionSeconds,
+  }) = _GroupSystemEventFfi;
 }
 
 /// Claims in member-authored rows are not authenticated group-state changes.
@@ -6741,30 +2778,12 @@ sealed class HistoryImportProvenanceFfi with _$HistoryImportProvenanceFfi {
 }
 
 /// The device a row or a chat's history was imported from.
-class HistoryImportSourceFfi {
-  /// The device's roster slot, as `linked_devices` names it.
-  final String deviceSlotIdHex;
-
-  /// The device's name now: empty when it has none, is no longer linked,
-  /// or this device has not read the roster since it started. Show
-  /// "another device" then. It follows `LinkedDevicesChanged`.
-  final String deviceLabel;
-
-  const HistoryImportSourceFfi({
-    required this.deviceSlotIdHex,
-    required this.deviceLabel,
-  });
-
-  @override
-  int get hashCode => deviceSlotIdHex.hashCode ^ deviceLabel.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is HistoryImportSourceFfi &&
-          runtimeType == other.runtimeType &&
-          deviceSlotIdHex == other.deviceSlotIdHex &&
-          deviceLabel == other.deviceLabel;
+@freezed
+sealed class HistoryImportSourceFfi with _$HistoryImportSourceFfi {
+  const factory HistoryImportSourceFfi({
+    required String deviceSlotIdHex,
+    required String deviceLabel,
+  }) = _HistoryImportSourceFfi;
 }
 
 /// Why recovery parked; choose the host's wording from it. Current epoch-gap
@@ -6813,44 +2832,14 @@ enum HistoryNoticeCauseFfi {
 /// not prove this history complete and stopped retrying. It disappears when
 /// new evidence re-arms recovery (a later parking is a new notice), when an
 /// explicit repair completes it, or when the user dismisses it.
-class HistoryNoticeFfi {
-  /// Opaque occurrence id (48 lowercase hex characters) for
-  /// `dismiss_history_notice`. It changes when recovery re-arms; never
-  /// store it as an identity of the group or account.
-  final String noticeId;
-  final HistoryNoticeCauseFfi cause;
-
-  /// The affected group for a group-scoped occurrence (an epoch gap);
-  /// `None` when the account's history as a whole may be incomplete.
-  final String? groupIdHex;
-
-  /// When recovery parked, in milliseconds since the Unix epoch; `None`
-  /// for occurrences parked before this was recorded.
-  final int? parkedAtMs;
-
-  const HistoryNoticeFfi({
-    required this.noticeId,
-    required this.cause,
-    this.groupIdHex,
-    this.parkedAtMs,
-  });
-
-  @override
-  int get hashCode =>
-      noticeId.hashCode ^
-      cause.hashCode ^
-      groupIdHex.hashCode ^
-      parkedAtMs.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is HistoryNoticeFfi &&
-          runtimeType == other.runtimeType &&
-          noticeId == other.noticeId &&
-          cause == other.cause &&
-          groupIdHex == other.groupIdHex &&
-          parkedAtMs == other.parkedAtMs;
+@freezed
+sealed class HistoryNoticeFfi with _$HistoryNoticeFfi {
+  const factory HistoryNoticeFfi({
+    required String noticeId,
+    required HistoryNoticeCauseFfi cause,
+    String? groupIdHex,
+    int? parkedAtMs,
+  }) = _HistoryNoticeFfi;
 }
 
 enum HostPerformanceOperationFfi {
@@ -6907,191 +2896,63 @@ enum HostPerformanceOutcomeFfi {
   unavailable,
 }
 
-class IdentityCreationResultFfi {
-  final AccountSummaryFfi account;
-  final UserProfileMetadataFfi profile;
-  final AccountSetupReadinessFfi readiness;
-
-  const IdentityCreationResultFfi({
-    required this.account,
-    required this.profile,
-    required this.readiness,
-  });
-
-  @override
-  int get hashCode => account.hashCode ^ profile.hashCode ^ readiness.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is IdentityCreationResultFfi &&
-          runtimeType == other.runtimeType &&
-          account == other.account &&
-          profile == other.profile &&
-          readiness == other.readiness;
+@freezed
+sealed class IdentityCreationResultFfi with _$IdentityCreationResultFfi {
+  const factory IdentityCreationResultFfi({
+    required AccountSummaryFfi account,
+    required UserProfileMetadataFfi profile,
+    required AccountSetupReadinessFfi readiness,
+  }) = _IdentityCreationResultFfi;
 }
 
-class InitialGroupImageFfi {
-  final Uint8List plaintext;
-  final String mediaType;
-  final String? sourceUrl;
-  final String? dim;
-  final String? thumbhash;
-
-  const InitialGroupImageFfi({
-    required this.plaintext,
-    required this.mediaType,
-    this.sourceUrl,
-    this.dim,
-    this.thumbhash,
-  });
-
-  @override
-  int get hashCode =>
-      plaintext.hashCode ^
-      mediaType.hashCode ^
-      sourceUrl.hashCode ^
-      dim.hashCode ^
-      thumbhash.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is InitialGroupImageFfi &&
-          runtimeType == other.runtimeType &&
-          plaintext == other.plaintext &&
-          mediaType == other.mediaType &&
-          sourceUrl == other.sourceUrl &&
-          dim == other.dim &&
-          thumbhash == other.thumbhash;
+@freezed
+sealed class InitialGroupImageFfi with _$InitialGroupImageFfi {
+  const factory InitialGroupImageFfi({
+    required Uint8List plaintext,
+    required String mediaType,
+    String? sourceUrl,
+    String? dim,
+    String? thumbhash,
+  }) = _InitialGroupImageFfi;
 }
 
-class InstalledCustomEmojiAssetFfi {
-  final InstalledCustomEmojiFfi emoji;
-  final Uint8List bytes;
-
-  const InstalledCustomEmojiAssetFfi({
-    required this.emoji,
-    required this.bytes,
-  });
-
-  @override
-  int get hashCode => emoji.hashCode ^ bytes.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is InstalledCustomEmojiAssetFfi &&
-          runtimeType == other.runtimeType &&
-          emoji == other.emoji &&
-          bytes == other.bytes;
+@freezed
+sealed class InstalledCustomEmojiAssetFfi with _$InstalledCustomEmojiAssetFfi {
+  const factory InstalledCustomEmojiAssetFfi({
+    required InstalledCustomEmojiFfi emoji,
+    required Uint8List bytes,
+  }) = _InstalledCustomEmojiAssetFfi;
 }
 
 /// One installed emoji for a picker.
-class InstalledCustomEmojiFfi {
-  final String setCoordinate;
-  final String? setTitle;
-  final String authorPubkeyHex;
-  final String shortcode;
-  final String mime;
-  final int width;
-  final int height;
-  final int frames;
-
-  /// SHA-256 of the stored bytes, fixed at install.
-  final String sha256;
-  final int byteLen;
-
-  /// Another installed set has this exact shortcode; the host decides.
-  final bool shortcodeCollision;
-
-  const InstalledCustomEmojiFfi({
-    required this.setCoordinate,
-    this.setTitle,
-    required this.authorPubkeyHex,
-    required this.shortcode,
-    required this.mime,
-    required this.width,
-    required this.height,
-    required this.frames,
-    required this.sha256,
-    required this.byteLen,
-    required this.shortcodeCollision,
-  });
-
-  @override
-  int get hashCode =>
-      setCoordinate.hashCode ^
-      setTitle.hashCode ^
-      authorPubkeyHex.hashCode ^
-      shortcode.hashCode ^
-      mime.hashCode ^
-      width.hashCode ^
-      height.hashCode ^
-      frames.hashCode ^
-      sha256.hashCode ^
-      byteLen.hashCode ^
-      shortcodeCollision.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is InstalledCustomEmojiFfi &&
-          runtimeType == other.runtimeType &&
-          setCoordinate == other.setCoordinate &&
-          setTitle == other.setTitle &&
-          authorPubkeyHex == other.authorPubkeyHex &&
-          shortcode == other.shortcode &&
-          mime == other.mime &&
-          width == other.width &&
-          height == other.height &&
-          frames == other.frames &&
-          sha256 == other.sha256 &&
-          byteLen == other.byteLen &&
-          shortcodeCollision == other.shortcodeCollision;
+@freezed
+sealed class InstalledCustomEmojiFfi with _$InstalledCustomEmojiFfi {
+  const factory InstalledCustomEmojiFfi({
+    required String setCoordinate,
+    String? setTitle,
+    required String authorPubkeyHex,
+    required String shortcode,
+    required String mime,
+    required int width,
+    required int height,
+    required int frames,
+    required String sha256,
+    required int byteLen,
+    required bool shortcodeCollision,
+  }) = _InstalledCustomEmojiFfi;
 }
 
 /// The installed snapshot of a set.
-class InstalledEmojiSetStateFfi {
-  /// The set version the snapshot pinned.
-  final String eventIdHex;
-  final int createdAt;
-  final int installedAt;
-  final int emojiCount;
-  final int byteLen;
-
-  /// A newer or different version is known; reinstall to take it.
-  final bool updateAvailable;
-
-  const InstalledEmojiSetStateFfi({
-    required this.eventIdHex,
-    required this.createdAt,
-    required this.installedAt,
-    required this.emojiCount,
-    required this.byteLen,
-    required this.updateAvailable,
-  });
-
-  @override
-  int get hashCode =>
-      eventIdHex.hashCode ^
-      createdAt.hashCode ^
-      installedAt.hashCode ^
-      emojiCount.hashCode ^
-      byteLen.hashCode ^
-      updateAvailable.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is InstalledEmojiSetStateFfi &&
-          runtimeType == other.runtimeType &&
-          eventIdHex == other.eventIdHex &&
-          createdAt == other.createdAt &&
-          installedAt == other.installedAt &&
-          emojiCount == other.emojiCount &&
-          byteLen == other.byteLen &&
-          updateAvailable == other.updateAvailable;
+@freezed
+sealed class InstalledEmojiSetStateFfi with _$InstalledEmojiSetStateFfi {
+  const factory InstalledEmojiSetStateFfi({
+    required String eventIdHex,
+    required int createdAt,
+    required int installedAt,
+    required int emojiCount,
+    required int byteLen,
+    required bool updateAvailable,
+  }) = _InstalledEmojiSetStateFfi;
 }
 
 /// Why an invite is no longer owed.
@@ -7112,54 +2973,17 @@ enum InviteCancelReasonFfi {
 /// device's settled state. Show it with the device counts ("1 of 2 devices").
 /// An account invited and then refused before its commit reached anyone shows
 /// as `Cancelled { Withdrawn }`; check the roster for who is a member.
-class InviteDeliveryFfi {
-  final String groupIdHex;
-
-  /// The invited account.
-  final String recipientHex;
-
-  /// The commit that added the account, hex; `None` for a group's founding
-  /// members.
-  final String? inviteIdHex;
-  final InviteDeliveryStateFfi state;
-  final int deviceCount;
-
-  /// Devices whose Welcome a relay stored.
-  final int acceptedDeviceCount;
-  final List<InviteDeviceDeliveryFfi> devices;
-
-  const InviteDeliveryFfi({
-    required this.groupIdHex,
-    required this.recipientHex,
-    this.inviteIdHex,
-    required this.state,
-    required this.deviceCount,
-    required this.acceptedDeviceCount,
-    required this.devices,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      recipientHex.hashCode ^
-      inviteIdHex.hashCode ^
-      state.hashCode ^
-      deviceCount.hashCode ^
-      acceptedDeviceCount.hashCode ^
-      devices.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is InviteDeliveryFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          recipientHex == other.recipientHex &&
-          inviteIdHex == other.inviteIdHex &&
-          state == other.state &&
-          deviceCount == other.deviceCount &&
-          acceptedDeviceCount == other.acceptedDeviceCount &&
-          devices == other.devices;
+@freezed
+sealed class InviteDeliveryFfi with _$InviteDeliveryFfi {
+  const factory InviteDeliveryFfi({
+    required String groupIdHex,
+    required String recipientHex,
+    String? inviteIdHex,
+    required InviteDeliveryStateFfi state,
+    required int deviceCount,
+    required int acceptedDeviceCount,
+    required List<InviteDeviceDeliveryFfi> devices,
+  }) = _InviteDeliveryFfi;
 }
 
 /// Why an invite has not reached a relay.
@@ -7229,76 +3053,26 @@ sealed class InviteDeliveryStateFfi with _$InviteDeliveryStateFfi {
 }
 
 /// One invited device's Welcome. Times are Unix seconds.
-class InviteDeviceDeliveryFfi {
-  /// The Welcome's id.
-  final String deliveryIdHex;
-  final InviteDeliveryStateFfi state;
-  final int createdAt;
-
-  /// When MDK stops sending it; `None` when it has no deadline.
-  final int? deliverUntil;
-
-  /// Publish attempts, including those that found no inbox relay.
-  final int attemptCount;
-  final int? lastAttemptAt;
-
-  /// When a relay first stored it.
-  final int? acceptedAt;
-  final InviteRelayCountsFfi relays;
-
-  const InviteDeviceDeliveryFfi({
-    required this.deliveryIdHex,
-    required this.state,
-    required this.createdAt,
-    this.deliverUntil,
-    required this.attemptCount,
-    this.lastAttemptAt,
-    this.acceptedAt,
-    required this.relays,
-  });
-
-  @override
-  int get hashCode =>
-      deliveryIdHex.hashCode ^
-      state.hashCode ^
-      createdAt.hashCode ^
-      deliverUntil.hashCode ^
-      attemptCount.hashCode ^
-      lastAttemptAt.hashCode ^
-      acceptedAt.hashCode ^
-      relays.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is InviteDeviceDeliveryFfi &&
-          runtimeType == other.runtimeType &&
-          deliveryIdHex == other.deliveryIdHex &&
-          state == other.state &&
-          createdAt == other.createdAt &&
-          deliverUntil == other.deliverUntil &&
-          attemptCount == other.attemptCount &&
-          lastAttemptAt == other.lastAttemptAt &&
-          acceptedAt == other.acceptedAt &&
-          relays == other.relays;
+@freezed
+sealed class InviteDeviceDeliveryFfi with _$InviteDeviceDeliveryFfi {
+  const factory InviteDeviceDeliveryFfi({
+    required String deliveryIdHex,
+    required InviteDeliveryStateFfi state,
+    required int createdAt,
+    int? deliverUntil,
+    required int attemptCount,
+    int? lastAttemptAt,
+    int? acceptedAt,
+    required InviteRelayCountsFfi relays,
+  }) = _InviteDeviceDeliveryFfi;
 }
 
-class InviteMembersResultFfi {
-  final SendSummaryFfi? summary;
-  final List<MemberResolutionOutcomeFfi> memberOutcomes;
-
-  const InviteMembersResultFfi({this.summary, required this.memberOutcomes});
-
-  @override
-  int get hashCode => summary.hashCode ^ memberOutcomes.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is InviteMembersResultFfi &&
-          runtimeType == other.runtimeType &&
-          summary == other.summary &&
-          memberOutcomes == other.memberOutcomes;
+@freezed
+sealed class InviteMembersResultFfi with _$InviteMembersResultFfi {
+  const factory InviteMembersResultFfi({
+    SendSummaryFfi? summary,
+    required List<MemberResolutionOutcomeFfi> memberOutcomes,
+  }) = _InviteMembersResultFfi;
 }
 
 /// How the Welcome's inbox relays answered, as counts, never names: `total`
@@ -7306,123 +3080,39 @@ class InviteMembersResultFfi {
 /// latest attempt, `refused` answered and said no for any reason (including
 /// rate-limited and auth-required), `unreachable` gave no answer, `untried`
 /// were not tried.
-class InviteRelayCountsFfi {
-  final int total;
-  final int accepted;
-  final int refused;
-  final int unreachable;
-  final int untried;
-
-  const InviteRelayCountsFfi({
-    required this.total,
-    required this.accepted,
-    required this.refused,
-    required this.unreachable,
-    required this.untried,
-  });
-
-  @override
-  int get hashCode =>
-      total.hashCode ^
-      accepted.hashCode ^
-      refused.hashCode ^
-      unreachable.hashCode ^
-      untried.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is InviteRelayCountsFfi &&
-          runtimeType == other.runtimeType &&
-          total == other.total &&
-          accepted == other.accepted &&
-          refused == other.refused &&
-          unreachable == other.unreachable &&
-          untried == other.untried;
+@freezed
+sealed class InviteRelayCountsFfi with _$InviteRelayCountsFfi {
+  const factory InviteRelayCountsFfi({
+    required int total,
+    required int accepted,
+    required int refused,
+    required int unreachable,
+    required int untried,
+  }) = _InviteRelayCountsFfi;
 }
 
-class KeyPackageMaintenanceStatusFfi {
-  final String stableSlotId;
-  final MaintenancePhaseFfi phase;
-  final String? currentKeyPackageRefHex;
-  final int? currentNotBefore;
-  final int? currentNotAfter;
-  final String? authoredEventIdHex;
-  final int? authoredEventCreatedAt;
-  final int acceptedFanoutTargets;
-  final int unattemptedFanoutTargets;
-  final int failedFanoutTargets;
-  final int policyProhibitedFanoutTargets;
-  final int? refreshAt;
-  final String? lastConsumedKeyPackageRefHex;
-  final int retainedPrivateMaterialCount;
-  final String? pendingEventIdHex;
-  final int pendingAttemptCount;
-  final String? pendingLastFailureCode;
-
-  const KeyPackageMaintenanceStatusFfi({
-    required this.stableSlotId,
-    required this.phase,
-    this.currentKeyPackageRefHex,
-    this.currentNotBefore,
-    this.currentNotAfter,
-    this.authoredEventIdHex,
-    this.authoredEventCreatedAt,
-    required this.acceptedFanoutTargets,
-    required this.unattemptedFanoutTargets,
-    required this.failedFanoutTargets,
-    required this.policyProhibitedFanoutTargets,
-    this.refreshAt,
-    this.lastConsumedKeyPackageRefHex,
-    required this.retainedPrivateMaterialCount,
-    this.pendingEventIdHex,
-    required this.pendingAttemptCount,
-    this.pendingLastFailureCode,
-  });
-
-  @override
-  int get hashCode =>
-      stableSlotId.hashCode ^
-      phase.hashCode ^
-      currentKeyPackageRefHex.hashCode ^
-      currentNotBefore.hashCode ^
-      currentNotAfter.hashCode ^
-      authoredEventIdHex.hashCode ^
-      authoredEventCreatedAt.hashCode ^
-      acceptedFanoutTargets.hashCode ^
-      unattemptedFanoutTargets.hashCode ^
-      failedFanoutTargets.hashCode ^
-      policyProhibitedFanoutTargets.hashCode ^
-      refreshAt.hashCode ^
-      lastConsumedKeyPackageRefHex.hashCode ^
-      retainedPrivateMaterialCount.hashCode ^
-      pendingEventIdHex.hashCode ^
-      pendingAttemptCount.hashCode ^
-      pendingLastFailureCode.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is KeyPackageMaintenanceStatusFfi &&
-          runtimeType == other.runtimeType &&
-          stableSlotId == other.stableSlotId &&
-          phase == other.phase &&
-          currentKeyPackageRefHex == other.currentKeyPackageRefHex &&
-          currentNotBefore == other.currentNotBefore &&
-          currentNotAfter == other.currentNotAfter &&
-          authoredEventIdHex == other.authoredEventIdHex &&
-          authoredEventCreatedAt == other.authoredEventCreatedAt &&
-          acceptedFanoutTargets == other.acceptedFanoutTargets &&
-          unattemptedFanoutTargets == other.unattemptedFanoutTargets &&
-          failedFanoutTargets == other.failedFanoutTargets &&
-          policyProhibitedFanoutTargets ==
-              other.policyProhibitedFanoutTargets &&
-          refreshAt == other.refreshAt &&
-          lastConsumedKeyPackageRefHex == other.lastConsumedKeyPackageRefHex &&
-          retainedPrivateMaterialCount == other.retainedPrivateMaterialCount &&
-          pendingEventIdHex == other.pendingEventIdHex &&
-          pendingAttemptCount == other.pendingAttemptCount &&
-          pendingLastFailureCode == other.pendingLastFailureCode;
+@freezed
+sealed class KeyPackageMaintenanceStatusFfi
+    with _$KeyPackageMaintenanceStatusFfi {
+  const factory KeyPackageMaintenanceStatusFfi({
+    required String stableSlotId,
+    required MaintenancePhaseFfi phase,
+    String? currentKeyPackageRefHex,
+    int? currentNotBefore,
+    int? currentNotAfter,
+    String? authoredEventIdHex,
+    int? authoredEventCreatedAt,
+    required int acceptedFanoutTargets,
+    required int unattemptedFanoutTargets,
+    required int failedFanoutTargets,
+    required int policyProhibitedFanoutTargets,
+    int? refreshAt,
+    String? lastConsumedKeyPackageRefHex,
+    required int retainedPrivateMaterialCount,
+    String? pendingEventIdHex,
+    required int pendingAttemptCount,
+    String? pendingLastFailureCode,
+  }) = _KeyPackageMaintenanceStatusFfi;
 }
 
 /// Eligible chats on the approving device. On the new device, remaining counts
@@ -7430,145 +3120,37 @@ class KeyPackageMaintenanceStatusFfi {
 /// counts the approver's chats that take no device of this account, which
 /// `total` leaves out: its `chats_closed_to_linked_devices` list, less any
 /// that already hold the new device.
-class LinkChatProgressFfi {
-  final String slotIdHex;
-  final bool onNewDevice;
-  final int total;
-  final int remaining;
-  final int closed;
-
-  const LinkChatProgressFfi({
-    required this.slotIdHex,
-    required this.onNewDevice,
-    required this.total,
-    required this.remaining,
-    this.closed = 0,
-  });
-
-  @override
-  int get hashCode =>
-      slotIdHex.hashCode ^
-      onNewDevice.hashCode ^
-      total.hashCode ^
-      remaining.hashCode ^
-      closed.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is LinkChatProgressFfi &&
-          runtimeType == other.runtimeType &&
-          slotIdHex == other.slotIdHex &&
-          onNewDevice == other.onNewDevice &&
-          total == other.total &&
-          remaining == other.remaining &&
-          closed == other.closed;
+@freezed
+sealed class LinkChatProgressFfi with _$LinkChatProgressFfi {
+  const factory LinkChatProgressFfi({
+    required String slotIdHex,
+    required bool onNewDevice,
+    required int total,
+    required int remaining,
+    @Default(0) int closed,
+  }) = _LinkChatProgressFfi;
 }
 
 /// One of this account's own devices, as the roster of the device group this
 /// device trusts lists it. Never another account's device.
-class LinkedDeviceFfi {
-  /// The device's KeyPackage slot, 64 lowercase hex characters. Actions on
-  /// the device name it by this.
-  final String slotIdHex;
-
-  /// Whether this is the calling device.
-  final bool isThisDevice;
-
-  /// The name the user gave the device; empty until set.
-  final String label;
-
-  /// The device's client name; empty until set.
-  final String client;
-
-  /// The device's platform; empty until set.
-  final String platform;
-
-  /// When the device was linked, in Unix seconds, as its linker wrote it.
-  final int linkedAt;
-
-  /// The slot of the device that linked it; `None` for the founder.
-  final String? linkedBySlotIdHex;
-  final LinkedDeviceStatusFfi status;
-
-  /// Its siblings add it to the chats the account's devices were already
-  /// in when it was linked.
-  final bool addToAllChats;
-
-  /// Its siblings bring it chat history when they add it to a chat.
-  final bool bringHistory;
-
-  /// Inactivity never removes it.
-  final bool keepWhileInactive;
-
-  /// When a heartbeat last showed it running, in Unix seconds. `None` for
-  /// this device, and for a sibling none of whose heartbeats has counted
-  /// yet.
-  final int? lastActiveAt;
-
-  /// This device judges it inactive: 30 days have passed since its last
-  /// activity or since this device first found it in the roster, whichever
-  /// is later. Never this device. Judged on this device only; `status`
-  /// `Inactive` is the roster's mark.
-  final bool inactive;
-
-  /// The user removed it on this device, and the device group has not
-  /// taken the removal yet.
-  final bool removalPending;
-
-  const LinkedDeviceFfi({
-    required this.slotIdHex,
-    required this.isThisDevice,
-    required this.label,
-    required this.client,
-    required this.platform,
-    required this.linkedAt,
-    this.linkedBySlotIdHex,
-    required this.status,
-    required this.addToAllChats,
-    required this.bringHistory,
-    required this.keepWhileInactive,
-    this.lastActiveAt,
-    required this.inactive,
-    required this.removalPending,
-  });
-
-  @override
-  int get hashCode =>
-      slotIdHex.hashCode ^
-      isThisDevice.hashCode ^
-      label.hashCode ^
-      client.hashCode ^
-      platform.hashCode ^
-      linkedAt.hashCode ^
-      linkedBySlotIdHex.hashCode ^
-      status.hashCode ^
-      addToAllChats.hashCode ^
-      bringHistory.hashCode ^
-      keepWhileInactive.hashCode ^
-      lastActiveAt.hashCode ^
-      inactive.hashCode ^
-      removalPending.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is LinkedDeviceFfi &&
-          runtimeType == other.runtimeType &&
-          slotIdHex == other.slotIdHex &&
-          isThisDevice == other.isThisDevice &&
-          label == other.label &&
-          client == other.client &&
-          platform == other.platform &&
-          linkedAt == other.linkedAt &&
-          linkedBySlotIdHex == other.linkedBySlotIdHex &&
-          status == other.status &&
-          addToAllChats == other.addToAllChats &&
-          bringHistory == other.bringHistory &&
-          keepWhileInactive == other.keepWhileInactive &&
-          lastActiveAt == other.lastActiveAt &&
-          inactive == other.inactive &&
-          removalPending == other.removalPending;
+@freezed
+sealed class LinkedDeviceFfi with _$LinkedDeviceFfi {
+  const factory LinkedDeviceFfi({
+    required String slotIdHex,
+    required bool isThisDevice,
+    required String label,
+    required String client,
+    required String platform,
+    required int linkedAt,
+    String? linkedBySlotIdHex,
+    required LinkedDeviceStatusFfi status,
+    required bool addToAllChats,
+    required bool bringHistory,
+    required bool keepWhileInactive,
+    int? lastActiveAt,
+    required bool inactive,
+    required bool removalPending,
+  }) = _LinkedDeviceFfi;
 }
 
 enum LinkedDeviceStatusFfi {
@@ -7584,82 +3166,33 @@ enum LinkedDeviceStatusFfi {
   moved,
 }
 
-class LocalCleanupReportFfi {
-  final bool completed;
-  final String? reason;
-
-  const LocalCleanupReportFfi({required this.completed, this.reason});
-
-  @override
-  int get hashCode => completed.hashCode ^ reason.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is LocalCleanupReportFfi &&
-          runtimeType == other.runtimeType &&
-          completed == other.completed &&
-          reason == other.reason;
+@freezed
+sealed class LocalCleanupReportFfi with _$LocalCleanupReportFfi {
+  const factory LocalCleanupReportFfi({
+    required bool completed,
+    String? reason,
+  }) = _LocalCleanupReportFfi;
 }
 
-class LocalPushRegistrationDebugFfi {
-  final bool registered;
-  final bool shareable;
-  final bool localNotificationsEnabled;
-  final bool nativePushEnabled;
-  final int? localLeafIndex;
-  final bool localTokenCached;
-
-  const LocalPushRegistrationDebugFfi({
-    required this.registered,
-    required this.shareable,
-    required this.localNotificationsEnabled,
-    required this.nativePushEnabled,
-    this.localLeafIndex,
-    required this.localTokenCached,
-  });
-
-  @override
-  int get hashCode =>
-      registered.hashCode ^
-      shareable.hashCode ^
-      localNotificationsEnabled.hashCode ^
-      nativePushEnabled.hashCode ^
-      localLeafIndex.hashCode ^
-      localTokenCached.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is LocalPushRegistrationDebugFfi &&
-          runtimeType == other.runtimeType &&
-          registered == other.registered &&
-          shareable == other.shareable &&
-          localNotificationsEnabled == other.localNotificationsEnabled &&
-          nativePushEnabled == other.nativePushEnabled &&
-          localLeafIndex == other.localLeafIndex &&
-          localTokenCached == other.localTokenCached;
+@freezed
+sealed class LocalPushRegistrationDebugFfi
+    with _$LocalPushRegistrationDebugFfi {
+  const factory LocalPushRegistrationDebugFfi({
+    required bool registered,
+    required bool shareable,
+    required bool localNotificationsEnabled,
+    required bool nativePushEnabled,
+    int? localLeafIndex,
+    required bool localTokenCached,
+  }) = _LocalPushRegistrationDebugFfi;
 }
 
-class LocalSendAcceptanceFfi {
-  final String clientToken;
-  final String messageIdHex;
-
-  const LocalSendAcceptanceFfi({
-    required this.clientToken,
-    required this.messageIdHex,
-  });
-
-  @override
-  int get hashCode => clientToken.hashCode ^ messageIdHex.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is LocalSendAcceptanceFfi &&
-          runtimeType == other.runtimeType &&
-          clientToken == other.clientToken &&
-          messageIdHex == other.messageIdHex;
+@freezed
+sealed class LocalSendAcceptanceFfi with _$LocalSendAcceptanceFfi {
+  const factory LocalSendAcceptanceFfi({
+    required String clientToken,
+    required String messageIdHex,
+  }) = _LocalSendAcceptanceFfi;
 }
 
 @freezed
@@ -7684,75 +3217,24 @@ sealed class LocalSendStatusFfi with _$LocalSendStatusFfi {
       LocalSendStatusFfi_RefusedNewMembers;
 }
 
-class MaintenanceObligationFfi {
-  final String idHex;
-  final MaintenanceTriggerFfi trigger;
-  final MaintenancePhaseFfi phase;
-  final int createdAt;
-  final int? operationalTargetAt;
-  final bool overdue;
-  final int? eoseDeadlineAt;
-  final int? graceUntil;
-  final int? quietSince;
-  final int sampledJitterMs;
-  final int? notBefore;
-  final int attemptCount;
-  final int semanticRearmCount;
-  final String? lastFailureCode;
-
-  const MaintenanceObligationFfi({
-    required this.idHex,
-    required this.trigger,
-    required this.phase,
-    required this.createdAt,
-    this.operationalTargetAt,
-    required this.overdue,
-    this.eoseDeadlineAt,
-    this.graceUntil,
-    this.quietSince,
-    required this.sampledJitterMs,
-    this.notBefore,
-    required this.attemptCount,
-    required this.semanticRearmCount,
-    this.lastFailureCode,
-  });
-
-  @override
-  int get hashCode =>
-      idHex.hashCode ^
-      trigger.hashCode ^
-      phase.hashCode ^
-      createdAt.hashCode ^
-      operationalTargetAt.hashCode ^
-      overdue.hashCode ^
-      eoseDeadlineAt.hashCode ^
-      graceUntil.hashCode ^
-      quietSince.hashCode ^
-      sampledJitterMs.hashCode ^
-      notBefore.hashCode ^
-      attemptCount.hashCode ^
-      semanticRearmCount.hashCode ^
-      lastFailureCode.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MaintenanceObligationFfi &&
-          runtimeType == other.runtimeType &&
-          idHex == other.idHex &&
-          trigger == other.trigger &&
-          phase == other.phase &&
-          createdAt == other.createdAt &&
-          operationalTargetAt == other.operationalTargetAt &&
-          overdue == other.overdue &&
-          eoseDeadlineAt == other.eoseDeadlineAt &&
-          graceUntil == other.graceUntil &&
-          quietSince == other.quietSince &&
-          sampledJitterMs == other.sampledJitterMs &&
-          notBefore == other.notBefore &&
-          attemptCount == other.attemptCount &&
-          semanticRearmCount == other.semanticRearmCount &&
-          lastFailureCode == other.lastFailureCode;
+@freezed
+sealed class MaintenanceObligationFfi with _$MaintenanceObligationFfi {
+  const factory MaintenanceObligationFfi({
+    required String idHex,
+    required MaintenanceTriggerFfi trigger,
+    required MaintenancePhaseFfi phase,
+    required int createdAt,
+    int? operationalTargetAt,
+    required bool overdue,
+    int? eoseDeadlineAt,
+    int? graceUntil,
+    int? quietSince,
+    required int sampledJitterMs,
+    int? notBefore,
+    required int attemptCount,
+    required int semanticRearmCount,
+    String? lastFailureCode,
+  }) = _MaintenanceObligationFfi;
 }
 
 enum MaintenancePhaseFfi {
@@ -7772,39 +3254,15 @@ enum MaintenancePhaseFfi {
   failed,
 }
 
-class MaintenanceRunSummaryFfi {
-  final int published;
-  final List<String> messageIds;
-  final int deferred;
-  final int ambiguousExposure;
-  final int failures;
-
-  const MaintenanceRunSummaryFfi({
-    required this.published,
-    required this.messageIds,
-    required this.deferred,
-    required this.ambiguousExposure,
-    required this.failures,
-  });
-
-  @override
-  int get hashCode =>
-      published.hashCode ^
-      messageIds.hashCode ^
-      deferred.hashCode ^
-      ambiguousExposure.hashCode ^
-      failures.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MaintenanceRunSummaryFfi &&
-          runtimeType == other.runtimeType &&
-          published == other.published &&
-          messageIds == other.messageIds &&
-          deferred == other.deferred &&
-          ambiguousExposure == other.ambiguousExposure &&
-          failures == other.failures;
+@freezed
+sealed class MaintenanceRunSummaryFfi with _$MaintenanceRunSummaryFfi {
+  const factory MaintenanceRunSummaryFfi({
+    required int published,
+    required List<String> messageIds,
+    required int deferred,
+    required int ambiguousExposure,
+    required int failures,
+  }) = _MaintenanceRunSummaryFfi;
 }
 
 enum MaintenanceTriggerFfi { postJoin, periodic, manual }
@@ -7870,35 +3328,13 @@ sealed class MarkdownBlockFfi with _$MarkdownBlockFfi {
 
 enum MarkdownCodeBlockKindFfi { indented, fenced }
 
-class MarkdownDocumentFfi {
-  final List<MarkdownBlockFfi> blocks;
-
-  /// True when the input exceeded the FFI Markdown safety cap and `blocks`
-  /// were parsed from a UTF-8-boundary prefix.
-  final bool truncated;
-
-  /// Blank source lines before each corresponding block, clamped by
-  /// `marmot-markdown` to its documented maximum.
-  final Uint8List blankLinesBefore;
-
-  const MarkdownDocumentFfi({
-    required this.blocks,
-    required this.truncated,
-    required this.blankLinesBefore,
-  });
-
-  @override
-  int get hashCode =>
-      blocks.hashCode ^ truncated.hashCode ^ blankLinesBefore.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MarkdownDocumentFfi &&
-          runtimeType == other.runtimeType &&
-          blocks == other.blocks &&
-          truncated == other.truncated &&
-          blankLinesBefore == other.blankLinesBefore;
+@freezed
+sealed class MarkdownDocumentFfi with _$MarkdownDocumentFfi {
+  const factory MarkdownDocumentFfi({
+    required List<MarkdownBlockFfi> blocks,
+    required bool truncated,
+    required Uint8List blankLinesBefore,
+  }) = _MarkdownDocumentFfi;
 }
 
 @freezed
@@ -7964,34 +3400,13 @@ enum MarkdownLinkDestinationKindFfi {
   sensitive,
 }
 
-class MarkdownListItemFfi {
-  final List<MarkdownBlockFfi> blocks;
-
-  /// `None` for plain bullets/ordered items, `Some(false)` for `[ ]`,
-  /// `Some(true)` for `[x]`.
-  final bool? checked;
-
-  /// Blank source lines before each corresponding child block.
-  final Uint8List blankLinesBefore;
-
-  const MarkdownListItemFfi({
-    required this.blocks,
-    this.checked,
-    required this.blankLinesBefore,
-  });
-
-  @override
-  int get hashCode =>
-      blocks.hashCode ^ checked.hashCode ^ blankLinesBefore.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MarkdownListItemFfi &&
-          runtimeType == other.runtimeType &&
-          blocks == other.blocks &&
-          checked == other.checked &&
-          blankLinesBefore == other.blankLinesBefore;
+@freezed
+sealed class MarkdownListItemFfi with _$MarkdownListItemFfi {
+  const factory MarkdownListItemFfi({
+    required List<MarkdownBlockFfi> blocks,
+    bool? checked,
+    required Uint8List blankLinesBefore,
+  }) = _MarkdownListItemFfi;
 }
 
 @freezed
@@ -8009,40 +3424,21 @@ sealed class MarkdownListKindFfi with _$MarkdownListKindFfi {
   }) = MarkdownListKindFfi_Ordered;
 }
 
-class MarkdownNostrEntityFfi {
-  final MarkdownNostrHrpFfi hrp;
-  final String bech32;
-
-  const MarkdownNostrEntityFfi({required this.hrp, required this.bech32});
-
-  @override
-  int get hashCode => hrp.hashCode ^ bech32.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MarkdownNostrEntityFfi &&
-          runtimeType == other.runtimeType &&
-          hrp == other.hrp &&
-          bech32 == other.bech32;
+@freezed
+sealed class MarkdownNostrEntityFfi with _$MarkdownNostrEntityFfi {
+  const factory MarkdownNostrEntityFfi({
+    required MarkdownNostrHrpFfi hrp,
+    required String bech32,
+  }) = _MarkdownNostrEntityFfi;
 }
 
 enum MarkdownNostrHrpFfi { npub, note, nevent, nprofile, naddr, nrelay }
 
-class MarkdownTableCellFfi {
-  final List<MarkdownInlineFfi> inlines;
-
-  const MarkdownTableCellFfi({required this.inlines});
-
-  @override
-  int get hashCode => inlines.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MarkdownTableCellFfi &&
-          runtimeType == other.runtimeType &&
-          inlines == other.inlines;
+@freezed
+sealed class MarkdownTableCellFfi with _$MarkdownTableCellFfi {
+  const factory MarkdownTableCellFfi({
+    required List<MarkdownInlineFfi> inlines,
+  }) = _MarkdownTableCellFfi;
 }
 
 /// Timestamp display styles, using the device locale and timezone.
@@ -8078,87 +3474,19 @@ enum MarkdownTimestampStyleFfi {
 /// The services and identifiers one deployment's users rely on. Start from
 /// [`marmot_deployment_white_noise`] or [`marmot_deployment_neutral`] and
 /// change what differs. Blank values count as unset.
-class MarmotDeploymentFfi {
-  /// Relays this deployment operates. A route's history certifies once its
-  /// operated relays finish a full comparison; a route with none requires
-  /// all of its relays. Changing the set rebuilds pending recovery scopes.
-  final List<String> recoveryOperatedRelays;
-
-  /// Public relays onboarding and account setup also search for an
-  /// account's relay list and profile. Never adopted as messaging relays.
-  final List<String> discoveryIndexerRelays;
-
-  /// Blossom servers signed into a new group's encrypted-media component.
-  /// Each must accept opaque `application/octet-stream` blobs.
-  final List<String> newGroupMediaEndpoints;
-
-  /// Blossom server for encrypted group images. Group state records no
-  /// server, so every client sharing a group must use the same one.
-  final String? groupImageEndpoint;
-
-  /// Public profile-image upload server. Peers' avatars load from the URL
-  /// in their own profile, never from here.
-  final String? profileImageEndpoint;
-
-  /// Optional Open Ranking discovery tier for directory search.
-  final OpenRankingProviderFfi? openRanking;
-
-  /// NIP-32 namespace on moderation report labels. The operator's report
-  /// parser matches it; reporting refuses a destination while it is unset.
-  final String? moderationLabelNamespace;
-
-  /// Platform keychain service for account secrets when no `SecretStore`
-  /// is supplied. Changing it for an existing install strands the secrets
-  /// stored under the old name.
-  final String keychainService;
-
-  /// The largest event each listed relay accepts, for relays that do not
-  /// advertise it. MDK sends no group event, Welcome or account-signed
-  /// event over a relay's known limit. A send that fits none of its relays
-  /// reaches none, and a call that returns relay errors then fails as
-  /// `MarmotKitError::EventTooLarge`. An unlisted relay is limited only by
-  /// the message size its NIP-11 document advertises. A relay listed twice
-  /// keeps the smaller limit.
-  final List<RelayEventLimitFfi> relayEventLimits;
-
-  const MarmotDeploymentFfi({
-    required this.recoveryOperatedRelays,
-    required this.discoveryIndexerRelays,
-    required this.newGroupMediaEndpoints,
-    this.groupImageEndpoint,
-    this.profileImageEndpoint,
-    this.openRanking,
-    this.moderationLabelNamespace,
-    required this.keychainService,
-    this.relayEventLimits = const [],
-  });
-
-  @override
-  int get hashCode =>
-      recoveryOperatedRelays.hashCode ^
-      discoveryIndexerRelays.hashCode ^
-      newGroupMediaEndpoints.hashCode ^
-      groupImageEndpoint.hashCode ^
-      profileImageEndpoint.hashCode ^
-      openRanking.hashCode ^
-      moderationLabelNamespace.hashCode ^
-      keychainService.hashCode ^
-      relayEventLimits.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MarmotDeploymentFfi &&
-          runtimeType == other.runtimeType &&
-          recoveryOperatedRelays == other.recoveryOperatedRelays &&
-          discoveryIndexerRelays == other.discoveryIndexerRelays &&
-          newGroupMediaEndpoints == other.newGroupMediaEndpoints &&
-          groupImageEndpoint == other.groupImageEndpoint &&
-          profileImageEndpoint == other.profileImageEndpoint &&
-          openRanking == other.openRanking &&
-          moderationLabelNamespace == other.moderationLabelNamespace &&
-          keychainService == other.keychainService &&
-          relayEventLimits == other.relayEventLimits;
+@freezed
+sealed class MarmotDeploymentFfi with _$MarmotDeploymentFfi {
+  const factory MarmotDeploymentFfi({
+    required List<String> recoveryOperatedRelays,
+    required List<String> discoveryIndexerRelays,
+    required List<String> newGroupMediaEndpoints,
+    String? groupImageEndpoint,
+    String? profileImageEndpoint,
+    OpenRankingProviderFfi? openRanking,
+    String? moderationLabelNamespace,
+    required String keychainService,
+    @Default(const []) List<RelayEventLimitFfi> relayEventLimits,
+  }) = _MarmotDeploymentFfi;
 }
 
 @freezed
@@ -8904,72 +4232,19 @@ sealed class MarmotKitError with _$MarmotKitError implements FrbException {
 /// Omitted policies use public-only endpoints and an advancing cursor.
 /// Omitted labels stay untagged; omitted secret storage uses the platform
 /// keychain under the deployment's keychain service.
-class MarmotOptions {
-  final RelayPolicyFfi? relayPolicy;
-  final CursorPersistenceFfi? cursorPersistence;
-  final String? clientName;
-
-  /// Short name of the platform this device runs on, such as `iOS`. With
-  /// `client_name`, it fills this device's entry on the account's Devices
-  /// screen (mdk#2628 3.6). Blank, or over 64 bytes once trimmed, is left out.
-  final String? devicePlatform;
-  final DartSecretStore? secretStore;
-  final AttachmentAcquisitionModeFfi? attachmentAcquisitionMode;
-
-  /// Disable background acquisition of public avatar URLs. Defaults to false.
-  final bool disablePublicAvatarAcquisition;
-
-  /// Destination for private moderation reports (`submit_moderation_report`). Set per
-  /// build flavor. Invalid values leave reporting unconfigured; `configure_moderation_reporting`
-  /// reports why.
-  final ModerationReportConfigFfi? moderationReportConfig;
-
-  /// Deployment services: recovery relays, discovery indexers, media and
-  /// image servers, Open Ranking, moderation label namespace and keychain
-  /// service. Required, with no default, so a
-  /// host can't silently open a different keychain service: White Noise
-  /// apps pass `marmot_deployment_white_noise()`.
-  final MarmotDeploymentFfi deployment;
-
-  const MarmotOptions({
-    this.relayPolicy = null,
-    this.cursorPersistence = null,
-    this.clientName = null,
-    this.devicePlatform = null,
-    this.secretStore = null,
-    this.attachmentAcquisitionMode = null,
-    this.disablePublicAvatarAcquisition = false,
-    this.moderationReportConfig = null,
-    required this.deployment,
-  });
-
-  @override
-  int get hashCode =>
-      relayPolicy.hashCode ^
-      cursorPersistence.hashCode ^
-      clientName.hashCode ^
-      devicePlatform.hashCode ^
-      secretStore.hashCode ^
-      attachmentAcquisitionMode.hashCode ^
-      disablePublicAvatarAcquisition.hashCode ^
-      moderationReportConfig.hashCode ^
-      deployment.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MarmotOptions &&
-          runtimeType == other.runtimeType &&
-          relayPolicy == other.relayPolicy &&
-          cursorPersistence == other.cursorPersistence &&
-          clientName == other.clientName &&
-          devicePlatform == other.devicePlatform &&
-          secretStore == other.secretStore &&
-          attachmentAcquisitionMode == other.attachmentAcquisitionMode &&
-          disablePublicAvatarAcquisition ==
-              other.disablePublicAvatarAcquisition &&
-          moderationReportConfig == other.moderationReportConfig &&
-          deployment == other.deployment;
+@freezed
+sealed class MarmotOptions with _$MarmotOptions {
+  const factory MarmotOptions({
+    @Default(null) RelayPolicyFfi? relayPolicy,
+    @Default(null) CursorPersistenceFfi? cursorPersistence,
+    @Default(null) String? clientName,
+    @Default(null) String? devicePlatform,
+    @Default(null) DartSecretStore? secretStore,
+    @Default(null) AttachmentAcquisitionModeFfi? attachmentAcquisitionMode,
+    @Default(false) bool disablePublicAvatarAcquisition,
+    @Default(null) ModerationReportConfigFfi? moderationReportConfig,
+    required MarmotDeploymentFfi deployment,
+  }) = _MarmotOptions;
 }
 
 /// How closely the record matched, best first.
@@ -8992,86 +4267,31 @@ sealed class MediaAttachmentOutcomeFfi with _$MediaAttachmentOutcomeFfi {
   }) = MediaAttachmentOutcomeFfi_Rejected;
 }
 
-class MediaAttachmentReferenceFfi {
-  final List<MediaLocatorFfi> locators;
-  final String ciphertextSha256;
-  final String plaintextSha256;
-  final String nonceHex;
-  final String fileName;
-  final String mediaType;
-  final EncryptedMediaVersionFfi version;
-  final int sourceEpoch;
-
-  /// Local upload branch identity; preserve unchanged when sending returned references.
-  /// Absent for received attachments; never sent in an `imeta` tag.
-  final String? sourceEpochIdentity;
-  final String? dim;
-  final String? thumbhash;
-
-  const MediaAttachmentReferenceFfi({
-    required this.locators,
-    required this.ciphertextSha256,
-    required this.plaintextSha256,
-    required this.nonceHex,
-    required this.fileName,
-    required this.mediaType,
-    required this.version,
-    required this.sourceEpoch,
-    this.sourceEpochIdentity = null,
-    this.dim,
-    this.thumbhash,
-  });
-
-  @override
-  int get hashCode =>
-      locators.hashCode ^
-      ciphertextSha256.hashCode ^
-      plaintextSha256.hashCode ^
-      nonceHex.hashCode ^
-      fileName.hashCode ^
-      mediaType.hashCode ^
-      version.hashCode ^
-      sourceEpoch.hashCode ^
-      sourceEpochIdentity.hashCode ^
-      dim.hashCode ^
-      thumbhash.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MediaAttachmentReferenceFfi &&
-          runtimeType == other.runtimeType &&
-          locators == other.locators &&
-          ciphertextSha256 == other.ciphertextSha256 &&
-          plaintextSha256 == other.plaintextSha256 &&
-          nonceHex == other.nonceHex &&
-          fileName == other.fileName &&
-          mediaType == other.mediaType &&
-          version == other.version &&
-          sourceEpoch == other.sourceEpoch &&
-          sourceEpochIdentity == other.sourceEpochIdentity &&
-          dim == other.dim &&
-          thumbhash == other.thumbhash;
+@freezed
+sealed class MediaAttachmentReferenceFfi with _$MediaAttachmentReferenceFfi {
+  const factory MediaAttachmentReferenceFfi({
+    required List<MediaLocatorFfi> locators,
+    required String ciphertextSha256,
+    required String plaintextSha256,
+    required String nonceHex,
+    required String fileName,
+    required String mediaType,
+    required EncryptedMediaVersionFfi version,
+    required int sourceEpoch,
+    @Default(null) String? sourceEpochIdentity,
+    String? dim,
+    String? thumbhash,
+  }) = _MediaAttachmentReferenceFfi;
 }
 
 /// Why one attachment was rejected. `detail` is privacy-safe presentation text
 /// from the shared parser; it never echoes tag content.
-class MediaAttachmentRejectionFfi {
-  final MediaAttachmentRejectionKindFfi kind;
-  final String detail;
-
-  const MediaAttachmentRejectionFfi({required this.kind, required this.detail});
-
-  @override
-  int get hashCode => kind.hashCode ^ detail.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MediaAttachmentRejectionFfi &&
-          runtimeType == other.runtimeType &&
-          kind == other.kind &&
-          detail == other.detail;
+@freezed
+sealed class MediaAttachmentRejectionFfi with _$MediaAttachmentRejectionFfi {
+  const factory MediaAttachmentRejectionFfi({
+    required MediaAttachmentRejectionKindFfi kind,
+    required String detail,
+  }) = _MediaAttachmentRejectionFfi;
 }
 
 /// Stable category of an encrypted-media attachment rejection (mdk#1787).
@@ -9097,401 +4317,142 @@ enum MediaAttachmentRejectionKindFfi {
   malformedField,
 }
 
-class MediaDownloadResultFfi {
-  final Uint8List plaintext;
-  final String fileName;
-  final String mediaType;
-  final int sizeBytes;
-
-  const MediaDownloadResultFfi({
-    required this.plaintext,
-    required this.fileName,
-    required this.mediaType,
-    required this.sizeBytes,
-  });
-
-  @override
-  int get hashCode =>
-      plaintext.hashCode ^
-      fileName.hashCode ^
-      mediaType.hashCode ^
-      sizeBytes.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MediaDownloadResultFfi &&
-          runtimeType == other.runtimeType &&
-          plaintext == other.plaintext &&
-          fileName == other.fileName &&
-          mediaType == other.mediaType &&
-          sizeBytes == other.sizeBytes;
+@freezed
+sealed class MediaDownloadResultFfi with _$MediaDownloadResultFfi {
+  const factory MediaDownloadResultFfi({
+    required Uint8List plaintext,
+    required String fileName,
+    required String mediaType,
+    required int sizeBytes,
+  }) = _MediaDownloadResultFfi;
 }
 
 /// One host-local file attachment. `source_path` names a regular file the
 /// process can open (not a symlink); it is copied into the account's encrypted
 /// media store before any upload and never enters message tags. `expected_size`, when set, must equal
 /// the opened file's length. Debug output omits every field.
-class MediaFileUploadAttachmentRequestFfi {
-  final String sourcePath;
-  final int? expectedSize;
-  final String fileName;
-  final String mediaType;
-  final String? dim;
-  final String? thumbhash;
-
-  const MediaFileUploadAttachmentRequestFfi({
-    required this.sourcePath,
-    this.expectedSize,
-    required this.fileName,
-    required this.mediaType,
-    this.dim,
-    this.thumbhash,
-  });
-
-  @override
-  int get hashCode =>
-      sourcePath.hashCode ^
-      expectedSize.hashCode ^
-      fileName.hashCode ^
-      mediaType.hashCode ^
-      dim.hashCode ^
-      thumbhash.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MediaFileUploadAttachmentRequestFfi &&
-          runtimeType == other.runtimeType &&
-          sourcePath == other.sourcePath &&
-          expectedSize == other.expectedSize &&
-          fileName == other.fileName &&
-          mediaType == other.mediaType &&
-          dim == other.dim &&
-          thumbhash == other.thumbhash;
+@freezed
+sealed class MediaFileUploadAttachmentRequestFfi
+    with _$MediaFileUploadAttachmentRequestFfi {
+  const factory MediaFileUploadAttachmentRequestFfi({
+    required String sourcePath,
+    int? expectedSize,
+    required String fileName,
+    required String mediaType,
+    String? dim,
+    String? thumbhash,
+  }) = _MediaFileUploadAttachmentRequestFfi;
 }
 
 /// File-backed counterpart of `MediaUploadRequestFfi`, bounded by
 /// `max_file_media_ciphertext_bytes()` per batch.
-class MediaFileUploadRequestFfi {
-  final List<MediaFileUploadAttachmentRequestFfi> attachments;
-  final String? caption;
-  final bool send;
-  final String? blossomServer;
-
-  /// Extra tags on the sent kind-9, e.g. NIP-30 `emoji`. `imeta` is rejected.
-  final List<List<String>> messageTags;
-
-  const MediaFileUploadRequestFfi({
-    required this.attachments,
-    this.caption,
-    required this.send,
-    this.blossomServer,
-    this.messageTags = const [],
-  });
-
-  @override
-  int get hashCode =>
-      attachments.hashCode ^
-      caption.hashCode ^
-      send.hashCode ^
-      blossomServer.hashCode ^
-      messageTags.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MediaFileUploadRequestFfi &&
-          runtimeType == other.runtimeType &&
-          attachments == other.attachments &&
-          caption == other.caption &&
-          send == other.send &&
-          blossomServer == other.blossomServer &&
-          messageTags == other.messageTags;
+@freezed
+sealed class MediaFileUploadRequestFfi with _$MediaFileUploadRequestFfi {
+  const factory MediaFileUploadRequestFfi({
+    required List<MediaFileUploadAttachmentRequestFfi> attachments,
+    String? caption,
+    required bool send,
+    String? blossomServer,
+    @Default(const []) List<List<String>> messageTags,
+  }) = _MediaFileUploadRequestFfi;
 }
 
-class MediaLocatorFfi {
-  final String kind;
-  final String value;
-
-  const MediaLocatorFfi({required this.kind, required this.value});
-
-  @override
-  int get hashCode => kind.hashCode ^ value.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MediaLocatorFfi &&
-          runtimeType == other.runtimeType &&
-          kind == other.kind &&
-          value == other.value;
+@freezed
+sealed class MediaLocatorFfi with _$MediaLocatorFfi {
+  const factory MediaLocatorFfi({required String kind, required String value}) =
+      _MediaLocatorFfi;
 }
 
-class MediaRecordFfi {
-  final String messageIdHex;
-
-  /// Position among the source message's `imeta` tags, rejected siblings
-  /// included, so it matches the `attachment_index` of the same message's
-  /// timeline `media` outcomes. `list_media` returns accepted attachments
-  /// only; rejected ones appear on the timeline row.
-  final int attachmentIndex;
-  final String direction;
-  final String groupIdHex;
-  final String sender;
-  final MediaAttachmentReferenceFfi reference;
-  final String? caption;
-  final int recordedAt;
-  final int receivedAt;
-
-  const MediaRecordFfi({
-    required this.messageIdHex,
-    required this.attachmentIndex,
-    required this.direction,
-    required this.groupIdHex,
-    required this.sender,
-    required this.reference,
-    this.caption,
-    required this.recordedAt,
-    required this.receivedAt,
-  });
-
-  @override
-  int get hashCode =>
-      messageIdHex.hashCode ^
-      attachmentIndex.hashCode ^
-      direction.hashCode ^
-      groupIdHex.hashCode ^
-      sender.hashCode ^
-      reference.hashCode ^
-      caption.hashCode ^
-      recordedAt.hashCode ^
-      receivedAt.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MediaRecordFfi &&
-          runtimeType == other.runtimeType &&
-          messageIdHex == other.messageIdHex &&
-          attachmentIndex == other.attachmentIndex &&
-          direction == other.direction &&
-          groupIdHex == other.groupIdHex &&
-          sender == other.sender &&
-          reference == other.reference &&
-          caption == other.caption &&
-          recordedAt == other.recordedAt &&
-          receivedAt == other.receivedAt;
+@freezed
+sealed class MediaRecordFfi with _$MediaRecordFfi {
+  const factory MediaRecordFfi({
+    required String messageIdHex,
+    required int attachmentIndex,
+    required String direction,
+    required String groupIdHex,
+    required String sender,
+    required MediaAttachmentReferenceFfi reference,
+    String? caption,
+    required int recordedAt,
+    required int receivedAt,
+  }) = _MediaRecordFfi;
 }
 
-class MediaUploadAttachmentRequestFfi {
-  final String fileName;
-  final String mediaType;
-  final Uint8List plaintext;
-  final String? dim;
-  final String? thumbhash;
-
-  const MediaUploadAttachmentRequestFfi({
-    required this.fileName,
-    required this.mediaType,
-    required this.plaintext,
-    this.dim,
-    this.thumbhash,
-  });
-
-  @override
-  int get hashCode =>
-      fileName.hashCode ^
-      mediaType.hashCode ^
-      plaintext.hashCode ^
-      dim.hashCode ^
-      thumbhash.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MediaUploadAttachmentRequestFfi &&
-          runtimeType == other.runtimeType &&
-          fileName == other.fileName &&
-          mediaType == other.mediaType &&
-          plaintext == other.plaintext &&
-          dim == other.dim &&
-          thumbhash == other.thumbhash;
+@freezed
+sealed class MediaUploadAttachmentRequestFfi
+    with _$MediaUploadAttachmentRequestFfi {
+  const factory MediaUploadAttachmentRequestFfi({
+    required String fileName,
+    required String mediaType,
+    required Uint8List plaintext,
+    String? dim,
+    String? thumbhash,
+  }) = _MediaUploadAttachmentRequestFfi;
 }
 
-class MediaUploadAttachmentResultFfi {
-  final MediaAttachmentReferenceFfi reference;
-  final int encryptedSizeBytes;
-
-  const MediaUploadAttachmentResultFfi({
-    required this.reference,
-    required this.encryptedSizeBytes,
-  });
-
-  @override
-  int get hashCode => reference.hashCode ^ encryptedSizeBytes.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MediaUploadAttachmentResultFfi &&
-          runtimeType == other.runtimeType &&
-          reference == other.reference &&
-          encryptedSizeBytes == other.encryptedSizeBytes;
+@freezed
+sealed class MediaUploadAttachmentResultFfi
+    with _$MediaUploadAttachmentResultFfi {
+  const factory MediaUploadAttachmentResultFfi({
+    required MediaAttachmentReferenceFfi reference,
+    required int encryptedSizeBytes,
+  }) = _MediaUploadAttachmentResultFfi;
 }
 
-class MediaUploadRequestFfi {
-  final List<MediaUploadAttachmentRequestFfi> attachments;
-  final String? caption;
-  final bool send;
-  final String? blossomServer;
-
-  /// Extra tags on the sent kind-9, e.g. NIP-30 `emoji`. `imeta` is rejected.
-  final List<List<String>> messageTags;
-
-  const MediaUploadRequestFfi({
-    required this.attachments,
-    this.caption,
-    required this.send,
-    this.blossomServer,
-    this.messageTags = const [],
-  });
-
-  @override
-  int get hashCode =>
-      attachments.hashCode ^
-      caption.hashCode ^
-      send.hashCode ^
-      blossomServer.hashCode ^
-      messageTags.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MediaUploadRequestFfi &&
-          runtimeType == other.runtimeType &&
-          attachments == other.attachments &&
-          caption == other.caption &&
-          send == other.send &&
-          blossomServer == other.blossomServer &&
-          messageTags == other.messageTags;
+@freezed
+sealed class MediaUploadRequestFfi with _$MediaUploadRequestFfi {
+  const factory MediaUploadRequestFfi({
+    required List<MediaUploadAttachmentRequestFfi> attachments,
+    String? caption,
+    required bool send,
+    String? blossomServer,
+    @Default(const []) List<List<String>> messageTags,
+  }) = _MediaUploadRequestFfi;
 }
 
-class MediaUploadResultFfi {
-  final List<MediaUploadAttachmentResultFfi> attachments;
-  final SendSummaryFfi? sent;
-
-  const MediaUploadResultFfi({required this.attachments, this.sent});
-
-  @override
-  int get hashCode => attachments.hashCode ^ sent.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MediaUploadResultFfi &&
-          runtimeType == other.runtimeType &&
-          attachments == other.attachments &&
-          sent == other.sent;
+@freezed
+sealed class MediaUploadResultFfi with _$MediaUploadResultFfi {
+  const factory MediaUploadResultFfi({
+    required List<MediaUploadAttachmentResultFfi> attachments,
+    SendSummaryFfi? sent,
+  }) = _MediaUploadResultFfi;
 }
 
-class MediaUploadSubmissionFfi {
-  final MediaUploadResultFfi upload;
-  final LocalSendAcceptanceFfi? acceptance;
-
-  const MediaUploadSubmissionFfi({required this.upload, this.acceptance});
-
-  @override
-  int get hashCode => upload.hashCode ^ acceptance.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MediaUploadSubmissionFfi &&
-          runtimeType == other.runtimeType &&
-          upload == other.upload &&
-          acceptance == other.acceptance;
+@freezed
+sealed class MediaUploadSubmissionFfi with _$MediaUploadSubmissionFfi {
+  const factory MediaUploadSubmissionFfi({
+    required MediaUploadResultFfi upload,
+    LocalSendAcceptanceFfi? acceptance,
+  }) = _MediaUploadSubmissionFfi;
 }
 
-class MemberKeyPackagePrewarmSummaryFfi {
-  final int requestedMembers;
-  final int uniqueMembers;
-  final int reusedMembers;
-  final int networkResolvedMembers;
-
-  const MemberKeyPackagePrewarmSummaryFfi({
-    required this.requestedMembers,
-    required this.uniqueMembers,
-    required this.reusedMembers,
-    required this.networkResolvedMembers,
-  });
-
-  @override
-  int get hashCode =>
-      requestedMembers.hashCode ^
-      uniqueMembers.hashCode ^
-      reusedMembers.hashCode ^
-      networkResolvedMembers.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MemberKeyPackagePrewarmSummaryFfi &&
-          runtimeType == other.runtimeType &&
-          requestedMembers == other.requestedMembers &&
-          uniqueMembers == other.uniqueMembers &&
-          reusedMembers == other.reusedMembers &&
-          networkResolvedMembers == other.networkResolvedMembers;
+@freezed
+sealed class MemberKeyPackagePrewarmSummaryFfi
+    with _$MemberKeyPackagePrewarmSummaryFfi {
+  const factory MemberKeyPackagePrewarmSummaryFfi({
+    required int requestedMembers,
+    required int uniqueMembers,
+    required int reusedMembers,
+    required int networkResolvedMembers,
+  }) = _MemberKeyPackagePrewarmSummaryFfi;
 }
 
-class MemberRefFfi {
-  final String memberRef;
-  final String accountIdHex;
-  final String npub;
-
-  const MemberRefFfi({
-    required this.memberRef,
-    required this.accountIdHex,
-    required this.npub,
-  });
-
-  @override
-  int get hashCode =>
-      memberRef.hashCode ^ accountIdHex.hashCode ^ npub.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MemberRefFfi &&
-          runtimeType == other.runtimeType &&
-          memberRef == other.memberRef &&
-          accountIdHex == other.accountIdHex &&
-          npub == other.npub;
+@freezed
+sealed class MemberRefFfi with _$MemberRefFfi {
+  const factory MemberRefFfi({
+    required String memberRef,
+    required String accountIdHex,
+    required String npub,
+  }) = _MemberRefFfi;
 }
 
-class MemberResolutionOutcomeFfi {
-  final String accountIdHex;
-  final MemberResolutionStatusFfi status;
-  final int selectedDeviceCount;
-
-  const MemberResolutionOutcomeFfi({
-    required this.accountIdHex,
-    required this.status,
-    required this.selectedDeviceCount,
-  });
-
-  @override
-  int get hashCode =>
-      accountIdHex.hashCode ^ status.hashCode ^ selectedDeviceCount.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MemberResolutionOutcomeFfi &&
-          runtimeType == other.runtimeType &&
-          accountIdHex == other.accountIdHex &&
-          status == other.status &&
-          selectedDeviceCount == other.selectedDeviceCount;
+@freezed
+sealed class MemberResolutionOutcomeFfi with _$MemberResolutionOutcomeFfi {
+  const factory MemberResolutionOutcomeFfi({
+    required String accountIdHex,
+    required MemberResolutionStatusFfi status,
+    required int selectedDeviceCount,
+  }) = _MemberResolutionOutcomeFfi;
 }
 
 /// Eligibility of one requested account, not a Welcome delivery receipt.
@@ -9506,106 +4467,38 @@ enum MemberResolutionStatusFfi {
 }
 
 /// One fully hydrated draft attachment crossing the host boundary.
-class MessageDraftAttachmentFfi {
-  final String id;
-  final String fileName;
-  final String mediaType;
-  final Uint8List plaintext;
-  final String? dim;
-  final String? thumbhash;
-  final double? durationSeconds;
-  final Float64List waveformSamples;
-
-  const MessageDraftAttachmentFfi({
-    required this.id,
-    required this.fileName,
-    required this.mediaType,
-    required this.plaintext,
-    this.dim,
-    this.thumbhash,
-    this.durationSeconds,
-    required this.waveformSamples,
-  });
-
-  @override
-  int get hashCode =>
-      id.hashCode ^
-      fileName.hashCode ^
-      mediaType.hashCode ^
-      plaintext.hashCode ^
-      dim.hashCode ^
-      thumbhash.hashCode ^
-      durationSeconds.hashCode ^
-      waveformSamples.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MessageDraftAttachmentFfi &&
-          runtimeType == other.runtimeType &&
-          id == other.id &&
-          fileName == other.fileName &&
-          mediaType == other.mediaType &&
-          plaintext == other.plaintext &&
-          dim == other.dim &&
-          thumbhash == other.thumbhash &&
-          durationSeconds == other.durationSeconds &&
-          waveformSamples == other.waveformSamples;
+@freezed
+sealed class MessageDraftAttachmentFfi with _$MessageDraftAttachmentFfi {
+  const factory MessageDraftAttachmentFfi({
+    required String id,
+    required String fileName,
+    required String mediaType,
+    required Uint8List plaintext,
+    String? dim,
+    String? thumbhash,
+    double? durationSeconds,
+    required Float64List waveformSamples,
+  }) = _MessageDraftAttachmentFfi;
 }
 
 /// A host file to copy into the draft as attachment `id`. `source_path`
 /// names a regular file the process can open (not a symlink);
 /// `expected_size`, when set, must equal its length. The metadata is the
 /// same as an inline draft attachment's. Debug output omits every field.
-class MessageDraftAttachmentFileRequestFfi {
-  final String id;
-  final String sourcePath;
-  final int? expectedSize;
-  final String fileName;
-  final String mediaType;
-  final String? dim;
-  final String? thumbhash;
-  final double? durationSeconds;
-  final Float64List waveformSamples;
-
-  const MessageDraftAttachmentFileRequestFfi({
-    required this.id,
-    required this.sourcePath,
-    this.expectedSize,
-    required this.fileName,
-    required this.mediaType,
-    this.dim,
-    this.thumbhash,
-    this.durationSeconds,
-    required this.waveformSamples,
-  });
-
-  @override
-  int get hashCode =>
-      id.hashCode ^
-      sourcePath.hashCode ^
-      expectedSize.hashCode ^
-      fileName.hashCode ^
-      mediaType.hashCode ^
-      dim.hashCode ^
-      thumbhash.hashCode ^
-      durationSeconds.hashCode ^
-      waveformSamples.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MessageDraftAttachmentFileRequestFfi &&
-          runtimeType == other.runtimeType &&
-          id == other.id &&
-          sourcePath == other.sourcePath &&
-          expectedSize == other.expectedSize &&
-          fileName == other.fileName &&
-          mediaType == other.mediaType &&
-          dim == other.dim &&
-          thumbhash == other.thumbhash &&
-          durationSeconds == other.durationSeconds &&
-          waveformSamples == other.waveformSamples;
+@freezed
+sealed class MessageDraftAttachmentFileRequestFfi
+    with _$MessageDraftAttachmentFileRequestFfi {
+  const factory MessageDraftAttachmentFileRequestFfi({
+    required String id,
+    required String sourcePath,
+    int? expectedSize,
+    required String fileName,
+    required String mediaType,
+    String? dim,
+    String? thumbhash,
+    double? durationSeconds,
+    required Float64List waveformSamples,
+  }) = _MessageDraftAttachmentFileRequestFfi;
 }
 
 @freezed
@@ -9623,135 +4516,50 @@ sealed class MessageDraftAttachmentInputFfi
 }
 
 /// Attachment metadata for a draft-list preview. Plaintext bytes are omitted.
-class MessageDraftAttachmentSummaryFfi {
-  final String id;
-  final String fileName;
-  final String mediaType;
-  final int plaintextSize;
-
-  const MessageDraftAttachmentSummaryFfi({
-    required this.id,
-    required this.fileName,
-    required this.mediaType,
-    required this.plaintextSize,
-  });
-
-  @override
-  int get hashCode =>
-      id.hashCode ^
-      fileName.hashCode ^
-      mediaType.hashCode ^
-      plaintextSize.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MessageDraftAttachmentSummaryFfi &&
-          runtimeType == other.runtimeType &&
-          id == other.id &&
-          fileName == other.fileName &&
-          mediaType == other.mediaType &&
-          plaintextSize == other.plaintextSize;
+@freezed
+sealed class MessageDraftAttachmentSummaryFfi
+    with _$MessageDraftAttachmentSummaryFfi {
+  const factory MessageDraftAttachmentSummaryFfi({
+    required String id,
+    required String fileName,
+    required String mediaType,
+    required int plaintextSize,
+  }) = _MessageDraftAttachmentSummaryFfi;
 }
 
 /// One fully hydrated composer draft returned for a selected group.
-class MessageDraftFfi {
-  final String groupIdHex;
-  final String content;
-  final String? replyToMessageIdHex;
-  final List<MessageDraftAttachmentFfi> mediaAttachments;
-  final int createdAtMs;
-  final int updatedAtMs;
-
-  const MessageDraftFfi({
-    required this.groupIdHex,
-    required this.content,
-    this.replyToMessageIdHex,
-    required this.mediaAttachments,
-    required this.createdAtMs,
-    required this.updatedAtMs,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      content.hashCode ^
-      replyToMessageIdHex.hashCode ^
-      mediaAttachments.hashCode ^
-      createdAtMs.hashCode ^
-      updatedAtMs.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MessageDraftFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          content == other.content &&
-          replyToMessageIdHex == other.replyToMessageIdHex &&
-          mediaAttachments == other.mediaAttachments &&
-          createdAtMs == other.createdAtMs &&
-          updatedAtMs == other.updatedAtMs;
+@freezed
+sealed class MessageDraftFfi with _$MessageDraftFfi {
+  const factory MessageDraftFfi({
+    required String groupIdHex,
+    required String content,
+    String? replyToMessageIdHex,
+    required List<MessageDraftAttachmentFfi> mediaAttachments,
+    required int createdAtMs,
+    required int updatedAtMs,
+  }) = _MessageDraftFfi;
 }
 
 /// Metadata-only draft-list row. Use `messageDraft` to hydrate one selected
 /// composer and its attachment plaintext.
-class MessageDraftSummaryFfi {
-  final String groupIdHex;
-  final String content;
-  final String? replyToMessageIdHex;
-  final List<MessageDraftAttachmentSummaryFfi> mediaAttachments;
-  final int createdAtMs;
-  final int updatedAtMs;
-
-  const MessageDraftSummaryFfi({
-    required this.groupIdHex,
-    required this.content,
-    this.replyToMessageIdHex,
-    required this.mediaAttachments,
-    required this.createdAtMs,
-    required this.updatedAtMs,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      content.hashCode ^
-      replyToMessageIdHex.hashCode ^
-      mediaAttachments.hashCode ^
-      createdAtMs.hashCode ^
-      updatedAtMs.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MessageDraftSummaryFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          content == other.content &&
-          replyToMessageIdHex == other.replyToMessageIdHex &&
-          mediaAttachments == other.mediaAttachments &&
-          createdAtMs == other.createdAtMs &&
-          updatedAtMs == other.updatedAtMs;
+@freezed
+sealed class MessageDraftSummaryFfi with _$MessageDraftSummaryFfi {
+  const factory MessageDraftSummaryFfi({
+    required String groupIdHex,
+    required String content,
+    String? replyToMessageIdHex,
+    required List<MessageDraftAttachmentSummaryFfi> mediaAttachments,
+    required int createdAtMs,
+    required int updatedAtMs,
+  }) = _MessageDraftSummaryFfi;
 }
 
 /// One Nostr tag from an inner Marmot app event, e.g. `["e", "<id>"]` or an
 /// `["imeta", …]` media descriptor. Host apps branch on the inner event `kind`
 /// plus these tags instead of a fixed payload enum.
-class MessageTagFfi {
-  final List<String> values;
-
-  const MessageTagFfi({required this.values});
-
-  @override
-  int get hashCode => values.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is MessageTagFfi &&
-          runtimeType == other.runtimeType &&
-          values == other.values;
+@freezed
+sealed class MessageTagFfi with _$MessageTagFfi {
+  const factory MessageTagFfi({required List<String> values}) = _MessageTagFfi;
 }
 
 @freezed
@@ -9787,28 +4595,12 @@ enum MissingRelayListKindFfi {
 }
 
 /// Destination for private moderation reports to the deployment's moderation team.
-class ModerationReportConfigFfi {
-  /// The moderation team's reports key: 64-character hex or `npub`.
-  final String recipientPubkey;
-
-  /// Relays to publish to; every entry must pass the relay safety policy.
-  final List<String> relays;
-
-  const ModerationReportConfigFfi({
-    required this.recipientPubkey,
-    required this.relays,
-  });
-
-  @override
-  int get hashCode => recipientPubkey.hashCode ^ relays.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ModerationReportConfigFfi &&
-          runtimeType == other.runtimeType &&
-          recipientPubkey == other.recipientPubkey &&
-          relays == other.relays;
+@freezed
+sealed class ModerationReportConfigFfi with _$ModerationReportConfigFfi {
+  const factory ModerationReportConfigFfi({
+    required String recipientPubkey,
+    required List<String> relays,
+  }) = _ModerationReportConfigFfi;
 }
 
 /// Which user action produced a moderation report.
@@ -9821,109 +4613,41 @@ enum ModerationReportOriginFfi {
 
 /// Result of one moderation report. `AcceptedPending` and `CompletionUnknown` are queued and
 /// retried on catch-up; neither is a failure, and hosts must not resubmit to "fix" them.
-class ModerationReportOutcomeFfi {
-  /// Stable local id; a repeat inside the idempotency window returns the same id.
-  final String reportId;
-  final SendAcceptDispositionFfi acceptDisposition;
-
-  const ModerationReportOutcomeFfi({
-    required this.reportId,
-    required this.acceptDisposition,
-  });
-
-  @override
-  int get hashCode => reportId.hashCode ^ acceptDisposition.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ModerationReportOutcomeFfi &&
-          runtimeType == other.runtimeType &&
-          reportId == other.reportId &&
-          acceptDisposition == other.acceptDisposition;
+@freezed
+sealed class ModerationReportOutcomeFfi with _$ModerationReportOutcomeFfi {
+  const factory ModerationReportOutcomeFfi({
+    required String reportId,
+    required SendAcceptDispositionFfi acceptDisposition,
+  }) = _ModerationReportOutcomeFfi;
 }
 
 /// Bounded anonymous progress for one operation, including its current migration number.
-class NativeStartupObservationFfi {
-  final int token;
-  final NativeStartupStageFfi stage;
-  final int elapsedMs;
-  final int stageElapsedMs;
-  final int? migrationVersion;
-  final int migrationsCompleted;
-  final NativeStartupOutcomeFfi outcome;
-
-  const NativeStartupObservationFfi({
-    required this.token,
-    required this.stage,
-    required this.elapsedMs,
-    required this.stageElapsedMs,
-    this.migrationVersion,
-    required this.migrationsCompleted,
-    required this.outcome,
-  });
-
-  @override
-  int get hashCode =>
-      token.hashCode ^
-      stage.hashCode ^
-      elapsedMs.hashCode ^
-      stageElapsedMs.hashCode ^
-      migrationVersion.hashCode ^
-      migrationsCompleted.hashCode ^
-      outcome.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is NativeStartupObservationFfi &&
-          runtimeType == other.runtimeType &&
-          token == other.token &&
-          stage == other.stage &&
-          elapsedMs == other.elapsedMs &&
-          stageElapsedMs == other.stageElapsedMs &&
-          migrationVersion == other.migrationVersion &&
-          migrationsCompleted == other.migrationsCompleted &&
-          outcome == other.outcome;
+@freezed
+sealed class NativeStartupObservationFfi with _$NativeStartupObservationFfi {
+  const factory NativeStartupObservationFfi({
+    required int token,
+    required NativeStartupStageFfi stage,
+    required int elapsedMs,
+    required int stageElapsedMs,
+    int? migrationVersion,
+    required int migrationsCompleted,
+    required NativeStartupOutcomeFfi outcome,
+  }) = _NativeStartupObservationFfi;
 }
 
 /// Fixed outcome labels for opt-in native startup capture.
 enum NativeStartupOutcomeFfi { active, success, failure, abandoned }
 
 /// At most 16 active observations and 96 historical entries, independent of database locks.
-class NativeStartupSnapshotFfi {
-  final bool enabled;
-  final List<NativeStartupObservationFfi> active;
-  final List<NativeStartupObservationFfi> events;
-  final int droppedEvents;
-  final int droppedScopes;
-
-  const NativeStartupSnapshotFfi({
-    required this.enabled,
-    required this.active,
-    required this.events,
-    required this.droppedEvents,
-    required this.droppedScopes,
-  });
-
-  @override
-  int get hashCode =>
-      enabled.hashCode ^
-      active.hashCode ^
-      events.hashCode ^
-      droppedEvents.hashCode ^
-      droppedScopes.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is NativeStartupSnapshotFfi &&
-          runtimeType == other.runtimeType &&
-          enabled == other.enabled &&
-          active == other.active &&
-          events == other.events &&
-          droppedEvents == other.droppedEvents &&
-          droppedScopes == other.droppedScopes;
+@freezed
+sealed class NativeStartupSnapshotFfi with _$NativeStartupSnapshotFfi {
+  const factory NativeStartupSnapshotFfi({
+    required bool enabled,
+    required List<NativeStartupObservationFfi> active,
+    required List<NativeStartupObservationFfi> events,
+    required int droppedEvents,
+    required int droppedScopes,
+  }) = _NativeStartupSnapshotFfi;
 }
 
 /// Fixed stage labels for opt-in native startup capture.
@@ -10000,22 +4724,12 @@ enum Nip46ErrorFfi {
 }
 
 /// Permission snapshot shown to the user before granting signer access.
-class Nip46PermissionsFfi {
-  final int version;
-  final List<String> grants;
-
-  const Nip46PermissionsFfi({required this.version, required this.grants});
-
-  @override
-  int get hashCode => version.hashCode ^ grants.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is Nip46PermissionsFfi &&
-          runtimeType == other.runtimeType &&
-          version == other.version &&
-          grants == other.grants;
+@freezed
+sealed class Nip46PermissionsFfi with _$Nip46PermissionsFfi {
+  const factory Nip46PermissionsFfi({
+    required int version,
+    required List<String> grants,
+  }) = _Nip46PermissionsFfi;
 }
 
 enum Nip46StateFfi {
@@ -10032,72 +4746,27 @@ enum Nip46StateFfi {
 }
 
 /// Snapshot without keys, pairing URIs, or signer request payloads.
-class Nip46StatusFfi {
-  final Nip46StateFfi state;
-  final Nip46ErrorFfi? lastError;
-  final String? authUrl;
-  final String? requestId;
-  final int generation;
-
-  const Nip46StatusFfi({
-    required this.state,
-    this.lastError,
-    this.authUrl,
-    this.requestId,
-    required this.generation,
-  });
-
-  @override
-  int get hashCode =>
-      state.hashCode ^
-      lastError.hashCode ^
-      authUrl.hashCode ^
-      requestId.hashCode ^
-      generation.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is Nip46StatusFfi &&
-          runtimeType == other.runtimeType &&
-          state == other.state &&
-          lastError == other.lastError &&
-          authUrl == other.authUrl &&
-          requestId == other.requestId &&
-          generation == other.generation;
+@freezed
+sealed class Nip46StatusFfi with _$Nip46StatusFfi {
+  const factory Nip46StatusFfi({
+    required Nip46StateFfi state,
+    Nip46ErrorFfi? lastError,
+    String? authUrl,
+    String? requestId,
+    required int generation,
+  }) = _Nip46StatusFfi;
 }
 
 enum NotificationCollectionStatusFfi { newData, noData, failed }
 
-class NotificationSettingsFfi {
-  final String accountRef;
-  final String accountIdHex;
-  final bool localNotificationsEnabled;
-  final bool nativePushEnabled;
-
-  const NotificationSettingsFfi({
-    required this.accountRef,
-    required this.accountIdHex,
-    required this.localNotificationsEnabled,
-    required this.nativePushEnabled,
-  });
-
-  @override
-  int get hashCode =>
-      accountRef.hashCode ^
-      accountIdHex.hashCode ^
-      localNotificationsEnabled.hashCode ^
-      nativePushEnabled.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is NotificationSettingsFfi &&
-          runtimeType == other.runtimeType &&
-          accountRef == other.accountRef &&
-          accountIdHex == other.accountIdHex &&
-          localNotificationsEnabled == other.localNotificationsEnabled &&
-          nativePushEnabled == other.nativePushEnabled;
+@freezed
+sealed class NotificationSettingsFfi with _$NotificationSettingsFfi {
+  const factory NotificationSettingsFfi({
+    required String accountRef,
+    required String accountIdHex,
+    required bool localNotificationsEnabled,
+    required bool nativePushEnabled,
+  }) = _NotificationSettingsFfi;
 }
 
 enum NotificationTrafficClassFfi {
@@ -10114,120 +4783,38 @@ enum NotificationTriggerFfi {
   removedAsAdmin,
 }
 
-class NotificationUpdateFfi {
-  final String notificationKey;
-  final String conversationKey;
-  final NotificationTriggerFfi trigger;
-  final NotificationTrafficClassFfi trafficClass;
-  final String accountRef;
-  final String accountIdHex;
-  final String groupIdHex;
-  final String? groupName;
-  final bool isDm;
-  final bool isMention;
-  final String? messageIdHex;
-  final NotificationUserFfi sender;
-  final NotificationUserFfi receiver;
-  final String? previewText;
-  final StickerRefFfi? sticker;
-  final String? reactionEmoji;
-  final String? reactedToPreview;
-  final int timestampMs;
-  final bool isFromSelf;
-
-  const NotificationUpdateFfi({
-    required this.notificationKey,
-    required this.conversationKey,
-    required this.trigger,
-    required this.trafficClass,
-    required this.accountRef,
-    required this.accountIdHex,
-    required this.groupIdHex,
-    this.groupName,
-    required this.isDm,
-    required this.isMention,
-    this.messageIdHex,
-    required this.sender,
-    required this.receiver,
-    this.previewText,
-    this.sticker,
-    this.reactionEmoji,
-    this.reactedToPreview,
-    required this.timestampMs,
-    required this.isFromSelf,
-  });
-
-  @override
-  int get hashCode =>
-      notificationKey.hashCode ^
-      conversationKey.hashCode ^
-      trigger.hashCode ^
-      trafficClass.hashCode ^
-      accountRef.hashCode ^
-      accountIdHex.hashCode ^
-      groupIdHex.hashCode ^
-      groupName.hashCode ^
-      isDm.hashCode ^
-      isMention.hashCode ^
-      messageIdHex.hashCode ^
-      sender.hashCode ^
-      receiver.hashCode ^
-      previewText.hashCode ^
-      sticker.hashCode ^
-      reactionEmoji.hashCode ^
-      reactedToPreview.hashCode ^
-      timestampMs.hashCode ^
-      isFromSelf.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is NotificationUpdateFfi &&
-          runtimeType == other.runtimeType &&
-          notificationKey == other.notificationKey &&
-          conversationKey == other.conversationKey &&
-          trigger == other.trigger &&
-          trafficClass == other.trafficClass &&
-          accountRef == other.accountRef &&
-          accountIdHex == other.accountIdHex &&
-          groupIdHex == other.groupIdHex &&
-          groupName == other.groupName &&
-          isDm == other.isDm &&
-          isMention == other.isMention &&
-          messageIdHex == other.messageIdHex &&
-          sender == other.sender &&
-          receiver == other.receiver &&
-          previewText == other.previewText &&
-          sticker == other.sticker &&
-          reactionEmoji == other.reactionEmoji &&
-          reactedToPreview == other.reactedToPreview &&
-          timestampMs == other.timestampMs &&
-          isFromSelf == other.isFromSelf;
+@freezed
+sealed class NotificationUpdateFfi with _$NotificationUpdateFfi {
+  const factory NotificationUpdateFfi({
+    required String notificationKey,
+    required String conversationKey,
+    required NotificationTriggerFfi trigger,
+    required NotificationTrafficClassFfi trafficClass,
+    required String accountRef,
+    required String accountIdHex,
+    required String groupIdHex,
+    String? groupName,
+    required bool isDm,
+    required bool isMention,
+    String? messageIdHex,
+    required NotificationUserFfi sender,
+    required NotificationUserFfi receiver,
+    String? previewText,
+    StickerRefFfi? sticker,
+    String? reactionEmoji,
+    String? reactedToPreview,
+    required int timestampMs,
+    required bool isFromSelf,
+  }) = _NotificationUpdateFfi;
 }
 
-class NotificationUserFfi {
-  final String accountIdHex;
-  final String? displayName;
-  final String? pictureUrl;
-
-  const NotificationUserFfi({
-    required this.accountIdHex,
-    this.displayName,
-    this.pictureUrl,
-  });
-
-  @override
-  int get hashCode =>
-      accountIdHex.hashCode ^ displayName.hashCode ^ pictureUrl.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is NotificationUserFfi &&
-          runtimeType == other.runtimeType &&
-          accountIdHex == other.accountIdHex &&
-          displayName == other.displayName &&
-          pictureUrl == other.pictureUrl;
+@freezed
+sealed class NotificationUserFfi with _$NotificationUserFfi {
+  const factory NotificationUserFfi({
+    required String accountIdHex,
+    String? displayName,
+    String? pictureUrl,
+  }) = _NotificationUserFfi;
 }
 
 enum NotificationWakeSourceFfi {
@@ -10268,28 +4855,14 @@ enum OnboardingCheckPurposeFfi {
   eventPublication,
 }
 
-class OnboardingCreatedInboxListFfi {
-  final List<String> relays;
-  final String eventId;
-  final int publishedAt;
-
-  const OnboardingCreatedInboxListFfi({
-    required this.relays,
-    required this.eventId,
-    required this.publishedAt,
-  });
-
-  @override
-  int get hashCode => relays.hashCode ^ eventId.hashCode ^ publishedAt.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is OnboardingCreatedInboxListFfi &&
-          runtimeType == other.runtimeType &&
-          relays == other.relays &&
-          eventId == other.eventId &&
-          publishedAt == other.publishedAt;
+@freezed
+sealed class OnboardingCreatedInboxListFfi
+    with _$OnboardingCreatedInboxListFfi {
+  const factory OnboardingCreatedInboxListFfi({
+    required List<String> relays,
+    required String eventId,
+    required int publishedAt,
+  }) = _OnboardingCreatedInboxListFfi;
 }
 
 enum OnboardingDeviceDiscoveryFfi {
@@ -10298,54 +4871,17 @@ enum OnboardingDeviceDiscoveryFfi {
   unknown,
 }
 
-class OnboardingDevicePackageFfi {
-  final String slotId;
-  final String? keyPackageRefHex;
-  final String eventIdHex;
-  final int publishedAt;
-  final int? expiresAt;
-  final bool usable;
-
-  /// The app name the record's publisher put in its first `client` tag,
-  /// such as "messaging keys from &lt;client&gt;". Peer-controlled: render it as
-  /// untrusted plain text, and never use it for trust, identity or security
-  /// decisions. Already sanitized (no control, bidi or invisible formatting
-  /// characters, collapsed whitespace, at most 64 whole grapheme clusters and
-  /// 1024 bytes, never the handler address). `None` when absent or empty. Keep it out of logs and analytics.
-  final String? client;
-
-  const OnboardingDevicePackageFfi({
-    required this.slotId,
-    this.keyPackageRefHex,
-    required this.eventIdHex,
-    required this.publishedAt,
-    this.expiresAt,
-    required this.usable,
-    this.client,
-  });
-
-  @override
-  int get hashCode =>
-      slotId.hashCode ^
-      keyPackageRefHex.hashCode ^
-      eventIdHex.hashCode ^
-      publishedAt.hashCode ^
-      expiresAt.hashCode ^
-      usable.hashCode ^
-      client.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is OnboardingDevicePackageFfi &&
-          runtimeType == other.runtimeType &&
-          slotId == other.slotId &&
-          keyPackageRefHex == other.keyPackageRefHex &&
-          eventIdHex == other.eventIdHex &&
-          publishedAt == other.publishedAt &&
-          expiresAt == other.expiresAt &&
-          usable == other.usable &&
-          client == other.client;
+@freezed
+sealed class OnboardingDevicePackageFfi with _$OnboardingDevicePackageFfi {
+  const factory OnboardingDevicePackageFfi({
+    required String slotId,
+    String? keyPackageRefHex,
+    required String eventIdHex,
+    required int publishedAt,
+    int? expiresAt,
+    required bool usable,
+    String? client,
+  }) = _OnboardingDevicePackageFfi;
 }
 
 enum OnboardingFindingContextFfi {
@@ -10357,51 +4893,18 @@ enum OnboardingFindingContextFfi {
   repairPublication,
 }
 
-class OnboardingFindingFfi {
-  final OnboardingIssueFfi issue;
-  final String? endpoint;
-  final OnboardingFindingContextFfi context;
-  final OnboardingCheckPurposeFfi purpose;
-  final OnboardingCheckOutcomeFfi outcome;
-  final OnboardingRelayCapabilityFfi declaredCapability;
-  final List<OnboardingActionFfi> actions;
-  final int? observedRevision;
-
-  const OnboardingFindingFfi({
-    required this.issue,
-    this.endpoint,
-    required this.context,
-    required this.purpose,
-    required this.outcome,
-    required this.declaredCapability,
-    required this.actions,
-    this.observedRevision,
-  });
-
-  @override
-  int get hashCode =>
-      issue.hashCode ^
-      endpoint.hashCode ^
-      context.hashCode ^
-      purpose.hashCode ^
-      outcome.hashCode ^
-      declaredCapability.hashCode ^
-      actions.hashCode ^
-      observedRevision.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is OnboardingFindingFfi &&
-          runtimeType == other.runtimeType &&
-          issue == other.issue &&
-          endpoint == other.endpoint &&
-          context == other.context &&
-          purpose == other.purpose &&
-          outcome == other.outcome &&
-          declaredCapability == other.declaredCapability &&
-          actions == other.actions &&
-          observedRevision == other.observedRevision;
+@freezed
+sealed class OnboardingFindingFfi with _$OnboardingFindingFfi {
+  const factory OnboardingFindingFfi({
+    required OnboardingIssueFfi issue,
+    String? endpoint,
+    required OnboardingFindingContextFfi context,
+    required OnboardingCheckPurposeFfi purpose,
+    required OnboardingCheckOutcomeFfi outcome,
+    required OnboardingRelayCapabilityFfi declaredCapability,
+    required List<OnboardingActionFfi> actions,
+    int? observedRevision,
+  }) = _OnboardingFindingFfi;
 }
 
 enum OnboardingIssueFfi {
@@ -10430,47 +4933,15 @@ enum OnboardingIssueFfi {
   rateLimited,
 }
 
-class OnboardingOptionsFfi {
-  final List<String> defaultRelays;
-  final List<String> discoveryRelays;
-
-  /// Recommended kind-10050 inbox relays. Empty uses `default_relays`.
-  final List<String> inboxRelays;
-
-  /// Automatically publish a kind-10050 inbox list using the recommended
-  /// default relay when complete discovery confirms none exists.
-  final bool createMissingInboxList;
-
-  /// Pass `SingleDevice` automatically when complete discovery finds
-  /// `NoneFound`, while keeping `single_device_notice` in the snapshot.
-  final bool passDeviceNoticeWhenNoneFound;
-
-  const OnboardingOptionsFfi({
-    required this.defaultRelays,
-    required this.discoveryRelays,
-    this.inboxRelays = const [],
-    this.createMissingInboxList = false,
-    this.passDeviceNoticeWhenNoneFound = false,
-  });
-
-  @override
-  int get hashCode =>
-      defaultRelays.hashCode ^
-      discoveryRelays.hashCode ^
-      inboxRelays.hashCode ^
-      createMissingInboxList.hashCode ^
-      passDeviceNoticeWhenNoneFound.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is OnboardingOptionsFfi &&
-          runtimeType == other.runtimeType &&
-          defaultRelays == other.defaultRelays &&
-          discoveryRelays == other.discoveryRelays &&
-          inboxRelays == other.inboxRelays &&
-          createMissingInboxList == other.createMissingInboxList &&
-          passDeviceNoticeWhenNoneFound == other.passDeviceNoticeWhenNoneFound;
+@freezed
+sealed class OnboardingOptionsFfi with _$OnboardingOptionsFfi {
+  const factory OnboardingOptionsFfi({
+    required List<String> defaultRelays,
+    required List<String> discoveryRelays,
+    @Default(const []) List<String> inboxRelays,
+    @Default(false) bool createMissingInboxList,
+    @Default(false) bool passDeviceNoticeWhenNoneFound,
+  }) = _OnboardingOptionsFfi;
 }
 
 enum OnboardingRelayCapabilityFfi { none, read, write, readAndWrite, inbox }
@@ -10491,47 +4962,17 @@ enum OnboardingRelayRemovalReasonFfi {
   paymentRequired,
 }
 
-class OnboardingRelayRepairFfi {
-  final OnboardingRelayRepairModeFfi mode;
-  final String? originalEventId;
-  final String originalContent;
-  final String proposedContent;
-  final List<OnboardingRelayTagFfi> beforeTags;
-  final List<OnboardingRelayTagFfi> afterTags;
-  final List<OnboardingRelayTagChangeFfi> changes;
-
-  const OnboardingRelayRepairFfi({
-    required this.mode,
-    this.originalEventId,
-    required this.originalContent,
-    required this.proposedContent,
-    required this.beforeTags,
-    required this.afterTags,
-    required this.changes,
-  });
-
-  @override
-  int get hashCode =>
-      mode.hashCode ^
-      originalEventId.hashCode ^
-      originalContent.hashCode ^
-      proposedContent.hashCode ^
-      beforeTags.hashCode ^
-      afterTags.hashCode ^
-      changes.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is OnboardingRelayRepairFfi &&
-          runtimeType == other.runtimeType &&
-          mode == other.mode &&
-          originalEventId == other.originalEventId &&
-          originalContent == other.originalContent &&
-          proposedContent == other.proposedContent &&
-          beforeTags == other.beforeTags &&
-          afterTags == other.afterTags &&
-          changes == other.changes;
+@freezed
+sealed class OnboardingRelayRepairFfi with _$OnboardingRelayRepairFfi {
+  const factory OnboardingRelayRepairFfi({
+    required OnboardingRelayRepairModeFfi mode,
+    String? originalEventId,
+    required String originalContent,
+    required String proposedContent,
+    required List<OnboardingRelayTagFfi> beforeTags,
+    required List<OnboardingRelayTagFfi> afterTags,
+    required List<OnboardingRelayTagChangeFfi> changes,
+  }) = _OnboardingRelayRepairFfi;
 }
 
 enum OnboardingRelayRepairModeFfi {
@@ -10541,218 +4982,72 @@ enum OnboardingRelayRepairModeFfi {
   removalAndAdditive,
 }
 
-class OnboardingRelayTagChangeFfi {
-  final OnboardingRelayTagDispositionFfi disposition;
-  final int? beforeIndex;
-  final int? afterIndex;
-  final List<String> fields;
-  final String? endpoint;
-  final OnboardingRelayTagRoleFfi role;
-  final OnboardingRelayCapabilityFfi restores;
-
-  /// Set on every `Removed` change.
-  final OnboardingRelayRemovalReasonFfi removalReason;
-
-  const OnboardingRelayTagChangeFfi({
-    required this.disposition,
-    this.beforeIndex,
-    this.afterIndex,
-    required this.fields,
-    this.endpoint,
-    required this.role,
-    required this.restores,
-    required this.removalReason,
-  });
-
-  @override
-  int get hashCode =>
-      disposition.hashCode ^
-      beforeIndex.hashCode ^
-      afterIndex.hashCode ^
-      fields.hashCode ^
-      endpoint.hashCode ^
-      role.hashCode ^
-      restores.hashCode ^
-      removalReason.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is OnboardingRelayTagChangeFfi &&
-          runtimeType == other.runtimeType &&
-          disposition == other.disposition &&
-          beforeIndex == other.beforeIndex &&
-          afterIndex == other.afterIndex &&
-          fields == other.fields &&
-          endpoint == other.endpoint &&
-          role == other.role &&
-          restores == other.restores &&
-          removalReason == other.removalReason;
+@freezed
+sealed class OnboardingRelayTagChangeFfi with _$OnboardingRelayTagChangeFfi {
+  const factory OnboardingRelayTagChangeFfi({
+    required OnboardingRelayTagDispositionFfi disposition,
+    int? beforeIndex,
+    int? afterIndex,
+    required List<String> fields,
+    String? endpoint,
+    required OnboardingRelayTagRoleFfi role,
+    required OnboardingRelayCapabilityFfi restores,
+    required OnboardingRelayRemovalReasonFfi removalReason,
+  }) = _OnboardingRelayTagChangeFfi;
 }
 
 enum OnboardingRelayTagDispositionFfi { retained, removed, added }
 
-class OnboardingRelayTagFfi {
-  final List<String> fields;
-  final String? endpoint;
-  final OnboardingRelayTagRoleFfi role;
-
-  const OnboardingRelayTagFfi({
-    required this.fields,
-    this.endpoint,
-    required this.role,
-  });
-
-  @override
-  int get hashCode => fields.hashCode ^ endpoint.hashCode ^ role.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is OnboardingRelayTagFfi &&
-          runtimeType == other.runtimeType &&
-          fields == other.fields &&
-          endpoint == other.endpoint &&
-          role == other.role;
+@freezed
+sealed class OnboardingRelayTagFfi with _$OnboardingRelayTagFfi {
+  const factory OnboardingRelayTagFfi({
+    required List<String> fields,
+    String? endpoint,
+    required OnboardingRelayTagRoleFfi role,
+  }) = _OnboardingRelayTagFfi;
 }
 
 enum OnboardingRelayTagRoleFfi { other, unmarked, read, write, inbox }
 
-class OnboardingRepairProposalFfi {
-  final OnboardingStepFfi step;
-  final int revision;
-  final String? previousEventId;
-  final List<String> readRelays;
-  final List<String> writeRelays;
-  final UserProfileMetadataFfi? profile;
-  final List<String>? follows;
-  final OnboardingRelayRepairFfi? relayRepair;
-
-  /// The check this proposal was built on was inconclusive: a lookup source
-  /// failed, or no declared route answered. Confirm explicitly, at the
-  /// user's own risk, before approving.
-  final bool inconclusive;
-
-  const OnboardingRepairProposalFfi({
-    required this.step,
-    required this.revision,
-    this.previousEventId,
-    required this.readRelays,
-    required this.writeRelays,
-    this.profile,
-    this.follows,
-    this.relayRepair,
-    this.inconclusive = false,
-  });
-
-  @override
-  int get hashCode =>
-      step.hashCode ^
-      revision.hashCode ^
-      previousEventId.hashCode ^
-      readRelays.hashCode ^
-      writeRelays.hashCode ^
-      profile.hashCode ^
-      follows.hashCode ^
-      relayRepair.hashCode ^
-      inconclusive.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is OnboardingRepairProposalFfi &&
-          runtimeType == other.runtimeType &&
-          step == other.step &&
-          revision == other.revision &&
-          previousEventId == other.previousEventId &&
-          readRelays == other.readRelays &&
-          writeRelays == other.writeRelays &&
-          profile == other.profile &&
-          follows == other.follows &&
-          relayRepair == other.relayRepair &&
-          inconclusive == other.inconclusive;
+@freezed
+sealed class OnboardingRepairProposalFfi with _$OnboardingRepairProposalFfi {
+  const factory OnboardingRepairProposalFfi({
+    required OnboardingStepFfi step,
+    required int revision,
+    String? previousEventId,
+    required List<String> readRelays,
+    required List<String> writeRelays,
+    UserProfileMetadataFfi? profile,
+    List<String>? follows,
+    OnboardingRelayRepairFfi? relayRepair,
+    @Default(false) bool inconclusive,
+  }) = _OnboardingRepairProposalFfi;
 }
 
-class OnboardingSingleDeviceNoticeFfi {
-  final OnboardingDeviceDiscoveryFfi discovery;
-  final List<OnboardingDevicePackageFfi> otherPackages;
-  final bool discoveryComplete;
-  final int? acknowledgedAt;
-
-  const OnboardingSingleDeviceNoticeFfi({
-    required this.discovery,
-    required this.otherPackages,
-    required this.discoveryComplete,
-    this.acknowledgedAt,
-  });
-
-  @override
-  int get hashCode =>
-      discovery.hashCode ^
-      otherPackages.hashCode ^
-      discoveryComplete.hashCode ^
-      acknowledgedAt.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is OnboardingSingleDeviceNoticeFfi &&
-          runtimeType == other.runtimeType &&
-          discovery == other.discovery &&
-          otherPackages == other.otherPackages &&
-          discoveryComplete == other.discoveryComplete &&
-          acknowledgedAt == other.acknowledgedAt;
+@freezed
+sealed class OnboardingSingleDeviceNoticeFfi
+    with _$OnboardingSingleDeviceNoticeFfi {
+  const factory OnboardingSingleDeviceNoticeFfi({
+    required OnboardingDeviceDiscoveryFfi discovery,
+    required List<OnboardingDevicePackageFfi> otherPackages,
+    required bool discoveryComplete,
+    int? acknowledgedAt,
+  }) = _OnboardingSingleDeviceNoticeFfi;
 }
 
-class OnboardingSnapshotFfi {
-  final String accountIdHex;
-  final String? recoveryEpoch;
-  final int revision;
-  final bool ready;
-  final List<OnboardingStepStateFfi> steps;
-  final OnboardingRepairProposalFfi? proposal;
-  final OnboardingSingleDeviceNoticeFfi? singleDeviceNotice;
-  final bool cancellationPending;
-  final OnboardingCreatedInboxListFfi? createdInboxList;
-
-  const OnboardingSnapshotFfi({
-    required this.accountIdHex,
-    this.recoveryEpoch,
-    required this.revision,
-    required this.ready,
-    required this.steps,
-    this.proposal,
-    this.singleDeviceNotice,
-    required this.cancellationPending,
-    this.createdInboxList = null,
-  });
-
-  @override
-  int get hashCode =>
-      accountIdHex.hashCode ^
-      recoveryEpoch.hashCode ^
-      revision.hashCode ^
-      ready.hashCode ^
-      steps.hashCode ^
-      proposal.hashCode ^
-      singleDeviceNotice.hashCode ^
-      cancellationPending.hashCode ^
-      createdInboxList.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is OnboardingSnapshotFfi &&
-          runtimeType == other.runtimeType &&
-          accountIdHex == other.accountIdHex &&
-          recoveryEpoch == other.recoveryEpoch &&
-          revision == other.revision &&
-          ready == other.ready &&
-          steps == other.steps &&
-          proposal == other.proposal &&
-          singleDeviceNotice == other.singleDeviceNotice &&
-          cancellationPending == other.cancellationPending &&
-          createdInboxList == other.createdInboxList;
+@freezed
+sealed class OnboardingSnapshotFfi with _$OnboardingSnapshotFfi {
+  const factory OnboardingSnapshotFfi({
+    required String accountIdHex,
+    String? recoveryEpoch,
+    required int revision,
+    required bool ready,
+    required List<OnboardingStepStateFfi> steps,
+    OnboardingRepairProposalFfi? proposal,
+    OnboardingSingleDeviceNoticeFfi? singleDeviceNotice,
+    required bool cancellationPending,
+    @Default(null) OnboardingCreatedInboxListFfi? createdInboxList,
+  }) = _OnboardingSnapshotFfi;
 }
 
 enum OnboardingStatusFfi {
@@ -10774,62 +5069,25 @@ enum OnboardingStepFfi {
   keyPackage,
 }
 
-class OnboardingStepStateFfi {
-  final OnboardingStepFfi step;
-  final OnboardingStatusFfi status;
-  final List<OnboardingFindingFfi> findings;
-  final List<OnboardingActionFfi> actions;
-  final int? checkedAt;
-
-  const OnboardingStepStateFfi({
-    required this.step,
-    required this.status,
-    required this.findings,
-    required this.actions,
-    this.checkedAt,
-  });
-
-  @override
-  int get hashCode =>
-      step.hashCode ^
-      status.hashCode ^
-      findings.hashCode ^
-      actions.hashCode ^
-      checkedAt.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is OnboardingStepStateFfi &&
-          runtimeType == other.runtimeType &&
-          step == other.step &&
-          status == other.status &&
-          findings == other.findings &&
-          actions == other.actions &&
-          checkedAt == other.checkedAt;
+@freezed
+sealed class OnboardingStepStateFfi with _$OnboardingStepStateFfi {
+  const factory OnboardingStepStateFfi({
+    required OnboardingStepFfi step,
+    required OnboardingStatusFfi status,
+    required List<OnboardingFindingFfi> findings,
+    required List<OnboardingActionFfi> actions,
+    int? checkedAt,
+  }) = _OnboardingStepStateFfi;
 }
 
 /// An Open Ranking pubkey-search endpoint and the relays that hydrate its
 /// results into signed kind-0 profiles. With no profile relay the tier is off.
-class OpenRankingProviderFfi {
-  final String searchEndpoint;
-  final List<String> profileRelays;
-
-  const OpenRankingProviderFfi({
-    required this.searchEndpoint,
-    required this.profileRelays,
-  });
-
-  @override
-  int get hashCode => searchEndpoint.hashCode ^ profileRelays.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is OpenRankingProviderFfi &&
-          runtimeType == other.runtimeType &&
-          searchEndpoint == other.searchEndpoint &&
-          profileRelays == other.profileRelays;
+@freezed
+sealed class OpenRankingProviderFfi with _$OpenRankingProviderFfi {
+  const factory OpenRankingProviderFfi({
+    required String searchEndpoint,
+    required List<String> profileRelays,
+  }) = _OpenRankingProviderFfi;
 }
 
 /// What MDK was publishing when a relay refused the event as too large.
@@ -10852,200 +5110,73 @@ enum OversizedArtifactFfi {
 /// A present class explains the observed refusal, not non-delivery: legacy
 /// bookkeeping may miss earlier exposure after a crash or record expiry.
 /// No annotation changes membership or ends the delivery obligation.
-class PendingWelcomeDeliveryFfi {
-  final String groupIdHex;
-  final String messageIdHex;
-  final String recipientHex;
-  final int recordedAt;
-  final EventSizeClassFfi? sizeClass;
-
-  const PendingWelcomeDeliveryFfi({
-    required this.groupIdHex,
-    required this.messageIdHex,
-    required this.recipientHex,
-    required this.recordedAt,
-    this.sizeClass,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      messageIdHex.hashCode ^
-      recipientHex.hashCode ^
-      recordedAt.hashCode ^
-      sizeClass.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PendingWelcomeDeliveryFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          messageIdHex == other.messageIdHex &&
-          recipientHex == other.recipientHex &&
-          recordedAt == other.recordedAt &&
-          sizeClass == other.sizeClass;
+@freezed
+sealed class PendingWelcomeDeliveryFfi with _$PendingWelcomeDeliveryFfi {
+  const factory PendingWelcomeDeliveryFfi({
+    required String groupIdHex,
+    required String messageIdHex,
+    required String recipientHex,
+    required int recordedAt,
+    EventSizeClassFfi? sizeClass,
+  }) = _PendingWelcomeDeliveryFfi;
 }
 
 enum PeriodicMaintenancePolicyFfi { enabledForNewGroups, disabled }
 
-class PollOptionResultFfi {
-  final String id;
-  final String label;
-  final int votes;
-
-  const PollOptionResultFfi({
-    required this.id,
-    required this.label,
-    required this.votes,
-  });
-
-  @override
-  int get hashCode => id.hashCode ^ label.hashCode ^ votes.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PollOptionResultFfi &&
-          runtimeType == other.runtimeType &&
-          id == other.id &&
-          label == other.label &&
-          votes == other.votes;
+@freezed
+sealed class PollOptionResultFfi with _$PollOptionResultFfi {
+  const factory PollOptionResultFfi({
+    required String id,
+    required String label,
+    required int votes,
+  }) = _PollOptionResultFfi;
 }
 
-class PollProjectionFfi {
-  final String question;
-  final List<PollOptionResultFfi> options;
-  final PollTypeFfi pollType;
-  final int participants;
-  final List<String> localSelection;
-  final String creator;
-  final int? endsAt;
-  final bool open;
-
-  const PollProjectionFfi({
-    required this.question,
-    required this.options,
-    required this.pollType,
-    required this.participants,
-    required this.localSelection,
-    required this.creator,
-    this.endsAt,
-    required this.open,
-  });
-
-  @override
-  int get hashCode =>
-      question.hashCode ^
-      options.hashCode ^
-      pollType.hashCode ^
-      participants.hashCode ^
-      localSelection.hashCode ^
-      creator.hashCode ^
-      endsAt.hashCode ^
-      open.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PollProjectionFfi &&
-          runtimeType == other.runtimeType &&
-          question == other.question &&
-          options == other.options &&
-          pollType == other.pollType &&
-          participants == other.participants &&
-          localSelection == other.localSelection &&
-          creator == other.creator &&
-          endsAt == other.endsAt &&
-          open == other.open;
+@freezed
+sealed class PollProjectionFfi with _$PollProjectionFfi {
+  const factory PollProjectionFfi({
+    required String question,
+    required List<PollOptionResultFfi> options,
+    required PollTypeFfi pollType,
+    required int participants,
+    required List<String> localSelection,
+    required String creator,
+    int? endsAt,
+    required bool open,
+  }) = _PollProjectionFfi;
 }
 
 enum PollTypeFfi { singleChoice, multipleChoice }
 
 /// One voter's effective (latest valid) poll selection; the list sums to the
 /// row's `PollProjectionFfi` tally.
-class PollVoteFfi {
-  final String voterAccountIdHex;
-  final List<String> optionIds;
-
-  /// Authenticated time of the effective response.
-  final int votedAt;
-
-  const PollVoteFfi({
-    required this.voterAccountIdHex,
-    required this.optionIds,
-    required this.votedAt,
-  });
-
-  @override
-  int get hashCode =>
-      voterAccountIdHex.hashCode ^ optionIds.hashCode ^ votedAt.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PollVoteFfi &&
-          runtimeType == other.runtimeType &&
-          voterAccountIdHex == other.voterAccountIdHex &&
-          optionIds == other.optionIds &&
-          votedAt == other.votedAt;
+@freezed
+sealed class PollVoteFfi with _$PollVoteFfi {
+  const factory PollVoteFfi({
+    required String voterAccountIdHex,
+    required List<String> optionIds,
+    required int votedAt,
+  }) = _PollVoteFfi;
 }
 
 /// One page of poll votes ordered by `(voted_at, voter_account_id_hex)`.
-class PollVotePageFfi {
-  final List<PollVoteFfi> votes;
-
-  /// More votes follow; pass the last vote's `voted_at` and
-  /// `voter_account_id_hex` as the next cursor.
-  final bool hasMoreAfter;
-
-  const PollVotePageFfi({required this.votes, required this.hasMoreAfter});
-
-  @override
-  int get hashCode => votes.hashCode ^ hasMoreAfter.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PollVotePageFfi &&
-          runtimeType == other.runtimeType &&
-          votes == other.votes &&
-          hasMoreAfter == other.hasMoreAfter;
+@freezed
+sealed class PollVotePageFfi with _$PollVotePageFfi {
+  const factory PollVotePageFfi({
+    required List<PollVoteFfi> votes,
+    required bool hasMoreAfter,
+  }) = _PollVotePageFfi;
 }
 
-class PreparedGroupImageUploadFfi {
-  final String uploadId;
-  final PreparedGroupImageUploadStateFfi state;
-  final int attemptCount;
-  final String? lastErrorKind;
-  final String? groupIdHex;
-
-  const PreparedGroupImageUploadFfi({
-    required this.uploadId,
-    required this.state,
-    required this.attemptCount,
-    this.lastErrorKind,
-    this.groupIdHex,
-  });
-
-  @override
-  int get hashCode =>
-      uploadId.hashCode ^
-      state.hashCode ^
-      attemptCount.hashCode ^
-      lastErrorKind.hashCode ^
-      groupIdHex.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PreparedGroupImageUploadFfi &&
-          runtimeType == other.runtimeType &&
-          uploadId == other.uploadId &&
-          state == other.state &&
-          attemptCount == other.attemptCount &&
-          lastErrorKind == other.lastErrorKind &&
-          groupIdHex == other.groupIdHex;
+@freezed
+sealed class PreparedGroupImageUploadFfi with _$PreparedGroupImageUploadFfi {
+  const factory PreparedGroupImageUploadFfi({
+    required String uploadId,
+    required PreparedGroupImageUploadStateFfi state,
+    required int attemptCount,
+    String? lastErrorKind,
+    String? groupIdHex,
+  }) = _PreparedGroupImageUploadFfi;
 }
 
 enum PreparedGroupImageUploadStateFfi {
@@ -11078,110 +5209,41 @@ sealed class PresentationTextFfi with _$PresentationTextFfi {
       PresentationTextFfi_UnavailableConversation;
 }
 
-class PresentationVersionFfi {
-  final Uint8List accountStoreEpoch;
-  final int revision;
-
-  const PresentationVersionFfi({
-    required this.accountStoreEpoch,
-    required this.revision,
-  });
-
-  @override
-  int get hashCode => accountStoreEpoch.hashCode ^ revision.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PresentationVersionFfi &&
-          runtimeType == other.runtimeType &&
-          accountStoreEpoch == other.accountStoreEpoch &&
-          revision == other.revision;
+@freezed
+sealed class PresentationVersionFfi with _$PresentationVersionFfi {
+  const factory PresentationVersionFfi({
+    required Uint8List accountStoreEpoch,
+    required int revision,
+  }) = _PresentationVersionFfi;
 }
 
-class PresentedChatListSnapshotFfi {
-  final List<PresentedChatRowFfi> rows;
-  final PresentationVersionFfi presentationVersion;
-
-  const PresentedChatListSnapshotFfi({
-    required this.rows,
-    required this.presentationVersion,
-  });
-
-  @override
-  int get hashCode => rows.hashCode ^ presentationVersion.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PresentedChatListSnapshotFfi &&
-          runtimeType == other.runtimeType &&
-          rows == other.rows &&
-          presentationVersion == other.presentationVersion;
+@freezed
+sealed class PresentedChatListSnapshotFfi with _$PresentedChatListSnapshotFfi {
+  const factory PresentedChatListSnapshotFfi({
+    required List<PresentedChatRowFfi> rows,
+    required PresentationVersionFfi presentationVersion,
+  }) = _PresentedChatListSnapshotFfi;
 }
 
-class PresentedChatListUpdateFfi {
-  final String subscriptionGeneration;
-  final int sequence;
-  final PresentedChatListSnapshotFfi snapshot;
-
-  const PresentedChatListUpdateFfi({
-    required this.subscriptionGeneration,
-    required this.sequence,
-    required this.snapshot,
-  });
-
-  @override
-  int get hashCode =>
-      subscriptionGeneration.hashCode ^ sequence.hashCode ^ snapshot.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PresentedChatListUpdateFfi &&
-          runtimeType == other.runtimeType &&
-          subscriptionGeneration == other.subscriptionGeneration &&
-          sequence == other.sequence &&
-          snapshot == other.snapshot;
+@freezed
+sealed class PresentedChatListUpdateFfi with _$PresentedChatListUpdateFfi {
+  const factory PresentedChatListUpdateFfi({
+    required String subscriptionGeneration,
+    required int sequence,
+    required PresentedChatListSnapshotFfi snapshot,
+  }) = _PresentedChatListUpdateFfi;
 }
 
-class PresentedChatRowFfi {
-  final ChatListDraftVersionFfi? draftVersion;
-  final SelectedChatPreviewFfi preview;
-  final ChatListRowActionsFfi actions;
-  final ChatListRowFfi row;
-  final ConversationPresentationFfi presentation;
-  final AvatarAssetFfi? avatarAsset;
-
-  const PresentedChatRowFfi({
-    this.draftVersion,
-    required this.preview,
-    required this.actions,
-    required this.row,
-    required this.presentation,
-    this.avatarAsset,
-  });
-
-  @override
-  int get hashCode =>
-      draftVersion.hashCode ^
-      preview.hashCode ^
-      actions.hashCode ^
-      row.hashCode ^
-      presentation.hashCode ^
-      avatarAsset.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PresentedChatRowFfi &&
-          runtimeType == other.runtimeType &&
-          draftVersion == other.draftVersion &&
-          preview == other.preview &&
-          actions == other.actions &&
-          row == other.row &&
-          presentation == other.presentation &&
-          avatarAsset == other.avatarAsset;
+@freezed
+sealed class PresentedChatRowFfi with _$PresentedChatRowFfi {
+  const factory PresentedChatRowFfi({
+    ChatListDraftVersionFfi? draftVersion,
+    required SelectedChatPreviewFfi preview,
+    required ChatListRowActionsFfi actions,
+    required ChatListRowFfi row,
+    required ConversationPresentationFfi presentation,
+    AvatarAssetFfi? avatarAsset,
+  }) = _PresentedChatRowFfi;
 }
 
 enum ProductAnalyticsActivityFfi {
@@ -11192,174 +5254,68 @@ enum ProductAnalyticsActivityFfi {
   foregroundDeepLink,
 }
 
-class ProductAnalyticsMetadataFfi {
-  final String appVersion;
-  final String osFamily;
-  final String osMajorVersion;
-  final String deviceClass;
-  final String hostSurface;
-  final String environment;
-  final bool isDebug;
-
-  const ProductAnalyticsMetadataFfi({
-    required this.appVersion,
-    required this.osFamily,
-    required this.osMajorVersion,
-    required this.deviceClass,
-    required this.hostSurface,
-    required this.environment,
-    required this.isDebug,
-  });
-
-  @override
-  int get hashCode =>
-      appVersion.hashCode ^
-      osFamily.hashCode ^
-      osMajorVersion.hashCode ^
-      deviceClass.hashCode ^
-      hostSurface.hashCode ^
-      environment.hashCode ^
-      isDebug.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ProductAnalyticsMetadataFfi &&
-          runtimeType == other.runtimeType &&
-          appVersion == other.appVersion &&
-          osFamily == other.osFamily &&
-          osMajorVersion == other.osMajorVersion &&
-          deviceClass == other.deviceClass &&
-          hostSurface == other.hostSurface &&
-          environment == other.environment &&
-          isDebug == other.isDebug;
+@freezed
+sealed class ProductAnalyticsMetadataFfi with _$ProductAnalyticsMetadataFfi {
+  const factory ProductAnalyticsMetadataFfi({
+    required String appVersion,
+    required String osFamily,
+    required String osMajorVersion,
+    required String deviceClass,
+    required String hostSurface,
+    required String environment,
+    required bool isDebug,
+  }) = _ProductAnalyticsMetadataFfi;
 }
 
-class ProductAnalyticsRuntimeConfigFfi {
-  final String? eventsEndpoint;
-  final String? appKey;
-  final ProductAnalyticsMetadataFfi metadata;
-  final List<ProductEventSchemaFfi> registry;
-  final bool allowLoopback;
-  final String operator;
-
-  const ProductAnalyticsRuntimeConfigFfi({
-    this.eventsEndpoint,
-    this.appKey,
-    required this.metadata,
-    required this.registry,
-    required this.allowLoopback,
-    required this.operator,
-  });
-
-  @override
-  int get hashCode =>
-      eventsEndpoint.hashCode ^
-      appKey.hashCode ^
-      metadata.hashCode ^
-      registry.hashCode ^
-      allowLoopback.hashCode ^
-      operator.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ProductAnalyticsRuntimeConfigFfi &&
-          runtimeType == other.runtimeType &&
-          eventsEndpoint == other.eventsEndpoint &&
-          appKey == other.appKey &&
-          metadata == other.metadata &&
-          registry == other.registry &&
-          allowLoopback == other.allowLoopback &&
-          operator == other.operator;
+@freezed
+sealed class ProductAnalyticsRuntimeConfigFfi
+    with _$ProductAnalyticsRuntimeConfigFfi {
+  const factory ProductAnalyticsRuntimeConfigFfi({
+    String? eventsEndpoint,
+    String? appKey,
+    required ProductAnalyticsMetadataFfi metadata,
+    required List<ProductEventSchemaFfi> registry,
+    required bool allowLoopback,
+    required String operator,
+  }) = _ProductAnalyticsRuntimeConfigFfi;
 }
 
-class ProductEventFfi {
-  final String name;
-  final List<ProductEventPropertyFfi> properties;
-
-  const ProductEventFfi({required this.name, required this.properties});
-
-  @override
-  int get hashCode => name.hashCode ^ properties.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ProductEventFfi &&
-          runtimeType == other.runtimeType &&
-          name == other.name &&
-          properties == other.properties;
+@freezed
+sealed class ProductEventFfi with _$ProductEventFfi {
+  const factory ProductEventFfi({
+    required String name,
+    required List<ProductEventPropertyFfi> properties,
+  }) = _ProductEventFfi;
 }
 
 enum ProductEventModeFfi { journey, aggregate }
 
-class ProductEventPropertyFfi {
-  final String name;
-  final String value;
-
-  const ProductEventPropertyFfi({required this.name, required this.value});
-
-  @override
-  int get hashCode => name.hashCode ^ value.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ProductEventPropertyFfi &&
-          runtimeType == other.runtimeType &&
-          name == other.name &&
-          value == other.value;
+@freezed
+sealed class ProductEventPropertyFfi with _$ProductEventPropertyFfi {
+  const factory ProductEventPropertyFfi({
+    required String name,
+    required String value,
+  }) = _ProductEventPropertyFfi;
 }
 
-class ProductEventSchemaFfi {
-  final String name;
-  final ProductEventModeFfi mode;
-  final List<ProductPropertySchemaFfi> properties;
-
-  const ProductEventSchemaFfi({
-    required this.name,
-    required this.mode,
-    required this.properties,
-  });
-
-  @override
-  int get hashCode => name.hashCode ^ mode.hashCode ^ properties.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ProductEventSchemaFfi &&
-          runtimeType == other.runtimeType &&
-          name == other.name &&
-          mode == other.mode &&
-          properties == other.properties;
+@freezed
+sealed class ProductEventSchemaFfi with _$ProductEventSchemaFfi {
+  const factory ProductEventSchemaFfi({
+    required String name,
+    required ProductEventModeFfi mode,
+    required List<ProductPropertySchemaFfi> properties,
+  }) = _ProductEventSchemaFfi;
 }
 
 enum ProductPropertyKindFfi { enum_, boolean, countBucket, durationBucket }
 
-class ProductPropertySchemaFfi {
-  final String name;
-  final ProductPropertyKindFfi kind;
-  final List<String> choices;
-
-  const ProductPropertySchemaFfi({
-    required this.name,
-    required this.kind,
-    required this.choices,
-  });
-
-  @override
-  int get hashCode => name.hashCode ^ kind.hashCode ^ choices.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ProductPropertySchemaFfi &&
-          runtimeType == other.runtimeType &&
-          name == other.name &&
-          kind == other.kind &&
-          choices == other.choices;
+@freezed
+sealed class ProductPropertySchemaFfi with _$ProductPropertySchemaFfi {
+  const factory ProductPropertySchemaFfi({
+    required String name,
+    required ProductPropertyKindFfi kind,
+    required List<String> choices,
+  }) = _ProductPropertySchemaFfi;
 }
 
 enum ProductRecordResultFfi {
@@ -11372,40 +5328,14 @@ enum ProductRecordResultFfi {
 
 /// One result per requested reference. `event_json` and `fetched_at` are set
 /// exactly when `state` is `Present`.
-class PublicEventPreviewFfi {
-  /// The reference exactly as the caller passed it.
-  final String reference;
-  final PublicEventPreviewStateFfi state;
-
-  /// The signature-verified event as NIP-01 JSON.
-  final String? eventJson;
-
-  /// When a relay last confirmed the event, in Unix seconds.
-  final int? fetchedAt;
-
-  const PublicEventPreviewFfi({
-    required this.reference,
-    required this.state,
-    this.eventJson,
-    this.fetchedAt,
-  });
-
-  @override
-  int get hashCode =>
-      reference.hashCode ^
-      state.hashCode ^
-      eventJson.hashCode ^
-      fetchedAt.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PublicEventPreviewFfi &&
-          runtimeType == other.runtimeType &&
-          reference == other.reference &&
-          state == other.state &&
-          eventJson == other.eventJson &&
-          fetchedAt == other.fetchedAt;
+@freezed
+sealed class PublicEventPreviewFfi with _$PublicEventPreviewFfi {
+  const factory PublicEventPreviewFfi({
+    required String reference,
+    required PublicEventPreviewStateFfi state,
+    String? eventJson,
+    int? fetchedAt,
+  }) = _PublicEventPreviewFfi;
 }
 
 /// Local state of one referenced public event.
@@ -11425,282 +5355,103 @@ enum PublicEventPreviewStateFfi {
 
 enum PushPlatformFfi { apns, fcm }
 
-class PushRegistrationFfi {
-  final String accountRef;
-  final String accountIdHex;
-  final PushPlatformFfi platform;
-  final String tokenFingerprint;
-  final String serverPubkeyHex;
-  final String? relayHint;
-  final int createdAtMs;
-  final int updatedAtMs;
-  final int? lastSharedAtMs;
-
-  const PushRegistrationFfi({
-    required this.accountRef,
-    required this.accountIdHex,
-    required this.platform,
-    required this.tokenFingerprint,
-    required this.serverPubkeyHex,
-    this.relayHint,
-    required this.createdAtMs,
-    required this.updatedAtMs,
-    this.lastSharedAtMs,
-  });
-
-  @override
-  int get hashCode =>
-      accountRef.hashCode ^
-      accountIdHex.hashCode ^
-      platform.hashCode ^
-      tokenFingerprint.hashCode ^
-      serverPubkeyHex.hashCode ^
-      relayHint.hashCode ^
-      createdAtMs.hashCode ^
-      updatedAtMs.hashCode ^
-      lastSharedAtMs.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PushRegistrationFfi &&
-          runtimeType == other.runtimeType &&
-          accountRef == other.accountRef &&
-          accountIdHex == other.accountIdHex &&
-          platform == other.platform &&
-          tokenFingerprint == other.tokenFingerprint &&
-          serverPubkeyHex == other.serverPubkeyHex &&
-          relayHint == other.relayHint &&
-          createdAtMs == other.createdAtMs &&
-          updatedAtMs == other.updatedAtMs &&
-          lastSharedAtMs == other.lastSharedAtMs;
+@freezed
+sealed class PushRegistrationFfi with _$PushRegistrationFfi {
+  const factory PushRegistrationFfi({
+    required String accountRef,
+    required String accountIdHex,
+    required PushPlatformFfi platform,
+    required String tokenFingerprint,
+    required String serverPubkeyHex,
+    String? relayHint,
+    required int createdAtMs,
+    required int updatedAtMs,
+    int? lastSharedAtMs,
+  }) = _PushRegistrationFfi;
 }
 
-class PushRegistrationShareOutcomeFfi {
-  final PushRegistrationShareStatusFfi status;
-  final int attemptedGroups;
-  final int succeededGroups;
-  final int failedGroups;
-  final int pendingGroups;
-
-  const PushRegistrationShareOutcomeFfi({
-    required this.status,
-    required this.attemptedGroups,
-    required this.succeededGroups,
-    required this.failedGroups,
-    required this.pendingGroups,
-  });
-
-  @override
-  int get hashCode =>
-      status.hashCode ^
-      attemptedGroups.hashCode ^
-      succeededGroups.hashCode ^
-      failedGroups.hashCode ^
-      pendingGroups.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PushRegistrationShareOutcomeFfi &&
-          runtimeType == other.runtimeType &&
-          status == other.status &&
-          attemptedGroups == other.attemptedGroups &&
-          succeededGroups == other.succeededGroups &&
-          failedGroups == other.failedGroups &&
-          pendingGroups == other.pendingGroups;
+@freezed
+sealed class PushRegistrationShareOutcomeFfi
+    with _$PushRegistrationShareOutcomeFfi {
+  const factory PushRegistrationShareOutcomeFfi({
+    required PushRegistrationShareStatusFfi status,
+    required int attemptedGroups,
+    required int succeededGroups,
+    required int failedGroups,
+    required int pendingGroups,
+  }) = _PushRegistrationShareOutcomeFfi;
 }
 
 enum PushRegistrationShareStatusFfi { complete, pending }
 
-class PushRegistrationSyncResultFfi {
-  final PushRegistrationFfi registration;
-  final PushRegistrationShareOutcomeFfi share;
-
-  const PushRegistrationSyncResultFfi({
-    required this.registration,
-    required this.share,
-  });
-
-  @override
-  int get hashCode => registration.hashCode ^ share.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PushRegistrationSyncResultFfi &&
-          runtimeType == other.runtimeType &&
-          registration == other.registration &&
-          share == other.share;
+@freezed
+sealed class PushRegistrationSyncResultFfi
+    with _$PushRegistrationSyncResultFfi {
+  const factory PushRegistrationSyncResultFfi({
+    required PushRegistrationFfi registration,
+    required PushRegistrationShareOutcomeFfi share,
+  }) = _PushRegistrationSyncResultFfi;
 }
 
-class ReceivedMessageFfi {
-  final String messageIdHex;
-  final String groupIdHex;
-  final String sender;
-  final String? senderDisplayName;
-  final String plaintext;
-  final MarkdownDocumentFfi contentTokens;
-
-  /// Nostr `kind` of the inner Marmot app event.
-  final int kind;
-
-  /// Nostr `tags` of the inner Marmot app event.
-  final List<MessageTagFfi> tags;
-  final StickerRefFfi? sticker;
-  final int sourceEpoch;
-
-  /// `None` means the engine could not recover the historical source policy.
-  final int? retentionSeconds;
-  final int? retentionExpiresAt;
-
-  /// Sender-authenticated inner app-event timestamp (seconds since epoch).
-  final int recordedAt;
-
-  /// Local wall-clock time when this device observed the delivery.
-  final int receivedAt;
-
-  const ReceivedMessageFfi({
-    required this.messageIdHex,
-    required this.groupIdHex,
-    required this.sender,
-    this.senderDisplayName,
-    required this.plaintext,
-    required this.contentTokens,
-    required this.kind,
-    required this.tags,
-    this.sticker,
-    required this.sourceEpoch,
-    this.retentionSeconds,
-    this.retentionExpiresAt,
-    required this.recordedAt,
-    required this.receivedAt,
-  });
-
-  @override
-  int get hashCode =>
-      messageIdHex.hashCode ^
-      groupIdHex.hashCode ^
-      sender.hashCode ^
-      senderDisplayName.hashCode ^
-      plaintext.hashCode ^
-      contentTokens.hashCode ^
-      kind.hashCode ^
-      tags.hashCode ^
-      sticker.hashCode ^
-      sourceEpoch.hashCode ^
-      retentionSeconds.hashCode ^
-      retentionExpiresAt.hashCode ^
-      recordedAt.hashCode ^
-      receivedAt.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ReceivedMessageFfi &&
-          runtimeType == other.runtimeType &&
-          messageIdHex == other.messageIdHex &&
-          groupIdHex == other.groupIdHex &&
-          sender == other.sender &&
-          senderDisplayName == other.senderDisplayName &&
-          plaintext == other.plaintext &&
-          contentTokens == other.contentTokens &&
-          kind == other.kind &&
-          tags == other.tags &&
-          sticker == other.sticker &&
-          sourceEpoch == other.sourceEpoch &&
-          retentionSeconds == other.retentionSeconds &&
-          retentionExpiresAt == other.retentionExpiresAt &&
-          recordedAt == other.recordedAt &&
-          receivedAt == other.receivedAt;
+@freezed
+sealed class ReceivedMessageFfi with _$ReceivedMessageFfi {
+  const factory ReceivedMessageFfi({
+    required String messageIdHex,
+    required String groupIdHex,
+    required String sender,
+    String? senderDisplayName,
+    required String plaintext,
+    required MarkdownDocumentFfi contentTokens,
+    required int kind,
+    required List<MessageTagFfi> tags,
+    StickerRefFfi? sticker,
+    required int sourceEpoch,
+    int? retentionSeconds,
+    int? retentionExpiresAt,
+    required int recordedAt,
+    required int receivedAt,
+  }) = _ReceivedMessageFfi;
 }
 
 /// Shown once. Hosts must clear their own managed copies after confirmation
 /// or cancellation; generated strings are not a secure-buffer API.
-class RecoveryWordsFfi {
-  final List<String> words;
-
-  /// The two 1-based positions to confirm, in ascending order.
-  final Uint32List confirmPositions;
-
-  const RecoveryWordsFfi({required this.words, required this.confirmPositions});
-
-  @override
-  int get hashCode => words.hashCode ^ confirmPositions.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RecoveryWordsFfi &&
-          runtimeType == other.runtimeType &&
-          words == other.words &&
-          confirmPositions == other.confirmPositions;
+@freezed
+sealed class RecoveryWordsFfi with _$RecoveryWordsFfi {
+  const factory RecoveryWordsFfi({
+    required List<String> words,
+    required Uint32List confirmPositions,
+  }) = _RecoveryWordsFfi;
 }
 
 /// Policy classification for one caller-supplied relay endpoint.
-class RelayEndpointClassificationFfi {
-  final String endpoint;
-  final String? normalizedEndpoint;
-  final RelayEndpointPolicyFfi policy;
-
-  const RelayEndpointClassificationFfi({
-    required this.endpoint,
-    this.normalizedEndpoint,
-    required this.policy,
-  });
-
-  @override
-  int get hashCode =>
-      endpoint.hashCode ^ normalizedEndpoint.hashCode ^ policy.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RelayEndpointClassificationFfi &&
-          runtimeType == other.runtimeType &&
-          endpoint == other.endpoint &&
-          normalizedEndpoint == other.normalizedEndpoint &&
-          policy == other.policy;
+@freezed
+sealed class RelayEndpointClassificationFfi
+    with _$RelayEndpointClassificationFfi {
+  const factory RelayEndpointClassificationFfi({
+    required String endpoint,
+    String? normalizedEndpoint,
+    required RelayEndpointPolicyFfi policy,
+  }) = _RelayEndpointClassificationFfi;
 }
 
 /// Stable relay-policy result for settings and remediation UI.
 enum RelayEndpointPolicyFfi { allowed, retired, invalid, unsafe }
 
 /// The largest event, in bytes of serialized event JSON, one relay accepts.
-class RelayEventLimitFfi {
-  final String relay;
-  final int maxEventBytes;
-
-  const RelayEventLimitFfi({required this.relay, required this.maxEventBytes});
-
-  @override
-  int get hashCode => relay.hashCode ^ maxEventBytes.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RelayEventLimitFfi &&
-          runtimeType == other.runtimeType &&
-          relay == other.relay &&
-          maxEventBytes == other.maxEventBytes;
+@freezed
+sealed class RelayEventLimitFfi with _$RelayEventLimitFfi {
+  const factory RelayEventLimitFfi({
+    required String relay,
+    required int maxEventBytes,
+  }) = _RelayEventLimitFfi;
 }
 
-class RelayFailureFfi {
-  final String eventIdHex;
-  final String reason;
-
-  const RelayFailureFfi({required this.eventIdHex, required this.reason});
-
-  @override
-  int get hashCode => eventIdHex.hashCode ^ reason.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RelayFailureFfi &&
-          runtimeType == other.runtimeType &&
-          eventIdHex == other.eventIdHex &&
-          reason == other.reason;
+@freezed
+sealed class RelayFailureFfi with _$RelayFailureFfi {
+  const factory RelayFailureFfi({
+    required String eventIdHex,
+    required String reason,
+  }) = _RelayFailureFfi;
 }
 
 /// Why a row is not `Unchecked` or `Healthy`. Later versions may add faults:
@@ -11742,152 +5493,42 @@ enum RelayHealthFaultFfi {
 }
 
 /// Live relay-plane connection health for the diagnostics view.
-class RelayHealthFfi {
-  final bool sdkBacked;
-  final int totalRelays;
-  final int initialized;
-  final int pending;
-  final int connecting;
-  final int connected;
-  final int disconnected;
-  final int terminated;
-  final int banned;
-  final int sleeping;
-  final int connectionAttempts;
-  final int connectionSuccesses;
-  final bool notificationForwarderRunning;
-  final int notificationForwarderRestarts;
-  final int notificationForwarderLagIncidents;
-  final int notificationForwarderLaggedNotifications;
-  final int notificationForwarderPanics;
-  final int notificationForwarderUnexpectedExits;
-
-  const RelayHealthFfi({
-    required this.sdkBacked,
-    required this.totalRelays,
-    required this.initialized,
-    required this.pending,
-    required this.connecting,
-    required this.connected,
-    required this.disconnected,
-    required this.terminated,
-    required this.banned,
-    required this.sleeping,
-    required this.connectionAttempts,
-    required this.connectionSuccesses,
-    required this.notificationForwarderRunning,
-    required this.notificationForwarderRestarts,
-    required this.notificationForwarderLagIncidents,
-    required this.notificationForwarderLaggedNotifications,
-    required this.notificationForwarderPanics,
-    required this.notificationForwarderUnexpectedExits,
-  });
-
-  @override
-  int get hashCode =>
-      sdkBacked.hashCode ^
-      totalRelays.hashCode ^
-      initialized.hashCode ^
-      pending.hashCode ^
-      connecting.hashCode ^
-      connected.hashCode ^
-      disconnected.hashCode ^
-      terminated.hashCode ^
-      banned.hashCode ^
-      sleeping.hashCode ^
-      connectionAttempts.hashCode ^
-      connectionSuccesses.hashCode ^
-      notificationForwarderRunning.hashCode ^
-      notificationForwarderRestarts.hashCode ^
-      notificationForwarderLagIncidents.hashCode ^
-      notificationForwarderLaggedNotifications.hashCode ^
-      notificationForwarderPanics.hashCode ^
-      notificationForwarderUnexpectedExits.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RelayHealthFfi &&
-          runtimeType == other.runtimeType &&
-          sdkBacked == other.sdkBacked &&
-          totalRelays == other.totalRelays &&
-          initialized == other.initialized &&
-          pending == other.pending &&
-          connecting == other.connecting &&
-          connected == other.connected &&
-          disconnected == other.disconnected &&
-          terminated == other.terminated &&
-          banned == other.banned &&
-          sleeping == other.sleeping &&
-          connectionAttempts == other.connectionAttempts &&
-          connectionSuccesses == other.connectionSuccesses &&
-          notificationForwarderRunning == other.notificationForwarderRunning &&
-          notificationForwarderRestarts ==
-              other.notificationForwarderRestarts &&
-          notificationForwarderLagIncidents ==
-              other.notificationForwarderLagIncidents &&
-          notificationForwarderLaggedNotifications ==
-              other.notificationForwarderLaggedNotifications &&
-          notificationForwarderPanics == other.notificationForwarderPanics &&
-          notificationForwarderUnexpectedExits ==
-              other.notificationForwarderUnexpectedExits;
+@freezed
+sealed class RelayHealthFfi with _$RelayHealthFfi {
+  const factory RelayHealthFfi({
+    required bool sdkBacked,
+    required int totalRelays,
+    required int initialized,
+    required int pending,
+    required int connecting,
+    required int connected,
+    required int disconnected,
+    required int terminated,
+    required int banned,
+    required int sleeping,
+    required int connectionAttempts,
+    required int connectionSuccesses,
+    required bool notificationForwarderRunning,
+    required int notificationForwarderRestarts,
+    required int notificationForwarderLagIncidents,
+    required int notificationForwarderLaggedNotifications,
+    required int notificationForwarderPanics,
+    required int notificationForwarderUnexpectedExits,
+  }) = _RelayHealthFfi;
 }
 
 /// One relay the account's inbox and NIP-65 lists name.
-class RelayHealthRowFfi {
-  /// Canonical URL, matching `account_relay_liveness` rows; an entry that
-  /// does not parse appears as published.
-  final String url;
-
-  /// In the order Inbox, Write, Read.
-  final List<RelayRoleFfi> roles;
-  final RelayHealthStateFfi state;
-
-  /// Set when `state` is `NotAllowed`, `Failing` or `Suspected`.
-  final RelayHealthFaultFfi? fault;
-
-  /// The connection state `account_relay_liveness` reports.
-  final RelayStatusFfi liveness;
-
-  /// When the inbox check that decided `state` asked the relay, in Unix
-  /// seconds; `None` while no check has established anything about it.
-  final int? checkedAtUnix;
-
-  /// An inbox check of this relay is running.
-  final bool checking;
-
-  const RelayHealthRowFfi({
-    required this.url,
-    required this.roles,
-    required this.state,
-    this.fault,
-    required this.liveness,
-    this.checkedAtUnix,
-    required this.checking,
-  });
-
-  @override
-  int get hashCode =>
-      url.hashCode ^
-      roles.hashCode ^
-      state.hashCode ^
-      fault.hashCode ^
-      liveness.hashCode ^
-      checkedAtUnix.hashCode ^
-      checking.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RelayHealthRowFfi &&
-          runtimeType == other.runtimeType &&
-          url == other.url &&
-          roles == other.roles &&
-          state == other.state &&
-          fault == other.fault &&
-          liveness == other.liveness &&
-          checkedAtUnix == other.checkedAtUnix &&
-          checking == other.checking;
+@freezed
+sealed class RelayHealthRowFfi with _$RelayHealthRowFfi {
+  const factory RelayHealthRowFfi({
+    required String url,
+    required List<RelayRoleFfi> roles,
+    required RelayHealthStateFfi state,
+    RelayHealthFaultFfi? fault,
+    required RelayStatusFfi liveness,
+    int? checkedAtUnix,
+    required bool checking,
+  }) = _RelayHealthRowFfi;
 }
 
 /// What MDK knows of a relay. `Healthy`, `Suspected` and `Failing` come from
@@ -11918,22 +5559,12 @@ enum RelayHealthStateFfi {
   notAllowed,
 }
 
-class RelayListFfi {
-  final int kind;
-  final List<String> relays;
-
-  const RelayListFfi({required this.kind, required this.relays});
-
-  @override
-  int get hashCode => kind.hashCode ^ relays.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RelayListFfi &&
-          runtimeType == other.runtimeType &&
-          kind == other.kind &&
-          relays == other.relays;
+@freezed
+sealed class RelayListFfi with _$RelayListFfi {
+  const factory RelayListFfi({
+    required int kind,
+    required List<String> relays,
+  }) = _RelayListFfi;
 }
 
 /// Whether MDK holds one of the account's relay lists.
@@ -11947,35 +5578,14 @@ enum RelayListPresenceFfi {
 }
 
 /// Session-local state of one configured relay. Details can be unavailable.
-class RelayLivenessFfi {
-  final String url;
-  final RelayStatusFfi status;
-  final int? lastAttemptUnix;
-  final String? lastError;
-
-  const RelayLivenessFfi({
-    required this.url,
-    required this.status,
-    this.lastAttemptUnix,
-    this.lastError,
-  });
-
-  @override
-  int get hashCode =>
-      url.hashCode ^
-      status.hashCode ^
-      lastAttemptUnix.hashCode ^
-      lastError.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RelayLivenessFfi &&
-          runtimeType == other.runtimeType &&
-          url == other.url &&
-          status == other.status &&
-          lastAttemptUnix == other.lastAttemptUnix &&
-          lastError == other.lastError;
+@freezed
+sealed class RelayLivenessFfi with _$RelayLivenessFfi {
+  const factory RelayLivenessFfi({
+    required String url,
+    required RelayStatusFfi status,
+    int? lastAttemptUnix,
+    String? lastError,
+  }) = _RelayLivenessFfi;
 }
 
 /// Relay endpoint policy. Loopback is an explicit local-test opt-in;
@@ -12017,98 +5627,38 @@ enum RelayRoleFfi {
 /// Stable connection states for localized relay settings.
 enum RelayStatusFfi { unknown, connecting, connected, offline }
 
-class RelayTelemetryResourceFfi {
-  final String serviceVersion;
-  final String serviceInstanceId;
-  final String deploymentEnvironment;
-  final String tenant;
-  final String osType;
-  final String osVersion;
-  final String? deviceModelIdentifier;
-
-  const RelayTelemetryResourceFfi({
-    required this.serviceVersion,
-    required this.serviceInstanceId,
-    required this.deploymentEnvironment,
-    required this.tenant,
-    required this.osType,
-    required this.osVersion,
-    this.deviceModelIdentifier,
-  });
-
-  @override
-  int get hashCode =>
-      serviceVersion.hashCode ^
-      serviceInstanceId.hashCode ^
-      deploymentEnvironment.hashCode ^
-      tenant.hashCode ^
-      osType.hashCode ^
-      osVersion.hashCode ^
-      deviceModelIdentifier.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RelayTelemetryResourceFfi &&
-          runtimeType == other.runtimeType &&
-          serviceVersion == other.serviceVersion &&
-          serviceInstanceId == other.serviceInstanceId &&
-          deploymentEnvironment == other.deploymentEnvironment &&
-          tenant == other.tenant &&
-          osType == other.osType &&
-          osVersion == other.osVersion &&
-          deviceModelIdentifier == other.deviceModelIdentifier;
+@freezed
+sealed class RelayTelemetryResourceFfi with _$RelayTelemetryResourceFfi {
+  const factory RelayTelemetryResourceFfi({
+    required String serviceVersion,
+    required String serviceInstanceId,
+    required String deploymentEnvironment,
+    required String tenant,
+    required String osType,
+    required String osVersion,
+    String? deviceModelIdentifier,
+  }) = _RelayTelemetryResourceFfi;
 }
 
 /// Relay-telemetry runtime config supplied by the host app. The hand-written
 /// `Debug` impl below redacts `authorization_bearer_token` (the OTLP push
 /// credential) so a `{:?}` never prints it.
-class RelayTelemetryRuntimeConfigFfi {
-  final String? otlpEndpoint;
-  final String? authorizationBearerToken;
-  final RelayTelemetryResourceFfi? resource;
-
-  const RelayTelemetryRuntimeConfigFfi({
-    this.otlpEndpoint,
-    this.authorizationBearerToken,
-    this.resource,
-  });
-
-  @override
-  int get hashCode =>
-      otlpEndpoint.hashCode ^
-      authorizationBearerToken.hashCode ^
-      resource.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RelayTelemetryRuntimeConfigFfi &&
-          runtimeType == other.runtimeType &&
-          otlpEndpoint == other.otlpEndpoint &&
-          authorizationBearerToken == other.authorizationBearerToken &&
-          resource == other.resource;
+@freezed
+sealed class RelayTelemetryRuntimeConfigFfi
+    with _$RelayTelemetryRuntimeConfigFfi {
+  const factory RelayTelemetryRuntimeConfigFfi({
+    String? otlpEndpoint,
+    String? authorizationBearerToken,
+    RelayTelemetryResourceFfi? resource,
+  }) = _RelayTelemetryRuntimeConfigFfi;
 }
 
-class RelayTelemetrySettingsFfi {
-  final bool exportEnabled;
-  final int exportIntervalSeconds;
-
-  const RelayTelemetrySettingsFfi({
-    required this.exportEnabled,
-    required this.exportIntervalSeconds,
-  });
-
-  @override
-  int get hashCode => exportEnabled.hashCode ^ exportIntervalSeconds.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RelayTelemetrySettingsFfi &&
-          runtimeType == other.runtimeType &&
-          exportEnabled == other.exportEnabled &&
-          exportIntervalSeconds == other.exportIntervalSeconds;
+@freezed
+sealed class RelayTelemetrySettingsFfi with _$RelayTelemetrySettingsFfi {
+  const factory RelayTelemetrySettingsFfi({
+    required bool exportEnabled,
+    required int exportIntervalSeconds,
+  }) = _RelayTelemetrySettingsFfi;
 }
 
 /// The problem a relay warning reports. Each needs a published inbox list.
@@ -12151,53 +5701,22 @@ enum RelayWarningKindFfi {
 /// How loudly to present a relay warning, from the least severe.
 enum RelayWarningSeverityFfi { notice, warning, critical }
 
-class ReportDismissalFfi {
-  final String eventIdHex;
-  final String admin;
-  final String explanation;
-  final int createdAt;
-
-  const ReportDismissalFfi({
-    required this.eventIdHex,
-    required this.admin,
-    required this.explanation,
-    required this.createdAt,
-  });
-
-  @override
-  int get hashCode =>
-      eventIdHex.hashCode ^
-      admin.hashCode ^
-      explanation.hashCode ^
-      createdAt.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ReportDismissalFfi &&
-          runtimeType == other.runtimeType &&
-          eventIdHex == other.eventIdHex &&
-          admin == other.admin &&
-          explanation == other.explanation &&
-          createdAt == other.createdAt;
+@freezed
+sealed class ReportDismissalFfi with _$ReportDismissalFfi {
+  const factory ReportDismissalFfi({
+    required String eventIdHex,
+    required String admin,
+    required String explanation,
+    required int createdAt,
+  }) = _ReportDismissalFfi;
 }
 
-class ReportDismissalPageFfi {
-  final List<ReportDismissalFfi> labels;
-  final String? nextCursor;
-
-  const ReportDismissalPageFfi({required this.labels, this.nextCursor});
-
-  @override
-  int get hashCode => labels.hashCode ^ nextCursor.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ReportDismissalPageFfi &&
-          runtimeType == other.runtimeType &&
-          labels == other.labels &&
-          nextCursor == other.nextCursor;
+@freezed
+sealed class ReportDismissalPageFfi with _$ReportDismissalPageFfi {
+  const factory ReportDismissalPageFfi({
+    required List<ReportDismissalFfi> labels,
+    String? nextCursor,
+  }) = _ReportDismissalPageFfi;
 }
 
 enum ReportReasonFfi {
@@ -12212,125 +5731,46 @@ enum ReportReasonFfi {
 
 /// One retained attachment. `target` works with `attachment_local_assets`,
 /// `open_attachment_handoff` and removal.
-class RetainedAttachmentSummaryFfi {
-  final String groupIdHex;
-  final AttachmentLocalTargetFfi target;
-  final int byteCount;
-
-  /// From the published descriptor; empty when it does not parse.
-  final String mediaType;
-  final String fileName;
-
-  /// When the message was received, Unix seconds.
-  final int receivedAt;
-
-  const RetainedAttachmentSummaryFfi({
-    required this.groupIdHex,
-    required this.target,
-    required this.byteCount,
-    required this.mediaType,
-    required this.fileName,
-    required this.receivedAt,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      target.hashCode ^
-      byteCount.hashCode ^
-      mediaType.hashCode ^
-      fileName.hashCode ^
-      receivedAt.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RetainedAttachmentSummaryFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          target == other.target &&
-          byteCount == other.byteCount &&
-          mediaType == other.mediaType &&
-          fileName == other.fileName &&
-          receivedAt == other.receivedAt;
+@freezed
+sealed class RetainedAttachmentSummaryFfi with _$RetainedAttachmentSummaryFfi {
+  const factory RetainedAttachmentSummaryFfi({
+    required String groupIdHex,
+    required AttachmentLocalTargetFfi target,
+    required int byteCount,
+    required String mediaType,
+    required String fileName,
+    required int receivedAt,
+  }) = _RetainedAttachmentSummaryFfi;
 }
 
 /// Retained attachments, largest first. Continue while `next_cursor` is
 /// present; the last page may be empty.
-class RetainedAttachmentsPageFfi {
-  final List<RetainedAttachmentSummaryFfi> attachments;
-  final RetainedAttachmentsCursor? nextCursor;
-
-  const RetainedAttachmentsPageFfi({
-    required this.attachments,
-    this.nextCursor,
-  });
-
-  @override
-  int get hashCode => attachments.hashCode ^ nextCursor.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RetainedAttachmentsPageFfi &&
-          runtimeType == other.runtimeType &&
-          attachments == other.attachments &&
-          nextCursor == other.nextCursor;
+@freezed
+sealed class RetainedAttachmentsPageFfi with _$RetainedAttachmentsPageFfi {
+  const factory RetainedAttachmentsPageFfi({
+    required List<RetainedAttachmentSummaryFfi> attachments,
+    RetainedAttachmentsCursor? nextCursor,
+  }) = _RetainedAttachmentsPageFfi;
 }
 
-class RetentionSweepGroupOutcomeFfi {
-  final String groupIdHex;
-  final RetentionSweepStatusFfi status;
-  final int prunedMessages;
-  final int secretsDeleted;
-  final List<String> mediaCiphertextSha256;
-  final String? failureKind;
-
-  const RetentionSweepGroupOutcomeFfi({
-    required this.groupIdHex,
-    required this.status,
-    required this.prunedMessages,
-    required this.secretsDeleted,
-    required this.mediaCiphertextSha256,
-    this.failureKind,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      status.hashCode ^
-      prunedMessages.hashCode ^
-      secretsDeleted.hashCode ^
-      mediaCiphertextSha256.hashCode ^
-      failureKind.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RetentionSweepGroupOutcomeFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          status == other.status &&
-          prunedMessages == other.prunedMessages &&
-          secretsDeleted == other.secretsDeleted &&
-          mediaCiphertextSha256 == other.mediaCiphertextSha256 &&
-          failureKind == other.failureKind;
+@freezed
+sealed class RetentionSweepGroupOutcomeFfi
+    with _$RetentionSweepGroupOutcomeFfi {
+  const factory RetentionSweepGroupOutcomeFfi({
+    required String groupIdHex,
+    required RetentionSweepStatusFfi status,
+    required int prunedMessages,
+    required int secretsDeleted,
+    required List<String> mediaCiphertextSha256,
+    String? failureKind,
+  }) = _RetentionSweepGroupOutcomeFfi;
 }
 
-class RetentionSweepReportFfi {
-  final List<RetentionSweepGroupOutcomeFfi> groups;
-
-  const RetentionSweepReportFfi({required this.groups});
-
-  @override
-  int get hashCode => groups.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RetentionSweepReportFfi &&
-          runtimeType == other.runtimeType &&
-          groups == other.groups;
+@freezed
+sealed class RetentionSweepReportFfi with _$RetentionSweepReportFfi {
+  const factory RetentionSweepReportFfi({
+    required List<RetentionSweepGroupOutcomeFfi> groups,
+  }) = _RetentionSweepReportFfi;
 }
 
 enum RetentionSweepStatusFfi {
@@ -12341,118 +5781,42 @@ enum RetentionSweepStatusFfi {
   failed,
 }
 
-class RuntimeMessageReceivedFfi {
-  final String accountIdHex;
-  final String accountLabel;
-  final ReceivedMessageFfi message;
-
-  const RuntimeMessageReceivedFfi({
-    required this.accountIdHex,
-    required this.accountLabel,
-    required this.message,
-  });
-
-  @override
-  int get hashCode =>
-      accountIdHex.hashCode ^ accountLabel.hashCode ^ message.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RuntimeMessageReceivedFfi &&
-          runtimeType == other.runtimeType &&
-          accountIdHex == other.accountIdHex &&
-          accountLabel == other.accountLabel &&
-          message == other.message;
+@freezed
+sealed class RuntimeMessageReceivedFfi with _$RuntimeMessageReceivedFfi {
+  const factory RuntimeMessageReceivedFfi({
+    required String accountIdHex,
+    required String accountLabel,
+    required ReceivedMessageFfi message,
+  }) = _RuntimeMessageReceivedFfi;
 }
 
 /// Bounded runtime diagnostics. Operation names are defined by MDK, never callers.
-class RuntimePerformanceSnapshotFfi {
-  final String operation;
-  final int started;
-  final int completed;
-  final int successes;
-  final int failures;
-  final int cancelled;
-  final int timeouts;
-  final int notReady;
-  final int inFlight;
-  final int oldestTrackedInFlightMs;
-  final int untrackedInFlight;
-  final DurationHistogramSnapshotFfi durationMs;
-
-  const RuntimePerformanceSnapshotFfi({
-    required this.operation,
-    required this.started,
-    required this.completed,
-    required this.successes,
-    required this.failures,
-    required this.cancelled,
-    required this.timeouts,
-    required this.notReady,
-    required this.inFlight,
-    required this.oldestTrackedInFlightMs,
-    required this.untrackedInFlight,
-    required this.durationMs,
-  });
-
-  @override
-  int get hashCode =>
-      operation.hashCode ^
-      started.hashCode ^
-      completed.hashCode ^
-      successes.hashCode ^
-      failures.hashCode ^
-      cancelled.hashCode ^
-      timeouts.hashCode ^
-      notReady.hashCode ^
-      inFlight.hashCode ^
-      oldestTrackedInFlightMs.hashCode ^
-      untrackedInFlight.hashCode ^
-      durationMs.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RuntimePerformanceSnapshotFfi &&
-          runtimeType == other.runtimeType &&
-          operation == other.operation &&
-          started == other.started &&
-          completed == other.completed &&
-          successes == other.successes &&
-          failures == other.failures &&
-          cancelled == other.cancelled &&
-          timeouts == other.timeouts &&
-          notReady == other.notReady &&
-          inFlight == other.inFlight &&
-          oldestTrackedInFlightMs == other.oldestTrackedInFlightMs &&
-          untrackedInFlight == other.untrackedInFlight &&
-          durationMs == other.durationMs;
+@freezed
+sealed class RuntimePerformanceSnapshotFfi
+    with _$RuntimePerformanceSnapshotFfi {
+  const factory RuntimePerformanceSnapshotFfi({
+    required String operation,
+    required int started,
+    required int completed,
+    required int successes,
+    required int failures,
+    required int cancelled,
+    required int timeouts,
+    required int notReady,
+    required int inFlight,
+    required int oldestTrackedInFlightMs,
+    required int untrackedInFlight,
+    required DurationHistogramSnapshotFfi durationMs,
+  }) = _RuntimePerformanceSnapshotFfi;
 }
 
-class RuntimeProjectionUpdateFfi {
-  final String accountIdHex;
-  final String accountLabel;
-  final TimelineProjectionUpdateFfi update;
-
-  const RuntimeProjectionUpdateFfi({
-    required this.accountIdHex,
-    required this.accountLabel,
-    required this.update,
-  });
-
-  @override
-  int get hashCode =>
-      accountIdHex.hashCode ^ accountLabel.hashCode ^ update.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RuntimeProjectionUpdateFfi &&
-          runtimeType == other.runtimeType &&
-          accountIdHex == other.accountIdHex &&
-          accountLabel == other.accountLabel &&
-          update == other.update;
+@freezed
+sealed class RuntimeProjectionUpdateFfi with _$RuntimeProjectionUpdateFfi {
+  const factory RuntimeProjectionUpdateFfi({
+    required String accountIdHex,
+    required String accountLabel,
+    required TimelineProjectionUpdateFfi update,
+  }) = _RuntimeProjectionUpdateFfi;
 }
 
 @freezed
@@ -12493,35 +5857,14 @@ sealed class SearchUpdateTriggerFfi with _$SearchUpdateTriggerFfi {
       SearchUpdateTriggerFfi_Error;
 }
 
-class SecureDeleteExpiredResultFfi {
-  final int prunedMessages;
-  final int secretsDeleted;
-  final List<String> mediaCiphertextSha256;
-  final bool erasurePending;
-
-  const SecureDeleteExpiredResultFfi({
-    required this.prunedMessages,
-    required this.secretsDeleted,
-    required this.mediaCiphertextSha256,
-    required this.erasurePending,
-  });
-
-  @override
-  int get hashCode =>
-      prunedMessages.hashCode ^
-      secretsDeleted.hashCode ^
-      mediaCiphertextSha256.hashCode ^
-      erasurePending.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is SecureDeleteExpiredResultFfi &&
-          runtimeType == other.runtimeType &&
-          prunedMessages == other.prunedMessages &&
-          secretsDeleted == other.secretsDeleted &&
-          mediaCiphertextSha256 == other.mediaCiphertextSha256 &&
-          erasurePending == other.erasurePending;
+@freezed
+sealed class SecureDeleteExpiredResultFfi with _$SecureDeleteExpiredResultFfi {
+  const factory SecureDeleteExpiredResultFfi({
+    required int prunedMessages,
+    required int secretsDeleted,
+    required List<String> mediaCiphertextSha256,
+    required bool erasurePending,
+  }) = _SecureDeleteExpiredResultFfi;
 }
 
 @freezed
@@ -12556,118 +5899,41 @@ sealed class SelectedChatPreviewFfi with _$SelectedChatPreviewFfi {
   const factory SelectedChatPreviewFfi.empty() = SelectedChatPreviewFfi_Empty;
 }
 
-class SelectedMessageDraftAttachmentFfi {
-  final String id;
-  final String fileName;
-  final String mediaType;
-  final int plaintextSize;
-  final String? dim;
-  final String? thumbhash;
-  final double? durationSeconds;
-  final Float64List waveformSamples;
-
-  /// The body is a staged file in the media store, not inline bytes:
-  /// read it with `read_message_draft_attachment` or a handoff.
-  /// `save_message_draft_inputs_if_revision` keeps it unless the save names
-  /// it `Removed` or saves new `Inline` bytes under its id;
-  /// `save_message_draft_if_revision` replaces the whole list and drops it.
-  final bool fileBacked;
-
-  const SelectedMessageDraftAttachmentFfi({
-    required this.id,
-    required this.fileName,
-    required this.mediaType,
-    required this.plaintextSize,
-    this.dim,
-    this.thumbhash,
-    this.durationSeconds,
-    required this.waveformSamples,
-    this.fileBacked = false,
-  });
-
-  @override
-  int get hashCode =>
-      id.hashCode ^
-      fileName.hashCode ^
-      mediaType.hashCode ^
-      plaintextSize.hashCode ^
-      dim.hashCode ^
-      thumbhash.hashCode ^
-      durationSeconds.hashCode ^
-      waveformSamples.hashCode ^
-      fileBacked.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is SelectedMessageDraftAttachmentFfi &&
-          runtimeType == other.runtimeType &&
-          id == other.id &&
-          fileName == other.fileName &&
-          mediaType == other.mediaType &&
-          plaintextSize == other.plaintextSize &&
-          dim == other.dim &&
-          thumbhash == other.thumbhash &&
-          durationSeconds == other.durationSeconds &&
-          waveformSamples == other.waveformSamples &&
-          fileBacked == other.fileBacked;
+@freezed
+sealed class SelectedMessageDraftAttachmentFfi
+    with _$SelectedMessageDraftAttachmentFfi {
+  const factory SelectedMessageDraftAttachmentFfi({
+    required String id,
+    required String fileName,
+    required String mediaType,
+    required int plaintextSize,
+    String? dim,
+    String? thumbhash,
+    double? durationSeconds,
+    required Float64List waveformSamples,
+    @Default(false) bool fileBacked,
+  }) = _SelectedMessageDraftAttachmentFfi;
 }
 
-class SelectedMessageDraftContentFfi {
-  final String groupIdHex;
-  final String content;
-  final String? replyToMessageIdHex;
-  final List<SelectedMessageDraftAttachmentFfi> mediaAttachments;
-  final int createdAtMs;
-  final int updatedAtMs;
-
-  const SelectedMessageDraftContentFfi({
-    required this.groupIdHex,
-    required this.content,
-    this.replyToMessageIdHex,
-    required this.mediaAttachments,
-    required this.createdAtMs,
-    required this.updatedAtMs,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      content.hashCode ^
-      replyToMessageIdHex.hashCode ^
-      mediaAttachments.hashCode ^
-      createdAtMs.hashCode ^
-      updatedAtMs.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is SelectedMessageDraftContentFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          content == other.content &&
-          replyToMessageIdHex == other.replyToMessageIdHex &&
-          mediaAttachments == other.mediaAttachments &&
-          createdAtMs == other.createdAtMs &&
-          updatedAtMs == other.updatedAtMs;
+@freezed
+sealed class SelectedMessageDraftContentFfi
+    with _$SelectedMessageDraftContentFfi {
+  const factory SelectedMessageDraftContentFfi({
+    required String groupIdHex,
+    required String content,
+    String? replyToMessageIdHex,
+    required List<SelectedMessageDraftAttachmentFfi> mediaAttachments,
+    required int createdAtMs,
+    required int updatedAtMs,
+  }) = _SelectedMessageDraftContentFfi;
 }
 
-class SelectedMessageDraftFfi {
-  final MessageDraftRevisionFfi revision;
-  final SelectedMessageDraftContentFfi? draft;
-
-  const SelectedMessageDraftFfi({required this.revision, this.draft});
-
-  @override
-  int get hashCode => revision.hashCode ^ draft.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is SelectedMessageDraftFfi &&
-          runtimeType == other.runtimeType &&
-          revision == other.revision &&
-          draft == other.draft;
+@freezed
+sealed class SelectedMessageDraftFfi with _$SelectedMessageDraftFfi {
+  const factory SelectedMessageDraftFfi({
+    required MessageDraftRevisionFfi revision,
+    SelectedMessageDraftContentFfi? draft,
+  }) = _SelectedMessageDraftFfi;
 }
 
 /// The local account's own membership in a group: an active `Member`, or a
@@ -12688,35 +5954,14 @@ enum SendAcceptDispositionFfi { published, acceptedPending, completionUnknown }
 
 enum SendMaintenanceDispositionFfi { ready, postJoinRotationPendingRetryable }
 
-class SendSummaryFfi {
-  final int published;
-  final List<String> messageIds;
-  final SendAcceptDispositionFfi acceptDisposition;
-  final SendMaintenanceDispositionFfi maintenanceDisposition;
-
-  const SendSummaryFfi({
-    required this.published,
-    required this.messageIds,
-    required this.acceptDisposition,
-    required this.maintenanceDisposition,
-  });
-
-  @override
-  int get hashCode =>
-      published.hashCode ^
-      messageIds.hashCode ^
-      acceptDisposition.hashCode ^
-      maintenanceDisposition.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is SendSummaryFfi &&
-          runtimeType == other.runtimeType &&
-          published == other.published &&
-          messageIds == other.messageIds &&
-          acceptDisposition == other.acceptDisposition &&
-          maintenanceDisposition == other.maintenanceDisposition;
+@freezed
+sealed class SendSummaryFfi with _$SendSummaryFfi {
+  const factory SendSummaryFfi({
+    required int published,
+    required List<String> messageIds,
+    required SendAcceptDispositionFfi acceptDisposition,
+    required SendMaintenanceDispositionFfi maintenanceDisposition,
+  }) = _SendSummaryFfi;
 }
 
 /// An answer to an unrecognized sign-in. Linking one is device pairing's.
@@ -12736,317 +5981,106 @@ enum SignInResponseFfi {
 /// state is kept on device; only this device's relay-published KeyPackage
 /// slot is deleted (when requested), so the app can render the same
 /// partial-failure sheet as a wipe. Failures are not durably queued for retry.
-class SignOutOutcomeFfi {
-  /// `1` when a relay accepted the deletion of this device's KeyPackage
-  /// slot, otherwise `0` (always `0` when `deleteKeyPackages` was `false`).
-  final int keyPackagesDeleted;
-
-  /// KeyPackage slot deletion failures. Best-effort.
-  final List<RelayFailureFfi> keyPackageFailures;
-
-  /// Local teardown (worker shutdown, subscription deactivation, in-memory
-  /// cache eviction) result. Never removes on-disk state.
-  final LocalCleanupReportFfi localCleanup;
-
-  const SignOutOutcomeFfi({
-    required this.keyPackagesDeleted,
-    required this.keyPackageFailures,
-    required this.localCleanup,
-  });
-
-  @override
-  int get hashCode =>
-      keyPackagesDeleted.hashCode ^
-      keyPackageFailures.hashCode ^
-      localCleanup.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is SignOutOutcomeFfi &&
-          runtimeType == other.runtimeType &&
-          keyPackagesDeleted == other.keyPackagesDeleted &&
-          keyPackageFailures == other.keyPackageFailures &&
-          localCleanup == other.localCleanup;
+@freezed
+sealed class SignOutOutcomeFfi with _$SignOutOutcomeFfi {
+  const factory SignOutOutcomeFfi({
+    required int keyPackagesDeleted,
+    required List<RelayFailureFfi> keyPackageFailures,
+    required LocalCleanupReportFfi localCleanup,
+  }) = _SignOutOutcomeFfi;
 }
 
-class StickerAssetFfi {
-  final StickerFfi sticker;
-  final Uint8List bytes;
-
-  const StickerAssetFfi({required this.sticker, required this.bytes});
-
-  @override
-  int get hashCode => sticker.hashCode ^ bytes.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is StickerAssetFfi &&
-          runtimeType == other.runtimeType &&
-          sticker == other.sticker &&
-          bytes == other.bytes;
+@freezed
+sealed class StickerAssetFfi with _$StickerAssetFfi {
+  const factory StickerAssetFfi({
+    required StickerFfi sticker,
+    required Uint8List bytes,
+  }) = _StickerAssetFfi;
 }
 
-class StickerFfi {
-  final String packCoordinate;
-  final String shortcode;
-  final String url;
-
-  /// SHA-256 of the sticker's plaintext image bytes: the exact hash a
-  /// `StickerRefFfi` carries and `fetch_sticker_asset` / `send_sticker` take.
-  final String plaintextSha256;
-  final String mime;
-  final int? width;
-  final int? height;
-  final String? alt;
-  final String? emoji;
-
-  const StickerFfi({
-    required this.packCoordinate,
-    required this.shortcode,
-    required this.url,
-    required this.plaintextSha256,
-    required this.mime,
-    this.width,
-    this.height,
-    this.alt,
-    this.emoji,
-  });
-
-  @override
-  int get hashCode =>
-      packCoordinate.hashCode ^
-      shortcode.hashCode ^
-      url.hashCode ^
-      plaintextSha256.hashCode ^
-      mime.hashCode ^
-      width.hashCode ^
-      height.hashCode ^
-      alt.hashCode ^
-      emoji.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is StickerFfi &&
-          runtimeType == other.runtimeType &&
-          packCoordinate == other.packCoordinate &&
-          shortcode == other.shortcode &&
-          url == other.url &&
-          plaintextSha256 == other.plaintextSha256 &&
-          mime == other.mime &&
-          width == other.width &&
-          height == other.height &&
-          alt == other.alt &&
-          emoji == other.emoji;
+@freezed
+sealed class StickerFfi with _$StickerFfi {
+  const factory StickerFfi({
+    required String packCoordinate,
+    required String shortcode,
+    required String url,
+    required String plaintextSha256,
+    required String mime,
+    int? width,
+    int? height,
+    String? alt,
+    String? emoji,
+  }) = _StickerFfi;
 }
 
-class StickerImportResultFfi {
-  final StickerPackFfi pack;
-  final Uint32List skippedSignalStickerIds;
-
-  const StickerImportResultFfi({
-    required this.pack,
-    required this.skippedSignalStickerIds,
-  });
-
-  @override
-  int get hashCode => pack.hashCode ^ skippedSignalStickerIds.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is StickerImportResultFfi &&
-          runtimeType == other.runtimeType &&
-          pack == other.pack &&
-          skippedSignalStickerIds == other.skippedSignalStickerIds;
+@freezed
+sealed class StickerImportResultFfi with _$StickerImportResultFfi {
+  const factory StickerImportResultFfi({
+    required StickerPackFfi pack,
+    required Uint32List skippedSignalStickerIds,
+  }) = _StickerImportResultFfi;
 }
 
-class StickerPackFfi {
-  final String coordinate;
-  final String authorPubkeyHex;
-  final String identifier;
-  final String eventIdHex;
-  final int createdAt;
-  final String title;
-  final String? description;
-  final StickerFfi? cover;
-  final List<StickerFfi> stickers;
-  final String? license;
-  final bool installed;
-
-  const StickerPackFfi({
-    required this.coordinate,
-    required this.authorPubkeyHex,
-    required this.identifier,
-    required this.eventIdHex,
-    required this.createdAt,
-    required this.title,
-    this.description,
-    this.cover,
-    required this.stickers,
-    this.license,
-    required this.installed,
-  });
-
-  @override
-  int get hashCode =>
-      coordinate.hashCode ^
-      authorPubkeyHex.hashCode ^
-      identifier.hashCode ^
-      eventIdHex.hashCode ^
-      createdAt.hashCode ^
-      title.hashCode ^
-      description.hashCode ^
-      cover.hashCode ^
-      stickers.hashCode ^
-      license.hashCode ^
-      installed.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is StickerPackFfi &&
-          runtimeType == other.runtimeType &&
-          coordinate == other.coordinate &&
-          authorPubkeyHex == other.authorPubkeyHex &&
-          identifier == other.identifier &&
-          eventIdHex == other.eventIdHex &&
-          createdAt == other.createdAt &&
-          title == other.title &&
-          description == other.description &&
-          cover == other.cover &&
-          stickers == other.stickers &&
-          license == other.license &&
-          installed == other.installed;
+@freezed
+sealed class StickerPackFfi with _$StickerPackFfi {
+  const factory StickerPackFfi({
+    required String coordinate,
+    required String authorPubkeyHex,
+    required String identifier,
+    required String eventIdHex,
+    required int createdAt,
+    required String title,
+    String? description,
+    StickerFfi? cover,
+    required List<StickerFfi> stickers,
+    String? license,
+    required bool installed,
+  }) = _StickerPackFfi;
 }
 
-class StickerRefFfi {
-  final String packCoordinate;
-  final String shortcode;
-  final String plaintextSha256;
-
-  const StickerRefFfi({
-    required this.packCoordinate,
-    required this.shortcode,
-    required this.plaintextSha256,
-  });
-
-  @override
-  int get hashCode =>
-      packCoordinate.hashCode ^ shortcode.hashCode ^ plaintextSha256.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is StickerRefFfi &&
-          runtimeType == other.runtimeType &&
-          packCoordinate == other.packCoordinate &&
-          shortcode == other.shortcode &&
-          plaintextSha256 == other.plaintextSha256;
+@freezed
+sealed class StickerRefFfi with _$StickerRefFfi {
+  const factory StickerRefFfi({
+    required String packCoordinate,
+    required String shortcode,
+    required String plaintextSha256,
+  }) = _StickerRefFfi;
 }
 
-class StickerSyncResultFfi {
-  final int discovered;
-  final int updated;
-  final int installed;
-  final int pendingOperations;
-
-  const StickerSyncResultFfi({
-    required this.discovered,
-    required this.updated,
-    required this.installed,
-    required this.pendingOperations,
-  });
-
-  @override
-  int get hashCode =>
-      discovered.hashCode ^
-      updated.hashCode ^
-      installed.hashCode ^
-      pendingOperations.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is StickerSyncResultFfi &&
-          runtimeType == other.runtimeType &&
-          discovered == other.discovered &&
-          updated == other.updated &&
-          installed == other.installed &&
-          pendingOperations == other.pendingOperations;
+@freezed
+sealed class StickerSyncResultFfi with _$StickerSyncResultFfi {
+  const factory StickerSyncResultFfi({
+    required int discovered,
+    required int updated,
+    required int installed,
+    required int pendingOperations,
+  }) = _StickerSyncResultFfi;
 }
 
-class TimelineEditHistoryPageFfi {
-  final List<TimelineEditVersionFfi> versions;
-  final bool hasMoreBefore;
-
-  const TimelineEditHistoryPageFfi({
-    required this.versions,
-    required this.hasMoreBefore,
-  });
-
-  @override
-  int get hashCode => versions.hashCode ^ hasMoreBefore.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is TimelineEditHistoryPageFfi &&
-          runtimeType == other.runtimeType &&
-          versions == other.versions &&
-          hasMoreBefore == other.hasMoreBefore;
+@freezed
+sealed class TimelineEditHistoryPageFfi with _$TimelineEditHistoryPageFfi {
+  const factory TimelineEditHistoryPageFfi({
+    required List<TimelineEditVersionFfi> versions,
+    required bool hasMoreBefore,
+  }) = _TimelineEditHistoryPageFfi;
 }
 
-class TimelineEditSummaryFfi {
-  final int editCount;
-  final String latestEditMessageIdHex;
-  final int editedAt;
-
-  const TimelineEditSummaryFfi({
-    required this.editCount,
-    required this.latestEditMessageIdHex,
-    required this.editedAt,
-  });
-
-  @override
-  int get hashCode =>
-      editCount.hashCode ^ latestEditMessageIdHex.hashCode ^ editedAt.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is TimelineEditSummaryFfi &&
-          runtimeType == other.runtimeType &&
-          editCount == other.editCount &&
-          latestEditMessageIdHex == other.latestEditMessageIdHex &&
-          editedAt == other.editedAt;
+@freezed
+sealed class TimelineEditSummaryFfi with _$TimelineEditSummaryFfi {
+  const factory TimelineEditSummaryFfi({
+    required int editCount,
+    required String latestEditMessageIdHex,
+    required int editedAt,
+  }) = _TimelineEditSummaryFfi;
 }
 
-class TimelineEditVersionFfi {
-  final String messageIdHex;
-  final int editedAt;
-  final String plaintext;
-
-  const TimelineEditVersionFfi({
-    required this.messageIdHex,
-    required this.editedAt,
-    required this.plaintext,
-  });
-
-  @override
-  int get hashCode =>
-      messageIdHex.hashCode ^ editedAt.hashCode ^ plaintext.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is TimelineEditVersionFfi &&
-          runtimeType == other.runtimeType &&
-          messageIdHex == other.messageIdHex &&
-          editedAt == other.editedAt &&
-          plaintext == other.plaintext;
+@freezed
+sealed class TimelineEditVersionFfi with _$TimelineEditVersionFfi {
+  const factory TimelineEditVersionFfi({
+    required String messageIdHex,
+    required int editedAt,
+    required String plaintext,
+  }) = _TimelineEditVersionFfi;
 }
 
 @freezed
@@ -13063,419 +6097,101 @@ sealed class TimelineMessageChangeFfi with _$TimelineMessageChangeFfi {
   }) = TimelineMessageChangeFfi_Remove;
 }
 
-class TimelineMessageQueryFfi {
-  final String? groupIdHex;
-  final String? search;
-  final String? sender;
-  final int? since;
-  final int? until;
-
-  /// 0 Any, 1 Image, 2 Video, 3 Audio, 4 File, 5 Attachment.
-  final int attachmentType;
-  final bool searchWallClock;
-  final String? cursorGroupId;
-  final int? before;
-  final String? beforeMessageId;
-  final int? after;
-  final String? afterMessageId;
-  final int? limit;
-
-  const TimelineMessageQueryFfi({
-    this.groupIdHex,
-    this.search,
-    this.sender,
-    this.since,
-    this.until,
-    this.attachmentType = 0,
-    this.searchWallClock = false,
-    this.cursorGroupId,
-    this.before,
-    this.beforeMessageId,
-    this.after,
-    this.afterMessageId,
-    this.limit,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      search.hashCode ^
-      sender.hashCode ^
-      since.hashCode ^
-      until.hashCode ^
-      attachmentType.hashCode ^
-      searchWallClock.hashCode ^
-      cursorGroupId.hashCode ^
-      before.hashCode ^
-      beforeMessageId.hashCode ^
-      after.hashCode ^
-      afterMessageId.hashCode ^
-      limit.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is TimelineMessageQueryFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          search == other.search &&
-          sender == other.sender &&
-          since == other.since &&
-          until == other.until &&
-          attachmentType == other.attachmentType &&
-          searchWallClock == other.searchWallClock &&
-          cursorGroupId == other.cursorGroupId &&
-          before == other.before &&
-          beforeMessageId == other.beforeMessageId &&
-          after == other.after &&
-          afterMessageId == other.afterMessageId &&
-          limit == other.limit;
+@freezed
+sealed class TimelineMessageQueryFfi with _$TimelineMessageQueryFfi {
+  const factory TimelineMessageQueryFfi({
+    String? groupIdHex,
+    String? search,
+    String? sender,
+    int? since,
+    int? until,
+    @Default(0) int attachmentType,
+    @Default(false) bool searchWallClock,
+    String? cursorGroupId,
+    int? before,
+    String? beforeMessageId,
+    int? after,
+    String? afterMessageId,
+    int? limit,
+  }) = _TimelineMessageQueryFfi;
 }
 
-class TimelineMessageRecordFfi {
-  /// Opaque local submission token; absent for remote or legacy messages.
-  final String? clientToken;
-  final bool hasReports;
-
-  /// Structured kind-1068 poll projection; absent for non-polls or invalid polls.
-  final PollProjectionFfi? poll;
-  final String messageIdHex;
-
-  /// Delivery marker for own (`direction == "sent"`) messages. An own send
-  /// commits and projects locally *before* it publishes, so a message that
-  /// was committed but not yet delivered (e.g. sent offline / relay
-  /// unreachable) carries `None` here — render it as pending/failed unless
-  /// `recipient_confirmed` is set. On
-  /// delivery/convergence the same row is upserted with `Some(..)` (the
-  /// published source event id), so flip the UI to delivered once this
-  /// becomes non-null. To re-drive delivery of a stuck pending message
-  /// without minting a duplicate, call `retry_group_convergence` rather than
-  /// re-sending the text. For received messages this is the originating event
-  /// id and is always `Some(..)`.
-  final String? sourceMessageIdHex;
-
-  /// Authenticated MLS source epoch used to resolve this message's pinned
-  /// retention and encrypted-media decisions.
-  final int? sourceEpoch;
-
-  /// `None` means no recoverable source-epoch decision (legacy/safe retain).
-  /// `Some(0)` means retention was explicitly disabled for this message.
-  final int? retentionSeconds;
-
-  /// Exact pinned expiration timestamp. A positive retention duration can
-  /// still have no finite expiry when timestamp addition overflowed.
-  final int? retentionExpiresAt;
-  final String direction;
-  final String groupIdHex;
-  final String sender;
-  final String plaintext;
-  final MarkdownDocumentFfi contentTokens;
-  final int kind;
-  final List<MessageTagFfi> tags;
-  final StickerRefFfi? sticker;
-
-  /// Authenticated inner app-event time, or observation time for synthesized
-  /// rows without an inner timestamp.
-  final int timelineAt;
-
-  /// Local wall-clock time when this device observed or created the row.
-  final int receivedAt;
-
-  /// What a client without a thread view quotes: the inline-reply target,
-  /// a thread message's parent, or an agent item's `started_by`, else its
-  /// thread parent.
-  final String? replyToMessageIdHex;
-  final TimelineReplyPreviewFfi? replyPreview;
-
-  /// Where this row sits in a NIP-22 thread; `None` outside threads.
-  final TimelineThreadRefFfi? thread;
-  final String? mediaJson;
-
-  /// Ordered per-attachment outcomes for this message, built from its `imeta`
-  /// tags + its own `source_epoch` with the same parser and error mapping as
-  /// `list_media` and `parse_media_imeta_tag` (a `list_media` record and an
-  /// `Accepted` outcome here share their `attachment_index` and resolve
-  /// identically). Empty when the message has no media. A malformed or
-  /// unsupported `imeta` attachment is a `Rejected` outcome at its position
-  /// with a typed `rejection.kind` (mdk#1787): render a placeholder for it;
-  /// the message text and its valid sibling attachments are unaffected.
-  final List<MediaAttachmentOutcomeFfi> media;
-
-  /// Parsed view of kind-1210 group system rows. `None` for chat, reactions,
-  /// and malformed/free-text kind-1210 assertions.
-  final GroupSystemEventFfi? groupSystem;
-
-  /// The latest version of an agent item (kind 1201). `None` for every other
-  /// kind; a kind-1201 row with `None` here is an item MDK cannot read, such
-  /// as the old shape an outdated connector sends: render it as an
-  /// unreadable agent item.
-  final AgentItemFfi? agentItem;
-
-  /// True for an agent item whose first event this device does not hold,
-  /// such as one that began before this member joined: the row is the
-  /// first edit of it this device received, at that edit's place, showing
-  /// the latest version. Say
-  /// the item started earlier. False once the first event arrives.
-  final bool agentItemFirstEventMissing;
-  final TimelineReactionSummaryFfi reactions;
-  final TimelineEditSummaryFfi? edit;
-  final bool deleted;
-  final DeletionSourceFfi deletionSource;
-  final String? deletedByMessageIdHex;
-
-  /// Set when convergence invalidated this message (it landed on a losing
-  /// branch). The message is kept as a "did not reach the group" tombstone
-  /// instead of disappearing; the value is the engine invalidation reason
-  /// (e.g. `LosingBranch`). `None` for delivered messages.
-  final String? invalidationStatus;
-
-  /// True when a peer reacted to this own send after it failed with no relay
-  /// acceptance on record: the reaction proves that peer received it
-  /// (mdk#1291). It stays true if retention later prunes that reaction.
-  /// Render it as delivered. `source_message_id_hex` stays `None` for such a
-  /// row, because the reaction does not say which published event carried
-  /// the message, and `invalidation_status` is `None`. A change arrives with
-  /// the `DeliveryOrSendStateChanged` trigger. Always `false` for received
-  /// and system rows.
-  final bool recipientConfirmed;
-
-  /// The device this row came from in a chat history it sent; `None` for
-  /// a row that arrived live. Draw "Imported from &lt;device&gt;" where rows
-  /// change from imported to live.
-  final HistoryImportSourceFfi? importedFrom;
-
-  /// Complete typed source; None for live rows. The legacy imported_from
-  /// field remains sibling-only, so None there alone does not mean live.
-  final HistoryImportProvenanceFfi? historyImportProvenance;
-
-  const TimelineMessageRecordFfi({
-    this.clientToken,
-    required this.hasReports,
-    this.poll,
-    required this.messageIdHex,
-    this.sourceMessageIdHex,
-    this.sourceEpoch,
-    this.retentionSeconds,
-    this.retentionExpiresAt,
-    required this.direction,
-    required this.groupIdHex,
-    required this.sender,
-    required this.plaintext,
-    required this.contentTokens,
-    required this.kind,
-    required this.tags,
-    this.sticker,
-    required this.timelineAt,
-    required this.receivedAt,
-    this.replyToMessageIdHex,
-    this.replyPreview,
-    this.thread,
-    this.mediaJson,
-    required this.media,
-    this.groupSystem,
-    this.agentItem,
-    required this.agentItemFirstEventMissing,
-    required this.reactions,
-    this.edit,
-    required this.deleted,
-    required this.deletionSource,
-    this.deletedByMessageIdHex,
-    this.invalidationStatus,
-    required this.recipientConfirmed,
-    this.importedFrom,
-    this.historyImportProvenance,
-  });
-
-  @override
-  int get hashCode =>
-      clientToken.hashCode ^
-      hasReports.hashCode ^
-      poll.hashCode ^
-      messageIdHex.hashCode ^
-      sourceMessageIdHex.hashCode ^
-      sourceEpoch.hashCode ^
-      retentionSeconds.hashCode ^
-      retentionExpiresAt.hashCode ^
-      direction.hashCode ^
-      groupIdHex.hashCode ^
-      sender.hashCode ^
-      plaintext.hashCode ^
-      contentTokens.hashCode ^
-      kind.hashCode ^
-      tags.hashCode ^
-      sticker.hashCode ^
-      timelineAt.hashCode ^
-      receivedAt.hashCode ^
-      replyToMessageIdHex.hashCode ^
-      replyPreview.hashCode ^
-      thread.hashCode ^
-      mediaJson.hashCode ^
-      media.hashCode ^
-      groupSystem.hashCode ^
-      agentItem.hashCode ^
-      agentItemFirstEventMissing.hashCode ^
-      reactions.hashCode ^
-      edit.hashCode ^
-      deleted.hashCode ^
-      deletionSource.hashCode ^
-      deletedByMessageIdHex.hashCode ^
-      invalidationStatus.hashCode ^
-      recipientConfirmed.hashCode ^
-      importedFrom.hashCode ^
-      historyImportProvenance.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is TimelineMessageRecordFfi &&
-          runtimeType == other.runtimeType &&
-          clientToken == other.clientToken &&
-          hasReports == other.hasReports &&
-          poll == other.poll &&
-          messageIdHex == other.messageIdHex &&
-          sourceMessageIdHex == other.sourceMessageIdHex &&
-          sourceEpoch == other.sourceEpoch &&
-          retentionSeconds == other.retentionSeconds &&
-          retentionExpiresAt == other.retentionExpiresAt &&
-          direction == other.direction &&
-          groupIdHex == other.groupIdHex &&
-          sender == other.sender &&
-          plaintext == other.plaintext &&
-          contentTokens == other.contentTokens &&
-          kind == other.kind &&
-          tags == other.tags &&
-          sticker == other.sticker &&
-          timelineAt == other.timelineAt &&
-          receivedAt == other.receivedAt &&
-          replyToMessageIdHex == other.replyToMessageIdHex &&
-          replyPreview == other.replyPreview &&
-          thread == other.thread &&
-          mediaJson == other.mediaJson &&
-          media == other.media &&
-          groupSystem == other.groupSystem &&
-          agentItem == other.agentItem &&
-          agentItemFirstEventMissing == other.agentItemFirstEventMissing &&
-          reactions == other.reactions &&
-          edit == other.edit &&
-          deleted == other.deleted &&
-          deletionSource == other.deletionSource &&
-          deletedByMessageIdHex == other.deletedByMessageIdHex &&
-          invalidationStatus == other.invalidationStatus &&
-          recipientConfirmed == other.recipientConfirmed &&
-          importedFrom == other.importedFrom &&
-          historyImportProvenance == other.historyImportProvenance;
+@freezed
+sealed class TimelineMessageRecordFfi with _$TimelineMessageRecordFfi {
+  const factory TimelineMessageRecordFfi({
+    String? clientToken,
+    required bool hasReports,
+    PollProjectionFfi? poll,
+    required String messageIdHex,
+    String? sourceMessageIdHex,
+    int? sourceEpoch,
+    int? retentionSeconds,
+    int? retentionExpiresAt,
+    required String direction,
+    required String groupIdHex,
+    required String sender,
+    required String plaintext,
+    required MarkdownDocumentFfi contentTokens,
+    required int kind,
+    required List<MessageTagFfi> tags,
+    StickerRefFfi? sticker,
+    required int timelineAt,
+    required int receivedAt,
+    String? replyToMessageIdHex,
+    TimelineReplyPreviewFfi? replyPreview,
+    TimelineThreadRefFfi? thread,
+    String? mediaJson,
+    required List<MediaAttachmentOutcomeFfi> media,
+    GroupSystemEventFfi? groupSystem,
+    AgentItemFfi? agentItem,
+    required bool agentItemFirstEventMissing,
+    required TimelineReactionSummaryFfi reactions,
+    TimelineEditSummaryFfi? edit,
+    required bool deleted,
+    required DeletionSourceFfi deletionSource,
+    String? deletedByMessageIdHex,
+    String? invalidationStatus,
+    required bool recipientConfirmed,
+    HistoryImportSourceFfi? importedFrom,
+    HistoryImportProvenanceFfi? historyImportProvenance,
+  }) = _TimelineMessageRecordFfi;
 }
 
-class TimelinePageFfi {
-  final List<TimelineMessageRecordFfi> messages;
-  final bool hasMoreBefore;
-  final bool hasMoreAfter;
-
-  const TimelinePageFfi({
-    required this.messages,
-    required this.hasMoreBefore,
-    required this.hasMoreAfter,
-  });
-
-  @override
-  int get hashCode =>
-      messages.hashCode ^ hasMoreBefore.hashCode ^ hasMoreAfter.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is TimelinePageFfi &&
-          runtimeType == other.runtimeType &&
-          messages == other.messages &&
-          hasMoreBefore == other.hasMoreBefore &&
-          hasMoreAfter == other.hasMoreAfter;
+@freezed
+sealed class TimelinePageFfi with _$TimelinePageFfi {
+  const factory TimelinePageFfi({
+    required List<TimelineMessageRecordFfi> messages,
+    required bool hasMoreBefore,
+    required bool hasMoreAfter,
+  }) = _TimelinePageFfi;
 }
 
-class TimelineProjectionUpdateFfi {
-  final String groupIdHex;
-  final List<TimelineMessageRecordFfi> messages;
-  final List<TimelineMessageChangeFfi> changes;
-  final ChatListRowFfi? chatListRow;
-  final ChatListUpdateTriggerFfi chatListTrigger;
-
-  const TimelineProjectionUpdateFfi({
-    required this.groupIdHex,
-    required this.messages,
-    required this.changes,
-    this.chatListRow,
-    required this.chatListTrigger,
-  });
-
-  @override
-  int get hashCode =>
-      groupIdHex.hashCode ^
-      messages.hashCode ^
-      changes.hashCode ^
-      chatListRow.hashCode ^
-      chatListTrigger.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is TimelineProjectionUpdateFfi &&
-          runtimeType == other.runtimeType &&
-          groupIdHex == other.groupIdHex &&
-          messages == other.messages &&
-          changes == other.changes &&
-          chatListRow == other.chatListRow &&
-          chatListTrigger == other.chatListTrigger;
+@freezed
+sealed class TimelineProjectionUpdateFfi with _$TimelineProjectionUpdateFfi {
+  const factory TimelineProjectionUpdateFfi({
+    required String groupIdHex,
+    required List<TimelineMessageRecordFfi> messages,
+    required List<TimelineMessageChangeFfi> changes,
+    ChatListRowFfi? chatListRow,
+    required ChatListUpdateTriggerFfi chatListTrigger,
+  }) = _TimelineProjectionUpdateFfi;
 }
 
-class TimelineReactionEmojiFfi {
-  final String emoji;
-
-  /// Number of distinct senders that reacted with this emoji
-  /// (`== senders.len()`), surfaced so clients render the tally without
-  /// counting. This is the authenticated reaction count only; clients overlay
-  /// their own optimistic react/unreact and "did I react" state on top.
-  final int count;
-  final List<String> senders;
-
-  const TimelineReactionEmojiFfi({
-    required this.emoji,
-    required this.count,
-    required this.senders,
-  });
-
-  @override
-  int get hashCode => emoji.hashCode ^ count.hashCode ^ senders.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is TimelineReactionEmojiFfi &&
-          runtimeType == other.runtimeType &&
-          emoji == other.emoji &&
-          count == other.count &&
-          senders == other.senders;
+@freezed
+sealed class TimelineReactionEmojiFfi with _$TimelineReactionEmojiFfi {
+  const factory TimelineReactionEmojiFfi({
+    required String emoji,
+    required int count,
+    required List<String> senders,
+  }) = _TimelineReactionEmojiFfi;
 }
 
-class TimelineReactionSummaryFfi {
-  /// Reaction tallies pre-sorted by `count` descending, ties broken by `emoji`
-  /// ascending, so clients render a stable tally without re-sorting.
-  final List<TimelineReactionEmojiFfi> byEmoji;
-  final List<TimelineUserReactionFfi> userReactions;
-
-  const TimelineReactionSummaryFfi({
-    required this.byEmoji,
-    required this.userReactions,
-  });
-
-  @override
-  int get hashCode => byEmoji.hashCode ^ userReactions.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is TimelineReactionSummaryFfi &&
-          runtimeType == other.runtimeType &&
-          byEmoji == other.byEmoji &&
-          userReactions == other.userReactions;
+@freezed
+sealed class TimelineReactionSummaryFfi with _$TimelineReactionSummaryFfi {
+  const factory TimelineReactionSummaryFfi({
+    required List<TimelineReactionEmojiFfi> byEmoji,
+    required List<TimelineUserReactionFfi> userReactions,
+  }) = _TimelineReactionSummaryFfi;
 }
 
 enum TimelineRemoveReasonFfi {
@@ -13485,93 +6201,25 @@ enum TimelineRemoveReasonFfi {
   noLongerMatchesQuery,
 }
 
-class TimelineReplyPreviewFfi {
-  final String messageIdHex;
-
-  /// The previewed message's own reply target, as on its timeline row.
-  final String? replyToMessageIdHex;
-  final String sender;
-  final String plaintext;
-  final MarkdownDocumentFfi contentTokens;
-  final int kind;
-  final StickerRefFfi? sticker;
-  final String? mediaJson;
-
-  /// Ordered per-attachment outcomes for the previewed message, built from
-  /// its `imeta` tags + its own `source_epoch` with the same parser and error
-  /// mapping as `list_media` and `parse_media_imeta_tag`. An `Accepted`
-  /// entry is downloadable; a `Rejected` entry keeps its position and carries
-  /// a typed reason so the preview can show a placeholder. Empty when the
-  /// previewed message has no media.
-  final List<MediaAttachmentOutcomeFfi> media;
-  final bool deleted;
-  final DeletionSourceFfi deletionSource;
-
-  /// Convergence invalidation reason for the previewed message. The content
-  /// fields are intentionally preserved so the application controls display.
-  final String? invalidationStatus;
-
-  /// Where the previewed message sits in a NIP-22 thread.
-  final TimelineThreadRefFfi? thread;
-  final int? retentionSeconds;
-  final int? retentionExpiresAt;
-
-  const TimelineReplyPreviewFfi({
-    required this.messageIdHex,
-    this.replyToMessageIdHex,
-    required this.sender,
-    required this.plaintext,
-    required this.contentTokens,
-    required this.kind,
-    this.sticker,
-    this.mediaJson,
-    required this.media,
-    required this.deleted,
-    required this.deletionSource,
-    this.invalidationStatus,
-    this.thread,
-    this.retentionSeconds,
-    this.retentionExpiresAt,
-  });
-
-  @override
-  int get hashCode =>
-      messageIdHex.hashCode ^
-      replyToMessageIdHex.hashCode ^
-      sender.hashCode ^
-      plaintext.hashCode ^
-      contentTokens.hashCode ^
-      kind.hashCode ^
-      sticker.hashCode ^
-      mediaJson.hashCode ^
-      media.hashCode ^
-      deleted.hashCode ^
-      deletionSource.hashCode ^
-      invalidationStatus.hashCode ^
-      thread.hashCode ^
-      retentionSeconds.hashCode ^
-      retentionExpiresAt.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is TimelineReplyPreviewFfi &&
-          runtimeType == other.runtimeType &&
-          messageIdHex == other.messageIdHex &&
-          replyToMessageIdHex == other.replyToMessageIdHex &&
-          sender == other.sender &&
-          plaintext == other.plaintext &&
-          contentTokens == other.contentTokens &&
-          kind == other.kind &&
-          sticker == other.sticker &&
-          mediaJson == other.mediaJson &&
-          media == other.media &&
-          deleted == other.deleted &&
-          deletionSource == other.deletionSource &&
-          invalidationStatus == other.invalidationStatus &&
-          thread == other.thread &&
-          retentionSeconds == other.retentionSeconds &&
-          retentionExpiresAt == other.retentionExpiresAt;
+@freezed
+sealed class TimelineReplyPreviewFfi with _$TimelineReplyPreviewFfi {
+  const factory TimelineReplyPreviewFfi({
+    required String messageIdHex,
+    String? replyToMessageIdHex,
+    required String sender,
+    required String plaintext,
+    required MarkdownDocumentFfi contentTokens,
+    required int kind,
+    StickerRefFfi? sticker,
+    String? mediaJson,
+    required List<MediaAttachmentOutcomeFfi> media,
+    required bool deleted,
+    required DeletionSourceFfi deletionSource,
+    String? invalidationStatus,
+    TimelineThreadRefFfi? thread,
+    int? retentionSeconds,
+    int? retentionExpiresAt,
+  }) = _TimelineReplyPreviewFfi;
 }
 
 @freezed
@@ -13591,28 +6239,12 @@ sealed class TimelineSubscriptionUpdateFfi
 /// 1111), and for a chat, sticker, poll or agent item (kind 1201) that joined
 /// a thread. A client without a thread view ignores it and quotes
 /// `reply_to_message_id_hex`.
-class TimelineThreadRefFfi {
-  /// The message the thread hangs from.
-  final String rootMessageIdHex;
-
-  /// The message this one answers; the root for a top-level thread message.
-  final String parentMessageIdHex;
-
-  const TimelineThreadRefFfi({
-    required this.rootMessageIdHex,
-    required this.parentMessageIdHex,
-  });
-
-  @override
-  int get hashCode => rootMessageIdHex.hashCode ^ parentMessageIdHex.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is TimelineThreadRefFfi &&
-          runtimeType == other.runtimeType &&
-          rootMessageIdHex == other.rootMessageIdHex &&
-          parentMessageIdHex == other.parentMessageIdHex;
+@freezed
+sealed class TimelineThreadRefFfi with _$TimelineThreadRefFfi {
+  const factory TimelineThreadRefFfi({
+    required String rootMessageIdHex,
+    required String parentMessageIdHex,
+  }) = _TimelineThreadRefFfi;
 }
 
 enum TimelineUpdateTriggerFfi {
@@ -13633,163 +6265,47 @@ enum TimelineUpdateTriggerFfi {
   snapshotRefresh,
 }
 
-class TimelineUserReactionFfi {
-  final String reactionMessageIdHex;
-  final String targetMessageIdHex;
-  final String sender;
-  final String emoji;
-  final int reactedAt;
-
-  const TimelineUserReactionFfi({
-    required this.reactionMessageIdHex,
-    required this.targetMessageIdHex,
-    required this.sender,
-    required this.emoji,
-    required this.reactedAt,
-  });
-
-  @override
-  int get hashCode =>
-      reactionMessageIdHex.hashCode ^
-      targetMessageIdHex.hashCode ^
-      sender.hashCode ^
-      emoji.hashCode ^
-      reactedAt.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is TimelineUserReactionFfi &&
-          runtimeType == other.runtimeType &&
-          reactionMessageIdHex == other.reactionMessageIdHex &&
-          targetMessageIdHex == other.targetMessageIdHex &&
-          sender == other.sender &&
-          emoji == other.emoji &&
-          reactedAt == other.reactedAt;
+@freezed
+sealed class TimelineUserReactionFfi with _$TimelineUserReactionFfi {
+  const factory TimelineUserReactionFfi({
+    required String reactionMessageIdHex,
+    required String targetMessageIdHex,
+    required String sender,
+    required String emoji,
+    required int reactedAt,
+  }) = _TimelineUserReactionFfi;
 }
 
-class TransportFanoutStatusFfi {
-  final String idHex;
-  final int accepted;
-  final int unattempted;
-  final int attemptedFailed;
-  final int policyProhibited;
-  final int requiredAcks;
-  final bool evolutionConfirmed;
-  final int? boundedUntil;
-
-  const TransportFanoutStatusFfi({
-    required this.idHex,
-    required this.accepted,
-    required this.unattempted,
-    required this.attemptedFailed,
-    required this.policyProhibited,
-    required this.requiredAcks,
-    required this.evolutionConfirmed,
-    this.boundedUntil,
-  });
-
-  @override
-  int get hashCode =>
-      idHex.hashCode ^
-      accepted.hashCode ^
-      unattempted.hashCode ^
-      attemptedFailed.hashCode ^
-      policyProhibited.hashCode ^
-      requiredAcks.hashCode ^
-      evolutionConfirmed.hashCode ^
-      boundedUntil.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is TransportFanoutStatusFfi &&
-          runtimeType == other.runtimeType &&
-          idHex == other.idHex &&
-          accepted == other.accepted &&
-          unattempted == other.unattempted &&
-          attemptedFailed == other.attemptedFailed &&
-          policyProhibited == other.policyProhibited &&
-          requiredAcks == other.requiredAcks &&
-          evolutionConfirmed == other.evolutionConfirmed &&
-          boundedUntil == other.boundedUntil;
+@freezed
+sealed class TransportFanoutStatusFfi with _$TransportFanoutStatusFfi {
+  const factory TransportFanoutStatusFfi({
+    required String idHex,
+    required int accepted,
+    required int unattempted,
+    required int attemptedFailed,
+    required int policyProhibited,
+    required int requiredAcks,
+    required bool evolutionConfirmed,
+    int? boundedUntil,
+  }) = _TransportFanoutStatusFfi;
 }
 
 /// A sign-in of this account that this device does not recognize: a fresh,
 /// valid KeyPackage in a slot neither this device nor its device group's
 /// roster knows.
-class UnrecognizedSignInFfi {
-  /// The sign-in's KeyPackage slot as published: 64 lowercase hex
-  /// characters for every well-formed slot. Answers name it by this.
-  final String slotIdHex;
-
-  /// The client name the sign-in reports for itself; empty when it reports
-  /// none. Display only.
-  final String client;
-
-  /// When it appeared, in Unix seconds: its earliest publication this
-  /// device saw, never later than when this device first saw it.
-  final int appearedAt;
-
-  /// When it last refreshed its KeyPackage, in Unix seconds.
-  final int lastSeenAt;
-
-  /// It was signed in before this device was: ask whether the user still
-  /// has it, not whether it was them.
-  final bool beforeThisDevice;
-
-  /// Whether its slot still holds a fresh, valid KeyPackage. It stays
-  /// listed after it signs out.
-  final bool signedIn;
-  final UnrecognizedSignInStateFfi state;
-
-  /// The slot of the device that linked it, when `state` is
-  /// `LinkedElsewhere` and the roster names one; `None` otherwise.
-  final String? linkedBySlotIdHex;
-
-  /// A retained made approval for this slot is missing from this device's
-  /// current settled roster. Does not authenticate its current publication
-  /// or prove permanent loss. False means no affirmative local context.
-  final bool previouslyLinkedHere;
-
-  const UnrecognizedSignInFfi({
-    required this.slotIdHex,
-    required this.client,
-    required this.appearedAt,
-    required this.lastSeenAt,
-    required this.beforeThisDevice,
-    required this.signedIn,
-    required this.state,
-    this.linkedBySlotIdHex,
-    required this.previouslyLinkedHere,
-  });
-
-  @override
-  int get hashCode =>
-      slotIdHex.hashCode ^
-      client.hashCode ^
-      appearedAt.hashCode ^
-      lastSeenAt.hashCode ^
-      beforeThisDevice.hashCode ^
-      signedIn.hashCode ^
-      state.hashCode ^
-      linkedBySlotIdHex.hashCode ^
-      previouslyLinkedHere.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is UnrecognizedSignInFfi &&
-          runtimeType == other.runtimeType &&
-          slotIdHex == other.slotIdHex &&
-          client == other.client &&
-          appearedAt == other.appearedAt &&
-          lastSeenAt == other.lastSeenAt &&
-          beforeThisDevice == other.beforeThisDevice &&
-          signedIn == other.signedIn &&
-          state == other.state &&
-          linkedBySlotIdHex == other.linkedBySlotIdHex &&
-          previouslyLinkedHere == other.previouslyLinkedHere;
+@freezed
+sealed class UnrecognizedSignInFfi with _$UnrecognizedSignInFfi {
+  const factory UnrecognizedSignInFfi({
+    required String slotIdHex,
+    required String client,
+    required int appearedAt,
+    required int lastSeenAt,
+    required bool beforeThisDevice,
+    required bool signedIn,
+    required UnrecognizedSignInStateFfi state,
+    String? linkedBySlotIdHex,
+    required bool previouslyLinkedHere,
+  }) = _UnrecognizedSignInFfi;
 }
 
 enum UnrecognizedSignInStateFfi {
@@ -13810,82 +6326,28 @@ enum UnrecognizedSignInStateFfi {
 
 enum UsageDiagnosticsDecisionFfi { acceptanceRequired, declined, granted }
 
-class UsageDiagnosticsSettingsFfi {
-  final UsageDiagnosticsDecisionFfi decision;
-  final String policyRevision;
-  final String registryRevision;
-  final int updatedAtMs;
-  final bool previouslyEnabled;
-
-  const UsageDiagnosticsSettingsFfi({
-    required this.decision,
-    required this.policyRevision,
-    required this.registryRevision,
-    required this.updatedAtMs,
-    required this.previouslyEnabled,
-  });
-
-  @override
-  int get hashCode =>
-      decision.hashCode ^
-      policyRevision.hashCode ^
-      registryRevision.hashCode ^
-      updatedAtMs.hashCode ^
-      previouslyEnabled.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is UsageDiagnosticsSettingsFfi &&
-          runtimeType == other.runtimeType &&
-          decision == other.decision &&
-          policyRevision == other.policyRevision &&
-          registryRevision == other.registryRevision &&
-          updatedAtMs == other.updatedAtMs &&
-          previouslyEnabled == other.previouslyEnabled;
+@freezed
+sealed class UsageDiagnosticsSettingsFfi with _$UsageDiagnosticsSettingsFfi {
+  const factory UsageDiagnosticsSettingsFfi({
+    required UsageDiagnosticsDecisionFfi decision,
+    required String policyRevision,
+    required String registryRevision,
+    required int updatedAtMs,
+    required bool previouslyEnabled,
+  }) = _UsageDiagnosticsSettingsFfi;
 }
 
-class UsageDiagnosticsStatusFfi {
-  final UsageDiagnosticsDecisionFfi consent;
-  final DiagnosticsExporterStatusFfi telemetry;
-  final DiagnosticsExporterStatusFfi productAnalytics;
-  final int queuedEvents;
-  final int droppedEvents;
-  final int acceptedBatches;
-  final int failedBatches;
-
-  const UsageDiagnosticsStatusFfi({
-    required this.consent,
-    required this.telemetry,
-    required this.productAnalytics,
-    required this.queuedEvents,
-    required this.droppedEvents,
-    required this.acceptedBatches,
-    required this.failedBatches,
-  });
-
-  @override
-  int get hashCode =>
-      consent.hashCode ^
-      telemetry.hashCode ^
-      productAnalytics.hashCode ^
-      queuedEvents.hashCode ^
-      droppedEvents.hashCode ^
-      acceptedBatches.hashCode ^
-      failedBatches.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is UsageDiagnosticsStatusFfi &&
-          runtimeType == other.runtimeType &&
-          consent == other.consent &&
-          telemetry == other.telemetry &&
-          productAnalytics == other.productAnalytics &&
-          queuedEvents == other.queuedEvents &&
-          droppedEvents == other.droppedEvents &&
-          acceptedBatches == other.acceptedBatches &&
-          failedBatches == other.failedBatches;
+@freezed
+sealed class UsageDiagnosticsStatusFfi with _$UsageDiagnosticsStatusFfi {
+  const factory UsageDiagnosticsStatusFfi({
+    required UsageDiagnosticsDecisionFfi consent,
+    required DiagnosticsExporterStatusFfi telemetry,
+    required DiagnosticsExporterStatusFfi productAnalytics,
+    required int queuedEvents,
+    required int droppedEvents,
+    required int acceptedBatches,
+    required int failedBatches,
+  }) = _UsageDiagnosticsStatusFfi;
 }
 
 /// One person the search found.
@@ -13895,250 +6357,69 @@ class UsageDiagnosticsStatusFfi {
 /// Radius 255 means no relationship has been established for this result yet;
 /// a later update may supply a graph radius. Cached public profiles can come
 /// from any connected account without inheriting that account's relationships.
-class UserDirectorySearchResultFfi {
-  final String accountIdHex;
-  final String npub;
-  final int radius;
-
-  /// Direct follow of the selected searcher; radius 1 alone is insufficient.
-  final bool isFollowedBySearcher;
-  final MatchedFieldFfi matchedField;
-  final MatchQualityFfi matchQuality;
-
-  /// Rank supplied by an off-graph discovery provider.
-  final double? providerRank;
-  final UserProfileMetadataFfi? profile;
-
-  const UserDirectorySearchResultFfi({
-    required this.accountIdHex,
-    required this.npub,
-    required this.radius,
-    required this.isFollowedBySearcher,
-    required this.matchedField,
-    required this.matchQuality,
-    this.providerRank,
-    this.profile,
-  });
-
-  @override
-  int get hashCode =>
-      accountIdHex.hashCode ^
-      npub.hashCode ^
-      radius.hashCode ^
-      isFollowedBySearcher.hashCode ^
-      matchedField.hashCode ^
-      matchQuality.hashCode ^
-      providerRank.hashCode ^
-      profile.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is UserDirectorySearchResultFfi &&
-          runtimeType == other.runtimeType &&
-          accountIdHex == other.accountIdHex &&
-          npub == other.npub &&
-          radius == other.radius &&
-          isFollowedBySearcher == other.isFollowedBySearcher &&
-          matchedField == other.matchedField &&
-          matchQuality == other.matchQuality &&
-          providerRank == other.providerRank &&
-          profile == other.profile;
+@freezed
+sealed class UserDirectorySearchResultFfi with _$UserDirectorySearchResultFfi {
+  const factory UserDirectorySearchResultFfi({
+    required String accountIdHex,
+    required String npub,
+    required int radius,
+    required bool isFollowedBySearcher,
+    required MatchedFieldFfi matchedField,
+    required MatchQualityFfi matchQuality,
+    double? providerRank,
+    UserProfileMetadataFfi? profile,
+  }) = _UserDirectorySearchResultFfi;
 }
 
 /// The account's own kind-10030 emoji list, read for suggestions.
-class UserEmojiListFfi {
-  /// Absent when no relay returned a list.
-  final String? eventIdHex;
-  final int? createdAt;
-
-  /// The list's loose emoji as an installable set.
-  final EmojiSetFfi? ownEmoji;
-  final List<EmojiSetFfi> sets;
-  final List<String> missingSetCoordinates;
-  final bool complete;
-
-  const UserEmojiListFfi({
-    this.eventIdHex,
-    this.createdAt,
-    this.ownEmoji,
-    required this.sets,
-    required this.missingSetCoordinates,
-    required this.complete,
-  });
-
-  @override
-  int get hashCode =>
-      eventIdHex.hashCode ^
-      createdAt.hashCode ^
-      ownEmoji.hashCode ^
-      sets.hashCode ^
-      missingSetCoordinates.hashCode ^
-      complete.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is UserEmojiListFfi &&
-          runtimeType == other.runtimeType &&
-          eventIdHex == other.eventIdHex &&
-          createdAt == other.createdAt &&
-          ownEmoji == other.ownEmoji &&
-          sets == other.sets &&
-          missingSetCoordinates == other.missingSetCoordinates &&
-          complete == other.complete;
+@freezed
+sealed class UserEmojiListFfi with _$UserEmojiListFfi {
+  const factory UserEmojiListFfi({
+    String? eventIdHex,
+    int? createdAt,
+    EmojiSetFfi? ownEmoji,
+    required List<EmojiSetFfi> sets,
+    required List<String> missingSetCoordinates,
+    required bool complete,
+  }) = _UserEmojiListFfi;
 }
 
-class UserProfileMetadataFfi {
-  final String? name;
-  final String? displayName;
-  final String? about;
-  final String? picture;
-  final String? banner;
-  final String? nip05;
-  final String? lud16;
-
-  const UserProfileMetadataFfi({
-    this.name,
-    this.displayName,
-    this.about,
-    this.picture,
-    this.banner = null,
-    this.nip05,
-    this.lud16,
-  });
-
-  @override
-  int get hashCode =>
-      name.hashCode ^
-      displayName.hashCode ^
-      about.hashCode ^
-      picture.hashCode ^
-      banner.hashCode ^
-      nip05.hashCode ^
-      lud16.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is UserProfileMetadataFfi &&
-          runtimeType == other.runtimeType &&
-          name == other.name &&
-          displayName == other.displayName &&
-          about == other.about &&
-          picture == other.picture &&
-          banner == other.banner &&
-          nip05 == other.nip05 &&
-          lud16 == other.lud16;
+@freezed
+sealed class UserProfileMetadataFfi with _$UserProfileMetadataFfi {
+  const factory UserProfileMetadataFfi({
+    String? name,
+    String? displayName,
+    String? about,
+    String? picture,
+    @Default(null) String? banner,
+    String? nip05,
+    String? lud16,
+  }) = _UserProfileMetadataFfi;
 }
 
 /// One incremental step of a running search.
-class UserSearchUpdateFfi {
-  final SearchUpdateTriggerFfi trigger;
-
-  /// New identities, sorted within this batch. Cache, provider, and graph
-  /// sources arrive independently. Merge by account id and re-sort after
-  /// applying `updated_results` as replacements.
-  final List<UserDirectorySearchResultFfi> newResults;
-
-  /// Replace existing rows with these values, matching by account id.
-  final List<UserDirectorySearchResultFfi> updatedResults;
-
-  /// Unique person count; replacements do not increment it.
-  final int totalResultCount;
-
-  const UserSearchUpdateFfi({
-    required this.trigger,
-    required this.newResults,
-    required this.updatedResults,
-    required this.totalResultCount,
-  });
-
-  @override
-  int get hashCode =>
-      trigger.hashCode ^
-      newResults.hashCode ^
-      updatedResults.hashCode ^
-      totalResultCount.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is UserSearchUpdateFfi &&
-          runtimeType == other.runtimeType &&
-          trigger == other.trigger &&
-          newResults == other.newResults &&
-          updatedResults == other.updatedResults &&
-          totalResultCount == other.totalResultCount;
+@freezed
+sealed class UserSearchUpdateFfi with _$UserSearchUpdateFfi {
+  const factory UserSearchUpdateFfi({
+    required SearchUpdateTriggerFfi trigger,
+    required List<UserDirectorySearchResultFfi> newResults,
+    required List<UserDirectorySearchResultFfi> updatedResults,
+    required int totalResultCount,
+  }) = _UserSearchUpdateFfi;
 }
 
 /// Structured result of `signOutAndWipe`. Every stage of the destructive
 /// sign-out is reported independently so the app can render progress and a
 /// partial-failure sheet.
-class WipeOutcomeFfi {
-  /// Active MLS groups whose member Leave completed its submission.
-  /// Queued member Leaves appear in group_leave_failures.
-  /// An admin Leave or an already pending Leave counts once the device
-  /// sees its removal. A peer must commit a member's SelfRemove to remove it.
-  /// Chats already removed from this device or disbanded are skipped.
-  /// Local cleanup still runs when a group leave is unfinished.
-  final int groupsLeft;
-
-  /// Per-group leave failures. Best-effort: the wipe does not abort on these.
-  final List<GroupLeaveFailureFfi> groupLeaveFailures;
-
-  /// `1` when a relay accepted the deletion of this device's KeyPackage
-  /// slot, otherwise `0`.
-  final int keyPackagesDeleted;
-
-  /// KeyPackage slot deletion failures.
-  final List<RelayFailureFfi> keyPackageFailures;
-
-  /// Local cleanup (MLS DB, media cache, SQL row, secret-store nsec) result.
-  final LocalCleanupReportFfi localCleanup;
-
-  /// Chats this device did not leave itself because another of the
-  /// account's devices takes it out of them: it signed out through its
-  /// siblings.
-  final int groupsLeftToSiblings;
-
-  /// This device could not ask its siblings to take it out within about 30
-  /// seconds, so it tried to leave every chat itself; one it could not
-  /// leave is in `group_leave_failures`. Tell the user its other devices
-  /// could not be asked: they may still list it until the user removes it
-  /// from one of them.
-  final bool siblingsNotReached;
-
-  const WipeOutcomeFfi({
-    required this.groupsLeft,
-    required this.groupLeaveFailures,
-    required this.keyPackagesDeleted,
-    required this.keyPackageFailures,
-    required this.localCleanup,
-    required this.groupsLeftToSiblings,
-    required this.siblingsNotReached,
-  });
-
-  @override
-  int get hashCode =>
-      groupsLeft.hashCode ^
-      groupLeaveFailures.hashCode ^
-      keyPackagesDeleted.hashCode ^
-      keyPackageFailures.hashCode ^
-      localCleanup.hashCode ^
-      groupsLeftToSiblings.hashCode ^
-      siblingsNotReached.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is WipeOutcomeFfi &&
-          runtimeType == other.runtimeType &&
-          groupsLeft == other.groupsLeft &&
-          groupLeaveFailures == other.groupLeaveFailures &&
-          keyPackagesDeleted == other.keyPackagesDeleted &&
-          keyPackageFailures == other.keyPackageFailures &&
-          localCleanup == other.localCleanup &&
-          groupsLeftToSiblings == other.groupsLeftToSiblings &&
-          siblingsNotReached == other.siblingsNotReached;
+@freezed
+sealed class WipeOutcomeFfi with _$WipeOutcomeFfi {
+  const factory WipeOutcomeFfi({
+    required int groupsLeft,
+    required List<GroupLeaveFailureFfi> groupLeaveFailures,
+    required int keyPackagesDeleted,
+    required List<RelayFailureFfi> keyPackageFailures,
+    required LocalCleanupReportFfi localCleanup,
+    required int groupsLeftToSiblings,
+    required bool siblingsNotReached,
+  }) = _WipeOutcomeFfi;
 }

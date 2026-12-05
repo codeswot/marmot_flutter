@@ -253,20 +253,11 @@ Two more calls belong here:
 - `marmotDeploymentNeutral()` has no services and the keychain service `org.marmot-protocol.mdk`. The quick start uses it. New groups are text-only until you add media servers.
 - `marmotDeploymentWhiteNoise()` is White Noise's. White Noise apps use it. Don't ship another app on it unchanged: on macOS, Linux and Windows the OS keychain is per user, not per app, so two apps with the same `keychainService` read and write the same entries.
 
-Give your app its own keychain service. flutter_rust_bridge records have no `copyWith`, so copy the preset field by field:
+Give your app its own keychain service. Records have `copyWith`:
 
 ```dart
-final neutral = marmotDeploymentNeutral();
-final deployment = MarmotDeploymentFfi(
-  recoveryOperatedRelays: neutral.recoveryOperatedRelays,
-  discoveryIndexerRelays: neutral.discoveryIndexerRelays,
-  newGroupMediaEndpoints: neutral.newGroupMediaEndpoints,
-  groupImageEndpoint: neutral.groupImageEndpoint,
-  profileImageEndpoint: neutral.profileImageEndpoint,
-  openRanking: neutral.openRanking,
-  moderationLabelNamespace: neutral.moderationLabelNamespace,
+final deployment = marmotDeploymentNeutral().copyWith(
   keychainService: 'com.example.my_app',
-  relayEventLimits: neutral.relayEventLimits,
 );
 ```
 

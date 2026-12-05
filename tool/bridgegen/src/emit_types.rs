@@ -385,7 +385,12 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
             TypeRule::Mirror => {
                 writeln!(b, "\npub use {up};").unwrap();
                 docs(b, "", &r.docstring);
-                writeln!(b, "#[frb(mirror({}))]\npub struct _{} {{", r.name, r.name).unwrap();
+                writeln!(
+                    b,
+                    "#[frb(mirror({}))]\n#[frb(dart_metadata = (\"freezed\"))]\npub struct _{} {{",
+                    r.name, r.name
+                )
+                .unwrap();
                 fields(
                     b,
                     &r.name,
@@ -401,7 +406,13 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
                 writeln!(b).unwrap();
                 docs(b, "", &r.docstring);
                 // Without it frb turns a struct with an opaque field into an opaque handle itself.
-                writeln!(b, "#[frb(non_opaque)]\npub struct {} {{", r.name).unwrap();
+                // freezed gives the Dart record `copyWith`, as Kotlin's data classes have `copy`.
+                writeln!(
+                    b,
+                    "#[frb(non_opaque)]\n#[frb(dart_metadata = (\"freezed\"))]\npub struct {} {{",
+                    r.name
+                )
+                .unwrap();
                 fields(
                     b,
                     &r.name,

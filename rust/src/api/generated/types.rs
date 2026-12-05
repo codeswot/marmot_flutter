@@ -6,6 +6,7 @@ use crate::frb_generated::RustAutoOpaque;
 use super::objects::{AccountAttachmentCursor, AccountAttachmentVersion, AttachmentHistoryCursor, AttachmentHistoryVersion, ChatListDraftVersionFfi, ChatStorageCursor, MessageDraftRevisionFfi, RetainedAttachmentsCursor};
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct AccountAttachmentEntryFfi {
     pub metadata_limited: bool,
     pub group_id_hex: String,
@@ -23,6 +24,7 @@ impl From<upstream::AccountAttachmentEntryFfi> for AccountAttachmentEntryFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct AccountAttachmentPageFfi {
     pub entries: Vec<AccountAttachmentEntryFfi>,
     pub version: AccountAttachmentVersion,
@@ -44,6 +46,7 @@ impl From<upstream::AccountAttachmentPageFfi> for AccountAttachmentPageFfi {
 
 pub use upstream::AccountAttachmentQueryFfi;
 #[frb(mirror(AccountAttachmentQueryFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AccountAttachmentQueryFfi {
     pub groups: Vec<String>,
     pub senders: Vec<String>,
@@ -54,6 +57,7 @@ pub struct _AccountAttachmentQueryFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct AccountAttentionEntryFfi {
     pub account_id_hex: String,
     pub state: AccountAttentionStateFfi,
@@ -69,6 +73,7 @@ impl From<upstream::AccountAttentionEntryFfi> for AccountAttentionEntryFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct AccountAttentionSnapshotFfi {
     pub subscription_generation: String,
     pub sequence: u64,
@@ -90,6 +95,7 @@ pub use upstream::AccountAttentionTotalFfi;
 /// Pending invitations add one attention-only item each, with no unread messages or mentions.
 /// The application badge is `unread_count + attention_only_conversations`.
 #[frb(mirror(AccountAttentionTotalFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AccountAttentionTotalFfi {
     pub unread_count: u64,
     pub unread_mention_count: u64,
@@ -100,6 +106,7 @@ pub struct _AccountAttentionTotalFfi {
 pub use upstream::AccountDevicesBlockerFfi;
 /// One account that holds account-devices activation back.
 #[frb(mirror(AccountDevicesBlockerFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AccountDevicesBlockerFfi {
     pub account_id_hex: String,
     pub block: AccountDevicesBlockFfi,
@@ -111,6 +118,7 @@ pub use upstream::AccountDevicesReadinessFfi;
 /// when its devices hold it back, and every blocking account only for an
 /// active admin. Never which of an account's devices, or how many.
 #[frb(mirror(AccountDevicesReadinessFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AccountDevicesReadinessFfi {
     /// The group's reason, the same whoever asks.
     pub activation: AccountDevicesActivationFfi,
@@ -123,6 +131,7 @@ pub struct _AccountDevicesReadinessFfi {
 
 pub use upstream::AccountKeyPackageFfi;
 #[frb(mirror(AccountKeyPackageFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AccountKeyPackageFfi {
     pub account_ref: Option<String>,
     pub account_id_hex: String,
@@ -139,6 +148,7 @@ pub struct _AccountKeyPackageFfi {
 pub use upstream::AccountKeyPackageInventoryEntryFfi;
 /// One KeyPackage inventory row plus its typed local provenance.
 #[frb(mirror(AccountKeyPackageInventoryEntryFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AccountKeyPackageInventoryEntryFfi {
     pub record: AccountKeyPackageFfi,
     pub local_state: AccountKeyPackageLocalStateFfi,
@@ -151,6 +161,7 @@ pub use upstream::AccountKeyPackageRelayEventFfi;
 /// superseded events from one validated fetch window. `is_current` is the
 /// winner only among those observed valid events.
 #[frb(mirror(AccountKeyPackageRelayEventFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AccountKeyPackageRelayEventFfi {
     pub account_id_hex: String,
     pub key_package_id: String,
@@ -167,6 +178,7 @@ pub use upstream::AccountRecoveryStatusFfi;
 /// may be incomplete" notice. Re-read on `RecoveryStatusChanged`; the recovery
 /// runner supplies the groups and inbox whose history it is still fetching.
 #[frb(mirror(AccountRecoveryStatusFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AccountRecoveryStatusFfi {
     /// Groups whose history is still being fetched, as lowercase hex group
     /// ids, sorted.
@@ -181,6 +193,7 @@ pub use upstream::AccountRelayHealthFfi;
 /// The account's relay health from its held lists, the relay policy and this
 /// process's inbox checks.
 #[frb(mirror(AccountRelayHealthFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AccountRelayHealthFfi {
     /// Inbox warnings need a published inbox list; `Unknown` raises none.
     pub inbox_list: RelayListPresenceFfi,
@@ -199,6 +212,7 @@ pub struct _AccountRelayHealthFfi {
 
 pub use upstream::AccountRelayListsFfi;
 #[frb(mirror(AccountRelayListsFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AccountRelayListsFfi {
     pub complete: bool,
     pub missing: Vec<MissingRelayListKindFfi>,
@@ -211,6 +225,7 @@ pub struct _AccountRelayListsFfi {
 pub use upstream::AccountRelayWarningFfi;
 /// A problem with the account's relay setup.
 #[frb(mirror(AccountRelayWarningFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AccountRelayWarningFfi {
     pub kind: RelayWarningKindFfi,
     pub severity: RelayWarningSeverityFfi,
@@ -222,6 +237,7 @@ pub struct _AccountRelayWarningFfi {
 
 pub use upstream::AccountSummaryFfi;
 #[frb(mirror(AccountSummaryFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AccountSummaryFfi {
     pub label: String,
     pub account_id_hex: String,
@@ -241,6 +257,7 @@ pub use upstream::AccountUnreadFfi;
 /// chat-list projection without loading a full session/timeline, so accounts
 /// that are not the active/running one are reported too.
 #[frb(mirror(AccountUnreadFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AccountUnreadFfi {
     pub account_id_hex: String,
     /// Unread messages in eligible active, accepted, unarchived conversations.
@@ -264,6 +281,7 @@ pub use upstream::AgentItemFfi;
 /// version's tags, including the ones MDK passes on unread (`native`,
 /// `left_out`, `cut`). Render the item from `item_type` and `fields_json`.
 #[frb(mirror(AgentItemFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AgentItemFfi {
     /// The item's version, from 1.
     pub version: u64,
@@ -296,6 +314,7 @@ pub struct _AgentItemFfi {
 
 pub use upstream::AppBlobEndpointFfi;
 #[frb(mirror(AppBlobEndpointFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AppBlobEndpointFfi {
     pub locator_kind: String,
     pub base_url: String,
@@ -303,6 +322,7 @@ pub struct _AppBlobEndpointFfi {
 
 pub use upstream::AppGroupEncryptedMediaComponentFfi;
 #[frb(mirror(AppGroupEncryptedMediaComponentFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AppGroupEncryptedMediaComponentFfi {
     pub component_id: u32,
     pub component: String,
@@ -316,6 +336,7 @@ pub struct _AppGroupEncryptedMediaComponentFfi {
 
 pub use upstream::AppGroupMemberIdsFfi;
 #[frb(mirror(AppGroupMemberIdsFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AppGroupMemberIdsFfi {
     pub group_id_hex: String,
     pub member_ids_hex: Vec<String>,
@@ -326,6 +347,7 @@ pub use upstream::AppGroupMemberRecordFfi;
 /// One member account. An account with several devices in the group is one
 /// record.
 #[frb(mirror(AppGroupMemberRecordFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AppGroupMemberRecordFfi {
     pub member_id_hex: String,
     pub account: Option<String>,
@@ -338,6 +360,7 @@ pub struct _AppGroupMemberRecordFfi {
 /// MLS-level group state for the conversation's developer/debug view: the
 /// current epoch, live member count, and the app components the group requires.
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct AppGroupMlsStateFfi {
     pub group_id_hex: String,
     pub protocol_profile: AppProtocolProfileFfi,
@@ -390,6 +413,7 @@ impl From<upstream::AppGroupMlsStateFfi> for AppGroupMlsStateFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct AppGroupRecordFfi {
     pub group_id_hex: String,
     pub protocol_profile: AppProtocolProfileFfi,
@@ -485,6 +509,7 @@ impl From<upstream::AppGroupRecordFfi> for AppGroupRecordFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct AppMessageRecordFfi {
     pub message_id_hex: String,
     pub direction: String,
@@ -535,6 +560,7 @@ impl From<upstream::AppMessageRecordFfi> for AppMessageRecordFfi {
 pub use upstream::AppPerformanceOperationSnapshotFfi;
 /// Cumulative counters and duration histogram for one reviewed operation.
 #[frb(mirror(AppPerformanceOperationSnapshotFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AppPerformanceOperationSnapshotFfi {
     /// Operation attempts since process start.
     pub attempts: u64,
@@ -557,6 +583,7 @@ pub use upstream::AppPerformanceSnapshotFfi;
 /// telemetry fails this conversion's exhaustive struct literal until the FFI
 /// surface is reviewed and updated in lockstep.
 #[frb(mirror(AppPerformanceSnapshotFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AppPerformanceSnapshotFfi {
     pub runtime_operations: Vec<RuntimePerformanceSnapshotFfi>,
     pub app_start: AppPerformanceOperationSnapshotFfi,
@@ -654,6 +681,7 @@ pub use upstream::AppQuarantinedGroupFfi;
 /// can present a per-group recovery flow (mdk#426) distinct from healthy
 /// and archived groups, and offer a non-destructive re-hydration retry.
 #[frb(mirror(AppQuarantinedGroupFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AppQuarantinedGroupFfi {
     pub group_id_hex: String,
     pub reason: AppGroupHydrationQuarantineReasonFfi,
@@ -661,6 +689,7 @@ pub struct _AppQuarantinedGroupFfi {
 
 pub use upstream::AttachmentAutomaticPermissionFfi;
 #[frb(mirror(AttachmentAutomaticPermissionFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AttachmentAutomaticPermissionFfi {
     pub images: bool,
     pub videos: bool,
@@ -671,6 +700,7 @@ pub struct _AttachmentAutomaticPermissionFfi {
 pub use upstream::AttachmentBodyRemovalFfi;
 /// Original source-slot identity for evicting host-owned attachment derivatives.
 #[frb(mirror(AttachmentBodyRemovalFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AttachmentBodyRemovalFfi {
     pub group_id_hex: String,
     pub message_id_hex: String,
@@ -683,6 +713,7 @@ pub use upstream::AttachmentBodyRemovalPageFfi;
 /// Bounded durable removal page. Persist `next_cursor` only after processing
 /// removals, or after reconciling the cache when `reset_required` is true.
 #[frb(mirror(AttachmentBodyRemovalPageFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AttachmentBodyRemovalPageFfi {
     pub removals: Vec<AttachmentBodyRemovalFfi>,
     pub next_cursor: String,
@@ -692,6 +723,7 @@ pub struct _AttachmentBodyRemovalPageFfi {
 
 pub use upstream::AttachmentDownloadPolicyFfi;
 #[frb(mirror(AttachmentDownloadPolicyFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AttachmentDownloadPolicyFfi {
     pub automatic: bool,
     pub retained_bytes: u64,
@@ -700,6 +732,7 @@ pub struct _AttachmentDownloadPolicyFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct AttachmentEntryFfi {
     pub message_id_hex: String,
     pub source_message_id_hex: String,
@@ -735,6 +768,7 @@ pub use upstream::AttachmentHandoffFfi;
 /// lease). Pass `path` to the OS surface that needs a file, then call
 /// `release_attachment_handoff` with `lease` when it is done.
 #[frb(mirror(AttachmentHandoffFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AttachmentHandoffFfi {
     /// Opaque lease id for `release_attachment_handoff`.
     pub lease: String,
@@ -750,6 +784,7 @@ pub struct _AttachmentHandoffFfi {
 
 pub use upstream::AttachmentLocalAssetFfi;
 #[frb(mirror(AttachmentLocalAssetFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AttachmentLocalAssetFfi {
     /// None means no readable retained bytes. It does not mean a download is queued.
     /// Opaque, account/store/source-bound locator; do not parse or persist it.
@@ -761,6 +796,7 @@ pub struct _AttachmentLocalAssetFfi {
 
 pub use upstream::AttachmentLocalBytesFfi;
 #[frb(mirror(AttachmentLocalBytesFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AttachmentLocalBytesFfi {
     /// False means discard any partially assembled host result. True with empty
     /// bytes means EOF, including a verified zero-byte attachment.
@@ -770,6 +806,7 @@ pub struct _AttachmentLocalBytesFfi {
 
 pub use upstream::AttachmentLocalTargetFfi;
 #[frb(mirror(AttachmentLocalTargetFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AttachmentLocalTargetFfi {
     pub message_id_hex: String,
     pub source_message_id_hex: String,
@@ -777,6 +814,7 @@ pub struct _AttachmentLocalTargetFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct AttachmentPageFfi {
     pub entries: Vec<AttachmentEntryFfi>,
     pub version: AttachmentHistoryVersion,
@@ -798,6 +836,7 @@ impl From<upstream::AttachmentPageFfi> for AttachmentPageFfi {
 pub use upstream::AttachmentStorageUsageFfi;
 /// Account-wide attachment storage across both body layouts.
 #[frb(mirror(AttachmentStorageUsageFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AttachmentStorageUsageFfi {
     /// Media-store files, each counted once however many attachments share
     /// it.
@@ -828,6 +867,7 @@ pub struct _AttachmentStorageUsageFfi {
 
 pub use upstream::AttachmentTransferSnapshotFfi;
 #[frb(mirror(AttachmentTransferSnapshotFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AttachmentTransferSnapshotFfi {
     /// Complete replacement in target order, including duplicates; at most 64 entries.
     pub items: Vec<AttachmentTransferStatusFfi>,
@@ -835,6 +875,7 @@ pub struct _AttachmentTransferSnapshotFfi {
 
 pub use upstream::AttachmentTransferStatusFfi;
 #[frb(mirror(AttachmentTransferStatusFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AttachmentTransferStatusFfi {
     /// Opaque job reference, usable before bytes are ready. Account/store/source-bound.
     pub reference: Option<String>,
@@ -849,6 +890,7 @@ pub struct _AttachmentTransferStatusFfi {
 pub use upstream::AuditDeliveryBacklogV5Ffi;
 /// Undelivered local v5 audit data, as measured at `observed_at_ms`.
 #[frb(mirror(AuditDeliveryBacklogV5Ffi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AuditDeliveryBacklogV5Ffi {
     pub undelivered_bytes: u64,
     pub undelivered_segments: u64,
@@ -860,6 +902,7 @@ pub struct _AuditDeliveryBacklogV5Ffi {
 
 pub use upstream::AuditDeliveryFailureV5Ffi;
 #[frb(mirror(AuditDeliveryFailureV5Ffi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AuditDeliveryFailureV5Ffi {
     pub kind: AuditDeliveryFailureKindV5Ffi,
     /// The receiver's HTTP status, when it answered.
@@ -871,6 +914,7 @@ pub struct _AuditDeliveryFailureV5Ffi {
 pub use upstream::AuditDeliveryStatusV5Ffi;
 /// Per-account v5 OTLP audit delivery status.
 #[frb(mirror(AuditDeliveryStatusV5Ffi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AuditDeliveryStatusV5Ffi {
     pub account_ref: String,
     pub destination_configured: bool,
@@ -887,6 +931,7 @@ pub struct _AuditDeliveryStatusV5Ffi {
 
 pub use upstream::AuditLogDeleteResultFfi;
 #[frb(mirror(AuditLogDeleteResultFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AuditLogDeleteResultFfi {
     /// `true` when a live recorder was rotated and is already recording to a
     /// fresh file; `false` when the file was simply removed (no live recorder,
@@ -896,6 +941,7 @@ pub struct _AuditLogDeleteResultFfi {
 
 pub use upstream::AuditLogFileFfi;
 #[frb(mirror(AuditLogFileFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AuditLogFileFfi {
     pub account_ref: String,
     pub path: String,
@@ -910,6 +956,7 @@ pub use upstream::AuditLogRetentionFfi;
 /// the oldest sealed segments are deleted only once v5 delivery accepted them,
 /// or when the account has no v5 delivery to wait for.
 #[frb(mirror(AuditLogRetentionFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AuditLogRetentionFfi {
     pub max_age_days: u32,
     pub max_bytes_per_account: u64,
@@ -917,6 +964,7 @@ pub struct _AuditLogRetentionFfi {
 
 pub use upstream::AuditLogSettingsFfi;
 #[frb(mirror(AuditLogSettingsFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AuditLogSettingsFfi {
     pub enabled: bool,
 }
@@ -925,6 +973,7 @@ pub use upstream::AuditLogSourceFfi;
 /// Source metadata recorded in each new audit recorder's `source_context`
 /// row. Every field is optional and trimmed; blank becomes `None`.
 #[frb(mirror(AuditLogSourceFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AuditLogSourceFfi {
     /// System model identifier (for example `iPhone17,3`); never a
     /// user-assigned device name, hostname, or serial number.
@@ -936,6 +985,7 @@ pub struct _AuditLogSourceFfi {
 pub use upstream::AuditLogTrackerUpdateResultV5Ffi;
 /// Result of one manual tracker pass.
 #[frb(mirror(AuditLogTrackerUpdateResultV5Ffi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AuditLogTrackerUpdateResultV5Ffi {
     /// Whether audit logging is enabled.
     pub enabled: bool,
@@ -945,6 +995,7 @@ pub struct _AuditLogTrackerUpdateResultV5Ffi {
 
 pub use upstream::AuditOtlpConfigV5Ffi;
 #[frb(mirror(AuditOtlpConfigV5Ffi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AuditOtlpConfigV5Ffi {
     pub enabled: bool,
     pub destination: Option<String>,
@@ -955,6 +1006,7 @@ pub struct _AuditOtlpConfigV5Ffi {
 
 pub use upstream::AuditOtlpTrackerResultV5Ffi;
 #[frb(mirror(AuditOtlpTrackerResultV5Ffi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AuditOtlpTrackerResultV5Ffi {
     pub accepted_batches: u64,
     pub pending_accounts: u64,
@@ -965,6 +1017,7 @@ pub struct _AuditOtlpTrackerResultV5Ffi {
 
 pub use upstream::AutomaticAttachmentRequestFfi;
 #[frb(mirror(AutomaticAttachmentRequestFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AutomaticAttachmentRequestFfi {
     pub status: AttachmentTransferStatusFfi,
     pub newly_queued: bool,
@@ -972,6 +1025,7 @@ pub struct _AutomaticAttachmentRequestFfi {
 
 pub use upstream::AvatarAssetFfi;
 #[frb(mirror(AvatarAssetFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AvatarAssetFfi {
     pub target: String,
     pub reference: Option<String>,
@@ -983,6 +1037,7 @@ pub struct _AvatarAssetFfi {
 
 pub use upstream::AvatarBytesFfi;
 #[frb(mirror(AvatarBytesFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _AvatarBytesFfi {
     pub reference: String,
     pub availability: AvatarAvailabilityFfi,
@@ -999,6 +1054,7 @@ pub struct _AvatarBytesFfi {
 
 pub use upstream::BackgroundNotificationCollectionFfi;
 #[frb(mirror(BackgroundNotificationCollectionFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _BackgroundNotificationCollectionFfi {
     pub status: NotificationCollectionStatusFfi,
     pub notifications: Vec<NotificationUpdateFfi>,
@@ -1009,6 +1065,7 @@ pub use upstream::BackupHistoryAvailabilityFfi;
 /// Private availability metadata for a current chat, not proof that any
 /// blob remains downloadable or that account history is complete.
 #[frb(mirror(BackupHistoryAvailabilityFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _BackupHistoryAvailabilityFfi {
     pub recovery_public_key_hex: String,
     pub newest_written_at: u64,
@@ -1018,6 +1075,7 @@ pub struct _BackupHistoryAvailabilityFfi {
 pub use upstream::BackupHistorySourceFfi;
 /// Identity of an archive, not proof of original writer/authorship or past membership.
 #[frb(mirror(BackupHistorySourceFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _BackupHistorySourceFfi {
     pub recovery_public_key_hex: String,
     pub backup_id_hex: String,
@@ -1028,6 +1086,7 @@ pub struct _BackupHistorySourceFfi {
 pub use upstream::BackupRestoreStatusFfi;
 /// Aggregate facts, never words, keys, content or a restore receipt.
 #[frb(mirror(BackupRestoreStatusFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _BackupRestoreStatusFfi {
     pub operation: Option<String>,
     pub phase: BackupRestorePhaseFfi,
@@ -1041,6 +1100,7 @@ pub struct _BackupRestoreStatusFfi {
 
 pub use upstream::BackupSettingsFfi;
 #[frb(mirror(BackupSettingsFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _BackupSettingsFfi {
     pub enabled: bool,
     pub this_device_writes: bool,
@@ -1048,6 +1108,7 @@ pub struct _BackupSettingsFfi {
 
 pub use upstream::BlockListSnapshotFfi;
 #[frb(mirror(BlockListSnapshotFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _BlockListSnapshotFfi {
     pub revision: u64,
     pub users: Vec<BlockedUserFfi>,
@@ -1055,6 +1116,7 @@ pub struct _BlockListSnapshotFfi {
 
 pub use upstream::BlockedUserFfi;
 #[frb(mirror(BlockedUserFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _BlockedUserFfi {
     pub public_key: String,
     pub is_private: bool,
@@ -1068,6 +1130,7 @@ pub use upstream::CachedIdentityProjectionFfi;
 /// available. `resolved_name` may come from a local account label and must not
 /// be treated as remote identity.
 #[frb(mirror(CachedIdentityProjectionFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _CachedIdentityProjectionFfi {
     pub requested_id: String,
     pub account_id_hex: Option<String>,
@@ -1081,6 +1144,7 @@ pub use upstream::ChatAttachmentUsageFfi;
 /// chat however many of its attachments share it; content shared with other
 /// chats counts in each.
 #[frb(mirror(ChatAttachmentUsageFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ChatAttachmentUsageFfi {
     pub group_id_hex: String,
     pub bytes: u64,
@@ -1093,6 +1157,7 @@ pub use upstream::ChatClosedToLinkedDevicesFfi;
 /// answer: what an `AccountDevicesOff` chat waits on, `AlreadyEnabled` for the
 /// others.
 #[frb(mirror(ChatClosedToLinkedDevicesFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ChatClosedToLinkedDevicesFfi {
     pub group_id_hex: String,
     pub reason: ChatClosedToLinkedDevicesReasonFfi,
@@ -1102,6 +1167,7 @@ pub struct _ChatClosedToLinkedDevicesFfi {
 /// A held chat whose history from another device is arriving or has
 /// arrived.
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct ChatHistoryImportFfi {
     pub group_id_hex: String,
     pub state: ChatHistoryImportStateFfi,
@@ -1127,6 +1193,7 @@ pub use upstream::ChatListAvatarFfi;
 /// all fields, and `#[uniffi::export(Debug)]` on records requires uniffi
 /// &gt;= 0.29. Host apps must not log this record until that upgrade lands.
 #[frb(mirror(ChatListAvatarFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ChatListAvatarFfi {
     pub image_hash_hex: String,
     pub image_key_hex: String,
@@ -1137,6 +1204,7 @@ pub struct _ChatListAvatarFfi {
 
 pub use upstream::ChatListDraftPreviewFfi;
 #[frb(mirror(ChatListDraftPreviewFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ChatListDraftPreviewFfi {
     pub text: String,
     pub text_truncated: bool,
@@ -1145,6 +1213,7 @@ pub struct _ChatListDraftPreviewFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct ChatListMessagePreviewFfi {
     pub group_system: Option<GroupSystemEventFfi>,
     pub message_id_hex: String,
@@ -1196,6 +1265,7 @@ pub use upstream::ChatListRowActionsFfi;
 /// Advisory row gestures. Starting leave still requires authoritative preflight,
 /// including admin demotion/disband decisions; this is not permission to send SelfRemove.
 #[frb(mirror(ChatListRowActionsFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ChatListRowActionsFfi {
     pub can_mark_read: bool,
     pub can_mark_unread: bool,
@@ -1210,6 +1280,7 @@ pub struct _ChatListRowActionsFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct ChatListRowFfi {
     pub group_id_hex: String,
     pub pinned: bool,
@@ -1325,6 +1396,7 @@ impl From<upstream::ChatListRowFfi> for ChatListRowFfi {
 /// SQL over every chat in the view before paging. The live window, select-all
 /// IDs and revalidation all take it, so list, count and selection agree.
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct ChatListViewQueryFfi {
     pub view: ChatListViewFfi,
     /// The filter as a flat node list. Empty means no filter (the whole view).
@@ -1353,6 +1425,7 @@ impl From<ChatListViewQueryFfi> for upstream::ChatListViewQueryFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct ChatListWindowSnapshotFfi {
     pub subscription_generation: String,
     pub sequence: u64,
@@ -1379,6 +1452,7 @@ impl From<upstream::ChatListWindowSnapshotFfi> for ChatListWindowSnapshotFfi {
 
 pub use upstream::ChatNotificationSettingsFfi;
 #[frb(mirror(ChatNotificationSettingsFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ChatNotificationSettingsFfi {
     pub account_ref: String,
     pub account_id_hex: String,
@@ -1391,6 +1465,7 @@ pub struct _ChatNotificationSettingsFfi {
 pub use upstream::ChatPinStateFfi;
 /// Authoritative device-local order of every currently pinned chat.
 #[frb(mirror(ChatPinStateFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ChatPinStateFfi {
     /// Group ids in normalized zero-based display order.
     pub ordered_group_ids: Vec<String>,
@@ -1399,6 +1474,7 @@ pub struct _ChatPinStateFfi {
 /// Chats by storage, largest first. Continue while `next_cursor` is present;
 /// the last page may be empty.
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct ChatStoragePageFfi {
     pub chats: Vec<ChatAttachmentUsageFfi>,
     pub next_cursor: Option<ChatStorageCursor>,
@@ -1416,6 +1492,7 @@ impl From<upstream::ChatStoragePageFfi> for ChatStoragePageFfi {
 pub use upstream::CompromiseWarningItemFfi;
 /// One thing the open compromise warning gathers.
 #[frb(mirror(CompromiseWarningItemFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _CompromiseWarningItemFfi {
     pub reason: CompromiseWarningReasonFfi,
     /// The KeyPackage slot the item names: the rejected sign-in's, or this
@@ -1432,6 +1509,7 @@ pub struct _CompromiseWarningItemFfi {
 
 pub use upstream::ContentReportFfi;
 #[frb(mirror(ContentReportFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ContentReportFfi {
     pub report_id_hex: String,
     pub message_id_hex: String,
@@ -1445,6 +1523,7 @@ pub struct _ContentReportFfi {
 
 pub use upstream::ContentReportPageFfi;
 #[frb(mirror(ContentReportPageFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ContentReportPageFfi {
     pub reports: Vec<ContentReportFfi>,
     pub next_cursor: Option<String>,
@@ -1452,6 +1531,7 @@ pub struct _ContentReportPageFfi {
 
 pub use upstream::ConversationAnchorOutcomeFfi;
 #[frb(mirror(ConversationAnchorOutcomeFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ConversationAnchorOutcomeFfi {
     pub kind: ConversationAnchorKindFfi,
     pub index: Option<u32>,
@@ -1459,6 +1539,7 @@ pub struct _ConversationAnchorOutcomeFfi {
 
 pub use upstream::ConversationCapabilitiesFfi;
 #[frb(mirror(ConversationCapabilitiesFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ConversationCapabilitiesFfi {
     pub participation: ConversationParticipationFfi,
     pub is_self_admin: bool,
@@ -1475,6 +1556,7 @@ pub struct _ConversationCapabilitiesFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct ConversationHeaderFfi {
     pub selected: ConversationPresentationFfi,
     pub member_count: Option<u64>,
@@ -1504,6 +1586,7 @@ impl From<upstream::ConversationHeaderFfi> for ConversationHeaderFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct ConversationIdentityFfi {
     pub account_id_hex: String,
     pub display_name: String,
@@ -1528,6 +1611,7 @@ impl From<upstream::ConversationIdentityFfi> for ConversationIdentityFfi {
 /// custom-event tags and NIP-30 `emoji` tags on chats are preserved; other typed-row tags use
 /// structured fields and reactions use references.
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct ConversationMessageFfi {
     pub timeline: TimelineMessageRecordFfi,
     pub references: ConversationMessageReferencesFfi,
@@ -1544,6 +1628,7 @@ impl From<upstream::ConversationMessageFfi> for ConversationMessageFfi {
 
 pub use upstream::ConversationMessageReferencesFfi;
 #[frb(mirror(ConversationMessageReferencesFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ConversationMessageReferencesFfi {
     pub message_id_hex: String,
     pub sender: Option<String>,
@@ -1558,6 +1643,7 @@ pub struct _ConversationMessageReferencesFfi {
 
 pub use upstream::ConversationOpenReadStateFfi;
 #[frb(mirror(ConversationOpenReadStateFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ConversationOpenReadStateFfi {
     pub initialized: bool,
     pub last_read_message_id_hex: Option<String>,
@@ -1569,6 +1655,7 @@ pub struct _ConversationOpenReadStateFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct ConversationPresentationFfi {
     pub title: PresentationTextFfi,
     pub avatar: SelectedAvatarFfi,
@@ -1593,6 +1680,7 @@ impl From<upstream::ConversationPresentationFfi> for ConversationPresentationFfi
 
 pub use upstream::ConversationReactionFfi;
 #[frb(mirror(ConversationReactionFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ConversationReactionFfi {
     pub emoji: String,
     pub count: u64,
@@ -1606,6 +1694,7 @@ pub struct _ConversationReactionFfi {
 
 pub use upstream::ConversationReactionsFfi;
 #[frb(mirror(ConversationReactionsFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ConversationReactionsFfi {
     pub total_count: u64,
     pub total_kinds: u64,
@@ -1615,6 +1704,7 @@ pub struct _ConversationReactionsFfi {
 
 pub use upstream::ConversationSystemReferencesFfi;
 #[frb(mirror(ConversationSystemReferencesFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ConversationSystemReferencesFfi {
     pub system_type: String,
     pub actor: Option<String>,
@@ -1623,12 +1713,14 @@ pub struct _ConversationSystemReferencesFfi {
 
 pub use upstream::ConversationWindowRevisionFfi;
 #[frb(mirror(ConversationWindowRevisionFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ConversationWindowRevisionFfi {
     pub generation: String,
     pub sequence: u64,
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct ConversationWindowSnapshotFfi {
     pub revision: ConversationWindowRevisionFfi,
     pub header: ConversationHeaderFfi,
@@ -1662,6 +1754,7 @@ impl From<upstream::ConversationWindowSnapshotFfi> for ConversationWindowSnapsho
 
 pub use upstream::CreateGroupOptionsFfi;
 #[frb(mirror(CreateGroupOptionsFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _CreateGroupOptionsFfi {
     pub description: Option<String>,
     pub initial_image: Option<InitialGroupImageFfi>,
@@ -1672,6 +1765,7 @@ pub struct _CreateGroupOptionsFfi {
 
 /// Canonical create result carrying the exact durable chat-list projection.
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct CreatedGroupFfi {
     pub group_id_hex: String,
     pub chat_list_row: ChatListRowFfi,
@@ -1687,6 +1781,7 @@ impl From<upstream::CreatedGroupFfi> for CreatedGroupFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct DetailedGroupCreationResultFfi {
     pub created: Option<CreatedGroupFfi>,
     pub member_outcomes: Vec<MemberResolutionOutcomeFfi>,
@@ -1704,6 +1799,7 @@ impl From<upstream::DetailedGroupCreationResultFfi> for DetailedGroupCreationRes
 pub use upstream::DeviceGroupMoveSiblingFfi;
 /// Previously linked sibling guidance, never authority to Add or trust it.
 #[frb(mirror(DeviceGroupMoveSiblingFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _DeviceGroupMoveSiblingFfi {
     pub slot_id_hex: String,
     pub label: String,
@@ -1712,6 +1808,7 @@ pub struct _DeviceGroupMoveSiblingFfi {
 
 pub use upstream::DeviceGroupMoveViewFfi;
 #[frb(mirror(DeviceGroupMoveViewFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _DeviceGroupMoveViewFfi {
     pub move_id: String,
     pub state: DeviceGroupMoveStateFfi,
@@ -1722,6 +1819,7 @@ pub struct _DeviceGroupMoveViewFfi {
 pub use upstream::DeviceLinkEmojiFfi;
 /// One emoji of the code.
 #[frb(mirror(DeviceLinkEmojiFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _DeviceLinkEmojiFfi {
     pub emoji: String,
     /// The emoji's English description, for screen readers. Users compare
@@ -1731,6 +1829,7 @@ pub struct _DeviceLinkEmojiFfi {
 
 /// A new sign-in this device can link, as its prompt shows it.
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct DeviceLinkPromptFfi {
     /// Opaque local id that `link_device` and `decline_device_link` take.
     pub prompt_id: String,
@@ -1756,6 +1855,7 @@ impl From<upstream::DeviceLinkPromptFfi> for DeviceLinkPromptFfi {
 /// Linking as this device shows it: its own new-device link, if any, and
 /// the prompts for sign-ins it can link.
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct DeviceLinkSnapshotFfi {
     pub new_device: Option<NewDeviceLinkStateFfi>,
     pub prompts: Vec<DeviceLinkPromptFfi>,
@@ -1784,6 +1884,7 @@ pub use upstream::DirectConversationOptionsFfi;
 /// Founding options for a new direct conversation. They never change a
 /// reused or retried conversation.
 #[frb(mirror(DirectConversationOptionsFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _DirectConversationOptionsFfi {
     /// Disappearing-message retention written into the founding MLS state
     /// and Welcome. Zero disables it and adds no founding capability
@@ -1793,6 +1894,7 @@ pub struct _DirectConversationOptionsFfi {
 
 pub use upstream::DiscardFailedSendResultFfi;
 #[frb(mirror(DiscardFailedSendResultFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _DiscardFailedSendResultFfi {
     pub outcome: DiscardFailedSendOutcomeFfi,
     /// Ciphertext hashes of the discarded send's encrypted media, for purging
@@ -1806,6 +1908,7 @@ pub struct _DiscardFailedSendResultFfi {
 pub use upstream::DurationHistogramBucketFfi;
 /// One fixed-bucket duration histogram bucket.
 #[frb(mirror(DurationHistogramBucketFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _DurationHistogramBucketFfi {
     /// Inclusive upper bound of the bucket, in milliseconds.
     pub upper_bound_ms: u64,
@@ -1817,6 +1920,7 @@ pub use upstream::DurationHistogramSnapshotFfi;
 /// Aggregate duration histogram: counts, bounds, and a saturating
 /// millisecond sum only.
 #[frb(mirror(DurationHistogramSnapshotFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _DurationHistogramSnapshotFfi {
     /// Buckets ordered by ascending upper bound.
     pub buckets: Vec<DurationHistogramBucketFfi>,
@@ -1829,6 +1933,7 @@ pub struct _DurationHistogramSnapshotFfi {
 pub use upstream::EmojiSetAssetFfi;
 /// A validated preview image of one emoji. Not stored.
 #[frb(mirror(EmojiSetAssetFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _EmojiSetAssetFfi {
     pub set_coordinate: String,
     pub shortcode: String,
@@ -1843,6 +1948,7 @@ pub struct _EmojiSetAssetFfi {
 pub use upstream::EmojiSetCoverFfi;
 /// A set's validated cover image (its `image` tag). Not stored.
 #[frb(mirror(EmojiSetCoverFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _EmojiSetCoverFfi {
     pub set_coordinate: String,
     pub mime: String,
@@ -1857,6 +1963,7 @@ pub use upstream::EmojiSetEmojiFfi;
 /// One valid entry of a discovered set. Show `url`'s host to disclose where
 /// images load from; load the image only through `fetch_emoji_set_asset`.
 #[frb(mirror(EmojiSetEmojiFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _EmojiSetEmojiFfi {
     pub shortcode: String,
     pub url: String,
@@ -1866,6 +1973,7 @@ pub use upstream::EmojiSetFfi;
 /// A NIP-51 emoji set (kind 30030), or the account's kind-10030 list read
 /// as the set of its loose emoji (`kind` 10030, empty `identifier`).
 #[frb(mirror(EmojiSetFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _EmojiSetFfi {
     pub coordinate: String,
     pub kind: u16,
@@ -1891,6 +1999,7 @@ pub use upstream::EmojiSetInstallProgressFfi;
 /// until the install has read the stored version. `transferred_bytes`
 /// counts response bytes from image hosts as each download finishes.
 #[frb(mirror(EmojiSetInstallProgressFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _EmojiSetInstallProgressFfi {
     pub completed_emoji: u32,
     pub total_emoji: u32,
@@ -1899,6 +2008,7 @@ pub struct _EmojiSetInstallProgressFfi {
 
 pub use upstream::EmojiSetInstallResultFfi;
 #[frb(mirror(EmojiSetInstallResultFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _EmojiSetInstallResultFfi {
     #[frb(name = "set")]
     pub set: EmojiSetFfi,
@@ -1909,6 +2019,7 @@ pub struct _EmojiSetInstallResultFfi {
 
 pub use upstream::EmojiSetSyncResultFfi;
 #[frb(mirror(EmojiSetSyncResultFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _EmojiSetSyncResultFfi {
     pub discovered: u32,
     pub updated: u32,
@@ -1921,6 +2032,7 @@ pub use upstream::EmojiSkipFfi;
 /// `emoji` tags) is set for entries dropped when the set was read;
 /// `shortcode` is set whenever it is valid.
 #[frb(mirror(EmojiSkipFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _EmojiSkipFfi {
     pub position: Option<u32>,
     pub shortcode: Option<String>,
@@ -1934,6 +2046,7 @@ pub use upstream::ExistingDirectConversationFfi;
 /// true only when MDK policy says this group can be opened instead of creating
 /// another direct conversation with the same peer.
 #[frb(mirror(ExistingDirectConversationFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ExistingDirectConversationFfi {
     pub group_id_hex: String,
     pub reusable: bool,
@@ -1948,6 +2061,7 @@ pub struct _ExistingDirectConversationFfi {
 
 pub use upstream::FollowAvailabilityFfi;
 #[frb(mirror(FollowAvailabilityFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _FollowAvailabilityFfi {
     pub account_id_hex: String,
     pub state: FollowAvailabilityStateFfi,
@@ -1959,6 +2073,7 @@ pub struct _FollowAvailabilityFfi {
 
 pub use upstream::FollowAvailabilityPageFfi;
 #[frb(mirror(FollowAvailabilityPageFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _FollowAvailabilityPageFfi {
     pub rows: Vec<FollowAvailabilityFfi>,
     pub next_cursor: Option<String>,
@@ -1966,6 +2081,7 @@ pub struct _FollowAvailabilityPageFfi {
 
 pub use upstream::FollowAvailabilityRefreshStatusFfi;
 #[frb(mirror(FollowAvailabilityRefreshStatusFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _FollowAvailabilityRefreshStatusFfi {
     pub operation_id: Option<u64>,
     pub phase: FollowAvailabilityRefreshPhaseFfi,
@@ -1981,6 +2097,7 @@ pub struct _FollowAvailabilityRefreshStatusFfi {
 pub use upstream::GroupAppComponentFfi;
 /// Opaque application-owned state. Empty data is present state.
 #[frb(mirror(GroupAppComponentFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _GroupAppComponentFfi {
     pub component_id: u16,
     pub data: Vec<u8>,
@@ -1994,6 +2111,7 @@ pub use upstream::GroupChangeNotDeliveredFfi;
 /// change, the `queued_intent_id_hex` that `QueuedIntentRefused` carried):
 /// tell the user which kind of change failed, in which group, and when.
 #[frb(mirror(GroupChangeNotDeliveredFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _GroupChangeNotDeliveredFfi {
     pub group_id_hex: String,
     /// What `acknowledge_change_not_delivered` takes.
@@ -2017,6 +2135,7 @@ pub use upstream::GroupCommitDeliveryFfi;
 /// oldest one a relay refused, until the refusal is acknowledged, or else the
 /// oldest one still owed. A newer change can be owed to other relays as well.
 #[frb(mirror(GroupCommitDeliveryFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _GroupCommitDeliveryFfi {
     pub group_id_hex: String,
     /// Relays that have not accepted the change yet.
@@ -2035,6 +2154,7 @@ pub struct _GroupCommitDeliveryFfi {
 pub use upstream::GroupCommitRefusedRelayFfi;
 /// A group relay that refused a change of yours for good (mdk#2333).
 #[frb(mirror(GroupCommitRefusedRelayFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _GroupCommitRefusedRelayFfi {
     pub relay_url: String,
     pub cause: GroupCommitRefusalCauseFfi,
@@ -2050,6 +2170,7 @@ pub struct _GroupCommitRefusedRelayFfi {
 /// derived synchronously from those exact returned details, with no await or
 /// queue re-entry between the two projections.
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct GroupConversationSnapshotFfi {
     pub details: GroupDetailsFfi,
     pub management_state: GroupManagementStateFfi,
@@ -2066,12 +2187,14 @@ impl From<upstream::GroupConversationSnapshotFfi> for GroupConversationSnapshotF
 
 pub use upstream::GroupCreationResultFfi;
 #[frb(mirror(GroupCreationResultFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _GroupCreationResultFfi {
     pub group_id_hex: Option<String>,
     pub member_outcomes: Vec<MemberResolutionOutcomeFfi>,
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct GroupDetailsFfi {
     pub group: AppGroupRecordFfi,
     pub members: Vec<GroupMemberDetailsFfi>,
@@ -2090,6 +2213,7 @@ impl From<upstream::GroupDetailsFfi> for GroupDetailsFfi {
 
 pub use upstream::GroupEvolutionStatusFfi;
 #[frb(mirror(GroupEvolutionStatusFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _GroupEvolutionStatusFfi {
     pub id_hex: String,
     pub phase: GroupEvolutionPhaseFfi,
@@ -2099,6 +2223,7 @@ pub struct _GroupEvolutionStatusFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct GroupInviteDeclineResultFfi {
     pub group: AppGroupRecordFfi,
     pub summary: SendSummaryFfi,
@@ -2114,6 +2239,7 @@ impl From<upstream::GroupInviteDeclineResultFfi> for GroupInviteDeclineResultFfi
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct GroupInviteResultFfi {
     pub invite: InviteMembersResultFfi,
     pub details: GroupDetailsFfi,
@@ -2132,6 +2258,7 @@ impl From<upstream::GroupInviteResultFfi> for GroupInviteResultFfi {
 
 pub use upstream::GroupLeaveFailureFfi;
 #[frb(mirror(GroupLeaveFailureFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _GroupLeaveFailureFfi {
     pub group_id_hex: String,
     pub reason: String,
@@ -2139,6 +2266,7 @@ pub struct _GroupLeaveFailureFfi {
 
 pub use upstream::GroupMaintenanceStatusFfi;
 #[frb(mirror(GroupMaintenanceStatusFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _GroupMaintenanceStatusFfi {
     pub group_id_hex: String,
     pub enrolled_at: Option<u64>,
@@ -2152,6 +2280,7 @@ pub struct _GroupMaintenanceStatusFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct GroupManagementStateFfi {
     pub my_account_id_hex: String,
     pub is_self_admin: bool,
@@ -2235,6 +2364,7 @@ impl From<upstream::GroupManagementStateFfi> for GroupManagementStateFfi {
 
 pub use upstream::GroupMemberActionStateFfi;
 #[frb(mirror(GroupMemberActionStateFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _GroupMemberActionStateFfi {
     pub member_id_hex: String,
     pub is_self: bool,
@@ -2248,6 +2378,7 @@ pub use upstream::GroupMemberDetailsFfi;
 /// One member account. An account with several devices in the group is one
 /// entry.
 #[frb(mirror(GroupMemberDetailsFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _GroupMemberDetailsFfi {
     pub member_id_hex: String,
     pub account: Option<String>,
@@ -2262,6 +2393,7 @@ pub struct _GroupMemberDetailsFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct GroupMutationResultFfi {
     pub summary: SendSummaryFfi,
     pub details: GroupDetailsFfi,
@@ -2286,6 +2418,7 @@ pub use upstream::GroupPendingCommitFfi;
 /// which a `GroupChangeNotDeliveredFfi` record reports for a change of yours.
 /// Poll while showing it.
 #[frb(mirror(GroupPendingCommitFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _GroupPendingCommitFfi {
     pub group_id_hex: String,
     /// The commit, which a not-delivered record names if it is given up.
@@ -2314,6 +2447,7 @@ pub struct _GroupPendingCommitFfi {
 
 pub use upstream::GroupPushDebugInfoFfi;
 #[frb(mirror(GroupPushDebugInfoFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _GroupPushDebugInfoFfi {
     pub total_token_count: u32,
     pub active_token_count: u32,
@@ -2326,6 +2460,7 @@ pub struct _GroupPushDebugInfoFfi {
 
 pub use upstream::GroupPushTokenDebugEntryFfi;
 #[frb(mirror(GroupPushTokenDebugEntryFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _GroupPushTokenDebugEntryFfi {
     pub member_id_hex: String,
     pub leaf_index: u32,
@@ -2341,6 +2476,7 @@ pub struct _GroupPushTokenDebugEntryFfi {
 
 pub use upstream::GroupRecoveryStatusFfi;
 #[frb(mirror(GroupRecoveryStatusFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _GroupRecoveryStatusFfi {
     pub group_id_hex: String,
     /// Repeated completed replays failed to restore synchronization; not membership evidence.
@@ -2361,6 +2497,7 @@ pub struct _GroupRecoveryStatusFfi {
 
 pub use upstream::GroupRejoinInvitationFfi;
 #[frb(mirror(GroupRejoinInvitationFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _GroupRejoinInvitationFfi {
     pub welcome_id_hex: String,
     pub welcomer_account_id_hex: String,
@@ -2370,6 +2507,7 @@ pub struct _GroupRejoinInvitationFfi {
 
 pub use upstream::GroupRosterFfi;
 #[frb(mirror(GroupRosterFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _GroupRosterFfi {
     pub group_id_hex: String,
     pub members: Vec<GroupMemberDetailsFfi>,
@@ -2385,6 +2523,7 @@ pub struct _GroupRosterFfi {
 
 pub use upstream::GroupSystemEventFfi;
 #[frb(mirror(GroupSystemEventFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _GroupSystemEventFfi {
     pub provenance: GroupSystemEventProvenanceFfi,
     /// MDK-prepared labels on chat previews; clients own localized wording.
@@ -2408,6 +2547,7 @@ pub struct _GroupSystemEventFfi {
 pub use upstream::HistoryImportSourceFfi;
 /// The device a row or a chat's history was imported from.
 #[frb(mirror(HistoryImportSourceFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _HistoryImportSourceFfi {
     /// The device's roster slot, as `linked_devices` names it.
     pub device_slot_id_hex: String,
@@ -2423,6 +2563,7 @@ pub use upstream::HistoryNoticeFfi;
 /// new evidence re-arms recovery (a later parking is a new notice), when an
 /// explicit repair completes it, or when the user dismisses it.
 #[frb(mirror(HistoryNoticeFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _HistoryNoticeFfi {
     /// Opaque occurrence id (48 lowercase hex characters) for
     /// `dismiss_history_notice`. It changes when recovery re-arms; never
@@ -2439,6 +2580,7 @@ pub struct _HistoryNoticeFfi {
 
 pub use upstream::IdentityCreationResultFfi;
 #[frb(mirror(IdentityCreationResultFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _IdentityCreationResultFfi {
     pub account: AccountSummaryFfi,
     pub profile: UserProfileMetadataFfi,
@@ -2447,6 +2589,7 @@ pub struct _IdentityCreationResultFfi {
 
 pub use upstream::InitialGroupImageFfi;
 #[frb(mirror(InitialGroupImageFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _InitialGroupImageFfi {
     pub plaintext: Vec<u8>,
     pub media_type: String,
@@ -2457,6 +2600,7 @@ pub struct _InitialGroupImageFfi {
 
 pub use upstream::InstalledCustomEmojiAssetFfi;
 #[frb(mirror(InstalledCustomEmojiAssetFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _InstalledCustomEmojiAssetFfi {
     pub emoji: InstalledCustomEmojiFfi,
     pub bytes: Vec<u8>,
@@ -2465,6 +2609,7 @@ pub struct _InstalledCustomEmojiAssetFfi {
 pub use upstream::InstalledCustomEmojiFfi;
 /// One installed emoji for a picker.
 #[frb(mirror(InstalledCustomEmojiFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _InstalledCustomEmojiFfi {
     pub set_coordinate: String,
     pub set_title: Option<String>,
@@ -2484,6 +2629,7 @@ pub struct _InstalledCustomEmojiFfi {
 pub use upstream::InstalledEmojiSetStateFfi;
 /// The installed snapshot of a set.
 #[frb(mirror(InstalledEmojiSetStateFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _InstalledEmojiSetStateFfi {
     /// The set version the snapshot pinned.
     pub event_id_hex: String,
@@ -2504,6 +2650,7 @@ pub struct _InstalledEmojiSetStateFfi {
 /// An account invited and then refused before its commit reached anyone shows
 /// as `Cancelled { Withdrawn }`; check the roster for who is a member.
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct InviteDeliveryFfi {
     pub group_id_hex: String,
     /// The invited account.
@@ -2534,6 +2681,7 @@ impl From<upstream::InviteDeliveryFfi> for InviteDeliveryFfi {
 
 /// One invited device's Welcome. Times are Unix seconds.
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct InviteDeviceDeliveryFfi {
     /// The Welcome's id.
     pub delivery_id_hex: String,
@@ -2566,6 +2714,7 @@ impl From<upstream::InviteDeviceDeliveryFfi> for InviteDeviceDeliveryFfi {
 
 pub use upstream::InviteMembersResultFfi;
 #[frb(mirror(InviteMembersResultFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _InviteMembersResultFfi {
     pub summary: Option<SendSummaryFfi>,
     pub member_outcomes: Vec<MemberResolutionOutcomeFfi>,
@@ -2578,6 +2727,7 @@ pub use upstream::InviteRelayCountsFfi;
 /// rate-limited and auth-required), `unreachable` gave no answer, `untried`
 /// were not tried.
 #[frb(mirror(InviteRelayCountsFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _InviteRelayCountsFfi {
     pub total: u32,
     pub accepted: u32,
@@ -2588,6 +2738,7 @@ pub struct _InviteRelayCountsFfi {
 
 pub use upstream::KeyPackageMaintenanceStatusFfi;
 #[frb(mirror(KeyPackageMaintenanceStatusFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _KeyPackageMaintenanceStatusFfi {
     pub stable_slot_id: String,
     pub phase: MaintenancePhaseFfi,
@@ -2615,6 +2766,7 @@ pub use upstream::LinkChatProgressFfi;
 /// `total` leaves out: its `chats_closed_to_linked_devices` list, less any
 /// that already hold the new device.
 #[frb(mirror(LinkChatProgressFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _LinkChatProgressFfi {
     pub slot_id_hex: String,
     pub on_new_device: bool,
@@ -2628,6 +2780,7 @@ pub use upstream::LinkedDeviceFfi;
 /// One of this account's own devices, as the roster of the device group this
 /// device trusts lists it. Never another account's device.
 #[frb(mirror(LinkedDeviceFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _LinkedDeviceFfi {
     /// The device's KeyPackage slot, 64 lowercase hex characters. Actions on
     /// the device name it by this.
@@ -2668,6 +2821,7 @@ pub struct _LinkedDeviceFfi {
 
 pub use upstream::LocalCleanupReportFfi;
 #[frb(mirror(LocalCleanupReportFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _LocalCleanupReportFfi {
     pub completed: bool,
     pub reason: Option<String>,
@@ -2675,6 +2829,7 @@ pub struct _LocalCleanupReportFfi {
 
 pub use upstream::LocalPushRegistrationDebugFfi;
 #[frb(mirror(LocalPushRegistrationDebugFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _LocalPushRegistrationDebugFfi {
     pub registered: bool,
     pub shareable: bool,
@@ -2686,6 +2841,7 @@ pub struct _LocalPushRegistrationDebugFfi {
 
 pub use upstream::LocalSendAcceptanceFfi;
 #[frb(mirror(LocalSendAcceptanceFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _LocalSendAcceptanceFfi {
     pub client_token: String,
     pub message_id_hex: String,
@@ -2693,6 +2849,7 @@ pub struct _LocalSendAcceptanceFfi {
 
 pub use upstream::MaintenanceObligationFfi;
 #[frb(mirror(MaintenanceObligationFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MaintenanceObligationFfi {
     pub id_hex: String,
     pub trigger: MaintenanceTriggerFfi,
@@ -2712,6 +2869,7 @@ pub struct _MaintenanceObligationFfi {
 
 pub use upstream::MaintenanceRunSummaryFfi;
 #[frb(mirror(MaintenanceRunSummaryFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MaintenanceRunSummaryFfi {
     pub published: u32,
     pub message_ids: Vec<String>,
@@ -2722,6 +2880,7 @@ pub struct _MaintenanceRunSummaryFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct MarkdownDocumentFfi {
     pub blocks: Vec<MarkdownBlockFfi>,
     /// True when the input exceeded the FFI Markdown safety cap and `blocks`
@@ -2743,6 +2902,7 @@ impl From<upstream::MarkdownDocumentFfi> for MarkdownDocumentFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct MarkdownListItemFfi {
     pub blocks: Vec<MarkdownBlockFfi>,
     /// `None` for plain bullets/ordered items, `Some(false)` for `[ ]`,
@@ -2764,12 +2924,14 @@ impl From<upstream::MarkdownListItemFfi> for MarkdownListItemFfi {
 
 pub use upstream::MarkdownNostrEntityFfi;
 #[frb(mirror(MarkdownNostrEntityFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MarkdownNostrEntityFfi {
     pub hrp: MarkdownNostrHrpFfi,
     pub bech32: String,
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct MarkdownTableCellFfi {
     pub inlines: Vec<MarkdownInlineFfi>,
 }
@@ -2787,6 +2949,7 @@ pub use upstream::MarmotDeploymentFfi;
 /// [`marmot_deployment_white_noise`] or [`marmot_deployment_neutral`] and
 /// change what differs. Blank values count as unset.
 #[frb(mirror(MarmotDeploymentFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MarmotDeploymentFfi {
     /// Relays this deployment operates. A route's history certifies once its
     /// operated relays finish a full comparison; a route with none requires
@@ -2829,6 +2992,7 @@ pub struct _MarmotDeploymentFfi {
 /// Omitted labels stay untagged; omitted secret storage uses the platform
 /// keychain under the deployment's keychain service.
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct MarmotOptions {
     #[frb(default = "null")]
     pub relay_policy: Option<RelayPolicyFfi>,
@@ -2879,6 +3043,7 @@ impl From<MarmotOptions> for upstream::MarmotOptions {
 
 pub use upstream::MediaAttachmentReferenceFfi;
 #[frb(mirror(MediaAttachmentReferenceFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MediaAttachmentReferenceFfi {
     pub locators: Vec<MediaLocatorFfi>,
     pub ciphertext_sha256: String,
@@ -2900,6 +3065,7 @@ pub use upstream::MediaAttachmentRejectionFfi;
 /// Why one attachment was rejected. `detail` is privacy-safe presentation text
 /// from the shared parser; it never echoes tag content.
 #[frb(mirror(MediaAttachmentRejectionFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MediaAttachmentRejectionFfi {
     pub kind: MediaAttachmentRejectionKindFfi,
     pub detail: String,
@@ -2907,6 +3073,7 @@ pub struct _MediaAttachmentRejectionFfi {
 
 pub use upstream::MediaDownloadResultFfi;
 #[frb(mirror(MediaDownloadResultFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MediaDownloadResultFfi {
     pub plaintext: Vec<u8>,
     pub file_name: String,
@@ -2920,6 +3087,7 @@ pub use upstream::MediaFileUploadAttachmentRequestFfi;
 /// media store before any upload and never enters message tags. `expected_size`, when set, must equal
 /// the opened file's length. Debug output omits every field.
 #[frb(mirror(MediaFileUploadAttachmentRequestFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MediaFileUploadAttachmentRequestFfi {
     pub source_path: String,
     pub expected_size: Option<u64>,
@@ -2933,6 +3101,7 @@ pub use upstream::MediaFileUploadRequestFfi;
 /// File-backed counterpart of `MediaUploadRequestFfi`, bounded by
 /// `max_file_media_ciphertext_bytes()` per batch.
 #[frb(mirror(MediaFileUploadRequestFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MediaFileUploadRequestFfi {
     pub attachments: Vec<MediaFileUploadAttachmentRequestFfi>,
     pub caption: Option<String>,
@@ -2945,6 +3114,7 @@ pub struct _MediaFileUploadRequestFfi {
 
 pub use upstream::MediaLocatorFfi;
 #[frb(mirror(MediaLocatorFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MediaLocatorFfi {
     pub kind: String,
     pub value: String,
@@ -2952,6 +3122,7 @@ pub struct _MediaLocatorFfi {
 
 pub use upstream::MediaRecordFfi;
 #[frb(mirror(MediaRecordFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MediaRecordFfi {
     pub message_id_hex: String,
     /// Position among the source message's `imeta` tags, rejected siblings
@@ -2970,6 +3141,7 @@ pub struct _MediaRecordFfi {
 
 pub use upstream::MediaUploadAttachmentRequestFfi;
 #[frb(mirror(MediaUploadAttachmentRequestFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MediaUploadAttachmentRequestFfi {
     pub file_name: String,
     pub media_type: String,
@@ -2980,6 +3152,7 @@ pub struct _MediaUploadAttachmentRequestFfi {
 
 pub use upstream::MediaUploadAttachmentResultFfi;
 #[frb(mirror(MediaUploadAttachmentResultFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MediaUploadAttachmentResultFfi {
     pub reference: MediaAttachmentReferenceFfi,
     pub encrypted_size_bytes: u64,
@@ -2987,6 +3160,7 @@ pub struct _MediaUploadAttachmentResultFfi {
 
 pub use upstream::MediaUploadRequestFfi;
 #[frb(mirror(MediaUploadRequestFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MediaUploadRequestFfi {
     pub attachments: Vec<MediaUploadAttachmentRequestFfi>,
     pub caption: Option<String>,
@@ -2999,6 +3173,7 @@ pub struct _MediaUploadRequestFfi {
 
 pub use upstream::MediaUploadResultFfi;
 #[frb(mirror(MediaUploadResultFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MediaUploadResultFfi {
     pub attachments: Vec<MediaUploadAttachmentResultFfi>,
     pub sent: Option<SendSummaryFfi>,
@@ -3006,6 +3181,7 @@ pub struct _MediaUploadResultFfi {
 
 pub use upstream::MediaUploadSubmissionFfi;
 #[frb(mirror(MediaUploadSubmissionFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MediaUploadSubmissionFfi {
     pub upload: MediaUploadResultFfi,
     pub acceptance: Option<LocalSendAcceptanceFfi>,
@@ -3013,6 +3189,7 @@ pub struct _MediaUploadSubmissionFfi {
 
 pub use upstream::MemberKeyPackagePrewarmSummaryFfi;
 #[frb(mirror(MemberKeyPackagePrewarmSummaryFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MemberKeyPackagePrewarmSummaryFfi {
     pub requested_members: u64,
     pub unique_members: u64,
@@ -3022,6 +3199,7 @@ pub struct _MemberKeyPackagePrewarmSummaryFfi {
 
 pub use upstream::MemberRefFfi;
 #[frb(mirror(MemberRefFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MemberRefFfi {
     pub member_ref: String,
     pub account_id_hex: String,
@@ -3030,6 +3208,7 @@ pub struct _MemberRefFfi {
 
 pub use upstream::MemberResolutionOutcomeFfi;
 #[frb(mirror(MemberResolutionOutcomeFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MemberResolutionOutcomeFfi {
     pub account_id_hex: String,
     pub status: MemberResolutionStatusFfi,
@@ -3039,6 +3218,7 @@ pub struct _MemberResolutionOutcomeFfi {
 pub use upstream::MessageDraftAttachmentFfi;
 /// One fully hydrated draft attachment crossing the host boundary.
 #[frb(mirror(MessageDraftAttachmentFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MessageDraftAttachmentFfi {
     pub id: String,
     pub file_name: String,
@@ -3056,6 +3236,7 @@ pub use upstream::MessageDraftAttachmentFileRequestFfi;
 /// `expected_size`, when set, must equal its length. The metadata is the
 /// same as an inline draft attachment's. Debug output omits every field.
 #[frb(mirror(MessageDraftAttachmentFileRequestFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MessageDraftAttachmentFileRequestFfi {
     pub id: String,
     pub source_path: String,
@@ -3071,6 +3252,7 @@ pub struct _MessageDraftAttachmentFileRequestFfi {
 pub use upstream::MessageDraftAttachmentSummaryFfi;
 /// Attachment metadata for a draft-list preview. Plaintext bytes are omitted.
 #[frb(mirror(MessageDraftAttachmentSummaryFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MessageDraftAttachmentSummaryFfi {
     pub id: String,
     pub file_name: String,
@@ -3081,6 +3263,7 @@ pub struct _MessageDraftAttachmentSummaryFfi {
 pub use upstream::MessageDraftFfi;
 /// One fully hydrated composer draft returned for a selected group.
 #[frb(mirror(MessageDraftFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MessageDraftFfi {
     pub group_id_hex: String,
     pub content: String,
@@ -3094,6 +3277,7 @@ pub use upstream::MessageDraftSummaryFfi;
 /// Metadata-only draft-list row. Use `messageDraft` to hydrate one selected
 /// composer and its attachment plaintext.
 #[frb(mirror(MessageDraftSummaryFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MessageDraftSummaryFfi {
     pub group_id_hex: String,
     pub content: String,
@@ -3108,6 +3292,7 @@ pub use upstream::MessageTagFfi;
 /// `["imeta", …]` media descriptor. Host apps branch on the inner event `kind`
 /// plus these tags instead of a fixed payload enum.
 #[frb(mirror(MessageTagFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _MessageTagFfi {
     pub values: Vec<String>,
 }
@@ -3115,6 +3300,7 @@ pub struct _MessageTagFfi {
 pub use upstream::ModerationReportConfigFfi;
 /// Destination for private moderation reports to the deployment's moderation team.
 #[frb(mirror(ModerationReportConfigFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ModerationReportConfigFfi {
     /// The moderation team's reports key: 64-character hex or `npub`.
     pub recipient_pubkey: String,
@@ -3126,6 +3312,7 @@ pub use upstream::ModerationReportOutcomeFfi;
 /// Result of one moderation report. `AcceptedPending` and `CompletionUnknown` are queued and
 /// retried on catch-up; neither is a failure, and hosts must not resubmit to "fix" them.
 #[frb(mirror(ModerationReportOutcomeFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ModerationReportOutcomeFfi {
     /// Stable local id; a repeat inside the idempotency window returns the same id.
     pub report_id: String,
@@ -3135,6 +3322,7 @@ pub struct _ModerationReportOutcomeFfi {
 pub use upstream::NativeStartupObservationFfi;
 /// Bounded anonymous progress for one operation, including its current migration number.
 #[frb(mirror(NativeStartupObservationFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _NativeStartupObservationFfi {
     pub token: u64,
     pub stage: NativeStartupStageFfi,
@@ -3148,6 +3336,7 @@ pub struct _NativeStartupObservationFfi {
 pub use upstream::NativeStartupSnapshotFfi;
 /// At most 16 active observations and 96 historical entries, independent of database locks.
 #[frb(mirror(NativeStartupSnapshotFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _NativeStartupSnapshotFfi {
     pub enabled: bool,
     pub active: Vec<NativeStartupObservationFfi>,
@@ -3159,6 +3348,7 @@ pub struct _NativeStartupSnapshotFfi {
 pub use upstream::Nip46PermissionsFfi;
 /// Permission snapshot shown to the user before granting signer access.
 #[frb(mirror(Nip46PermissionsFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _Nip46PermissionsFfi {
     pub version: u32,
     pub grants: Vec<String>,
@@ -3167,6 +3357,7 @@ pub struct _Nip46PermissionsFfi {
 pub use upstream::Nip46StatusFfi;
 /// Snapshot without keys, pairing URIs, or signer request payloads.
 #[frb(mirror(Nip46StatusFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _Nip46StatusFfi {
     pub state: Nip46StateFfi,
     pub last_error: Option<Nip46ErrorFfi>,
@@ -3177,6 +3368,7 @@ pub struct _Nip46StatusFfi {
 
 pub use upstream::NotificationSettingsFfi;
 #[frb(mirror(NotificationSettingsFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _NotificationSettingsFfi {
     pub account_ref: String,
     pub account_id_hex: String,
@@ -3186,6 +3378,7 @@ pub struct _NotificationSettingsFfi {
 
 pub use upstream::NotificationUpdateFfi;
 #[frb(mirror(NotificationUpdateFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _NotificationUpdateFfi {
     pub notification_key: String,
     pub conversation_key: String,
@@ -3210,6 +3403,7 @@ pub struct _NotificationUpdateFfi {
 
 pub use upstream::NotificationUserFfi;
 #[frb(mirror(NotificationUserFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _NotificationUserFfi {
     pub account_id_hex: String,
     pub display_name: Option<String>,
@@ -3218,6 +3412,7 @@ pub struct _NotificationUserFfi {
 
 pub use upstream::OnboardingCreatedInboxListFfi;
 #[frb(mirror(OnboardingCreatedInboxListFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _OnboardingCreatedInboxListFfi {
     pub relays: Vec<String>,
     pub event_id: String,
@@ -3226,6 +3421,7 @@ pub struct _OnboardingCreatedInboxListFfi {
 
 pub use upstream::OnboardingDevicePackageFfi;
 #[frb(mirror(OnboardingDevicePackageFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _OnboardingDevicePackageFfi {
     pub slot_id: String,
     pub key_package_ref_hex: Option<String>,
@@ -3244,6 +3440,7 @@ pub struct _OnboardingDevicePackageFfi {
 
 pub use upstream::OnboardingFindingFfi;
 #[frb(mirror(OnboardingFindingFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _OnboardingFindingFfi {
     pub issue: OnboardingIssueFfi,
     pub endpoint: Option<String>,
@@ -3257,6 +3454,7 @@ pub struct _OnboardingFindingFfi {
 
 pub use upstream::OnboardingOptionsFfi;
 #[frb(mirror(OnboardingOptionsFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _OnboardingOptionsFfi {
     pub default_relays: Vec<String>,
     pub discovery_relays: Vec<String>,
@@ -3275,6 +3473,7 @@ pub struct _OnboardingOptionsFfi {
 
 pub use upstream::OnboardingRelayRepairFfi;
 #[frb(mirror(OnboardingRelayRepairFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _OnboardingRelayRepairFfi {
     pub mode: OnboardingRelayRepairModeFfi,
     pub original_event_id: Option<String>,
@@ -3287,6 +3486,7 @@ pub struct _OnboardingRelayRepairFfi {
 
 pub use upstream::OnboardingRelayTagChangeFfi;
 #[frb(mirror(OnboardingRelayTagChangeFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _OnboardingRelayTagChangeFfi {
     pub disposition: OnboardingRelayTagDispositionFfi,
     pub before_index: Option<u64>,
@@ -3301,6 +3501,7 @@ pub struct _OnboardingRelayTagChangeFfi {
 
 pub use upstream::OnboardingRelayTagFfi;
 #[frb(mirror(OnboardingRelayTagFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _OnboardingRelayTagFfi {
     pub fields: Vec<String>,
     pub endpoint: Option<String>,
@@ -3309,6 +3510,7 @@ pub struct _OnboardingRelayTagFfi {
 
 pub use upstream::OnboardingRepairProposalFfi;
 #[frb(mirror(OnboardingRepairProposalFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _OnboardingRepairProposalFfi {
     pub step: OnboardingStepFfi,
     pub revision: u64,
@@ -3327,6 +3529,7 @@ pub struct _OnboardingRepairProposalFfi {
 
 pub use upstream::OnboardingSingleDeviceNoticeFfi;
 #[frb(mirror(OnboardingSingleDeviceNoticeFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _OnboardingSingleDeviceNoticeFfi {
     pub discovery: OnboardingDeviceDiscoveryFfi,
     pub other_packages: Vec<OnboardingDevicePackageFfi>,
@@ -3336,6 +3539,7 @@ pub struct _OnboardingSingleDeviceNoticeFfi {
 
 pub use upstream::OnboardingSnapshotFfi;
 #[frb(mirror(OnboardingSnapshotFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _OnboardingSnapshotFfi {
     pub account_id_hex: String,
     pub recovery_epoch: Option<String>,
@@ -3351,6 +3555,7 @@ pub struct _OnboardingSnapshotFfi {
 
 pub use upstream::OnboardingStepStateFfi;
 #[frb(mirror(OnboardingStepStateFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _OnboardingStepStateFfi {
     pub step: OnboardingStepFfi,
     pub status: OnboardingStatusFfi,
@@ -3363,6 +3568,7 @@ pub use upstream::OpenRankingProviderFfi;
 /// An Open Ranking pubkey-search endpoint and the relays that hydrate its
 /// results into signed kind-0 profiles. With no profile relay the tier is off.
 #[frb(mirror(OpenRankingProviderFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _OpenRankingProviderFfi {
     pub search_endpoint: String,
     pub profile_relays: Vec<String>,
@@ -3375,6 +3581,7 @@ pub use upstream::PendingWelcomeDeliveryFfi;
 /// bookkeeping may miss earlier exposure after a crash or record expiry.
 /// No annotation changes membership or ends the delivery obligation.
 #[frb(mirror(PendingWelcomeDeliveryFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _PendingWelcomeDeliveryFfi {
     pub group_id_hex: String,
     pub message_id_hex: String,
@@ -3385,6 +3592,7 @@ pub struct _PendingWelcomeDeliveryFfi {
 
 pub use upstream::PollOptionResultFfi;
 #[frb(mirror(PollOptionResultFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _PollOptionResultFfi {
     pub id: String,
     pub label: String,
@@ -3393,6 +3601,7 @@ pub struct _PollOptionResultFfi {
 
 pub use upstream::PollProjectionFfi;
 #[frb(mirror(PollProjectionFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _PollProjectionFfi {
     pub question: String,
     pub options: Vec<PollOptionResultFfi>,
@@ -3408,6 +3617,7 @@ pub use upstream::PollVoteFfi;
 /// One voter's effective (latest valid) poll selection; the list sums to the
 /// row's `PollProjectionFfi` tally.
 #[frb(mirror(PollVoteFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _PollVoteFfi {
     pub voter_account_id_hex: String,
     pub option_ids: Vec<String>,
@@ -3418,6 +3628,7 @@ pub struct _PollVoteFfi {
 pub use upstream::PollVotePageFfi;
 /// One page of poll votes ordered by `(voted_at, voter_account_id_hex)`.
 #[frb(mirror(PollVotePageFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _PollVotePageFfi {
     pub votes: Vec<PollVoteFfi>,
     /// More votes follow; pass the last vote's `voted_at` and
@@ -3427,6 +3638,7 @@ pub struct _PollVotePageFfi {
 
 pub use upstream::PreparedGroupImageUploadFfi;
 #[frb(mirror(PreparedGroupImageUploadFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _PreparedGroupImageUploadFfi {
     pub upload_id: String,
     pub state: PreparedGroupImageUploadStateFfi,
@@ -3437,12 +3649,14 @@ pub struct _PreparedGroupImageUploadFfi {
 
 pub use upstream::PresentationVersionFfi;
 #[frb(mirror(PresentationVersionFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _PresentationVersionFfi {
     pub account_store_epoch: Vec<u8>,
     pub revision: u64,
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct PresentedChatListSnapshotFfi {
     pub rows: Vec<PresentedChatRowFfi>,
     pub presentation_version: PresentationVersionFfi,
@@ -3458,6 +3672,7 @@ impl From<upstream::PresentedChatListSnapshotFfi> for PresentedChatListSnapshotF
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct PresentedChatListUpdateFfi {
     pub subscription_generation: String,
     pub sequence: u64,
@@ -3475,6 +3690,7 @@ impl From<upstream::PresentedChatListUpdateFfi> for PresentedChatListUpdateFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct PresentedChatRowFfi {
     pub draft_version: Option<ChatListDraftVersionFfi>,
     pub preview: SelectedChatPreviewFfi,
@@ -3499,6 +3715,7 @@ impl From<upstream::PresentedChatRowFfi> for PresentedChatRowFfi {
 
 pub use upstream::ProductAnalyticsMetadataFfi;
 #[frb(mirror(ProductAnalyticsMetadataFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ProductAnalyticsMetadataFfi {
     pub app_version: String,
     pub os_family: String,
@@ -3511,6 +3728,7 @@ pub struct _ProductAnalyticsMetadataFfi {
 
 pub use upstream::ProductAnalyticsRuntimeConfigFfi;
 #[frb(mirror(ProductAnalyticsRuntimeConfigFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ProductAnalyticsRuntimeConfigFfi {
     pub events_endpoint: Option<String>,
     pub app_key: Option<String>,
@@ -3523,6 +3741,7 @@ pub struct _ProductAnalyticsRuntimeConfigFfi {
 
 pub use upstream::ProductEventFfi;
 #[frb(mirror(ProductEventFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ProductEventFfi {
     pub name: String,
     pub properties: Vec<ProductEventPropertyFfi>,
@@ -3530,6 +3749,7 @@ pub struct _ProductEventFfi {
 
 pub use upstream::ProductEventPropertyFfi;
 #[frb(mirror(ProductEventPropertyFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ProductEventPropertyFfi {
     pub name: String,
     pub value: String,
@@ -3537,6 +3757,7 @@ pub struct _ProductEventPropertyFfi {
 
 pub use upstream::ProductEventSchemaFfi;
 #[frb(mirror(ProductEventSchemaFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ProductEventSchemaFfi {
     pub name: String,
     pub mode: ProductEventModeFfi,
@@ -3545,6 +3766,7 @@ pub struct _ProductEventSchemaFfi {
 
 pub use upstream::ProductPropertySchemaFfi;
 #[frb(mirror(ProductPropertySchemaFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ProductPropertySchemaFfi {
     pub name: String,
     pub kind: ProductPropertyKindFfi,
@@ -3555,6 +3777,7 @@ pub use upstream::PublicEventPreviewFfi;
 /// One result per requested reference. `event_json` and `fetched_at` are set
 /// exactly when `state` is `Present`.
 #[frb(mirror(PublicEventPreviewFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _PublicEventPreviewFfi {
     /// The reference exactly as the caller passed it.
     pub reference: String,
@@ -3567,6 +3790,7 @@ pub struct _PublicEventPreviewFfi {
 
 pub use upstream::PushRegistrationFfi;
 #[frb(mirror(PushRegistrationFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _PushRegistrationFfi {
     pub account_ref: String,
     pub account_id_hex: String,
@@ -3581,6 +3805,7 @@ pub struct _PushRegistrationFfi {
 
 pub use upstream::PushRegistrationShareOutcomeFfi;
 #[frb(mirror(PushRegistrationShareOutcomeFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _PushRegistrationShareOutcomeFfi {
     pub status: PushRegistrationShareStatusFfi,
     pub attempted_groups: u32,
@@ -3591,12 +3816,14 @@ pub struct _PushRegistrationShareOutcomeFfi {
 
 pub use upstream::PushRegistrationSyncResultFfi;
 #[frb(mirror(PushRegistrationSyncResultFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _PushRegistrationSyncResultFfi {
     pub registration: PushRegistrationFfi,
     pub share: PushRegistrationShareOutcomeFfi,
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct ReceivedMessageFfi {
     pub message_id_hex: String,
     pub group_id_hex: String,
@@ -3644,6 +3871,7 @@ pub use upstream::RecoveryWordsFfi;
 /// Shown once. Hosts must clear their own managed copies after confirmation
 /// or cancellation; generated strings are not a secure-buffer API.
 #[frb(mirror(RecoveryWordsFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _RecoveryWordsFfi {
     pub words: Vec<String>,
     /// The two 1-based positions to confirm, in ascending order.
@@ -3653,6 +3881,7 @@ pub struct _RecoveryWordsFfi {
 pub use upstream::RelayEndpointClassificationFfi;
 /// Policy classification for one caller-supplied relay endpoint.
 #[frb(mirror(RelayEndpointClassificationFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _RelayEndpointClassificationFfi {
     pub endpoint: String,
     pub normalized_endpoint: Option<String>,
@@ -3662,6 +3891,7 @@ pub struct _RelayEndpointClassificationFfi {
 pub use upstream::RelayEventLimitFfi;
 /// The largest event, in bytes of serialized event JSON, one relay accepts.
 #[frb(mirror(RelayEventLimitFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _RelayEventLimitFfi {
     pub relay: String,
     pub max_event_bytes: u64,
@@ -3669,6 +3899,7 @@ pub struct _RelayEventLimitFfi {
 
 pub use upstream::RelayFailureFfi;
 #[frb(mirror(RelayFailureFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _RelayFailureFfi {
     pub event_id_hex: String,
     pub reason: String,
@@ -3677,6 +3908,7 @@ pub struct _RelayFailureFfi {
 pub use upstream::RelayHealthFfi;
 /// Live relay-plane connection health for the diagnostics view.
 #[frb(mirror(RelayHealthFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _RelayHealthFfi {
     pub sdk_backed: bool,
     pub total_relays: u32,
@@ -3701,6 +3933,7 @@ pub struct _RelayHealthFfi {
 pub use upstream::RelayHealthRowFfi;
 /// One relay the account's inbox and NIP-65 lists name.
 #[frb(mirror(RelayHealthRowFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _RelayHealthRowFfi {
     /// Canonical URL, matching `account_relay_liveness` rows; an entry that
     /// does not parse appears as published.
@@ -3721,6 +3954,7 @@ pub struct _RelayHealthRowFfi {
 
 pub use upstream::RelayListFfi;
 #[frb(mirror(RelayListFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _RelayListFfi {
     pub kind: u64,
     pub relays: Vec<String>,
@@ -3729,6 +3963,7 @@ pub struct _RelayListFfi {
 pub use upstream::RelayLivenessFfi;
 /// Session-local state of one configured relay. Details can be unavailable.
 #[frb(mirror(RelayLivenessFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _RelayLivenessFfi {
     pub url: String,
     pub status: RelayStatusFfi,
@@ -3738,6 +3973,7 @@ pub struct _RelayLivenessFfi {
 
 pub use upstream::RelayTelemetryResourceFfi;
 #[frb(mirror(RelayTelemetryResourceFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _RelayTelemetryResourceFfi {
     pub service_version: String,
     pub service_instance_id: String,
@@ -3753,6 +3989,7 @@ pub use upstream::RelayTelemetryRuntimeConfigFfi;
 /// `Debug` impl below redacts `authorization_bearer_token` (the OTLP push
 /// credential) so a `{:?}` never prints it.
 #[frb(mirror(RelayTelemetryRuntimeConfigFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _RelayTelemetryRuntimeConfigFfi {
     pub otlp_endpoint: Option<String>,
     pub authorization_bearer_token: Option<String>,
@@ -3761,6 +3998,7 @@ pub struct _RelayTelemetryRuntimeConfigFfi {
 
 pub use upstream::RelayTelemetrySettingsFfi;
 #[frb(mirror(RelayTelemetrySettingsFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _RelayTelemetrySettingsFfi {
     pub export_enabled: bool,
     pub export_interval_seconds: u64,
@@ -3768,6 +4006,7 @@ pub struct _RelayTelemetrySettingsFfi {
 
 pub use upstream::ReportDismissalFfi;
 #[frb(mirror(ReportDismissalFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ReportDismissalFfi {
     pub event_id_hex: String,
     pub admin: String,
@@ -3777,6 +4016,7 @@ pub struct _ReportDismissalFfi {
 
 pub use upstream::ReportDismissalPageFfi;
 #[frb(mirror(ReportDismissalPageFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _ReportDismissalPageFfi {
     pub labels: Vec<ReportDismissalFfi>,
     pub next_cursor: Option<String>,
@@ -3786,6 +4026,7 @@ pub use upstream::RetainedAttachmentSummaryFfi;
 /// One retained attachment. `target` works with `attachment_local_assets`,
 /// `open_attachment_handoff` and removal.
 #[frb(mirror(RetainedAttachmentSummaryFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _RetainedAttachmentSummaryFfi {
     pub group_id_hex: String,
     pub target: AttachmentLocalTargetFfi,
@@ -3800,6 +4041,7 @@ pub struct _RetainedAttachmentSummaryFfi {
 /// Retained attachments, largest first. Continue while `next_cursor` is
 /// present; the last page may be empty.
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct RetainedAttachmentsPageFfi {
     pub attachments: Vec<RetainedAttachmentSummaryFfi>,
     pub next_cursor: Option<RetainedAttachmentsCursor>,
@@ -3816,6 +4058,7 @@ impl From<upstream::RetainedAttachmentsPageFfi> for RetainedAttachmentsPageFfi {
 
 pub use upstream::RetentionSweepGroupOutcomeFfi;
 #[frb(mirror(RetentionSweepGroupOutcomeFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _RetentionSweepGroupOutcomeFfi {
     pub group_id_hex: String,
     pub status: RetentionSweepStatusFfi,
@@ -3827,11 +4070,13 @@ pub struct _RetentionSweepGroupOutcomeFfi {
 
 pub use upstream::RetentionSweepReportFfi;
 #[frb(mirror(RetentionSweepReportFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _RetentionSweepReportFfi {
     pub groups: Vec<RetentionSweepGroupOutcomeFfi>,
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct RuntimeMessageReceivedFfi {
     pub account_id_hex: String,
     pub account_label: String,
@@ -3851,6 +4096,7 @@ impl From<upstream::RuntimeMessageReceivedFfi> for RuntimeMessageReceivedFfi {
 pub use upstream::RuntimePerformanceSnapshotFfi;
 /// Bounded runtime diagnostics. Operation names are defined by MDK, never callers.
 #[frb(mirror(RuntimePerformanceSnapshotFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _RuntimePerformanceSnapshotFfi {
     pub operation: String,
     pub started: u64,
@@ -3867,6 +4113,7 @@ pub struct _RuntimePerformanceSnapshotFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct RuntimeProjectionUpdateFfi {
     pub account_id_hex: String,
     pub account_label: String,
@@ -3885,6 +4132,7 @@ impl From<upstream::RuntimeProjectionUpdateFfi> for RuntimeProjectionUpdateFfi {
 
 pub use upstream::SecureDeleteExpiredResultFfi;
 #[frb(mirror(SecureDeleteExpiredResultFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _SecureDeleteExpiredResultFfi {
     pub pruned_messages: u64,
     pub secrets_deleted: u64,
@@ -3894,6 +4142,7 @@ pub struct _SecureDeleteExpiredResultFfi {
 
 pub use upstream::SelectedMessageDraftAttachmentFfi;
 #[frb(mirror(SelectedMessageDraftAttachmentFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _SelectedMessageDraftAttachmentFfi {
     pub id: String,
     pub file_name: String,
@@ -3914,6 +4163,7 @@ pub struct _SelectedMessageDraftAttachmentFfi {
 
 pub use upstream::SelectedMessageDraftContentFfi;
 #[frb(mirror(SelectedMessageDraftContentFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _SelectedMessageDraftContentFfi {
     pub group_id_hex: String,
     pub content: String,
@@ -3924,6 +4174,7 @@ pub struct _SelectedMessageDraftContentFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct SelectedMessageDraftFfi {
     pub revision: MessageDraftRevisionFfi,
     pub draft: Option<SelectedMessageDraftContentFfi>,
@@ -3940,6 +4191,7 @@ impl From<upstream::SelectedMessageDraftFfi> for SelectedMessageDraftFfi {
 
 pub use upstream::SendSummaryFfi;
 #[frb(mirror(SendSummaryFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _SendSummaryFfi {
     pub published: u32,
     pub message_ids: Vec<String>,
@@ -3953,6 +4205,7 @@ pub use upstream::SignOutOutcomeFfi;
 /// slot is deleted (when requested), so the app can render the same
 /// partial-failure sheet as a wipe. Failures are not durably queued for retry.
 #[frb(mirror(SignOutOutcomeFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _SignOutOutcomeFfi {
     /// `1` when a relay accepted the deletion of this device's KeyPackage
     /// slot, otherwise `0` (always `0` when `deleteKeyPackages` was `false`).
@@ -3966,6 +4219,7 @@ pub struct _SignOutOutcomeFfi {
 
 pub use upstream::StickerAssetFfi;
 #[frb(mirror(StickerAssetFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _StickerAssetFfi {
     pub sticker: StickerFfi,
     pub bytes: Vec<u8>,
@@ -3973,6 +4227,7 @@ pub struct _StickerAssetFfi {
 
 pub use upstream::StickerFfi;
 #[frb(mirror(StickerFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _StickerFfi {
     pub pack_coordinate: String,
     pub shortcode: String,
@@ -3989,6 +4244,7 @@ pub struct _StickerFfi {
 
 pub use upstream::StickerImportResultFfi;
 #[frb(mirror(StickerImportResultFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _StickerImportResultFfi {
     pub pack: StickerPackFfi,
     pub skipped_signal_sticker_ids: Vec<u32>,
@@ -3996,6 +4252,7 @@ pub struct _StickerImportResultFfi {
 
 pub use upstream::StickerPackFfi;
 #[frb(mirror(StickerPackFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _StickerPackFfi {
     pub coordinate: String,
     pub author_pubkey_hex: String,
@@ -4012,6 +4269,7 @@ pub struct _StickerPackFfi {
 
 pub use upstream::StickerRefFfi;
 #[frb(mirror(StickerRefFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _StickerRefFfi {
     pub pack_coordinate: String,
     pub shortcode: String,
@@ -4020,6 +4278,7 @@ pub struct _StickerRefFfi {
 
 pub use upstream::StickerSyncResultFfi;
 #[frb(mirror(StickerSyncResultFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _StickerSyncResultFfi {
     pub discovered: u32,
     pub updated: u32,
@@ -4029,6 +4288,7 @@ pub struct _StickerSyncResultFfi {
 
 pub use upstream::TimelineEditHistoryPageFfi;
 #[frb(mirror(TimelineEditHistoryPageFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _TimelineEditHistoryPageFfi {
     pub versions: Vec<TimelineEditVersionFfi>,
     pub has_more_before: bool,
@@ -4036,6 +4296,7 @@ pub struct _TimelineEditHistoryPageFfi {
 
 pub use upstream::TimelineEditSummaryFfi;
 #[frb(mirror(TimelineEditSummaryFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _TimelineEditSummaryFfi {
     pub edit_count: u64,
     pub latest_edit_message_id_hex: String,
@@ -4044,6 +4305,7 @@ pub struct _TimelineEditSummaryFfi {
 
 pub use upstream::TimelineEditVersionFfi;
 #[frb(mirror(TimelineEditVersionFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _TimelineEditVersionFfi {
     pub message_id_hex: String,
     pub edited_at: u64,
@@ -4052,6 +4314,7 @@ pub struct _TimelineEditVersionFfi {
 
 pub use upstream::TimelineMessageQueryFfi;
 #[frb(mirror(TimelineMessageQueryFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _TimelineMessageQueryFfi {
     pub group_id_hex: Option<String>,
     pub search: Option<String>,
@@ -4072,6 +4335,7 @@ pub struct _TimelineMessageQueryFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct TimelineMessageRecordFfi {
     /// Opaque local submission token; absent for remote or legacy messages.
     pub client_token: Option<String>,
@@ -4215,6 +4479,7 @@ impl From<upstream::TimelineMessageRecordFfi> for TimelineMessageRecordFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct TimelinePageFfi {
     pub messages: Vec<TimelineMessageRecordFfi>,
     pub has_more_before: bool,
@@ -4232,6 +4497,7 @@ impl From<upstream::TimelinePageFfi> for TimelinePageFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct TimelineProjectionUpdateFfi {
     pub group_id_hex: String,
     pub messages: Vec<TimelineMessageRecordFfi>,
@@ -4254,6 +4520,7 @@ impl From<upstream::TimelineProjectionUpdateFfi> for TimelineProjectionUpdateFfi
 
 pub use upstream::TimelineReactionEmojiFfi;
 #[frb(mirror(TimelineReactionEmojiFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _TimelineReactionEmojiFfi {
     pub emoji: String,
     /// Number of distinct senders that reacted with this emoji
@@ -4266,6 +4533,7 @@ pub struct _TimelineReactionEmojiFfi {
 
 pub use upstream::TimelineReactionSummaryFfi;
 #[frb(mirror(TimelineReactionSummaryFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _TimelineReactionSummaryFfi {
     /// Reaction tallies pre-sorted by `count` descending, ties broken by `emoji`
     /// ascending, so clients render a stable tally without re-sorting.
@@ -4274,6 +4542,7 @@ pub struct _TimelineReactionSummaryFfi {
 }
 
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct TimelineReplyPreviewFfi {
     pub message_id_hex: String,
     /// The previewed message's own reply target, as on its timeline row.
@@ -4330,6 +4599,7 @@ pub use upstream::TimelineThreadRefFfi;
 /// a thread. A client without a thread view ignores it and quotes
 /// `reply_to_message_id_hex`.
 #[frb(mirror(TimelineThreadRefFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _TimelineThreadRefFfi {
     /// The message the thread hangs from.
     pub root_message_id_hex: String,
@@ -4339,6 +4609,7 @@ pub struct _TimelineThreadRefFfi {
 
 pub use upstream::TimelineUserReactionFfi;
 #[frb(mirror(TimelineUserReactionFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _TimelineUserReactionFfi {
     pub reaction_message_id_hex: String,
     pub target_message_id_hex: String,
@@ -4349,6 +4620,7 @@ pub struct _TimelineUserReactionFfi {
 
 pub use upstream::TransportFanoutStatusFfi;
 #[frb(mirror(TransportFanoutStatusFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _TransportFanoutStatusFfi {
     pub id_hex: String,
     pub accepted: u32,
@@ -4365,6 +4637,7 @@ pub use upstream::UnrecognizedSignInFfi;
 /// valid KeyPackage in a slot neither this device nor its device group's
 /// roster knows.
 #[frb(mirror(UnrecognizedSignInFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _UnrecognizedSignInFfi {
     /// The sign-in's KeyPackage slot as published: 64 lowercase hex
     /// characters for every well-formed slot. Answers name it by this.
@@ -4395,6 +4668,7 @@ pub struct _UnrecognizedSignInFfi {
 
 pub use upstream::UsageDiagnosticsSettingsFfi;
 #[frb(mirror(UsageDiagnosticsSettingsFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _UsageDiagnosticsSettingsFfi {
     pub decision: UsageDiagnosticsDecisionFfi,
     pub policy_revision: String,
@@ -4405,6 +4679,7 @@ pub struct _UsageDiagnosticsSettingsFfi {
 
 pub use upstream::UsageDiagnosticsStatusFfi;
 #[frb(mirror(UsageDiagnosticsStatusFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _UsageDiagnosticsStatusFfi {
     pub consent: UsageDiagnosticsDecisionFfi,
     pub telemetry: DiagnosticsExporterStatusFfi,
@@ -4424,6 +4699,7 @@ pub use upstream::UserDirectorySearchResultFfi;
 /// a later update may supply a graph radius. Cached public profiles can come
 /// from any connected account without inheriting that account's relationships.
 #[frb(mirror(UserDirectorySearchResultFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _UserDirectorySearchResultFfi {
     pub account_id_hex: String,
     pub npub: String,
@@ -4440,6 +4716,7 @@ pub struct _UserDirectorySearchResultFfi {
 pub use upstream::UserEmojiListFfi;
 /// The account's own kind-10030 emoji list, read for suggestions.
 #[frb(mirror(UserEmojiListFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _UserEmojiListFfi {
     /// Absent when no relay returned a list.
     pub event_id_hex: Option<String>,
@@ -4453,6 +4730,7 @@ pub struct _UserEmojiListFfi {
 
 pub use upstream::UserProfileMetadataFfi;
 #[frb(mirror(UserProfileMetadataFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _UserProfileMetadataFfi {
     pub name: Option<String>,
     pub display_name: Option<String>,
@@ -4466,6 +4744,7 @@ pub struct _UserProfileMetadataFfi {
 
 /// One incremental step of a running search.
 #[frb(non_opaque)]
+#[frb(dart_metadata = ("freezed"))]
 pub struct UserSearchUpdateFfi {
     pub trigger: SearchUpdateTriggerFfi,
     /// New identities, sorted within this batch. Cache, provider, and graph
@@ -4494,6 +4773,7 @@ pub use upstream::WipeOutcomeFfi;
 /// sign-out is reported independently so the app can render progress and a
 /// partial-failure sheet.
 #[frb(mirror(WipeOutcomeFfi))]
+#[frb(dart_metadata = ("freezed"))]
 pub struct _WipeOutcomeFfi {
     /// Active MLS groups whose member Leave completed its submission.
     /// Queued member Leaves appear in group_leave_failures.
