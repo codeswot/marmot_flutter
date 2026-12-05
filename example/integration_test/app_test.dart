@@ -99,6 +99,17 @@ void main() {
     ListTile tileFor(AccountSummaryFfi a) => tester
         .widgetList<ListTile>(find.byType(ListTile))
         .firstWhere((t) => (t.subtitle as Text).data == a.accountIdHex);
+    // During a route transition the outgoing page's Back button is still on screen; tap once
+    // only one is left.
+    Future<void> back() async {
+      await pumpUntil(
+        tester,
+        'one Back button',
+        () => find.byTooltip('Back').evaluate().length == 1,
+      );
+      await tester.tap(find.byTooltip('Back'));
+    }
+
     Future<void> openAccount(AccountSummaryFfi a) async {
       await tester.tap(find.byWidget(tileFor(a)));
       await pumpUntil(
@@ -125,7 +136,7 @@ void main() {
           find.byType(AlertDialog).evaluate().isEmpty &&
           find.byType(ListTile).evaluate().isNotEmpty,
     );
-    await tester.pageBack();
+    await back();
     await tester.pump(const Duration(milliseconds: 500));
 
     // Bob accepts.
@@ -155,9 +166,9 @@ void main() {
       'Bob sees own message',
       () => find.text('hello from bob').evaluate().length == 1,
     );
-    await tester.pageBack();
+    await back();
     await tester.pump(const Duration(milliseconds: 500));
-    await tester.pageBack();
+    await back();
     await tester.pump(const Duration(milliseconds: 500));
 
     // Alice receives it.
