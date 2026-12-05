@@ -311,6 +311,10 @@ The precompiled Android and Linux libraries are stripped. Their symbols are in t
 
 Each `.debug` file has the same build-id as its library. For symbols without a download, build from source with `use_precompiled_binaries: false` in `cargokit_options.yaml`. Apple `.a` files aren't stripped.
 
+## Licences
+
+MIT, see [LICENSE](LICENSE). [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) lists the licences of the Rust crates in the native binaries; if your app shows licences, add them with `LicenseRegistry.addLicense`.
+
 ## Development
 
-See [MAINTAINING.md](MAINTAINING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [MAINTAINING.md](MAINTAINING.md). Report vulnerabilities privately, as in [SECURITY.md](SECURITY.md).
