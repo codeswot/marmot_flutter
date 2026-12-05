@@ -59,39 +59,46 @@ class ArtifactProvider {
       return result;
     }
 
-    final rustup = Rustup();
-    for (final target in targets) {
-      final builder = RustBuilder(target: target, environment: environment);
-      builder.prepare(rustup);
-      _log.info('Building ${environment.crateInfo.packageName} for $target');
-      final targetDir = await builder.build();
-      // For local build accept both static and dynamic libraries.
-      final artifactNames = <String>{
-        ...getArtifactNames(
-          target: target,
-          libraryName: environment.crateInfo.packageName,
-          aritifactType: AritifactType.dylib,
-          remote: false,
-        ),
-        ...getArtifactNames(
-          target: target,
-          libraryName: environment.crateInfo.packageName,
-          aritifactType: AritifactType.staticlib,
-          remote: false,
-        ),
-      };
-      final artifacts = artifactNames
-          .map(
-            (artifactName) => Artifact(
-              path: path.join(targetDir, artifactName),
-              finalFileName: artifactName,
-            ),
-          )
-          .where((element) => File(element.path).existsSync())
-          .toList();
-      result[target] = artifacts;
+    // marmot_flutter: build only the targets without a binary (stock cargokit
+    // rebuilds every target as soon as one is missing).
+    for (final target in pendingTargets) {
+      result[target] = await buildFromSource(target);
     }
     return result;
+  }
+
+  late final _rustup = Rustup();
+
+  /// Builds [target] with cargo and returns the libraries it produced.
+  Future<List<Artifact>> buildFromSource(Target target) async {
+    final builder = RustBuilder(target: target, environment: environment);
+    builder.prepare(_rustup);
+    _log.info('Building ${environment.crateInfo.packageName} for $target');
+    final targetDir = await builder.build();
+    // For local build accept both static and dynamic libraries.
+    final artifactNames = <String>{
+      ...getArtifactNames(
+        target: target,
+        libraryName: environment.crateInfo.packageName,
+        aritifactType: AritifactType.dylib,
+        remote: false,
+      ),
+      ...getArtifactNames(
+        target: target,
+        libraryName: environment.crateInfo.packageName,
+        aritifactType: AritifactType.staticlib,
+        remote: false,
+      ),
+    };
+    return artifactNames
+        .map(
+          (artifactName) => Artifact(
+            path: path.join(targetDir, artifactName),
+            finalFileName: artifactName,
+          ),
+        )
+        .where((element) => File(element.path).existsSync())
+        .toList();
   }
 
   Future<Map<Target, List<Artifact>>> _getPrecompiledArtifacts(
