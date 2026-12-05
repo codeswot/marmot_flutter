@@ -60,6 +60,10 @@ jobs:
         with:
           tool: just
       - run: flutter pub get
+      # before the builds: the dry run warns on any checked-in file a build modifies
+      # --no-stamp: the SPM stamp only matches after main's Precompile run (MAINTAINING "Publishing")
+      - name: Publish check
+        run: bash tool/publish_check.sh --no-stamp
       - name: Check (pin, build, analyze)
         run: just check
       - name: Lint
