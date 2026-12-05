@@ -1,0 +1,215 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    # later patterns win: COVERAGE.md and tool/**'s .md fixtures are inputs of `just parity` and the bridgegen tests
+    paths: ['**', '!**.md', '!docs/**', '!LICENSE', 'COVERAGE.md', 'tool/**']
+  pull_request:
+    branches: [main]
+    # later patterns win: COVERAGE.md and tool/**'s .md fixtures are inputs of `just parity` and the bridgegen tests
+    paths: ['**', '!**.md', '!docs/**', '!LICENSE', 'COVERAGE.md', 'tool/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # a quick second push to main still finishes the first: it keeps a status and saves the cache
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  RUST_MIN_STACK: "4194304"
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Read pins from MARMOT_VERSION
+        shell: bash
+        run: |
+          echo "RUST_VERSION=$(sed -n 's/^rust=//p' MARMOT_VERSION)" >> "$GITHUB_ENV"
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev \
+            libdbus-1-dev dbus-x11 gnome-keyring xvfb
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal -c llvm-tools-preview -c rustfmt -c clippy
+          rustup default "$RUST_VERSION"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: dev
+          # PR caches would crowd main's out of the quota, and PRs restore main's
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+          workspaces: |
+            rust -> target
+            tool/bridgegen -> target
+            tool/test-relay -> target
+      - uses: ./.github/actions/setup-odin # zizmor: ignore[self-repository] actionlint doesn't know `$/` yet
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          cache: true
+      - uses: taiki-e/install-action@b5eb9569a29786d1a546d194cfecdb4cb75a3814 # v2.90.14
+        with:
+          tool: just
+      - run: flutter pub get
+      # before the builds: the dry run warns on any checked-in file a build modifies
+      # --no-stamp: the SPM stamp only matches after main's Precompile run (MAINTAINING "Publishing")
+      - name: Publish check
+        run: bash tool/publish_check.sh --no-stamp
+      - name: Check (pin, build, analyze)
+        run: just check
+      - name: Lint
+        run: just lint
+      - name: Unit tests
+        run: just test
+      - name: Rust unit tests
+        run: just test-rust
+      - name: Integration test (headless desktop)
+        run: dbus-run-session -- bash -c 'echo -n ci | gnome-keyring-daemon --unlock --components=secrets >/dev/null; xvfb-run -a just e2e-apple linux'
+
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Read pins from MARMOT_VERSION
+        shell: bash
+        run: |
+          echo "RUST_VERSION=$(sed -n 's/^rust=//p' MARMOT_VERSION)" >> "$GITHUB_ENV"
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal -c llvm-tools-preview -c rustfmt
+          rustup default "$RUST_VERSION"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: dev
+          # PR caches would crowd main's out of the quota, and PRs restore main's
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+          workspaces: |
+            rust -> target
+            tool/bridgegen -> target
+            tool/test-relay -> target
+      - uses: ./.github/actions/setup-odin # zizmor: ignore[self-repository] actionlint doesn't know `$/` yet
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          cache: true
+      - uses: taiki-e/install-action@b5eb9569a29786d1a546d194cfecdb4cb75a3814 # v2.90.14
+        with:
+          tool: just,flutter_rust_bridge_codegen@2.13.0
+      - run: flutter pub get
+      - name: Bridgegen tests
+        run: just test-bridgegen
+      - name: Parity (bridgegen --check, frb generate, upstream API-REFERENCE.md)
+        run: just parity
+
+  # Swift Package Manager (prebuilt xcframework from `just xcframework`) and CocoaPods (cargokit source build).
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Rust toolchain
+        run: |
+          rust=$(sed -n 's/^rust=//p' MARMOT_VERSION)
+          rustup toolchain install "$rust" --profile minimal -c llvm-tools-preview -t aarch64-apple-darwin -t aarch64-apple-ios-sim
+          rustup default "$rust"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          # PR caches would crowd main's out of the quota, and PRs restore main's
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+          workspaces: |
+            rust -> target
+            tool/bridgegen -> target
+            tool/test-relay -> target
+      - uses: ./.github/actions/setup-odin # zizmor: ignore[self-repository] actionlint doesn't know `$/` yet
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          cache: true
+      - uses: taiki-e/install-action@b5eb9569a29786d1a546d194cfecdb4cb75a3814 # v2.90.14
+        with:
+          tool: just
+      # the default secret store is the keychain; a runner has no unlocked one
+      - name: Unlocked keychain
+        run: security create-keychain -p ci ci.keychain && security default-keychain -s ci.keychain && security unlock-keychain -p ci ci.keychain && security set-keychain-settings ci.keychain
+      # CocoaPods first: an SPM build migrates the example's Xcode project, and Flutter can't build a migrated
+      # plugin example with CocoaPods (its local override of the plugin package needs FlutterFramework).
+      - name: CocoaPods, macOS build
+        run: flutter config --no-enable-swift-package-manager && cd example && flutter build macos --debug
+      - name: Build MarmotFlutterRust.xcframework
+        run: just xcframework
+      - name: SPM, integration test (two accounts messaging)
+        run: flutter config --enable-swift-package-manager && just e2e
+      - name: SPM, iOS simulator build
+        working-directory: example
+        run: flutter build ios --simulator --debug
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Read pins from MARMOT_VERSION
+        shell: bash
+        run: |
+          echo "RUST_VERSION=$(sed -n 's/^rust=//p' MARMOT_VERSION)" >> "$GITHUB_ENV"
+      - name: Rust toolchain
+        shell: bash
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal -c llvm-tools-preview
+          rustup target add x86_64-pc-windows-msvc --toolchain "$RUST_VERSION"
+          rustup default "$RUST_VERSION"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          # PR caches would crowd main's out of the quota, and PRs restore main's
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+          workspaces: |
+            rust -> target
+            tool/bridgegen -> target
+            tool/test-relay -> target
+      - uses: ./.github/actions/setup-odin # zizmor: ignore[self-repository] actionlint doesn't know `$/` yet
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          cache: true
+      - name: Build local relay
+        run: cargo build --manifest-path tool/test-relay/Cargo.toml
+      - name: Build and integration test on Windows
+        shell: bash
+        env:
+          OPENSSL_SRC_PERL: C:\Strawberry\perl\bin\perl.exe
+        run: |
+          out="$(cygpath -u "$RUNNER_TEMP")/relay.out"
+          tail -f /dev/null 2>/dev/null | tool/test-relay/target/debug/test-relay.exe > "$out" 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for _ in $(seq 100); do [ -s "$out" ] && break; sleep 0.1; done
+          MARMOT_TEST_RELAY=$(head -n1 "$out")
+          [ -n "$MARMOT_TEST_RELAY" ] || { echo "test relay printed no URL" >&2; exit 1; }
+          export MARMOT_TEST_RELAY
+          cd example
+          flutter test integration_test/open_test.dart -d windows -r expanded --dart-define=MARMOT_TEST_RELAY="$MARMOT_TEST_RELAY"
+          flutter test integration_test/messaging_test.dart -d windows -r expanded --dart-define=MARMOT_TEST_RELAY="$MARMOT_TEST_RELAY"
+      - name: Windows app start errors (side-by-side)
+        if: failure()
+        shell: pwsh
+        run: |
+          Get-WinEvent -FilterHashtable @{LogName='Application'; ProviderName='SideBySide'} -MaxEvents 10 -ErrorAction SilentlyContinue | Format-List TimeCreated, Message

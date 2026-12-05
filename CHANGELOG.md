@@ -1,3 +1,35 @@
+## 1.0.0
+
+Renamed to `marmot_flutter`; 0.0.x was published as `marmot_dart`. Update imports to `package:marmot_flutter/marmot_flutter.dart`.
+
+Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.13.0. The whole upstream API is exposed under upstream's names in lowerCamelCase, and the runtime now owns relays, welcomes, key packages and message processing.
+
+- **Breaking:** the 0.0.x API is replaced. [MIGRATION.md](MIGRATION.md) maps it method by method.
+- **Breaking:** 0.0.x groups and databases don't carry over; users re-import their nsec. Stay on `marmot_dart: 0.0.8` (the old name) if you can't migrate yet.
+- Open with upstream's `Marmot.newWithConfiguration(rootPath:, relayUrls:, options:)`; call `await RustLib.init()` first. Every `Marmot` constructor survives a hot restart: an instance whose isolate is gone is shut down and replaced, and a live one answers `RuntimeBusy`.
+- **Breaking:** every upstream `u64`/`i64` is a Dart `int` (was `BigInt`).
+- Every upstream record has `copyWith`, and compares and hashes by value: `marmotDeploymentNeutral().copyWith(keychainService: 'com.example.app')`.
+- Upstream's pure functions are synchronous: `marmotDeploymentNeutral()`, `marmotDeploymentWhiteNoise()`, `maxFileMediaCiphertextBytes()`, `parseMediaImetaTag(...)`, `verifyPublicNostrEventJson(...)`, and the `MediaFileTransferControlFfi()` and `EmojiSetInstallControlFfi()` constructors. Everything that can touch storage, the runtime or a callback stays `async`.
+- Web builds of apps that import the package no longer compile; web isn't a supported platform.
+- New `watch()` on every subscription, and `watchUpdates()` where upstream has `nextUpdate()` — a `Stream` over its receive loop, one stream per handle (`watch()` or `watchUpdates()`). Hold the handle from `subscribeX`, `watch()` it, `dispose()` it. `cancel()` ends the handle's receives for good.
+- Keys live in the OS keychain by default (Secret Service on Linux), or in your own store: implement upstream's `SecretStore` and pass `DartSecretStore.of(store)`. External signers implement upstream's `ExternalAccountSignerFfi` and go in through `DartExternalAccountSigner.of(signer)`. One handle serves every open and every call.
+- Minimums: Android API 26 (consuming app on AGP 9.0+, Gradle 9.1+, JDK 17), iOS 18.0, macOS 15.0, Flutter 3.47.8.
+- The native library ships as signed precompiled binaries (iOS, macOS, Android, Linux, Windows). Builds prefer them, rustup or not, and download them gzip-compressed; they build from source only when no binary matches or the app sets `use_precompiled_binaries: false` in `cargokit_options.yaml`. See README Install.
+- Swift Package Manager support on iOS and macOS, with a prebuilt `MarmotFlutterRust.xcframework`; CocoaPods builds are unchanged. See README Platform setup.
+- Debug Android builds compile only the ABIs Flutter asks for; the x86 emulator ABIs are added only for Gradle-direct builds.
+- Android and Linux precompiled binaries are stripped; their debug symbols are published alongside as `.so.debug` files (README "Debugging native crashes").
+- 64-bit Android links with 16 KB pages.
+- Host callbacks have no timeout, as in upstream's Kotlin and Swift hosts. A `MarmotKitError` a callback throws reaches upstream as is (`secretNotFound` from `loadSecret` for a missing key, `externalSignerRejected()` for a user cancel); any other exception reaches it as its text.
+- No native logger in any build (upstream installs none).
+- Upstream's telemetry export, product analytics and app-performance features are compiled in and opt-in at runtime: no endpoint is built in, and nothing is sent until the app grants consent and supplies its own endpoint. The Apple privacy manifest is upstream's, with analytics declared.
+- Windows is experimental (not an upstream target).
+- The README documents backups, lifecycle, deployment, push limits and diagnostics consent.
+- The example excludes its root from backups and closes the runtime on pause. It uses the neutral deployment whatever the relay, and sets `clientName` and `devicePlatform`.
+- Android: the plugin ships a consumer R8 rule that keeps `io.crates.keyring.Keyring` and its companion, whose JNI symbol is bound by name.
+- `LICENSE` carries upstream's MIT notice for the files copied or generated from marmot-protocol/mdk. New `THIRD_PARTY_LICENSES.md` lists the licences of the Rust crates in the native binaries.
+- The Dart sources follow `dart format`; `just lint` checks it.
+- New SECURITY.md (private vulnerability reports) and CONTRIBUTING.md.
+
 ## 0.0.8
 
 - New `Marmot.setLogLevel(MarmotLogLevel)` — runtime control of native log verbosity. Default stays `Trace`; apps that don't want openmls per-KDF trace lines flooding the console (and slowing message processing) should lower it once at startup, e.g. `Marmot.setLogLevel(MarmotLogLevel.info)`.

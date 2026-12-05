@@ -1,4 +1,4 @@
 pub mod api;
-mod convert;
+#[rustfmt::skip]
+#[allow(clippy::all)]
 mod frb_generated;
-mod state;

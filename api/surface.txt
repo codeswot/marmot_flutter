@@ -1,0 +1,973 @@
+object AccountAttachmentCursor
+object AccountAttachmentVersion
+object AccountAttentionSubscription
+object AttachmentHistoryCursor
+object AttachmentHistoryVersion
+object AttachmentTransferSubscription
+object BackupRestoreSubscription
+object BlockListSubscription
+object ChatListDraftVersionFfi
+object ChatListSubscription
+object ChatListWindowSubscription
+object ChatStorageCursor
+object ChatsSubscription
+object ConversationWindowSubscription
+object EmojiSetInstallControlFfi
+object EventsSubscription
+object GroupStateSubscription
+object Marmot
+object MediaFileTransferControlFfi
+object MessageDraftRevisionFfi
+object MessagesSubscription
+object Nip46SessionFfi
+object NotificationsSubscription
+object OnboardingSubscription
+object PresentedChatListSubscription
+object RelayLivenessSubscription
+object RetainedAttachmentsCursor
+object TimelineMessagesSubscription
+object UserSearchSubscription
+callback_trait ExternalAccountSignerFfi
+callback_trait SecretStore
+ctor EmojiSetInstallControlFfi.new()
+ctor Marmot.new(root_path: String, relay_urls: [String], deployment: MarmotDeploymentFfi) throws MarmotKitError
+ctor Marmot.new_with_client_name(root_path: String, relay_urls: [String], client_name: String?, cursor_persistence: CursorPersistenceFfi, secret_store: callback SecretStore?, deployment: MarmotDeploymentFfi) throws MarmotKitError
+ctor Marmot.new_with_configuration(root_path: String, relay_urls: [String], options: MarmotOptions) throws MarmotKitError
+ctor Marmot.new_with_cursor_persistence(root_path: String, relay_urls: [String], cursor_persistence: CursorPersistenceFfi, deployment: MarmotDeploymentFfi) throws MarmotKitError
+ctor Marmot.new_with_experimental_device_groups(root_path: String, relay_urls: [String], options: MarmotOptions) throws MarmotKitError
+ctor Marmot.new_with_options(root_path: String, relay_urls: [String], relay_policy: RelayPolicyFfi, secret_store: callback SecretStore?, deployment: MarmotDeploymentFfi) throws MarmotKitError
+ctor Marmot.new_with_secret_store(root_path: String, relay_urls: [String], secret_store: callback SecretStore, deployment: MarmotDeploymentFfi) throws MarmotKitError
+ctor MediaFileTransferControlFfi.new()
+fn marmot_deployment_neutral() -> MarmotDeploymentFfi
+fn marmot_deployment_white_noise() -> MarmotDeploymentFfi
+fn max_file_media_ciphertext_bytes() -> u64
+fn parse_media_imeta_tag(tag: MessageTagFfi, source_epoch: u64) -> MediaAttachmentReferenceFfi throws MarmotKitError
+fn verify_public_nostr_event_json(event_json: String) -> bool
+fn AccountAttachmentVersion.change_since(previous: AccountAttachmentVersion) -> AttachmentHistoryChangeFfi
+fn AccountAttentionSubscription.next() async -> AccountAttentionSnapshotFfi? throws MarmotKitError
+fn AccountAttentionSubscription.snapshot() -> AccountAttentionSnapshotFfi?
+fn AttachmentHistoryVersion.change_since(previous: AttachmentHistoryVersion) -> AttachmentHistoryChangeFfi
+fn AttachmentTransferSubscription.cancel()
+fn AttachmentTransferSubscription.next() async -> AttachmentTransferSnapshotFfi? throws MarmotKitError
+fn BackupRestoreSubscription.next() async -> BackupRestoreStatusFfi?
+fn BackupRestoreSubscription.snapshot() -> BackupRestoreStatusFfi?
+fn BlockListSubscription.next() async -> BlockListSnapshotFfi?
+fn BlockListSubscription.snapshot() -> BlockListSnapshotFfi?
+fn ChatListSubscription.next() async -> ChatListRowFfi?
+fn ChatListSubscription.next_update() async -> ChatListSubscriptionUpdateFfi?
+fn ChatListSubscription.snapshot() -> [ChatListRowFfi]
+fn ChatListWindowSubscription.next() async -> ChatListWindowSnapshotFfi? throws MarmotKitError
+fn ChatListWindowSubscription.page(sequence: u64, direction: ChatListPageDirectionFfi, count: u32) async -> ChatListWindowSnapshotFfi throws MarmotKitError
+fn ChatListWindowSubscription.return_to_top(sequence: u64) async -> ChatListWindowSnapshotFfi throws MarmotKitError
+fn ChatListWindowSubscription.set_visible_anchor(sequence: u64, group_id_hex: String) async -> ChatListWindowSnapshotFfi throws MarmotKitError
+fn ChatListWindowSubscription.snapshot() -> ChatListWindowSnapshotFfi?
+fn ChatsSubscription.next() async -> AppGroupRecordFfi?
+fn ChatsSubscription.snapshot() -> [AppGroupRecordFfi]
+fn ConversationWindowSubscription.cancel() async
+fn ConversationWindowSubscription.jump_to_message(revision: ConversationWindowRevisionFfi, message_id_hex: String, timeout_ms: u32) async -> ConversationWindowSnapshotFfi throws MarmotKitError
+fn ConversationWindowSubscription.next() async -> ConversationWindowSnapshotFfi? throws MarmotKitError
+fn ConversationWindowSubscription.page(revision: ConversationWindowRevisionFfi, direction: ConversationPageDirectionFfi, count: u32, timeout_ms: u32) async -> ConversationWindowSnapshotFfi throws MarmotKitError
+fn ConversationWindowSubscription.return_to_latest(revision: ConversationWindowRevisionFfi, timeout_ms: u32) async -> ConversationWindowSnapshotFfi throws MarmotKitError
+fn ConversationWindowSubscription.set_visible_anchor(revision: ConversationWindowRevisionFfi, message_id_hex: String, timeout_ms: u32) async -> ConversationWindowSnapshotFfi throws MarmotKitError
+fn ConversationWindowSubscription.snapshot() -> ConversationWindowSnapshotFfi?
+fn EmojiSetInstallControlFfi.cancel()
+fn EmojiSetInstallControlFfi.is_cancelled() -> bool
+fn EmojiSetInstallControlFfi.progress() -> EmojiSetInstallProgressFfi
+fn EventsSubscription.next() async -> MarmotEventFfi?
+fn GroupStateSubscription.next() async -> AppGroupRecordFfi?
+fn GroupStateSubscription.snapshot() -> AppGroupRecordFfi?
+fn Marmot.accept_group_invite(account_ref: String, group_id_hex: String) async -> AppGroupRecordFfi throws MarmotKitError
+fn Marmot.account_attachment_history_page(account_ref: String, query: AccountAttachmentQueryFfi, limit: u32, cursor: AccountAttachmentCursor?) async -> AccountAttachmentPageReadFfi throws MarmotKitError
+fn Marmot.account_attachment_history_version(account_ref: String) async -> AccountAttachmentVersion throws MarmotKitError
+fn Marmot.account_devices_activation(account_ref: String, group_id_hex: String) async -> AccountDevicesReadinessFfi throws MarmotKitError
+fn Marmot.account_follows(account_ref: String) -> [String] throws MarmotKitError
+fn Marmot.account_id_hex(reference: String) -> String?
+fn Marmot.account_inbox_relays(account_ref: String) -> [String] throws MarmotKitError
+fn Marmot.account_key_package_relay_events(account_ref: String, bootstrap_relays: [String]) async -> [AccountKeyPackageRelayEventFfi] throws MarmotKitError
+fn Marmot.account_key_packages(account_ref: String, bootstrap_relays: [String]) async -> [AccountKeyPackageFfi] throws MarmotKitError
+fn Marmot.account_nip65_relays(account_ref: String) -> [String] throws MarmotKitError
+fn Marmot.account_recovery_status(account_ref: String) async -> AccountRecoveryStatusFfi throws MarmotKitError
+fn Marmot.account_relay_health(account_ref: String) async -> AccountRelayHealthFfi throws MarmotKitError
+fn Marmot.account_relay_lists(account_ref: String) -> AccountRelayListsFfi throws MarmotKitError
+fn Marmot.account_relay_liveness(account_ref: String) async -> [RelayLivenessFfi] throws MarmotKitError
+fn Marmot.account_setup_readiness(account_ref: String) -> AccountSetupReadinessFfi throws MarmotKitError
+fn Marmot.account_unread_summary() -> [AccountUnreadFfi] throws MarmotKitError
+fn Marmot.acknowledge_change_not_delivered(account_ref: String, group_id_hex: String, commit_id_hex: String) async -> bool throws MarmotKitError
+fn Marmot.acknowledge_disband_failure(account_ref: String, group_id_hex: String) async -> bool throws MarmotKitError
+fn Marmot.acknowledge_group_catching_up(account_ref: String, group_id_hex: String) async -> bool throws MarmotKitError
+fn Marmot.acknowledge_group_commit_undelivered(account_ref: String, group_id_hex: String) async -> bool throws MarmotKitError
+fn Marmot.acknowledge_onboarding_single_device(account_ref: String, revision: u64) async -> OnboardingSnapshotFfi throws MarmotKitError
+fn Marmot.acknowledge_onboarding_single_device_in_epoch(account_ref: String, revision: u64, recovery_epoch: String) async -> OnboardingSnapshotFfi throws MarmotKitError
+fn Marmot.answer_sign_in(account_ref: String, slot_id_hex: String, response: SignInResponseFfi) async throws MarmotKitError
+fn Marmot.app_performance_snapshot() -> AppPerformanceSnapshotFfi
+fn Marmot.approve_onboarding_repair(account_ref: String, revision: u64) async -> OnboardingSnapshotFfi throws MarmotKitError
+fn Marmot.approve_onboarding_repair_in_epoch(account_ref: String, revision: u64, recovery_epoch: String) async -> OnboardingSnapshotFfi throws MarmotKitError
+fn Marmot.attachment_download_policy(account_ref: String) async -> AttachmentDownloadPolicyFfi throws MarmotKitError
+fn Marmot.attachment_history_page(account_ref: String, group_id_hex: String, limit: u32, cursor: AttachmentHistoryCursor?) async -> AttachmentPageReadFfi throws MarmotKitError
+fn Marmot.attachment_history_version(account_ref: String, group_id_hex: String) async -> AttachmentHistoryVersion throws MarmotKitError
+fn Marmot.attachment_keep_media(account_ref: String) async -> AttachmentKeepMediaFfi throws MarmotKitError
+fn Marmot.attachment_local_assets(account_ref: String, group_id_hex: String, targets: [AttachmentLocalTargetFfi]) async -> [AttachmentLocalAssetFfi] throws MarmotKitError
+fn Marmot.attachment_removals(account_ref: String, cursor: String?, limit: u32) async -> AttachmentBodyRemovalPageFfi throws MarmotKitError
+fn Marmot.attachment_storage_by_chat(account_ref: String, limit: u32, cursor: ChatStorageCursor?) async -> ChatStoragePageFfi throws MarmotKitError
+fn Marmot.attachment_storage_usage(account_ref: String) async -> AttachmentStorageUsageFfi throws MarmotKitError
+fn Marmot.attachment_transfer_snapshot(account_ref: String, group_id_hex: String, targets: [AttachmentLocalTargetFfi]) async -> AttachmentTransferSnapshotFfi throws MarmotKitError
+fn Marmot.audit_delivery_status_v5() -> [AuditDeliveryStatusV5Ffi] throws MarmotKitError
+fn Marmot.audit_log_files() -> [AuditLogFileFfi] throws MarmotKitError
+fn Marmot.audit_log_retention() -> AuditLogRetentionFfi throws MarmotKitError
+fn Marmot.audit_log_settings() -> AuditLogSettingsFfi throws MarmotKitError
+fn Marmot.backup_history_availability(account_ref: String, group_id_hex: String) async -> [BackupHistoryAvailabilityFfi] throws MarmotKitError
+fn Marmot.backup_restore_status(account_ref: String) async -> BackupRestoreStatusFfi throws MarmotKitError
+fn Marmot.backup_settings(account_ref: String) async -> BackupSettingsFfi throws MarmotKitError
+fn Marmot.begin_attachment_permission_update(account_ref: String) async -> String throws MarmotKitError
+fn Marmot.begin_backup_restore(account_ref: String, words: String) async -> BackupRestoreStatusFfi throws MarmotKitError
+fn Marmot.begin_external_signer_onboarding(public_key: String, signer: callback ExternalAccountSignerFfi, options: OnboardingOptionsFfi) async -> OnboardingSnapshotFfi throws MarmotKitError
+fn Marmot.begin_onboarding(nsec: String, options: OnboardingOptionsFfi) async -> OnboardingSnapshotFfi throws MarmotKitError
+fn Marmot.begin_recovery_words(account_ref: String) async -> RecoveryWordsFfi throws MarmotKitError
+fn Marmot.block_user(account_ref: String, user_account_id_hex: String) async throws MarmotKitError
+fn Marmot.build_media_imeta_tag(account_ref: String, group_id_hex: String, reference: MediaAttachmentReferenceFfi) async -> MessageTagFfi throws MarmotKitError
+fn Marmot.cached_identity_projections(account_id_hexes: [String]) -> [CachedIdentityProjectionFfi] throws MarmotKitError
+fn Marmot.cached_public_event_previews(account_ref: String, references: [String]) -> [PublicEventPreviewFfi] throws MarmotKitError
+fn Marmot.cancel_backup_restore(account_ref: String, operation: String) async -> bool throws MarmotKitError
+fn Marmot.cancel_device_link(account_ref: String) async -> DeviceLinkSnapshotFfi throws MarmotKitError
+fn Marmot.cancel_follow_availability(account_ref: String, operation_id: u64) -> bool throws MarmotKitError
+fn Marmot.cancel_leave(account_ref: String, group_id_hex: String) async throws MarmotKitError
+fn Marmot.cancel_onboarding(account_ref: String) async throws MarmotKitError
+fn Marmot.cancel_onboarding_repair(account_ref: String) async -> OnboardingSnapshotFfi throws MarmotKitError
+fn Marmot.cancel_recovery_words(account_ref: String) async throws MarmotKitError
+fn Marmot.cast_poll_vote(account_ref: String, group_id_hex: String, poll_event_id: String, option_ids: [String]) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.catch_up_accounts() async throws MarmotKitError
+fn Marmot.chat_history_imports(account_ref: String) async -> [ChatHistoryImportFfi] throws MarmotKitError
+fn Marmot.chat_list(account_ref: String, include_archived: bool) -> [ChatListRowFfi] throws MarmotKitError
+fn Marmot.chat_list_ids(account_ref: String, view: ChatListViewFfi) async -> [String] throws MarmotKitError
+fn Marmot.chat_list_query_ids(account_ref: String, query: ChatListViewQueryFfi) async -> [String] throws MarmotKitError
+fn Marmot.chat_list_row(account_ref: String, group_id_hex: String) -> ChatListRowFfi? throws MarmotKitError
+fn Marmot.chat_notification_settings(account_ref: String, group_id_hex: String) -> ChatNotificationSettingsFfi throws MarmotKitError
+fn Marmot.chats_closed_to_linked_devices(account_ref: String) async -> [ChatClosedToLinkedDevicesFfi] throws MarmotKitError
+fn Marmot.check_account_relays(account_ref: String) async -> AccountRelayHealthFfi throws MarmotKitError
+fn Marmot.check_sign_ins(account_ref: String) async -> [UnrecognizedSignInFfi] throws MarmotKitError
+fn Marmot.classify_relay_endpoints(endpoints: [String]) -> [RelayEndpointClassificationFfi]
+fn Marmot.clear_avatar_cache(account_ref: String) async throws MarmotKitError
+fn Marmot.clear_chat_muted(account_ref: String, group_id_hex: String) -> ChatNotificationSettingsFfi throws MarmotKitError
+fn Marmot.clear_group_image(account_ref: String, group_id_hex: String) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.clear_message_draft_if_revision(account_ref: String, revision: MessageDraftRevisionFfi) -> SelectedMessageDraftFfi throws MarmotKitError
+fn Marmot.clear_push_registration(account_ref: String) async -> PushRegistrationShareOutcomeFfi throws MarmotKitError
+fn Marmot.collect_notifications_after_wake(max_wait_ms: u32, source: NotificationWakeSourceFfi) async -> BackgroundNotificationCollectionFfi throws MarmotKitError
+fn Marmot.compromise_warning(account_ref: String) async -> [CompromiseWarningItemFfi] throws MarmotKitError
+fn Marmot.configure_moderation_reporting(config: ModerationReportConfigFfi?) throws MarmotKitError
+fn Marmot.confirm_device_link_match(account_ref: String) async -> DeviceLinkSnapshotFfi throws MarmotKitError
+fn Marmot.confirm_group_rejoin(account_ref: String, welcome_id_hex: String, local_state_token: String) async -> GroupRecoveryStatusFfi throws MarmotKitError
+fn Marmot.confirm_recovery_words(account_ref: String, answers: [String]) async throws MarmotKitError
+fn Marmot.content_reports(account_ref: String, group_id_hex: String, message_id: String?, after: String?, limit: u32) -> ContentReportPageFfi throws MarmotKitError
+fn Marmot.continue_onboarding_without(account_ref: String, step: OnboardingStepFfi) async -> OnboardingSnapshotFfi throws MarmotKitError
+fn Marmot.control_attachment(account_ref: String, reference: String, control: AttachmentControlFfi) async -> bool throws MarmotKitError
+fn Marmot.create_group(account_ref: String, name: String, member_refs: [String], description: String?) async -> GroupCreationResultFfi throws MarmotKitError
+fn Marmot.create_group_detailed(account_ref: String, name: String, member_refs: [String], description: String?) async -> DetailedGroupCreationResultFfi throws MarmotKitError
+fn Marmot.create_group_with_initial_image(account_ref: String, name: String, member_refs: [String], description: String?, initial_image: InitialGroupImageFfi?) async -> GroupCreationResultFfi throws MarmotKitError
+fn Marmot.create_group_with_initial_image_detailed(account_ref: String, name: String, member_refs: [String], description: String?, initial_image: InitialGroupImageFfi?) async -> DetailedGroupCreationResultFfi throws MarmotKitError
+fn Marmot.create_group_with_options(account_ref: String, name: String, member_refs: [String], options: CreateGroupOptionsFfi) async -> GroupCreationResultFfi throws MarmotKitError
+fn Marmot.create_group_with_options_detailed(account_ref: String, name: String, member_refs: [String], options: CreateGroupOptionsFfi) async -> DetailedGroupCreationResultFfi throws MarmotKitError
+fn Marmot.create_group_with_prepared_initial_image(account_ref: String, name: String, member_refs: [String], description: String?, upload_id: String) async -> GroupCreationResultFfi throws MarmotKitError
+fn Marmot.create_identity(default_relays: [String], bootstrap_relays: [String], inbox_relays: [String]) async -> AccountSummaryFfi throws MarmotKitError
+fn Marmot.create_identity_with_initial_profile(profile: UserProfileMetadataFfi, default_relays: [String], bootstrap_relays: [String], inbox_relays: [String]) async -> IdentityCreationResultFfi throws MarmotKitError
+fn Marmot.create_identity_with_profile(default_relays: [String], bootstrap_relays: [String], inbox_relays: [String]) async -> IdentityCreationResultFfi throws MarmotKitError
+fn Marmot.create_poll(account_ref: String, group_id_hex: String, question: String, options: [String], poll_type: PollTypeFfi, ends_at: u64?) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.create_tagged_poll(account_ref: String, group_id_hex: String, question: String, options: [String], poll_type: PollTypeFfi, ends_at: u64?, message_tags: [[String]]) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.decline_device_link(account_ref: String, prompt_id: String) async -> DeviceLinkSnapshotFfi throws MarmotKitError
+fn Marmot.decline_group_invite(account_ref: String, group_id_hex: String) async -> GroupInviteDeclineResultFfi throws MarmotKitError
+fn Marmot.decline_group_rejoin(account_ref: String, welcome_id_hex: String) async throws MarmotKitError
+fn Marmot.default_profile_pseudonym(account_id_hex: String) -> String
+fn Marmot.delete_account_key_package(account_ref: String, event_id_hex: String, relays: [String]) async -> u64 throws MarmotKitError
+fn Marmot.delete_audit_log_file(path: String) async -> AuditLogDeleteResultFfi throws MarmotKitError
+fn Marmot.delete_group_local(account_ref: String, group_id_hex: String) async -> bool throws MarmotKitError
+fn Marmot.delete_message(account_ref: String, group_id_hex: String, target_message_id: String) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.delete_message_draft(account_ref: String, group_id_hex: String) throws MarmotKitError
+fn Marmot.demote_admin(account_ref: String, group_id_hex: String, member_ref: String) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.demote_admin_detailed(account_ref: String, group_id_hex: String, member_ref: String) async -> GroupMutationResultFfi throws MarmotKitError
+fn Marmot.device_link_snapshot(account_ref: String) async -> DeviceLinkSnapshotFfi throws MarmotKitError
+fn Marmot.disband_group(account_ref: String, group_id_hex: String) async -> DisbandRequestFfi throws MarmotKitError
+fn Marmot.discard_failed_send(account_ref: String, group_id_hex: String, message_id_hex: String) async -> DiscardFailedSendResultFfi throws MarmotKitError
+fn Marmot.dismiss_compromise_warning(account_ref: String) async throws MarmotKitError
+fn Marmot.dismiss_device_group_move_sibling(account_ref: String, move_id: String, slot_id_hex: String) async -> DeviceLinkSnapshotFfi throws MarmotKitError
+fn Marmot.dismiss_history_notice(account_ref: String, notice_id: String) async -> bool throws MarmotKitError
+fn Marmot.dismiss_reports(account_ref: String, group_id_hex: String, report_ids: [String], explanation: String) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.display_name(account_id_hex: String) -> String?
+fn Marmot.download_attachment_again(account_ref: String, group_id_hex: String, target: AttachmentLocalTargetFfi) async -> String? throws MarmotKitError
+fn Marmot.download_group_blossom_image(account_ref: String, group_id_hex: String) async -> Bytes throws MarmotKitError
+fn Marmot.download_media(account_ref: String, group_id_hex: String, reference: MediaAttachmentReferenceFfi) async -> MediaDownloadResultFfi throws MarmotKitError
+fn Marmot.download_profile_image(url: String, max_bytes: u64) async -> Bytes throws MarmotKitError
+fn Marmot.edit_local_message_with_client_token(account_ref: String, group_id_hex: String, original_client_token: String, content: String, edit_client_token: String) async -> LocalSendAcceptanceFfi throws MarmotKitError
+fn Marmot.edit_message(account_ref: String, group_id_hex: String, target_message_id: String, content: String) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.emoji_set(account_ref: String, coordinate: String) async -> EmojiSetFfi? throws MarmotKitError
+fn Marmot.emoji_sets(account_ref: String, installed_only: bool, search: String?, limit: u32?) async -> [EmojiSetFfi] throws MarmotKitError
+fn Marmot.enable_account_devices(account_ref: String, group_id_hex: String) async -> GroupMutationResultFfi throws MarmotKitError
+fn Marmot.enable_group_disbanding(account_ref: String, group_id_hex: String) async -> GroupMutationResultFfi throws MarmotKitError
+fn Marmot.existing_direct_conversation(account_ref: String, peer_account_id: String) async -> ExistingDirectConversationFfi? throws MarmotKitError
+fn Marmot.export_encrypted_secret_key(account_ref: String, passphrase: String) -> String throws MarmotKitError
+fn Marmot.fetch_emoji_set(account_ref: String, input: String) async -> EmojiSetFfi throws MarmotKitError
+fn Marmot.fetch_emoji_set_asset(account_ref: String, coordinate: String, expected_event_id_hex: String, shortcode: String) async -> EmojiSetAssetFfi throws MarmotKitError
+fn Marmot.fetch_emoji_set_cover(account_ref: String, coordinate: String, expected_event_id_hex: String) async -> EmojiSetCoverFfi throws MarmotKitError
+fn Marmot.fetch_sticker_asset(account_ref: String, sticker_ref: StickerRefFfi) async -> StickerAssetFfi throws MarmotKitError
+fn Marmot.fetch_sticker_pack(account_ref: String, input: String) async -> StickerPackFfi throws MarmotKitError
+fn Marmot.flush_product_analytics() async throws MarmotKitError
+fn Marmot.follow_availability_page(account_ref: String, after: String?, limit: u32) -> FollowAvailabilityPageFfi throws MarmotKitError
+fn Marmot.follow_availability_status(account_ref: String) -> FollowAvailabilityRefreshStatusFfi throws MarmotKitError
+fn Marmot.follow_user(account_ref: String, user_ref: String) async -> [String] throws MarmotKitError
+fn Marmot.forget_group_local(account_ref: String, group_id_hex: String) async -> bool throws MarmotKitError
+fn Marmot.get_blocked_users(account_ref: String) -> [BlockedUserFfi] throws MarmotKitError
+fn Marmot.group_app_component(account_ref: String, group_id_hex: String, component_id: u16) async -> GroupAppComponentFfi? throws MarmotKitError
+fn Marmot.group_changes_not_delivered(account_ref: String, group_id_hex: String) async -> [GroupChangeNotDeliveredFfi] throws MarmotKitError
+fn Marmot.group_commit_delivery(account_ref: String, group_id_hex: String) async -> GroupCommitDeliveryFfi? throws MarmotKitError
+fn Marmot.group_conversation_snapshot(account_ref: String, group_id_hex: String) async -> GroupConversationSnapshotFfi throws MarmotKitError
+fn Marmot.group_details(account_ref: String, group_id_hex: String) async -> GroupDetailsFfi throws MarmotKitError
+fn Marmot.group_maintenance_status(account_ref: String, group_id_hex: String) async -> GroupMaintenanceStatusFfi throws MarmotKitError
+fn Marmot.group_management_state(account_ref: String, group_id_hex: String) async -> GroupManagementStateFfi throws MarmotKitError
+fn Marmot.group_member_ids_page(account_ref: String, group_ids_hex: [String]) async -> [AppGroupMemberIdsFfi] throws MarmotKitError
+fn Marmot.group_members(account_ref: String, group_id_hex: String) async -> [AppGroupMemberRecordFfi] throws MarmotKitError
+fn Marmot.group_mls_state(account_ref: String, group_id_hex: String) async -> AppGroupMlsStateFfi throws MarmotKitError
+fn Marmot.group_pending_commit(account_ref: String, group_id_hex: String) async -> GroupPendingCommitFfi? throws MarmotKitError
+fn Marmot.group_push_debug_info(account_ref: String, group_id_hex: String) async -> GroupPushDebugInfoFfi throws MarmotKitError
+fn Marmot.group_recovery_status(account_ref: String, group_id_hex: String) async -> GroupRecoveryStatusFfi throws MarmotKitError
+fn Marmot.group_roster(account_ref: String, group_id_hex: String) async -> GroupRosterFfi throws MarmotKitError
+fn Marmot.history_notices(account_ref: String) async -> [HistoryNoticeFfi] throws MarmotKitError
+fn Marmot.import_signal_sticker_pack(account_ref: String, signal_link: String, blossom_server: String?) async -> StickerImportResultFfi throws MarmotKitError
+fn Marmot.initialize_chat_read_state(account_ref: String, group_id_hex: String) -> ChatListRowFfi? throws MarmotKitError
+fn Marmot.install_emoji_set(account_ref: String, coordinate: String, expected_event_id_hex: String, control: EmojiSetInstallControlFfi) async -> EmojiSetInstallResultFfi throws MarmotKitError
+fn Marmot.install_sticker_pack(account_ref: String, input: String) async -> StickerPackFfi throws MarmotKitError
+fn Marmot.installed_custom_emoji(account_ref: String) async -> [InstalledCustomEmojiFfi] throws MarmotKitError
+fn Marmot.invite_deliveries(account_ref: String, group_id_hex: String?) async -> [InviteDeliveryFfi] throws MarmotKitError
+fn Marmot.invite_members(account_ref: String, group_id_hex: String, member_refs: [String]) async -> InviteMembersResultFfi throws MarmotKitError
+fn Marmot.invite_members_detailed(account_ref: String, group_id_hex: String, member_refs: [String]) async -> GroupInviteResultFfi throws MarmotKitError
+fn Marmot.invite_members_detailed_with_initial_admins(account_ref: String, group_id_hex: String, member_refs: [String], initial_admin_refs: [String]) async -> GroupInviteResultFfi throws MarmotKitError
+fn Marmot.invite_members_with_initial_admins(account_ref: String, group_id_hex: String, member_refs: [String], initial_admin_refs: [String]) async -> InviteMembersResultFfi throws MarmotKitError
+fn Marmot.is_following(account_ref: String, user_ref: String) -> bool throws MarmotKitError
+fn Marmot.is_stopping() -> bool
+fn Marmot.is_user_blocked(account_ref: String, user_account_id_hex: String) -> bool throws MarmotKitError
+fn Marmot.key_package_maintenance_status(account_ref: String) async -> KeyPackageMaintenanceStatusFfi? throws MarmotKitError
+fn Marmot.key_package_refresh_overdue(account_ref: String) async -> bool throws MarmotKitError
+fn Marmot.largest_retained_attachments(account_ref: String, group_id_hex: String?, limit: u32, cursor: RetainedAttachmentsCursor?) async -> RetainedAttachmentsPageFfi throws MarmotKitError
+fn Marmot.leave_group(account_ref: String, group_id_hex: String) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.link_device(account_ref: String, prompt_id: String, label: String, add_to_all_chats: bool, bring_history: bool) async -> DeviceLinkSnapshotFfi throws MarmotKitError
+fn Marmot.linked_devices(account_ref: String) async -> [LinkedDeviceFfi] throws MarmotKitError
+fn Marmot.list_accounts() -> [AccountSummaryFfi] throws MarmotKitError
+fn Marmot.list_media(account_ref: String, group_id_hex: String, limit: u32?) -> [MediaRecordFfi] throws MarmotKitError
+fn Marmot.local_account_key_packages(account_ref: String) -> [AccountKeyPackageInventoryEntryFfi] throws MarmotKitError
+fn Marmot.local_send_status(account_ref: String, group_id_hex: String, client_token: String) -> LocalSendStatusFfi? throws MarmotKitError
+fn Marmot.login(identity: String, default_relays: [String], bootstrap_relays: [String], inbox_relays: [String]) async -> AccountSummaryFfi throws MarmotKitError
+fn Marmot.login_external_signer(public_key: String, signer: callback ExternalAccountSignerFfi, default_relays: [String], bootstrap_relays: [String], inbox_relays: [String]) async -> AccountSummaryFfi throws MarmotKitError
+fn Marmot.login_recovering_incomplete_setup(nsec: String, default_relays: [String], bootstrap_relays: [String], acknowledge_possible_key_package_orphan: bool, inbox_relays: [String]) async -> AccountSummaryFfi throws MarmotKitError
+fn Marmot.mark_timeline_message_read(account_ref: String, group_id_hex: String, message_id_hex: String) -> ChatListRowFfi? throws MarmotKitError
+fn Marmot.message_draft(account_ref: String, group_id_hex: String) -> MessageDraftFfi? throws MarmotKitError
+fn Marmot.message_draft_attachment_if_revision(account_ref: String, revision: MessageDraftRevisionFfi, attachment_id: String) -> Bytes? throws MarmotKitError
+fn Marmot.message_drafts(account_ref: String) -> [MessageDraftSummaryFfi] throws MarmotKitError
+fn Marmot.message_edit_history(account_ref: String, group_id_hex: String, target_message_id_hex: String, before_edited_at: u64?, before_message_id_hex: String?, limit: u32) -> TimelineEditHistoryPageFfi throws MarmotKitError
+fn Marmot.message_reactions(account_ref: String, group_id_hex: String, message_id_hex: String) -> [TimelineUserReactionFfi] throws MarmotKitError
+fn Marmot.messages(account_ref: String, group_id_hex: String?, limit: u32?, kinds: [u64]?) -> [AppMessageRecordFfi] throws MarmotKitError
+fn Marmot.moderation_reporting_available() -> bool
+fn Marmot.nip46_login(session: Nip46SessionFfi, default_relays: [String], bootstrap_relays: [String], inbox_relays: [String]) async -> AccountSummaryFfi throws MarmotKitError
+fn Marmot.nip46_new(config_json: String) -> Nip46SessionFfi throws MarmotKitError
+fn Marmot.nip46_register(account_ref: String, session: Nip46SessionFfi) async throws MarmotKitError
+fn Marmot.nip46_remove(account_ref: String) async throws MarmotKitError
+fn Marmot.nip46_resume(account_ref: String) async -> Nip46SessionFfi throws MarmotKitError
+fn Marmot.normalize_member_ref(member_ref: String) -> MemberRefFfi throws MarmotKitError
+fn Marmot.notification_settings(account_ref: String) -> NotificationSettingsFfi throws MarmotKitError
+fn Marmot.notify_connectivity_restored() async throws MarmotKitError
+fn Marmot.npub(account_id_hex: String) -> String?
+fn Marmot.onboarding_recovery_required(account_ref: String) -> bool throws MarmotKitError
+fn Marmot.onboarding_snapshot(account_ref: String) -> OnboardingSnapshotFfi? throws MarmotKitError
+fn Marmot.open_attachment_handoff(account_ref: String, group_id_hex: String, target: AttachmentLocalTargetFfi, control: MediaFileTransferControlFfi) async -> AttachmentHandoffFfi? throws MarmotKitError
+fn Marmot.open_chat_list_query_window(account_ref: String, query: ChatListViewQueryFfi, initial_rows: u32?) async -> ChatListWindowSubscription throws MarmotKitError
+fn Marmot.open_chat_list_window(account_ref: String, view: ChatListViewFfi, initial_rows: u32?) async -> ChatListWindowSubscription throws MarmotKitError
+fn Marmot.open_conversation_window(account_ref: String, group_id_hex: String, mode: ConversationOpenModeFfi, message_id_hex: String?, initial_rows: u32?, timeout_ms: u32) async -> ConversationWindowSubscription throws MarmotKitError
+fn Marmot.open_message_draft_attachment_handoff(account_ref: String, revision: MessageDraftRevisionFfi, attachment_id: String, control: MediaFileTransferControlFfi) async -> AttachmentHandoffFfi? throws MarmotKitError
+fn Marmot.open_presented_chat_list(account_ref: String, include_archived: bool) async -> PresentedChatListSubscription throws MarmotKitError
+fn Marmot.parse_markdown(text: String) -> MarkdownDocumentFfi
+fn Marmot.pause_maintenance(account_ref: String) async throws MarmotKitError
+fn Marmot.pending_welcome_deliveries(account_ref: String) async -> [PendingWelcomeDeliveryFfi] throws MarmotKitError
+fn Marmot.periodic_maintenance_policy(account_ref: String) async -> PeriodicMaintenancePolicyFfi throws MarmotKitError
+fn Marmot.poll_votes(account_ref: String, group_id_hex: String, poll_event_id: String, after_voted_at: u64?, after_voter_account_id_hex: String?, limit: u32) -> PollVotePageFfi throws MarmotKitError
+fn Marmot.post_audit_log_tracker_update_v5() async -> AuditLogTrackerUpdateResultV5Ffi throws MarmotKitError
+fn Marmot.prepared_group_image_status(account_ref: String, upload_id: String) async -> PreparedGroupImageUploadFfi throws MarmotKitError
+fn Marmot.prepared_group_images(account_ref: String) async -> [PreparedGroupImageUploadFfi] throws MarmotKitError
+fn Marmot.presented_chat_list(account_ref: String, include_archived: bool) async -> PresentedChatListSnapshotFfi throws MarmotKitError
+fn Marmot.presented_chat_list_row(account_ref: String, group_id_hex: String) async -> PresentedChatRowFfi? throws MarmotKitError
+fn Marmot.prewarm_group_member_key_packages(account_ref: String, member_refs: [String]) async -> MemberKeyPackagePrewarmSummaryFfi throws MarmotKitError
+fn Marmot.promote_admin(account_ref: String, group_id_hex: String, member_ref: String) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.promote_admin_detailed(account_ref: String, group_id_hex: String, member_ref: String) async -> GroupMutationResultFfi throws MarmotKitError
+fn Marmot.propose_onboarding_follows(account_ref: String, follows: [String]) async -> OnboardingSnapshotFfi throws MarmotKitError
+fn Marmot.propose_onboarding_profile(account_ref: String, profile: UserProfileMetadataFfi) async -> OnboardingSnapshotFfi throws MarmotKitError
+fn Marmot.propose_onboarding_recommended_relays(account_ref: String, step: OnboardingStepFfi) async -> OnboardingSnapshotFfi throws MarmotKitError
+fn Marmot.propose_onboarding_relay_repair(account_ref: String, step: OnboardingStepFfi) async -> OnboardingSnapshotFfi throws MarmotKitError
+fn Marmot.propose_onboarding_relays(account_ref: String, step: OnboardingStepFfi, read_relays: [String], write_relays: [String]) async -> OnboardingSnapshotFfi throws MarmotKitError
+fn Marmot.publish_new_key_package(account_ref: String) async -> u64 throws MarmotKitError
+fn Marmot.publish_relay_lists(account_ref: String, default_relays: [String], bootstrap_relays: [String], inbox_relays: [String]) async throws MarmotKitError
+fn Marmot.publish_user_profile(account_ref: String, profile: UserProfileMetadataFfi, default_relays: [String], bootstrap_relays: [String]) async -> UserProfileMetadataFfi throws MarmotKitError
+fn Marmot.publish_user_profile_using_account_relays(account_ref: String, profile: UserProfileMetadataFfi) async -> UserProfileMetadataFfi throws MarmotKitError
+fn Marmot.push_registration(account_ref: String) -> PushRegistrationFfi? throws MarmotKitError
+fn Marmot.quarantined_groups(account_ref: String) async -> [AppQuarantinedGroupFfi] throws MarmotKitError
+fn Marmot.random_profile_pseudonym() -> String
+fn Marmot.react_to_message(account_ref: String, group_id_hex: String, target_message_id: String, emoji: String) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.react_with_media(account_ref: String, group_id_hex: String, target_message_id: String, emoji: String, tags: [[String]], attachments: [MediaAttachmentReferenceFfi]) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.reaction_attachment(account_ref: String, group_id_hex: String, reaction_message_id_hex: String) async -> AttachmentEntryFfi? throws MarmotKitError
+fn Marmot.read_attachment_asset(account_ref: String, reference: String, offset: u64, limit: u32) async -> AttachmentLocalBytesFfi throws MarmotKitError
+fn Marmot.read_avatar_assets(account_ref: String, references: [String], max_bytes: u64) async -> [AvatarBytesFfi] throws MarmotKitError
+fn Marmot.read_installed_custom_emoji(account_ref: String, coordinate: String, shortcode: String) async -> InstalledCustomEmojiAssetFfi throws MarmotKitError
+fn Marmot.read_message_draft_attachment(account_ref: String, revision: MessageDraftRevisionFfi, attachment_id: String, offset: u64, limit: u32) async -> Bytes? throws MarmotKitError
+fn Marmot.reconnect_relay(account_ref: String, url: String) async -> RelayLivenessFfi throws MarmotKitError
+fn Marmot.record_host_performance(operation: HostPerformanceOperationFfi, duration_ms: u64, outcome: HostPerformanceOutcomeFfi)
+fn Marmot.record_host_timing(name: String, duration_ms: u64, outcome: HostPerformanceOutcomeFfi) -> ProductRecordResultFfi throws MarmotKitError
+fn Marmot.record_product_event(event: ProductEventFfi) -> ProductRecordResultFfi throws MarmotKitError
+fn Marmot.recover_onboarding(account_ref: String, acknowledge_latest_only_evidence: bool) async -> String throws MarmotKitError
+fn Marmot.refresh_account_key_packages(account_ref: String, bootstrap_relays: [String]) async -> [AccountKeyPackageInventoryEntryFfi] throws MarmotKitError
+fn Marmot.refresh_follow_availability(account_ref: String) async -> FollowAvailabilityRefreshStatusFfi throws MarmotKitError
+fn Marmot.refresh_profile(account_id_hex: String, relays: [String]) async throws MarmotKitError
+fn Marmot.refresh_user_relay_lists(account_id_hex: String, relays: [String]) async -> AccountRelayListsFfi throws MarmotKitError
+fn Marmot.register_external_signer(account_ref: String, signer: callback ExternalAccountSignerFfi) async throws MarmotKitError
+fn Marmot.relay_health() async -> RelayHealthFfi
+fn Marmot.relay_telemetry_settings() -> RelayTelemetrySettingsFfi throws MarmotKitError
+fn Marmot.release_attachment_handoff(lease: String) async throws MarmotKitError
+fn Marmot.remove_account(account_ref: String) async throws MarmotKitError
+fn Marmot.remove_attachments_older_than(account_ref: String, received_before: u64, group_id_hex: String?) async -> u64 throws MarmotKitError
+fn Marmot.remove_chat_attachments(account_ref: String, group_id_hex: String) async -> u64 throws MarmotKitError
+fn Marmot.remove_linked_device(account_ref: String, slot_id_hex: String) async throws MarmotKitError
+fn Marmot.remove_members(account_ref: String, group_id_hex: String, member_refs: [String]) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.remove_members_detailed(account_ref: String, group_id_hex: String, member_refs: [String]) async -> GroupMutationResultFfi throws MarmotKitError
+fn Marmot.removed_device_leftover_chats(account_ref: String) async -> u32 throws MarmotKitError
+fn Marmot.rename_linked_device(account_ref: String, slot_id_hex: String, label: String) async throws MarmotKitError
+fn Marmot.replace_encrypted_media_blob_endpoints(account_ref: String, group_id_hex: String, endpoints: [AppBlobEndpointFfi]) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.reply_to_message(account_ref: String, group_id_hex: String, target_message_id: String, text: String) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.reply_to_message_with_client_token(account_ref: String, group_id_hex: String, target_message_id: String, text: String, client_token: String) async -> LocalSendAcceptanceFfi throws MarmotKitError
+fn Marmot.report_dismissals(account_ref: String, group_id_hex: String, report_id: String, after: String?, limit: u32) -> ReportDismissalPageFfi throws MarmotKitError
+fn Marmot.report_message(account_ref: String, group_id_hex: String, message_id: String, reason: ReportReasonFfi, explanation: String) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.reported_message(account_ref: String, group_id_hex: String, message_id: String) -> TimelineMessageRecordFfi? throws MarmotKitError
+fn Marmot.republish_key_package(account_ref: String) async -> u64 throws MarmotKitError
+fn Marmot.request_automatic_attachment(account_ref: String, group_id_hex: String, target: AttachmentLocalTargetFfi) async -> AutomaticAttachmentRequestFfi throws MarmotKitError
+fn Marmot.request_avatar_assets(account_ref: String, targets: [String]) async -> [AvatarAssetFfi] throws MarmotKitError
+fn Marmot.request_explicit_attachment(account_ref: String, group_id_hex: String, target: AttachmentLocalTargetFfi) async -> String? throws MarmotKitError
+fn Marmot.reset_device_group_for_repair(account_ref: String) async -> DeviceLinkSnapshotFfi throws MarmotKitError
+fn Marmot.reset_incomplete_account_setup(nsec: String, acknowledge_possible_key_package_orphan: bool) async throws MarmotKitError
+fn Marmot.resolve_public_event_preview(account_ref: String, reference: String) async -> PublicEventPreviewFfi throws MarmotKitError
+fn Marmot.resume_maintenance(account_ref: String) async throws MarmotKitError
+fn Marmot.retired_relay_hosts() -> [String]
+fn Marmot.retry_group_convergence(account_ref: String, group_id_hex: String) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.retry_hydrate_quarantined_group(account_ref: String, group_id_hex: String) async -> bool throws MarmotKitError
+fn Marmot.retry_onboarding_step(account_ref: String, step: OnboardingStepFfi) async -> OnboardingSnapshotFfi throws MarmotKitError
+fn Marmot.revalidate_chat_list_ids(account_ref: String, view: ChatListViewFfi, group_ids: [String]) async -> [String] throws MarmotKitError
+fn Marmot.revalidate_chat_list_query_ids(account_ref: String, query: ChatListViewQueryFfi, group_ids: [String]) async -> [String] throws MarmotKitError
+fn Marmot.reveal_nsec(account_ref: String) -> String throws MarmotKitError
+fn Marmot.rotate_key_package(account_ref: String) async -> u64 throws MarmotKitError
+fn Marmot.run_due_backup_pass(account_ref: String) async -> BackgroundBackupOutcomeFfi throws MarmotKitError
+fn Marmot.run_due_maintenance(account_ref: String) async -> MaintenanceRunSummaryFfi throws MarmotKitError
+fn Marmot.run_onboarding(account_ref: String) async -> OnboardingSnapshotFfi throws MarmotKitError
+fn Marmot.save_message_draft(account_ref: String, group_id_hex: String, content: String, reply_to_message_id_hex: String?, media_attachments: [MessageDraftAttachmentFfi]) -> MessageDraftFfi throws MarmotKitError
+fn Marmot.save_message_draft_if_revision(account_ref: String, revision: MessageDraftRevisionFfi, content: String, reply_to_message_id_hex: String?, media_attachments: [MessageDraftAttachmentFfi]) -> SelectedMessageDraftFfi throws MarmotKitError
+fn Marmot.save_message_draft_inputs_if_revision(account_ref: String, revision: MessageDraftRevisionFfi, content: String, reply_to_message_id_hex: String?, media_attachments: [MessageDraftAttachmentInputFfi]) -> SelectedMessageDraftFfi throws MarmotKitError
+fn Marmot.schedule_group_self_update(account_ref: String, group_id_hex: String) async -> String throws MarmotKitError
+fn Marmot.search_cached_users(account_id_hex: String, query: String, limit: u32) -> [UserDirectorySearchResultFfi] throws MarmotKitError
+fn Marmot.search_users(account_id_hex: String, query: String, radius_start: u8, radius_end: u8) async -> UserSearchSubscription throws MarmotKitError
+fn Marmot.secure_delete_expired(account_ref: String, group_id_hex: String) async -> SecureDeleteExpiredResultFfi throws MarmotKitError
+fn Marmot.selected_message_draft(account_ref: String, group_id_hex: String) -> SelectedMessageDraftFfi throws MarmotKitError
+fn Marmot.self_demote_admin(account_ref: String, group_id_hex: String) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.self_demote_admin_detailed(account_ref: String, group_id_hex: String) async -> GroupMutationResultFfi throws MarmotKitError
+fn Marmot.send_custom_event(account_ref: String, group_id_hex: String, kind: u64, tags: [[String]], content: String) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.send_custom_event_with_client_token(account_ref: String, group_id_hex: String, kind: u64, tags: [[String]], content: String, client_token: String) async -> LocalSendAcceptanceFfi throws MarmotKitError
+fn Marmot.send_media_attachments(account_ref: String, group_id_hex: String, attachments: [MediaAttachmentReferenceFfi], caption: String?) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.send_media_reference(account_ref: String, group_id_hex: String, reference: MediaAttachmentReferenceFfi, caption: String?) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.send_message_draft(account_ref: String, revision: MessageDraftRevisionFfi, attachments: [MediaAttachmentReferenceFfi]) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.send_message_draft_with_client_token(account_ref: String, revision: MessageDraftRevisionFfi, attachments: [MediaAttachmentReferenceFfi], client_token: String) async -> LocalSendAcceptanceFfi throws MarmotKitError
+fn Marmot.send_prepared_media_with_client_token(account_ref: String, group_id_hex: String, attachments: [MediaAttachmentReferenceFfi], caption: String?, client_token: String, consuming_draft: MessageDraftRevisionFfi?) async -> LocalSendAcceptanceFfi throws MarmotKitError
+fn Marmot.send_sticker(account_ref: String, group_id_hex: String, sticker_ref: StickerRefFfi) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.send_tagged_media(account_ref: String, group_id_hex: String, attachments: [MediaAttachmentReferenceFfi], caption: String?, tags: [[String]]) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.send_tagged_sticker(account_ref: String, group_id_hex: String, sticker_ref: StickerRefFfi, message_tags: [[String]]) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.send_tagged_text(account_ref: String, group_id_hex: String, text: String, tags: [[String]]) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.send_text(account_ref: String, group_id_hex: String, text: String) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.send_text_with_client_token(account_ref: String, group_id_hex: String, text: String, client_token: String) async -> LocalSendAcceptanceFfi throws MarmotKitError
+fn Marmot.send_thread_message(account_ref: String, group_id_hex: String, parent_message_id: String, text: String, attachments: [MediaAttachmentReferenceFfi], tags: [[String]]) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.set_account_inbox_relays(account_ref: String, relays: [String], bootstrap_relays: [String]) async -> AccountRelayListsFfi throws MarmotKitError
+fn Marmot.set_account_nip65_relays(account_ref: String, relays: [String], bootstrap_relays: [String]) async -> AccountRelayListsFfi throws MarmotKitError
+fn Marmot.set_attachment_automatic_permission(account_ref: String, generation: String, permission: AttachmentAutomaticPermissionFfi) async -> bool throws MarmotKitError
+fn Marmot.set_attachment_download_policy(account_ref: String, policy: AttachmentDownloadPolicyFfi) async throws MarmotKitError
+fn Marmot.set_attachment_keep_media(account_ref: String, keep: AttachmentKeepMediaFfi) async -> u64 throws MarmotKitError
+fn Marmot.set_audit_log_retention(retention: AuditLogRetentionFfi) -> AuditLogRetentionFfi throws MarmotKitError
+fn Marmot.set_audit_log_settings(settings: AuditLogSettingsFfi) async -> AuditLogSettingsFfi throws MarmotKitError
+fn Marmot.set_audit_log_source(source: AuditLogSourceFfi) -> AuditLogSourceFfi throws MarmotKitError
+fn Marmot.set_audit_otlp_config_v5(config: AuditOtlpConfigV5Ffi) -> AuditOtlpConfigV5Ffi throws MarmotKitError
+fn Marmot.set_backup_background_conditions(account_ref: String, wifi: bool, charging: bool) async throws MarmotKitError
+fn Marmot.set_chat_manually_unread(account_ref: String, group_id_hex: String, manually_unread: bool) -> ChatListRowFfi? throws MarmotKitError
+fn Marmot.set_chat_muted(account_ref: String, group_id_hex: String, muted_until_ms: i64?) -> ChatNotificationSettingsFfi throws MarmotKitError
+fn Marmot.set_chat_pinned(account_ref: String, group_id_hex: String, pinned: bool) -> ChatPinStateFfi throws MarmotKitError
+fn Marmot.set_group_archived(account_ref: String, group_id_hex: String, archived: bool) async -> AppGroupRecordFfi throws MarmotKitError
+fn Marmot.set_local_notifications_enabled(account_ref: String, enabled: bool) -> NotificationSettingsFfi throws MarmotKitError
+fn Marmot.set_native_push_enabled(account_ref: String, enabled: bool) async -> NotificationSettingsFfi throws MarmotKitError
+fn Marmot.set_onboarding_discovery_relays(account_ref: String, discovery_relays: [String]) async -> OnboardingSnapshotFfi throws MarmotKitError
+fn Marmot.set_periodic_maintenance_policy(account_ref: String, policy: PeriodicMaintenancePolicyFfi) async throws MarmotKitError
+fn Marmot.set_pinned_chat_order(account_ref: String, ordered_group_ids: [String]) -> ChatPinStateFfi throws MarmotKitError
+fn Marmot.set_product_analytics_activity(activity: ProductAnalyticsActivityFfi) async throws MarmotKitError
+fn Marmot.set_product_analytics_runtime_config(config: ProductAnalyticsRuntimeConfigFfi) throws MarmotKitError
+fn Marmot.set_relay_telemetry_runtime_config(config: RelayTelemetryRuntimeConfigFfi) async throws MarmotKitError
+fn Marmot.set_relay_telemetry_settings(settings: RelayTelemetrySettingsFfi) async -> RelayTelemetrySettingsFfi throws MarmotKitError
+fn Marmot.set_runtime_backup_background_conditions(wifi: bool, charging: bool) async throws MarmotKitError
+fn Marmot.set_startup_diagnostics_enabled(enabled: bool) throws MarmotKitError
+fn Marmot.set_usage_diagnostics_consent(enabled: bool) -> UsageDiagnosticsSettingsFfi throws MarmotKitError
+fn Marmot.shutdown() async
+fn Marmot.shutdown_and_close() async throws MarmotKitError
+fn Marmot.sign_in_account(account_ref: String) async -> AccountSummaryFfi throws MarmotKitError
+fn Marmot.sign_out(account_ref: String, delete_key_packages: bool) async -> SignOutOutcomeFfi throws MarmotKitError
+fn Marmot.sign_out_and_wipe(account_ref: String) async -> WipeOutcomeFfi throws MarmotKitError
+fn Marmot.stage_message_draft_attachment_file(account_ref: String, revision: MessageDraftRevisionFfi, request: MessageDraftAttachmentFileRequestFfi, control: MediaFileTransferControlFfi) async -> SelectedMessageDraftFfi throws MarmotKitError
+fn Marmot.stage_prepared_group_image(account_ref: String, plaintext: Bytes, media_type: String) async -> PreparedGroupImageUploadFfi throws MarmotKitError
+fn Marmot.start() async throws MarmotKitError
+fn Marmot.start_device_link(account_ref: String) async -> DeviceLinkSnapshotFfi throws MarmotKitError
+fn Marmot.start_direct_conversation(account_ref: String, peer_account_id: String) async -> String throws MarmotKitError
+fn Marmot.start_direct_conversation_with_options(account_ref: String, peer_account_id: String, options: DirectConversationOptionsFfi) async -> String throws MarmotKitError
+fn Marmot.start_fresh(account_ref: String) async throws MarmotKitError
+fn Marmot.started_fresh(account_ref: String) async -> bool throws MarmotKitError
+fn Marmot.startup_diagnostics_snapshot() -> NativeStartupSnapshotFfi throws MarmotKitError
+fn Marmot.sticker_pack(account_ref: String, input: String) -> StickerPackFfi? throws MarmotKitError
+fn Marmot.sticker_pack_share_link(account_ref: String, coordinate: String) -> String throws MarmotKitError
+fn Marmot.sticker_packs(account_ref: String, installed_only: bool, search: String?, limit: u32?) -> [StickerPackFfi] throws MarmotKitError
+fn Marmot.storage_is_closed() -> bool
+fn Marmot.submit_moderation_report(account_ref: String, reported_pubkey: String, reason: ReportReasonFfi, explanation: String, origin: ModerationReportOriginFfi) async -> ModerationReportOutcomeFfi throws MarmotKitError
+fn Marmot.submit_tagged_reply(account_ref: String, group_id_hex: String, target_message_id: String, text: String, tags: [[String]], client_token: String) async -> LocalSendAcceptanceFfi throws MarmotKitError
+fn Marmot.submit_tagged_sticker(account_ref: String, group_id_hex: String, sticker_ref: StickerRefFfi, tags: [[String]], client_token: String) async -> LocalSendAcceptanceFfi throws MarmotKitError
+fn Marmot.submit_tagged_text(account_ref: String, group_id_hex: String, text: String, tags: [[String]], client_token: String) async -> LocalSendAcceptanceFfi throws MarmotKitError
+fn Marmot.submit_thread_message(account_ref: String, group_id_hex: String, parent_message_id: String, text: String, attachments: [MediaAttachmentReferenceFfi], tags: [[String]], client_token: String) async -> LocalSendAcceptanceFfi throws MarmotKitError
+fn Marmot.subscribe_account_attention() async -> AccountAttentionSubscription throws MarmotKitError
+fn Marmot.subscribe_attachment_transfers(account_ref: String, group_id_hex: String, targets: [AttachmentLocalTargetFfi]) async -> AttachmentTransferSubscription throws MarmotKitError
+fn Marmot.subscribe_blocked_users(account_ref: String) -> BlockListSubscription throws MarmotKitError
+fn Marmot.subscribe_chat_list(account_ref: String, include_archived: bool) async -> ChatListSubscription throws MarmotKitError
+fn Marmot.subscribe_chats(account_ref: String, include_archived: bool) async -> ChatsSubscription throws MarmotKitError
+fn Marmot.subscribe_events() -> EventsSubscription
+fn Marmot.subscribe_group_state(account_ref: String, group_id_hex: String) async -> GroupStateSubscription throws MarmotKitError
+fn Marmot.subscribe_messages(account_ref: String, group_id_hex: String?, limit: u32?, kinds: [u64]?) async -> MessagesSubscription throws MarmotKitError
+fn Marmot.subscribe_notifications() async -> NotificationsSubscription throws MarmotKitError
+fn Marmot.subscribe_onboarding(account_ref: String) -> OnboardingSubscription throws MarmotKitError
+fn Marmot.subscribe_relay_liveness(account_ref: String) async -> RelayLivenessSubscription throws MarmotKitError
+fn Marmot.subscribe_timeline_messages(account_ref: String, group_id_hex: String?, limit: u32?) async -> TimelineMessagesSubscription throws MarmotKitError
+fn Marmot.sweep_expired_retention(account_ref: String, now_ms: u64) async -> RetentionSweepReportFfi throws MarmotKitError
+fn Marmot.sync_emoji_sets(account_ref: String, search: String?) async -> EmojiSetSyncResultFfi throws MarmotKitError
+fn Marmot.sync_sticker_packs(account_ref: String) async -> StickerSyncResultFfi throws MarmotKitError
+fn Marmot.telemetry_install_id() -> String throws MarmotKitError
+fn Marmot.timeline_messages(account_ref: String, query: TimelineMessageQueryFfi) -> TimelinePageFfi throws MarmotKitError
+fn Marmot.turn_off_backups(account_ref: String) async throws MarmotKitError
+fn Marmot.unblock_user(account_ref: String, user_account_id_hex: String) async throws MarmotKitError
+fn Marmot.unfollow_user(account_ref: String, user_ref: String) async -> [String] throws MarmotKitError
+fn Marmot.uninstall_emoji_set(account_ref: String, coordinate: String) async -> bool throws MarmotKitError
+fn Marmot.uninstall_sticker_pack(account_ref: String, input: String) async throws MarmotKitError
+fn Marmot.unreact_from_message(account_ref: String, group_id_hex: String, target_message_id: String) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.unreact_from_message_matching(account_ref: String, group_id_hex: String, target_message_id: String, emoji: String) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.unrecognized_sign_ins(account_ref: String) async -> [UnrecognizedSignInFfi] throws MarmotKitError
+fn Marmot.update_app_component(account_ref: String, group_id_hex: String, component_id: u16, data: Bytes) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.update_group_avatar_url(account_ref: String, group_id_hex: String, url: String?, dim: String?, thumbhash: String?) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.update_group_image(account_ref: String, group_id_hex: String, plaintext: Bytes, media_type: String) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.update_group_profile(account_ref: String, group_id_hex: String, name: String?, description: String?) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.update_linked_device_settings(account_ref: String, slot_id_hex: String, add_to_all_chats: bool?, bring_history: bool?, keep_while_inactive: bool?) async throws MarmotKitError
+fn Marmot.update_message_retention(account_ref: String, group_id_hex: String, disappearing_message_secs: u64) async -> SendSummaryFfi throws MarmotKitError
+fn Marmot.upload_media(account_ref: String, group_id_hex: String, request: MediaUploadRequestFfi) async -> MediaUploadResultFfi throws MarmotKitError
+fn Marmot.upload_media_files(account_ref: String, group_id_hex: String, request: MediaFileUploadRequestFfi, control: MediaFileTransferControlFfi) async -> MediaUploadResultFfi throws MarmotKitError
+fn Marmot.upload_media_files_with_client_token(account_ref: String, group_id_hex: String, request: MediaFileUploadRequestFfi, control: MediaFileTransferControlFfi, client_token: String) async -> MediaUploadSubmissionFfi throws MarmotKitError
+fn Marmot.upload_media_with_client_token(account_ref: String, group_id_hex: String, request: MediaUploadRequestFfi, client_token: String) async -> MediaUploadSubmissionFfi throws MarmotKitError
+fn Marmot.upload_message_draft_attachments(account_ref: String, revision: MessageDraftRevisionFfi, attachment_ids: [String], blossom_server: String?, control: MediaFileTransferControlFfi) async -> MediaUploadResultFfi throws MarmotKitError
+fn Marmot.upload_prepared_group_image(account_ref: String, upload_id: String) async -> PreparedGroupImageUploadFfi throws MarmotKitError
+fn Marmot.upload_profile_image(account_ref: String, data: Bytes, media_type: String, blossom_server: String?) async -> String throws MarmotKitError
+fn Marmot.upsert_push_registration(account_ref: String, platform: PushPlatformFfi, raw_token: String, server_pubkey_hex: String, relay_hint: String?) async -> PushRegistrationSyncResultFfi throws MarmotKitError
+fn Marmot.usage_diagnostics_settings() -> UsageDiagnosticsSettingsFfi throws MarmotKitError
+fn Marmot.usage_diagnostics_status() -> UsageDiagnosticsStatusFfi throws MarmotKitError
+fn Marmot.user_emoji_list(account_ref: String) async -> UserEmojiListFfi throws MarmotKitError
+fn Marmot.user_profile(account_id_hex: String) -> UserProfileMetadataFfi? throws MarmotKitError
+fn Marmot.user_profile_website(account_id_hex: String) -> String? throws MarmotKitError
+fn Marmot.user_relay_lists(account_id_hex: String) -> AccountRelayListsFfi throws MarmotKitError
+fn Marmot.watch_backup_restore(account_ref: String) async -> BackupRestoreSubscription throws MarmotKitError
+fn Marmot.withdraw_poll_vote(account_ref: String, group_id_hex: String, poll_event_id: String) async -> SendSummaryFfi throws MarmotKitError
+fn MediaFileTransferControlFfi.cancel()
+fn MediaFileTransferControlFfi.is_cancelled() -> bool
+fn MediaFileTransferControlFfi.processed_bytes() -> u64
+fn MessageDraftRevisionFfi.includes_chat_list_version(version: ChatListDraftVersionFfi) -> bool
+fn MessagesSubscription.next() async -> MessageUpdateFfi?
+fn MessagesSubscription.snapshot() -> [AppMessageRecordFfi]
+fn Nip46SessionFfi.approve_permissions(version: u32, grants: [String]) async throws Nip46ErrorFfi
+fn Nip46SessionFfi.cancel()
+fn Nip46SessionFfi.cancel_request(request_id: String) throws Nip46ErrorFfi
+fn Nip46SessionFfi.complete_auth(request_id: String) throws Nip46ErrorFfi
+fn Nip46SessionFfi.connect() async -> String throws Nip46ErrorFfi
+fn Nip46SessionFfi.disconnect()
+fn Nip46SessionFfi.export() -> String throws Nip46ErrorFfi
+fn Nip46SessionFfi.logout() async throws Nip46ErrorFfi
+fn Nip46SessionFfi.pairing_offer() async -> String throws Nip46ErrorFfi
+fn Nip46SessionFfi.permissions() -> Nip46PermissionsFfi
+fn Nip46SessionFfi.ping() async throws Nip46ErrorFfi
+fn Nip46SessionFfi.review_permissions() -> Nip46PermissionsFfi
+fn Nip46SessionFfi.state_json() -> String throws Nip46ErrorFfi
+fn Nip46SessionFfi.status() -> Nip46StatusFfi
+fn Nip46SessionFfi.uri() -> String throws Nip46ErrorFfi
+fn NotificationsSubscription.next() async -> NotificationUpdateFfi?
+fn OnboardingSubscription.next() async -> OnboardingSnapshotFfi?
+fn OnboardingSubscription.snapshot() -> OnboardingSnapshotFfi
+fn PresentedChatListSubscription.next() async -> PresentedChatListUpdateFfi? throws MarmotKitError
+fn PresentedChatListSubscription.snapshot() -> PresentedChatListUpdateFfi?
+fn RelayLivenessSubscription.cancel()
+fn RelayLivenessSubscription.next() async -> [RelayLivenessFfi]? throws MarmotKitError
+fn RelayLivenessSubscription.snapshot() -> [RelayLivenessFfi]
+fn TimelineMessagesSubscription.next() async -> TimelinePageFfi?
+fn TimelineMessagesSubscription.next_update() async -> TimelineSubscriptionUpdateFfi?
+fn TimelineMessagesSubscription.paginate_backwards(count: u32) async -> TimelinePageFfi throws MarmotKitError
+fn TimelineMessagesSubscription.paginate_forwards(count: u32) async -> TimelinePageFfi throws MarmotKitError
+fn TimelineMessagesSubscription.snapshot() -> TimelinePageFfi?
+fn UserSearchSubscription.next_update() async -> UserSearchUpdateFfi?
+trait_fn ExternalAccountSignerFfi.public_key() -> String throws MarmotKitError
+trait_fn ExternalAccountSignerFfi.sign_event(unsigned_event_json: String) -> String throws MarmotKitError
+trait_fn ExternalAccountSignerFfi.nip04_encrypt(public_key: String, content: String) -> String throws MarmotKitError
+trait_fn ExternalAccountSignerFfi.nip04_decrypt(public_key: String, encrypted_content: String) -> String throws MarmotKitError
+trait_fn ExternalAccountSignerFfi.nip44_encrypt(public_key: String, content: String) -> String throws MarmotKitError
+trait_fn ExternalAccountSignerFfi.nip44_decrypt(public_key: String, payload: String) -> String throws MarmotKitError
+trait_fn SecretStore.has_secret_for_label(label: String) -> bool throws MarmotKitError
+trait_fn SecretStore.has_secret_for_account_id(account_id_hex: String) -> bool throws MarmotKitError
+trait_fn SecretStore.write_secret(label: String, account_id_hex: String, secret_key_hex: String) throws MarmotKitError
+trait_fn SecretStore.load_secret(label: String, account_id_hex: String) -> String throws MarmotKitError
+trait_fn SecretStore.remove_secret(label: String, account_id_hex: String) throws MarmotKitError
+record AccountAttachmentEntryFfi { metadata_limited: bool, group_id_hex: String, entry: AttachmentEntryFfi }
+record AccountAttachmentPageFfi { entries: [AccountAttachmentEntryFfi], version: AccountAttachmentVersion, next_cursor: AccountAttachmentCursor?, next_expiry: u64? }
+record AccountAttachmentQueryFfi { groups: [String], senders: [String], min_timeline_at: u64?, max_timeline_at: u64? }
+record AccountAttentionEntryFfi { account_id_hex: String, state: AccountAttentionStateFfi }
+record AccountAttentionSnapshotFfi { subscription_generation: String, sequence: u64, accounts: [AccountAttentionEntryFfi] }
+record AccountAttentionTotalFfi { unread_count: u64, unread_mention_count: u64, unread_conversations: u64, attention_only_conversations: u64 }
+record AccountDevicesBlockerFfi { account_id_hex: String, block: AccountDevicesBlockFfi }
+record AccountDevicesReadinessFfi { activation: AccountDevicesActivationFfi, own_account: AccountDevicesBlockFfi?, blocking_accounts: [AccountDevicesBlockerFfi] }
+record AccountKeyPackageFfi { account_ref: String?, account_id_hex: String, key_package_id: String, key_package_ref_hex: String, event_id_hex: String, published_at: u64, key_package_bytes: u64, source_relays: [String], local: bool, relay: bool }
+record AccountKeyPackageInventoryEntryFfi { record: AccountKeyPackageFfi, local_state: AccountKeyPackageLocalStateFfi }
+record AccountKeyPackageRelayEventFfi { account_id_hex: String, key_package_id: String, key_package_ref_hex: String, event_id_hex: String, created_at: u64, key_package_bytes: u64, source_relays: [String], is_current: bool }
+record AccountRecoveryStatusFfi { catching_up_group_ids_hex: [String], inbox_catching_up: bool, notices: [HistoryNoticeFfi] }
+record AccountRelayHealthFfi { inbox_list: RelayListPresenceFfi, rows: [RelayHealthRowFfi], warnings: [AccountRelayWarningFfi], highest_severity: RelayWarningSeverityFfi?, falls_back_to_defaults: bool }
+record AccountRelayListsFfi { complete: bool, missing: [MissingRelayListKindFfi], default_relays: [String], bootstrap_relays: [String], nip65: RelayListFfi, inbox: RelayListFfi }
+record AccountRelayWarningFfi { kind: RelayWarningKindFfi, severity: RelayWarningSeverityFfi, relays: [String], actions: [RelayRepairActionFfi] }
+record AccountSummaryFfi { label: String, account_id_hex: String, local_signing: bool, external_signing: bool, signed_out: bool, running: bool, unlinked: bool }
+record AccountUnreadFfi { account_id_hex: String, unread_count: u64, unread_conversations: u64, attention_only_conversations: u64, has_unread: bool }
+record AgentItemFfi { version: u64, state: AgentItemStateFfi, title: String, harness: String, item_id: String, seq: u64, item_type: String, fields_json: String, session: String?, turn: String?, started_by_message_id_hex: String?, settles: [String], alerts: bool }
+record AppBlobEndpointFfi { locator_kind: String, base_url: String }
+record AppGroupEncryptedMediaComponentFfi { component_id: u32, component: String, required: bool, version: EncryptedMediaVersionFfi?, media_format: String, allowed_locator_kinds: [String], default_blob_endpoints: [AppBlobEndpointFfi] }
+record AppGroupMemberIdsFfi { group_id_hex: String, member_ids_hex: [String], admin_ids_hex: [String] }
+record AppGroupMemberRecordFfi { member_id_hex: String, account: String?, local: bool, device_count: u32 }
+record AppGroupMlsStateFfi { group_id_hex: String, protocol_profile: AppProtocolProfileFfi, lifecycle_state: GroupLifecycleStateFfi, epoch: u64, member_count: u32, unrecoverable: bool, required_app_components: [u16], disbanding_enabled: bool, disbanding: bool, has_disbanding_blockers: bool, own_account_blocks_disbanding: bool, disbanding_blockers: [String], disband_request: DisbandRequestFfi?, convergence_parked: bool }
+record AppGroupRecordFfi { group_id_hex: String, protocol_profile: AppProtocolProfileFfi, endpoint: String, profile_present: bool, name: String, description: String, admins: [String], relays: [String], nostr_group_id_hex: String, avatar_url: String?, avatar_dim: String?, avatar_thumbhash: String?, image_hash_hex: String?, encrypted_media: AppGroupEncryptedMediaComponentFfi, disappearing_message_secs: u64, archived: bool, pending_confirmation: bool, unrecoverable: bool, self_membership: SelfMembershipFfi, leave_request_pending: bool, leave_requested_at_ms: u64?, leave_blocked: bool, disbanding: bool, disband_request: DisbandRequestFfi?, disbanded: bool, welcomer_account_id_hex: String?, via_welcome_message_id_hex: String? }
+record AppMessageRecordFfi { message_id_hex: String, direction: String, group_id_hex: String, sender: String, plaintext: String, content_tokens: MarkdownDocumentFfi, kind: u64, tags: [MessageTagFfi], sticker: StickerRefFfi?, source_epoch: u64?, retention_seconds: u64?, retention_expires_at: u64?, recorded_at: u64, received_at: u64, invalidated: bool }
+record AppPerformanceOperationSnapshotFfi { attempts: u64, successes: u64, failures: u64, duration_ms: DurationHistogramSnapshotFfi }
+record AppPerformanceSnapshotFfi { runtime_operations: [RuntimePerformanceSnapshotFfi], app_start: AppPerformanceOperationSnapshotFfi, directory_subscription_sync: AppPerformanceOperationSnapshotFfi, account_reconcile: AppPerformanceOperationSnapshotFfi, account_open: AppPerformanceOperationSnapshotFfi, account_worker_readiness: AppPerformanceOperationSnapshotFfi, account_session_open: AppPerformanceOperationSnapshotFfi, account_group_hydration: AppPerformanceOperationSnapshotFfi, account_profile_load: AppPerformanceOperationSnapshotFfi, account_transport_activation: AppPerformanceOperationSnapshotFfi, account_subscription_registration: AppPerformanceOperationSnapshotFfi, account_catch_up: AppPerformanceOperationSnapshotFfi, account_sync: AppPerformanceOperationSnapshotFfi, account_setup_advisory_step: AppPerformanceOperationSnapshotFfi, account_bootstrap_relay_and_follow_publish: AppPerformanceOperationSnapshotFfi, account_default_profile_publish: AppPerformanceOperationSnapshotFfi, account_initial_key_package_publish: AppPerformanceOperationSnapshotFfi, account_initial_sync_overlap: AppPerformanceOperationSnapshotFfi, account_setup_identity_local: AppPerformanceOperationSnapshotFfi, account_setup_storage_local: AppPerformanceOperationSnapshotFfi, account_setup_profile_local: AppPerformanceOperationSnapshotFfi, account_setup_key_package_local: AppPerformanceOperationSnapshotFfi, account_setup_local_ready_handoff: AppPerformanceOperationSnapshotFfi, account_setup_network_ready: AppPerformanceOperationSnapshotFfi, sqlcipher_migration_probe_runs: u64, sqlcipher_migration_probe_skips: u64, inbound_delivery_projection: AppPerformanceOperationSnapshotFfi, outbound_message_send: AppPerformanceOperationSnapshotFfi, outbound_message_queue_wait: AppPerformanceOperationSnapshotFfi, outbound_message_local_projection: AppPerformanceOperationSnapshotFfi, outbound_message_local_accept: AppPerformanceOperationSnapshotFfi, outbound_message_publish: AppPerformanceOperationSnapshotFfi, outbound_message_response: AppPerformanceOperationSnapshotFfi, host_outbound_message_visible: AppPerformanceOperationSnapshotFfi, host_inbound_message_visible: AppPerformanceOperationSnapshotFfi, group_create_queue_wait: AppPerformanceOperationSnapshotFfi, group_create_key_package_lookup: AppPerformanceOperationSnapshotFfi, group_member_key_package_prewarm: AppPerformanceOperationSnapshotFfi, group_create_key_package_cache_reuse: AppPerformanceOperationSnapshotFfi, group_create_key_package_network_resolution: AppPerformanceOperationSnapshotFfi, group_create_image_preprocess: AppPerformanceOperationSnapshotFfi, group_create_image_upload: AppPerformanceOperationSnapshotFfi, group_create_mls_prepare_persist: AppPerformanceOperationSnapshotFfi, group_create_pending_welcome_index: AppPerformanceOperationSnapshotFfi, group_create_welcome_publish: AppPerformanceOperationSnapshotFfi, group_create_local_projection_save: AppPerformanceOperationSnapshotFfi, group_create_response_handoff: AppPerformanceOperationSnapshotFfi, group_create_subscription_refresh: AppPerformanceOperationSnapshotFfi, group_create_post_mutation_catch_up: AppPerformanceOperationSnapshotFfi, group_create_total_caller_latency: AppPerformanceOperationSnapshotFfi, group_invite_members: AppPerformanceOperationSnapshotFfi, group_invite_key_package_lookup: AppPerformanceOperationSnapshotFfi, group_invite_routing_refresh: AppPerformanceOperationSnapshotFfi, group_invite_pre_send_sync: AppPerformanceOperationSnapshotFfi, group_invite_engine_publish: AppPerformanceOperationSnapshotFfi, group_invite_local_refresh: AppPerformanceOperationSnapshotFfi, group_invite_notification_trigger: AppPerformanceOperationSnapshotFfi, group_invite_welcome_publish: AppPerformanceOperationSnapshotFfi, group_invite_post_mutation_catch_up: AppPerformanceOperationSnapshotFfi, group_promote_admin: AppPerformanceOperationSnapshotFfi, group_details_read: AppPerformanceOperationSnapshotFfi, group_conversation_snapshot_read: AppPerformanceOperationSnapshotFfi, chat_list_row_read: AppPerformanceOperationSnapshotFfi, existing_direct_conversation_read: AppPerformanceOperationSnapshotFfi, group_mls_state_read: AppPerformanceOperationSnapshotFfi, group_roster_read: AppPerformanceOperationSnapshotFfi, group_accept_invite: AppPerformanceOperationSnapshotFfi, media_upload: AppPerformanceOperationSnapshotFfi, media_download: AppPerformanceOperationSnapshotFfi, media_download_queue_wait: AppPerformanceOperationSnapshotFfi, media_download_preparation: AppPerformanceOperationSnapshotFfi, media_download_host_setup: AppPerformanceOperationSnapshotFfi, media_download_response_headers: AppPerformanceOperationSnapshotFfi, media_download_first_byte: AppPerformanceOperationSnapshotFfi, media_download_body_transfer: AppPerformanceOperationSnapshotFfi, media_download_locator_failover: AppPerformanceOperationSnapshotFfi, media_download_ciphertext_verify: AppPerformanceOperationSnapshotFfi, media_download_decrypt: AppPerformanceOperationSnapshotFfi, media_download_plaintext_verify: AppPerformanceOperationSnapshotFfi, host_splash_ready: AppPerformanceOperationSnapshotFfi, host_foreground_local_ready: AppPerformanceOperationSnapshotFfi }
+record AppQuarantinedGroupFfi { group_id_hex: String, reason: AppGroupHydrationQuarantineReasonFfi }
+record AttachmentAutomaticPermissionFfi { images: bool, videos: bool, audio: bool, files: bool }
+record AttachmentBodyRemovalFfi { group_id_hex: String, message_id_hex: String, source_message_id_hex: String, attachment_index: u32, state: AttachmentBodyRemovalStateFfi }
+record AttachmentBodyRemovalPageFfi { removals: [AttachmentBodyRemovalFfi], next_cursor: String, reset_required: bool, has_more: bool }
+record AttachmentDownloadPolicyFfi { automatic: bool, retained_bytes: u64, disk_reserve: u64, transfer_limit: u64 }
+record AttachmentEntryFfi { message_id_hex: String, source_message_id_hex: String, sender: String, timeline_at: u64, received_at: u64, source_epoch: u64?, category: AttachmentCategoryFfi, role: AttachmentRoleFfi, attachment: MediaAttachmentOutcomeFfi }
+record AttachmentHandoffFfi { lease: String, path: String, byte_count: u64, media_type: String, file_name: String }
+record AttachmentLocalAssetFfi { reference: String?, byte_count: u64 }
+record AttachmentLocalBytesFfi { available: bool, bytes: Bytes }
+record AttachmentLocalTargetFfi { message_id_hex: String, source_message_id_hex: String, attachment_index: u32 }
+record AttachmentPageFfi { entries: [AttachmentEntryFfi], version: AttachmentHistoryVersion, next_cursor: AttachmentHistoryCursor?, has_more: bool }
+record AttachmentStorageUsageFfi { media_bytes: u64, legacy_bytes: u64, attachment_count: u64, database_bytes: u64, database_free_bytes: u64, migration: AttachmentMigrationStateFfi, migration_bytes: u64, cache_bytes: u64, draft_bytes: u64 }
+record AttachmentTransferSnapshotFfi { items: [AttachmentTransferStatusFfi] }
+record AttachmentTransferStatusFfi { reference: String?, state: AttachmentTransferStateFfi, attempt: u64, received: u64, total: u64?, retry_at: u64? }
+record AuditDeliveryBacklogV5Ffi { undelivered_bytes: u64, undelivered_segments: u64, gaps: u64, oldest_undelivered_at_ms: u64?, observed_at_ms: u64 }
+record AuditDeliveryFailureV5Ffi { kind: AuditDeliveryFailureKindV5Ffi, http_status: u16?, at_ms: u64 }
+record AuditDeliveryStatusV5Ffi { account_ref: String, destination_configured: bool, last_success_at_ms: u64?, last_failure: AuditDeliveryFailureV5Ffi?, consecutive_failures: u64, rejected_batches: u64, paused: bool, backlog: AuditDeliveryBacklogV5Ffi? }
+record AuditLogDeleteResultFfi { still_recording: bool }
+record AuditLogFileFfi { account_ref: String, path: String, file_name: String, size_bytes: u64, modified_at_ms: u64? }
+record AuditLogRetentionFfi { max_age_days: u32, max_bytes_per_account: u64 }
+record AuditLogSettingsFfi { enabled: bool }
+record AuditLogSourceFfi { hardware_model: String?, platform: String?, app_version: String? }
+record AuditLogTrackerUpdateResultV5Ffi { enabled: bool, v5: AuditOtlpTrackerResultV5Ffi? }
+record AuditOtlpConfigV5Ffi { enabled: bool, destination: String?, endpoint: String?, authorization_bearer_token: String?, allow_loopback_dev: bool }
+record AuditOtlpTrackerResultV5Ffi { accepted_batches: u64, pending_accounts: u64, blocked_accounts: u64, idle_accounts: u64, skipped_reason: String? }
+record AutomaticAttachmentRequestFfi { status: AttachmentTransferStatusFfi, newly_queued: bool }
+record AvatarAssetFfi { target: String, reference: String?, availability: AvatarAvailabilityFfi, acquisition: AvatarAcquisitionStateFfi?, content_revision: u64, byte_count: u64 }
+record AvatarBytesFfi { reference: String, availability: AvatarAvailabilityFfi, content_revision: u64, byte_count: u64, deferred: bool, bytes: Bytes, media_type: String?, width: u32, height: u32 }
+record BackgroundNotificationCollectionFfi { status: NotificationCollectionStatusFfi, notifications: [NotificationUpdateFfi], error: String? }
+record BackupHistoryAvailabilityFfi { recovery_public_key_hex: String, newest_written_at: u64, backups: u32 }
+record BackupHistorySourceFfi { recovery_public_key_hex: String, backup_id_hex: String, head_sha256_hex: String, written_at: u64 }
+record BackupRestoreStatusFfi { operation: String?, phase: BackupRestorePhaseFfi, imported_bundles: u64, imported_events: u64, failed_archives: u64, failed_bundles: u64, skipped_bundles: u64, revision: u64 }
+record BackupSettingsFfi { enabled: bool, this_device_writes: bool }
+record BlockListSnapshotFfi { revision: u64, users: [BlockedUserFfi] }
+record BlockedUserFfi { public_key: String, is_private: bool, created_at_ms: i64 }
+record CachedIdentityProjectionFfi { requested_id: String, account_id_hex: String?, profile: UserProfileMetadataFfi?, local_label: String?, resolved_name: String? }
+record ChatAttachmentUsageFfi { group_id_hex: String, bytes: u64, attachment_count: u64 }
+record ChatClosedToLinkedDevicesFfi { group_id_hex: String, reason: ChatClosedToLinkedDevicesReasonFfi, activation: AccountDevicesActivationFfi }
+record ChatHistoryImportFfi { group_id_hex: String, state: ChatHistoryImportStateFfi }
+record ChatListAvatarFfi { image_hash_hex: String, image_key_hex: String, image_nonce_hex: String, image_upload_key_hex: String, media_type: String? }
+record ChatListDraftPreviewFfi { text: String, text_truncated: bool, attachment_count: u64, attachment_kind: ChatListAttachmentKindFfi? }
+record ChatListMessagePreviewFfi { group_system: GroupSystemEventFfi?, message_id_hex: String, sender: String, sender_display_name: String?, plaintext: String, content_tokens: MarkdownDocumentFfi, kind: u64, sticker: StickerRefFfi?, timeline_at: u64, retention_seconds: u64?, retention_expires_at: u64?, deleted: bool, deletion_source: DeletionSourceFfi, attachment_kind: ChatListAttachmentKindFfi?, attachment_count: u32, delivery_state: ChatListMessageDeliveryStateFfi }
+record ChatListRowActionsFfi { can_mark_read: bool, can_mark_unread: bool, can_pin: bool, can_unpin: bool, can_mute: bool, can_unmute: bool, can_archive: bool, can_restore: bool, can_start_leave: bool, can_delete_local: bool }
+record ChatListRowFfi { group_id_hex: String, pinned: bool, pinned_position: u32?, archived: bool, pending_confirmation: bool, lifecycle_state: GroupLifecycleStateFfi, disbanding: bool, disband_request: DisbandRequestFfi?, title: String, group_name: String, avatar_url: String?, avatar: ChatListAvatarFfi?, last_message: ChatListMessagePreviewFfi?, unread_count: u64, has_unread: bool, manually_marked_unread: bool, unread_mention_count: u64, unread_mention: bool, first_unread_message_id_hex: String?, last_read_message_id_hex: String?, last_read_timeline_at: u64?, conversation_created_at: u64, activity_sort_at: u64, updated_at: u64, self_membership: SelfMembershipFfi, conversation_kind: ChatConversationKindFfi, muted: bool, muted_until_ms: i64?, leave_request_pending: bool, leave_requested_at_ms: u64?, leave_blocked: bool }
+record ChatListViewQueryFfi { view: ChatListViewFfi, filter: [ChatListFilterNodeFfi] }
+record ChatListWindowSnapshotFfi { subscription_generation: String, sequence: u64, view: ChatListViewFfi, rows: [PresentedChatRowFfi], has_more_before: bool, has_more_after: bool, anchor: ChatListAnchorOutcomeFfi }
+record ChatNotificationSettingsFfi { account_ref: String, account_id_hex: String, group_id_hex: String, muted: bool, muted_until_ms: i64?, updated_at_ms: i64 }
+record ChatPinStateFfi { ordered_group_ids: [String] }
+record ChatStoragePageFfi { chats: [ChatAttachmentUsageFfi], next_cursor: ChatStorageCursor? }
+record CompromiseWarningItemFfi { reason: CompromiseWarningReasonFfi, slot_id_hex: String, key_package_ref_hex: String?, occurred_at: u64 }
+record ContentReportFfi { report_id_hex: String, message_id_hex: String, message_author: String, reporter: String, reason: ReportReasonFfi, explanation: String, reported_at: u64, dismissed: bool }
+record ContentReportPageFfi { reports: [ContentReportFfi], next_cursor: String? }
+record ConversationAnchorOutcomeFfi { kind: ConversationAnchorKindFfi, index: u32? }
+record ConversationCapabilitiesFfi { participation: ConversationParticipationFfi, is_self_admin: bool, is_last_admin: bool, can_send: bool, can_invite: bool, can_edit_group: bool, can_leave: bool, requires_self_demote_before_leave: bool, can_cancel_leave: bool, can_enable_disbanding: bool, can_disband: bool }
+record ConversationHeaderFfi { selected: ConversationPresentationFfi, member_count: u64?, archived: bool, epoch: u64?, lifecycle: GroupLifecycleStateFfi, disbanding: bool, unrecoverable: bool, capabilities: ConversationCapabilitiesFfi, avatar_asset: AvatarAssetFfi? }
+record ConversationIdentityFfi { account_id_hex: String, display_name: String, avatar: SelectedAvatarFfi, has_cached_profile: bool, avatar_asset: AvatarAssetFfi? }
+record ConversationMessageFfi { timeline: TimelineMessageRecordFfi, references: ConversationMessageReferencesFfi }
+record ConversationMessageReferencesFfi { message_id_hex: String, sender: String?, reply_author: String?, mentions: [String], mentions_truncated: bool, reply_mentions: [String], reply_mentions_truncated: bool, system: ConversationSystemReferencesFfi?, reactions: ConversationReactionsFfi }
+record ConversationOpenReadStateFfi { initialized: bool, last_read_message_id_hex: String?, last_read_timeline_at: u64?, manually_marked_unread: bool, unread_count: u64, unread_mention_count: u64, first_unread_message_id_hex: String? }
+record ConversationPresentationFfi { title: PresentationTextFfi, avatar: SelectedAvatarFfi, title_source: PresentationSourceFfi, avatar_source: PresentationSourceFfi, peer_id: String?, resolution: PresentationResolutionFfi }
+record ConversationReactionFfi { emoji: String, count: u64, reactors: [String], viewer_reacted: bool, reaction_message_id_hex: String? }
+record ConversationReactionsFfi { total_count: u64, total_kinds: u64, items: [ConversationReactionFfi], omitted_kinds: u64 }
+record ConversationSystemReferencesFfi { system_type: String, actor: String?, subject: String? }
+record ConversationWindowRevisionFfi { generation: String, sequence: u64 }
+record ConversationWindowSnapshotFfi { revision: ConversationWindowRevisionFfi, header: ConversationHeaderFfi, messages: [ConversationMessageFfi], identities: [ConversationIdentityFfi], read_state: ConversationOpenReadStateFfi, draft: SelectedMessageDraftFfi, pending_confirmation: bool, anchor: ConversationAnchorOutcomeFfi, has_more_before: bool, has_more_after: bool }
+record CreateGroupOptionsFfi { description: String?, initial_image: InitialGroupImageFfi?, disappearing_message_secs: u64 }
+record CreatedGroupFfi { group_id_hex: String, chat_list_row: ChatListRowFfi }
+record DetailedGroupCreationResultFfi { created: CreatedGroupFfi?, member_outcomes: [MemberResolutionOutcomeFfi] }
+record DeviceGroupMoveSiblingFfi { slot_id_hex: String, label: String, question_suppressed: bool }
+record DeviceGroupMoveViewFfi { move_id: String, state: DeviceGroupMoveStateFfi, old_siblings: [DeviceGroupMoveSiblingFfi], overridden_rejection_slots: [String] }
+record DeviceLinkEmojiFfi { emoji: String, description: String }
+record DeviceLinkPromptFfi { prompt_id: String, slot_id_hex: String?, requested_at: u64, state: DeviceLinkPromptStateFfi }
+record DeviceLinkSnapshotFfi { new_device: NewDeviceLinkStateFfi?, prompts: [DeviceLinkPromptFfi], moves: [DeviceGroupMoveViewFfi], device_group_stalled: bool, chat_progress: [LinkChatProgressFfi] }
+record DirectConversationOptionsFfi { disappearing_message_secs: u64 }
+record DiscardFailedSendResultFfi { outcome: DiscardFailedSendOutcomeFfi, media_ciphertext_sha256: [String], erasure_pending: bool }
+record DurationHistogramBucketFfi { upper_bound_ms: u64, count: u64 }
+record DurationHistogramSnapshotFfi { buckets: [DurationHistogramBucketFfi], overflow_count: u64, sum_ms: u64 }
+record EmojiSetAssetFfi { set_coordinate: String, shortcode: String, mime: String, width: u32, height: u32, frames: u32, sha256: String, bytes: Bytes }
+record EmojiSetCoverFfi { set_coordinate: String, mime: String, width: u32, height: u32, frames: u32, sha256: String, bytes: Bytes }
+record EmojiSetEmojiFfi { shortcode: String, url: String }
+record EmojiSetFfi { coordinate: String, kind: u16, author_pubkey_hex: String, identifier: String, event_id_hex: String, created_at: u64, title: String?, description: String?, image_url: String?, emoji: [EmojiSetEmojiFfi], skipped: [EmojiSkipFfi], skipped_count: u32, installed: InstalledEmojiSetStateFfi? }
+record EmojiSetInstallProgressFfi { completed_emoji: u32, total_emoji: u32, transferred_bytes: u64 }
+record EmojiSetInstallResultFfi { set: EmojiSetFfi, installed_count: u32, skipped: [EmojiSkipFfi] }
+record EmojiSetSyncResultFfi { discovered: u32, updated: u32, complete: bool }
+record EmojiSkipFfi { position: u32?, shortcode: String?, reason: EmojiSkipReasonFfi }
+record ExistingDirectConversationFfi { group_id_hex: String, reusable: bool, lifecycle_state: GroupLifecycleStateFfi, self_membership: SelfMembershipFfi, pending_confirmation: bool, leave_request_pending: bool, disbanding: bool, archived: bool, activity_sort_at: u64 }
+record FollowAvailabilityFfi { account_id_hex: String, state: FollowAvailabilityStateFfi, checked_at: u64?, fresh_until: u64?, key_package_event_id: String?, source: FollowAvailabilitySourceFfi }
+record FollowAvailabilityPageFfi { rows: [FollowAvailabilityFfi], next_cursor: String? }
+record FollowAvailabilityRefreshStatusFfi { operation_id: u64?, phase: FollowAvailabilityRefreshPhaseFfi, total: u32, completed: u32, ready: u32, unknown: u32, not_found: u32, failed: u32, truncated: bool }
+record GroupAppComponentFfi { component_id: u16, data: Bytes }
+record GroupChangeNotDeliveredFfi { group_id_hex: String, commit_id_hex: String, queued_intent_id_hex: String?, intent_kind: String, reason: String, at: u64 }
+record GroupCommitDeliveryFfi { group_id_hex: String, owed_relay_urls: [String], relay_count: u32, since: u64, refused_relays: [GroupCommitRefusedRelayFfi] }
+record GroupCommitRefusedRelayFfi { relay_url: String, cause: GroupCommitRefusalCauseFfi, size_class: EventSizeClassFfi? }
+record GroupConversationSnapshotFfi { details: GroupDetailsFfi, management_state: GroupManagementStateFfi }
+record GroupCreationResultFfi { group_id_hex: String?, member_outcomes: [MemberResolutionOutcomeFfi] }
+record GroupDetailsFfi { group: AppGroupRecordFfi, members: [GroupMemberDetailsFfi], mls_state: AppGroupMlsStateFfi }
+record GroupEvolutionStatusFfi { id_hex: String, phase: GroupEvolutionPhaseFfi, source_epoch: u64, target_epoch: u64, signed_message_id_hex: String? }
+record GroupInviteDeclineResultFfi { group: AppGroupRecordFfi, summary: SendSummaryFfi }
+record GroupInviteResultFfi { invite: InviteMembersResultFfi, details: GroupDetailsFfi, management_state: GroupManagementStateFfi }
+record GroupLeaveFailureFfi { group_id_hex: String, reason: String }
+record GroupMaintenanceStatusFfi { group_id_hex: String, enrolled_at: u64?, periodic_enrolled: bool, last_own_leaf_rotation_at: u64?, next_periodic_rotation_at: u64?, obligations: [MaintenanceObligationFfi], evolutions: [GroupEvolutionStatusFfi], fanouts: [TransportFanoutStatusFfi], paused: bool }
+record GroupManagementStateFfi { my_account_id_hex: String, is_self_admin: bool, is_last_admin: bool, can_invite: bool, can_leave: bool, requires_self_demote_before_leave: bool, leave_request_pending: bool, leave_requested_at_ms: u64?, leave_blocked: bool, can_cancel_leave: bool, lifecycle_state: GroupLifecycleStateFfi, disbanding_enabled: bool, disbanding: bool, can_enable_disbanding: bool, can_disband: bool, has_disbanding_blockers: bool, own_account_blocks_disbanding: bool, disbanding_blockers: [String], disband_request: DisbandRequestFfi?, member_actions: [GroupMemberActionStateFfi] }
+record GroupMemberActionStateFfi { member_id_hex: String, is_self: bool, is_admin: bool, can_remove: bool, can_promote: bool, can_demote: bool }
+record GroupMemberDetailsFfi { member_id_hex: String, account: String?, local: bool, is_admin: bool, is_self: bool, npub: String, display_name: String?, device_count: u32 }
+record GroupMutationResultFfi { summary: SendSummaryFfi, details: GroupDetailsFfi, management_state: GroupManagementStateFfi }
+record GroupPendingCommitFfi { group_id_hex: String, commit_id_hex: String, queued_intent_id_hex: String?, intent_kind: String?, first_attempt_at: u64?, state: GroupPendingCommitStateFfi, unconfirmed_relay_urls: [String], owed_relay_urls: [String], refused_relays: [GroupCommitRefusedRelayFfi], relay_count: u32 }
+record GroupPushDebugInfoFfi { total_token_count: u32, active_token_count: u32, stale_token_count: u32, missing_relay_hint_count: u32, last_token_list_updated_at_ms: i64?, local_registration: LocalPushRegistrationDebugFfi, tokens: [GroupPushTokenDebugEntryFfi] }
+record GroupPushTokenDebugEntryFfi { member_id_hex: String, leaf_index: u32, platform: PushPlatformFfi, token_fingerprint: String, server_pubkey_hex: String, has_relay_hint: bool, active_leaf: bool, member_matches_active_leaf: bool, is_local_member: bool, updated_at_ms: i64 }
+record GroupRecoveryStatusFfi { group_id_hex: String, automatic_recovery_failed: bool, pending_reinvites: u32, failed_reinvites: u32, rejoin_invitations: [GroupRejoinInvitationFfi], history_may_be_incomplete: bool, history_notice_ids: [String] }
+record GroupRejoinInvitationFfi { welcome_id_hex: String, welcomer_account_id_hex: String, epoch: u64, local_state_token: String }
+record GroupRosterFfi { group_id_hex: String, members: [GroupMemberDetailsFfi], epoch: u64, roster_revision: u64, self_membership: SelfMembershipFfi, member_count: u32, lifecycle_state: GroupLifecycleStateFfi }
+record GroupSystemEventFfi { provenance: GroupSystemEventProvenanceFfi, actor_display_name: String?, subject_display_name: String?, system_type: String, text: String, actor_account_id_hex: String?, subject_account_id_hex: String?, name: String?, old_name: String?, old_retention_seconds: u64?, new_retention_seconds: u64? }
+record HistoryImportSourceFfi { device_slot_id_hex: String, device_label: String }
+record HistoryNoticeFfi { notice_id: String, cause: HistoryNoticeCauseFfi, group_id_hex: String?, parked_at_ms: u64? }
+record IdentityCreationResultFfi { account: AccountSummaryFfi, profile: UserProfileMetadataFfi, readiness: AccountSetupReadinessFfi }
+record InitialGroupImageFfi { plaintext: Bytes, media_type: String, source_url: String?, dim: String?, thumbhash: String? }
+record InstalledCustomEmojiAssetFfi { emoji: InstalledCustomEmojiFfi, bytes: Bytes }
+record InstalledCustomEmojiFfi { set_coordinate: String, set_title: String?, author_pubkey_hex: String, shortcode: String, mime: String, width: u32, height: u32, frames: u32, sha256: String, byte_len: u64, shortcode_collision: bool }
+record InstalledEmojiSetStateFfi { event_id_hex: String, created_at: u64, installed_at: u64, emoji_count: u32, byte_len: u64, update_available: bool }
+record InviteDeliveryFfi { group_id_hex: String, recipient_hex: String, invite_id_hex: String?, state: InviteDeliveryStateFfi, device_count: u32, accepted_device_count: u32, devices: [InviteDeviceDeliveryFfi] }
+record InviteDeviceDeliveryFfi { delivery_id_hex: String, state: InviteDeliveryStateFfi, created_at: u64, deliver_until: u64?, attempt_count: u32, last_attempt_at: u64?, accepted_at: u64?, relays: InviteRelayCountsFfi }
+record InviteMembersResultFfi { summary: SendSummaryFfi?, member_outcomes: [MemberResolutionOutcomeFfi] }
+record InviteRelayCountsFfi { total: u32, accepted: u32, refused: u32, unreachable: u32, untried: u32 }
+record KeyPackageMaintenanceStatusFfi { stable_slot_id: String, phase: MaintenancePhaseFfi, current_key_package_ref_hex: String?, current_not_before: u64?, current_not_after: u64?, authored_event_id_hex: String?, authored_event_created_at: u64?, accepted_fanout_targets: u32, unattempted_fanout_targets: u32, failed_fanout_targets: u32, policy_prohibited_fanout_targets: u32, refresh_at: u64?, last_consumed_key_package_ref_hex: String?, retained_private_material_count: u32, pending_event_id_hex: String?, pending_attempt_count: u32, pending_last_failure_code: String? }
+record LinkChatProgressFfi { slot_id_hex: String, on_new_device: bool, total: u32, remaining: u32, closed: u32 }
+record LinkedDeviceFfi { slot_id_hex: String, is_this_device: bool, label: String, client: String, platform: String, linked_at: u64, linked_by_slot_id_hex: String?, status: LinkedDeviceStatusFfi, add_to_all_chats: bool, bring_history: bool, keep_while_inactive: bool, last_active_at: u64?, inactive: bool, removal_pending: bool }
+record LocalCleanupReportFfi { completed: bool, reason: String? }
+record LocalPushRegistrationDebugFfi { registered: bool, shareable: bool, local_notifications_enabled: bool, native_push_enabled: bool, local_leaf_index: u32?, local_token_cached: bool }
+record LocalSendAcceptanceFfi { client_token: String, message_id_hex: String }
+record MaintenanceObligationFfi { id_hex: String, trigger: MaintenanceTriggerFfi, phase: MaintenancePhaseFfi, created_at: u64, operational_target_at: u64?, overdue: bool, eose_deadline_at: u64?, grace_until: u64?, quiet_since: u64?, sampled_jitter_ms: u64, not_before: u64?, attempt_count: u32, semantic_rearm_count: u32, last_failure_code: String? }
+record MaintenanceRunSummaryFfi { published: u32, message_ids: [String], deferred: u32, ambiguous_exposure: u32, failures: u32 }
+record MarkdownDocumentFfi { blocks: [MarkdownBlockFfi], truncated: bool, blank_lines_before: Bytes }
+record MarkdownListItemFfi { blocks: [MarkdownBlockFfi], checked: bool?, blank_lines_before: Bytes }
+record MarkdownNostrEntityFfi { hrp: MarkdownNostrHrpFfi, bech32: String }
+record MarkdownTableCellFfi { inlines: [MarkdownInlineFfi] }
+record MarmotDeploymentFfi { recovery_operated_relays: [String], discovery_indexer_relays: [String], new_group_media_endpoints: [String], group_image_endpoint: String?, profile_image_endpoint: String?, open_ranking: OpenRankingProviderFfi?, moderation_label_namespace: String?, keychain_service: String, relay_event_limits: [RelayEventLimitFfi] }
+record MarmotOptions { relay_policy: RelayPolicyFfi?, cursor_persistence: CursorPersistenceFfi?, client_name: String?, device_platform: String?, secret_store: callback SecretStore?, attachment_acquisition_mode: AttachmentAcquisitionModeFfi?, disable_public_avatar_acquisition: bool, moderation_report_config: ModerationReportConfigFfi?, deployment: MarmotDeploymentFfi }
+record MediaAttachmentReferenceFfi { locators: [MediaLocatorFfi], ciphertext_sha256: String, plaintext_sha256: String, nonce_hex: String, file_name: String, media_type: String, version: EncryptedMediaVersionFfi, source_epoch: u64, source_epoch_identity: String?, dim: String?, thumbhash: String? }
+record MediaAttachmentRejectionFfi { kind: MediaAttachmentRejectionKindFfi, detail: String }
+record MediaDownloadResultFfi { plaintext: Bytes, file_name: String, media_type: String, size_bytes: u64 }
+record MediaFileUploadAttachmentRequestFfi { source_path: String, expected_size: u64?, file_name: String, media_type: String, dim: String?, thumbhash: String? }
+record MediaFileUploadRequestFfi { attachments: [MediaFileUploadAttachmentRequestFfi], caption: String?, send: bool, blossom_server: String?, message_tags: [[String]] }
+record MediaLocatorFfi { kind: String, value: String }
+record MediaRecordFfi { message_id_hex: String, attachment_index: u32, direction: String, group_id_hex: String, sender: String, reference: MediaAttachmentReferenceFfi, caption: String?, recorded_at: u64, received_at: u64 }
+record MediaUploadAttachmentRequestFfi { file_name: String, media_type: String, plaintext: Bytes, dim: String?, thumbhash: String? }
+record MediaUploadAttachmentResultFfi { reference: MediaAttachmentReferenceFfi, encrypted_size_bytes: u64 }
+record MediaUploadRequestFfi { attachments: [MediaUploadAttachmentRequestFfi], caption: String?, send: bool, blossom_server: String?, message_tags: [[String]] }
+record MediaUploadResultFfi { attachments: [MediaUploadAttachmentResultFfi], sent: SendSummaryFfi? }
+record MediaUploadSubmissionFfi { upload: MediaUploadResultFfi, acceptance: LocalSendAcceptanceFfi? }
+record MemberKeyPackagePrewarmSummaryFfi { requested_members: u64, unique_members: u64, reused_members: u64, network_resolved_members: u64 }
+record MemberRefFfi { member_ref: String, account_id_hex: String, npub: String }
+record MemberResolutionOutcomeFfi { account_id_hex: String, status: MemberResolutionStatusFfi, selected_device_count: u32 }
+record MessageDraftAttachmentFfi { id: String, file_name: String, media_type: String, plaintext: Bytes, dim: String?, thumbhash: String?, duration_seconds: f64?, waveform_samples: [f64] }
+record MessageDraftAttachmentFileRequestFfi { id: String, source_path: String, expected_size: u64?, file_name: String, media_type: String, dim: String?, thumbhash: String?, duration_seconds: f64?, waveform_samples: [f64] }
+record MessageDraftAttachmentSummaryFfi { id: String, file_name: String, media_type: String, plaintext_size: u64 }
+record MessageDraftFfi { group_id_hex: String, content: String, reply_to_message_id_hex: String?, media_attachments: [MessageDraftAttachmentFfi], created_at_ms: i64, updated_at_ms: i64 }
+record MessageDraftSummaryFfi { group_id_hex: String, content: String, reply_to_message_id_hex: String?, media_attachments: [MessageDraftAttachmentSummaryFfi], created_at_ms: i64, updated_at_ms: i64 }
+record MessageTagFfi { values: [String] }
+record ModerationReportConfigFfi { recipient_pubkey: String, relays: [String] }
+record ModerationReportOutcomeFfi { report_id: String, accept_disposition: SendAcceptDispositionFfi }
+record NativeStartupObservationFfi { token: u64, stage: NativeStartupStageFfi, elapsed_ms: u64, stage_elapsed_ms: u64, migration_version: u32?, migrations_completed: u32, outcome: NativeStartupOutcomeFfi }
+record NativeStartupSnapshotFfi { enabled: bool, active: [NativeStartupObservationFfi], events: [NativeStartupObservationFfi], dropped_events: u64, dropped_scopes: u64 }
+record Nip46PermissionsFfi { version: u32, grants: [String] }
+record Nip46StatusFfi { state: Nip46StateFfi, last_error: Nip46ErrorFfi?, auth_url: String?, request_id: String?, generation: u64 }
+record NotificationSettingsFfi { account_ref: String, account_id_hex: String, local_notifications_enabled: bool, native_push_enabled: bool }
+record NotificationUpdateFfi { notification_key: String, conversation_key: String, trigger: NotificationTriggerFfi, traffic_class: NotificationTrafficClassFfi, account_ref: String, account_id_hex: String, group_id_hex: String, group_name: String?, is_dm: bool, is_mention: bool, message_id_hex: String?, sender: NotificationUserFfi, receiver: NotificationUserFfi, preview_text: String?, sticker: StickerRefFfi?, reaction_emoji: String?, reacted_to_preview: String?, timestamp_ms: i64, is_from_self: bool }
+record NotificationUserFfi { account_id_hex: String, display_name: String?, picture_url: String? }
+record OnboardingCreatedInboxListFfi { relays: [String], event_id: String, published_at: u64 }
+record OnboardingDevicePackageFfi { slot_id: String, key_package_ref_hex: String?, event_id_hex: String, published_at: u64, expires_at: u64?, usable: bool, client: String? }
+record OnboardingFindingFfi { issue: OnboardingIssueFfi, endpoint: String?, context: OnboardingFindingContextFfi, purpose: OnboardingCheckPurposeFfi, outcome: OnboardingCheckOutcomeFfi, declared_capability: OnboardingRelayCapabilityFfi, actions: [OnboardingActionFfi], observed_revision: u64? }
+record OnboardingOptionsFfi { default_relays: [String], discovery_relays: [String], inbox_relays: [String], create_missing_inbox_list: bool, pass_device_notice_when_none_found: bool }
+record OnboardingRelayRepairFfi { mode: OnboardingRelayRepairModeFfi, original_event_id: String?, original_content: String, proposed_content: String, before_tags: [OnboardingRelayTagFfi], after_tags: [OnboardingRelayTagFfi], changes: [OnboardingRelayTagChangeFfi] }
+record OnboardingRelayTagChangeFfi { disposition: OnboardingRelayTagDispositionFfi, before_index: u64?, after_index: u64?, fields: [String], endpoint: String?, role: OnboardingRelayTagRoleFfi, restores: OnboardingRelayCapabilityFfi, removal_reason: OnboardingRelayRemovalReasonFfi }
+record OnboardingRelayTagFfi { fields: [String], endpoint: String?, role: OnboardingRelayTagRoleFfi }
+record OnboardingRepairProposalFfi { step: OnboardingStepFfi, revision: u64, previous_event_id: String?, read_relays: [String], write_relays: [String], profile: UserProfileMetadataFfi?, follows: [String]?, relay_repair: OnboardingRelayRepairFfi?, inconclusive: bool }
+record OnboardingSingleDeviceNoticeFfi { discovery: OnboardingDeviceDiscoveryFfi, other_packages: [OnboardingDevicePackageFfi], discovery_complete: bool, acknowledged_at: u64? }
+record OnboardingSnapshotFfi { account_id_hex: String, recovery_epoch: String?, revision: u64, ready: bool, steps: [OnboardingStepStateFfi], proposal: OnboardingRepairProposalFfi?, single_device_notice: OnboardingSingleDeviceNoticeFfi?, cancellation_pending: bool, created_inbox_list: OnboardingCreatedInboxListFfi? }
+record OnboardingStepStateFfi { step: OnboardingStepFfi, status: OnboardingStatusFfi, findings: [OnboardingFindingFfi], actions: [OnboardingActionFfi], checked_at: u64? }
+record OpenRankingProviderFfi { search_endpoint: String, profile_relays: [String] }
+record PendingWelcomeDeliveryFfi { group_id_hex: String, message_id_hex: String, recipient_hex: String, recorded_at: u64, size_class: EventSizeClassFfi? }
+record PollOptionResultFfi { id: String, label: String, votes: u64 }
+record PollProjectionFfi { question: String, options: [PollOptionResultFfi], poll_type: PollTypeFfi, participants: u64, local_selection: [String], creator: String, ends_at: u64?, open: bool }
+record PollVoteFfi { voter_account_id_hex: String, option_ids: [String], voted_at: u64 }
+record PollVotePageFfi { votes: [PollVoteFfi], has_more_after: bool }
+record PreparedGroupImageUploadFfi { upload_id: String, state: PreparedGroupImageUploadStateFfi, attempt_count: u32, last_error_kind: String?, group_id_hex: String? }
+record PresentationVersionFfi { account_store_epoch: Bytes, revision: u64 }
+record PresentedChatListSnapshotFfi { rows: [PresentedChatRowFfi], presentation_version: PresentationVersionFfi }
+record PresentedChatListUpdateFfi { subscription_generation: String, sequence: u64, snapshot: PresentedChatListSnapshotFfi }
+record PresentedChatRowFfi { draft_version: ChatListDraftVersionFfi?, preview: SelectedChatPreviewFfi, actions: ChatListRowActionsFfi, row: ChatListRowFfi, presentation: ConversationPresentationFfi, avatar_asset: AvatarAssetFfi? }
+record ProductAnalyticsMetadataFfi { app_version: String, os_family: String, os_major_version: String, device_class: String, host_surface: String, environment: String, is_debug: bool }
+record ProductAnalyticsRuntimeConfigFfi { events_endpoint: String?, app_key: String?, metadata: ProductAnalyticsMetadataFfi, registry: [ProductEventSchemaFfi], allow_loopback: bool, operator: String }
+record ProductEventFfi { name: String, properties: [ProductEventPropertyFfi] }
+record ProductEventPropertyFfi { name: String, value: String }
+record ProductEventSchemaFfi { name: String, mode: ProductEventModeFfi, properties: [ProductPropertySchemaFfi] }
+record ProductPropertySchemaFfi { name: String, kind: ProductPropertyKindFfi, choices: [String] }
+record PublicEventPreviewFfi { reference: String, state: PublicEventPreviewStateFfi, event_json: String?, fetched_at: u64? }
+record PushRegistrationFfi { account_ref: String, account_id_hex: String, platform: PushPlatformFfi, token_fingerprint: String, server_pubkey_hex: String, relay_hint: String?, created_at_ms: i64, updated_at_ms: i64, last_shared_at_ms: i64? }
+record PushRegistrationShareOutcomeFfi { status: PushRegistrationShareStatusFfi, attempted_groups: u32, succeeded_groups: u32, failed_groups: u32, pending_groups: u32 }
+record PushRegistrationSyncResultFfi { registration: PushRegistrationFfi, share: PushRegistrationShareOutcomeFfi }
+record ReceivedMessageFfi { message_id_hex: String, group_id_hex: String, sender: String, sender_display_name: String?, plaintext: String, content_tokens: MarkdownDocumentFfi, kind: u64, tags: [MessageTagFfi], sticker: StickerRefFfi?, source_epoch: u64, retention_seconds: u64?, retention_expires_at: u64?, recorded_at: u64, received_at: u64 }
+record RecoveryWordsFfi { words: [String], confirm_positions: [u32] }
+record RelayEndpointClassificationFfi { endpoint: String, normalized_endpoint: String?, policy: RelayEndpointPolicyFfi }
+record RelayEventLimitFfi { relay: String, max_event_bytes: u64 }
+record RelayFailureFfi { event_id_hex: String, reason: String }
+record RelayHealthFfi { sdk_backed: bool, total_relays: u32, initialized: u32, pending: u32, connecting: u32, connected: u32, disconnected: u32, terminated: u32, banned: u32, sleeping: u32, connection_attempts: u32, connection_successes: u32, notification_forwarder_running: bool, notification_forwarder_restarts: u64, notification_forwarder_lag_incidents: u64, notification_forwarder_lagged_notifications: u64, notification_forwarder_panics: u64, notification_forwarder_unexpected_exits: u64 }
+record RelayHealthRowFfi { url: String, roles: [RelayRoleFfi], state: RelayHealthStateFfi, fault: RelayHealthFaultFfi?, liveness: RelayStatusFfi, checked_at_unix: u64?, checking: bool }
+record RelayListFfi { kind: u64, relays: [String] }
+record RelayLivenessFfi { url: String, status: RelayStatusFfi, last_attempt_unix: u64?, last_error: String? }
+record RelayTelemetryResourceFfi { service_version: String, service_instance_id: String, deployment_environment: String, tenant: String, os_type: String, os_version: String, device_model_identifier: String? }
+record RelayTelemetryRuntimeConfigFfi { otlp_endpoint: String?, authorization_bearer_token: String?, resource: RelayTelemetryResourceFfi? }
+record RelayTelemetrySettingsFfi { export_enabled: bool, export_interval_seconds: u64 }
+record ReportDismissalFfi { event_id_hex: String, admin: String, explanation: String, created_at: u64 }
+record ReportDismissalPageFfi { labels: [ReportDismissalFfi], next_cursor: String? }
+record RetainedAttachmentSummaryFfi { group_id_hex: String, target: AttachmentLocalTargetFfi, byte_count: u64, media_type: String, file_name: String, received_at: u64 }
+record RetainedAttachmentsPageFfi { attachments: [RetainedAttachmentSummaryFfi], next_cursor: RetainedAttachmentsCursor? }
+record RetentionSweepGroupOutcomeFfi { group_id_hex: String, status: RetentionSweepStatusFfi, pruned_messages: u64, secrets_deleted: u64, media_ciphertext_sha256: [String], failure_kind: String? }
+record RetentionSweepReportFfi { groups: [RetentionSweepGroupOutcomeFfi] }
+record RuntimeMessageReceivedFfi { account_id_hex: String, account_label: String, message: ReceivedMessageFfi }
+record RuntimePerformanceSnapshotFfi { operation: String, started: u64, completed: u64, successes: u64, failures: u64, cancelled: u64, timeouts: u64, not_ready: u64, in_flight: u64, oldest_tracked_in_flight_ms: u64, untracked_in_flight: u64, duration_ms: DurationHistogramSnapshotFfi }
+record RuntimeProjectionUpdateFfi { account_id_hex: String, account_label: String, update: TimelineProjectionUpdateFfi }
+record SecureDeleteExpiredResultFfi { pruned_messages: u64, secrets_deleted: u64, media_ciphertext_sha256: [String], erasure_pending: bool }
+record SelectedMessageDraftAttachmentFfi { id: String, file_name: String, media_type: String, plaintext_size: u64, dim: String?, thumbhash: String?, duration_seconds: f64?, waveform_samples: [f64], file_backed: bool }
+record SelectedMessageDraftContentFfi { group_id_hex: String, content: String, reply_to_message_id_hex: String?, media_attachments: [SelectedMessageDraftAttachmentFfi], created_at_ms: i64, updated_at_ms: i64 }
+record SelectedMessageDraftFfi { revision: MessageDraftRevisionFfi, draft: SelectedMessageDraftContentFfi? }
+record SendSummaryFfi { published: u32, message_ids: [String], accept_disposition: SendAcceptDispositionFfi, maintenance_disposition: SendMaintenanceDispositionFfi }
+record SignOutOutcomeFfi { key_packages_deleted: u32, key_package_failures: [RelayFailureFfi], local_cleanup: LocalCleanupReportFfi }
+record StickerAssetFfi { sticker: StickerFfi, bytes: Bytes }
+record StickerFfi { pack_coordinate: String, shortcode: String, url: String, plaintext_sha256: String, mime: String, width: u32?, height: u32?, alt: String?, emoji: String? }
+record StickerImportResultFfi { pack: StickerPackFfi, skipped_signal_sticker_ids: [u32] }
+record StickerPackFfi { coordinate: String, author_pubkey_hex: String, identifier: String, event_id_hex: String, created_at: u64, title: String, description: String?, cover: StickerFfi?, stickers: [StickerFfi], license: String?, installed: bool }
+record StickerRefFfi { pack_coordinate: String, shortcode: String, plaintext_sha256: String }
+record StickerSyncResultFfi { discovered: u32, updated: u32, installed: u32, pending_operations: u32 }
+record TimelineEditHistoryPageFfi { versions: [TimelineEditVersionFfi], has_more_before: bool }
+record TimelineEditSummaryFfi { edit_count: u64, latest_edit_message_id_hex: String, edited_at: u64 }
+record TimelineEditVersionFfi { message_id_hex: String, edited_at: u64, plaintext: String }
+record TimelineMessageQueryFfi { group_id_hex: String?, search: String?, sender: String?, since: u64?, until: u64?, attachment_type: u32, search_wall_clock: bool, cursor_group_id: String?, before: u64?, before_message_id: String?, after: u64?, after_message_id: String?, limit: u32? }
+record TimelineMessageRecordFfi { client_token: String?, has_reports: bool, poll: PollProjectionFfi?, message_id_hex: String, source_message_id_hex: String?, source_epoch: u64?, retention_seconds: u64?, retention_expires_at: u64?, direction: String, group_id_hex: String, sender: String, plaintext: String, content_tokens: MarkdownDocumentFfi, kind: u64, tags: [MessageTagFfi], sticker: StickerRefFfi?, timeline_at: u64, received_at: u64, reply_to_message_id_hex: String?, reply_preview: TimelineReplyPreviewFfi?, thread: TimelineThreadRefFfi?, media_json: String?, media: [MediaAttachmentOutcomeFfi], group_system: GroupSystemEventFfi?, agent_item: AgentItemFfi?, agent_item_first_event_missing: bool, reactions: TimelineReactionSummaryFfi, edit: TimelineEditSummaryFfi?, deleted: bool, deletion_source: DeletionSourceFfi, deleted_by_message_id_hex: String?, invalidation_status: String?, recipient_confirmed: bool, imported_from: HistoryImportSourceFfi?, history_import_provenance: HistoryImportProvenanceFfi? }
+record TimelinePageFfi { messages: [TimelineMessageRecordFfi], has_more_before: bool, has_more_after: bool }
+record TimelineProjectionUpdateFfi { group_id_hex: String, messages: [TimelineMessageRecordFfi], changes: [TimelineMessageChangeFfi], chat_list_row: ChatListRowFfi?, chat_list_trigger: ChatListUpdateTriggerFfi }
+record TimelineReactionEmojiFfi { emoji: String, count: u32, senders: [String] }
+record TimelineReactionSummaryFfi { by_emoji: [TimelineReactionEmojiFfi], user_reactions: [TimelineUserReactionFfi] }
+record TimelineReplyPreviewFfi { message_id_hex: String, reply_to_message_id_hex: String?, sender: String, plaintext: String, content_tokens: MarkdownDocumentFfi, kind: u64, sticker: StickerRefFfi?, media_json: String?, media: [MediaAttachmentOutcomeFfi], deleted: bool, deletion_source: DeletionSourceFfi, invalidation_status: String?, thread: TimelineThreadRefFfi?, retention_seconds: u64?, retention_expires_at: u64? }
+record TimelineThreadRefFfi { root_message_id_hex: String, parent_message_id_hex: String }
+record TimelineUserReactionFfi { reaction_message_id_hex: String, target_message_id_hex: String, sender: String, emoji: String, reacted_at: u64 }
+record TransportFanoutStatusFfi { id_hex: String, accepted: u32, unattempted: u32, attempted_failed: u32, policy_prohibited: u32, required_acks: u32, evolution_confirmed: bool, bounded_until: u64? }
+record UnrecognizedSignInFfi { slot_id_hex: String, client: String, appeared_at: u64, last_seen_at: u64, before_this_device: bool, signed_in: bool, state: UnrecognizedSignInStateFfi, linked_by_slot_id_hex: String?, previously_linked_here: bool }
+record UsageDiagnosticsSettingsFfi { decision: UsageDiagnosticsDecisionFfi, policy_revision: String, registry_revision: String, updated_at_ms: i64, previously_enabled: bool }
+record UsageDiagnosticsStatusFfi { consent: UsageDiagnosticsDecisionFfi, telemetry: DiagnosticsExporterStatusFfi, product_analytics: DiagnosticsExporterStatusFfi, queued_events: u64, dropped_events: u64, accepted_batches: u64, failed_batches: u64 }
+record UserDirectorySearchResultFfi { account_id_hex: String, npub: String, radius: u8, is_followed_by_searcher: bool, matched_field: MatchedFieldFfi, match_quality: MatchQualityFfi, provider_rank: f64?, profile: UserProfileMetadataFfi? }
+record UserEmojiListFfi { event_id_hex: String?, created_at: u64?, own_emoji: EmojiSetFfi?, sets: [EmojiSetFfi], missing_set_coordinates: [String], complete: bool }
+record UserProfileMetadataFfi { name: String?, display_name: String?, about: String?, picture: String?, banner: String?, nip05: String?, lud16: String? }
+record UserSearchUpdateFfi { trigger: SearchUpdateTriggerFfi, new_results: [UserDirectorySearchResultFfi], updated_results: [UserDirectorySearchResultFfi], total_result_count: u32 }
+record WipeOutcomeFfi { groups_left: u32, group_leave_failures: [GroupLeaveFailureFfi], key_packages_deleted: u32, key_package_failures: [RelayFailureFfi], local_cleanup: LocalCleanupReportFfi, groups_left_to_siblings: u32, siblings_not_reached: bool }
+enum AccountAttachmentPageReadFfi { Page { page: AccountAttachmentPageFfi }, RestartRequired, CursorMismatch, InvalidQuery, InvalidLimit }
+enum AccountAttentionStateFfi { Ready { total: AccountAttentionTotalFfi }, Unavailable { reason: AccountAttentionUnavailableFfi } }
+enum AccountAttentionUnavailableFfi { Preparing, ReadFailed, Resetting }
+enum AccountDevicesActivationFfi { Eligible, NotAdmin, AlreadyEnabled, LegacyGroup, MembersNeedUpdate, DevicesNeedReplacement, DeviceLimitExceeded }
+enum AccountDevicesBlockFfi { NeedsUpdate, NeedsReplacement, DeviceLimitExceeded }
+enum AccountKeyPackageLocalStateFfi { NotLocal, Current, PendingReplacement, RetainedPrivateMaterial, OtherOwned }
+enum AccountSetupReadinessFfi { Initializing, LocalReady, Publishing, NetworkReady, RecoveryRequired }
+enum AgentItemStateFfi { Running, Waiting, Done, Failed, Declined, Cancelled }
+enum AppGroupHydrationQuarantineReasonFfi { OpenMlsLoadFailed, OpenMlsGroupMissing, MemberValidationFailed, GroupRecordLoadFailed, PendingCommitRecoveryFailed, RewindRestoreFailed }
+enum AppProtocolProfileFfi { Legacy, Current }
+enum AttachmentAcquisitionModeFfi { NativeAutomatic, HostManaged }
+enum AttachmentBodyRemovalStateFfi { CleanedBySetting, Removed, CompletedUnretained, Unavailable }
+enum AttachmentCategoryFfi { Image, Video, Audio, File, Rejected }
+enum AttachmentControlFfi { Cancel, Retry, Remove }
+enum AttachmentHistoryChangeFfi { Unchanged, Additions, RestartRequired }
+enum AttachmentKeepMediaFfi { Forever, OneYear, SixMonths, ThirtyDays }
+enum AttachmentMigrationStateFfi { NotNeeded, Running, Paused, Complete, Compacting }
+enum AttachmentPageReadFfi { Page { page: AttachmentPageFfi }, RestartRequired, CursorMismatch, InvalidLimit }
+enum AttachmentRoleFfi { Shared, InlineEmoji }
+enum AttachmentTransferStateFfi { Unavailable, NotRequested, Queued, Downloading, VerifyingCiphertext, Decrypting, VerifyingPlaintext, Ready, RetryScheduled, Failed, Cancelled, Paused, Removed, PolicyBlocked, PreviouslyAcquiredUnavailable, CompletedUnretained, RetryExhausted, StorageBlocked, CleanedBySetting }
+enum AuditDeliveryFailureKindV5Ffi { StateOverLimit, TooManyOpenFiles, LocalIo, LocalBlocked, ReceiverBlocked, ReceiverRejected, ReceiverRetryable, NoResponse, Internal }
+enum AvatarAcquisitionStateFfi { Idle, Queued, Fetching, RetryScheduled, Blocked }
+enum AvatarAvailabilityFfi { Missing, Ready, Stale, Invalidated }
+enum BackgroundBackupOutcomeFfi { NotStarted, FinishedAttempt }
+enum BackupRestorePhaseFfi { Idle, Discovering, Restoring, Complete, Partial, Unavailable, Cancelled }
+enum ChatClosedToLinkedDevicesReasonFfi { AccountDevicesOff, ChatRelays, DeviceLimitReached }
+enum ChatConversationKindFfi { Unknown, Direct, Group }
+enum ChatHistoryImportStateFfi { Receiving { retrying: bool }, Imported { from: HistoryImportSourceFfi, at: u64 } }
+enum ChatListAnchorOutcomeFfi { Top, Retained { group_id_hex: String, index: u32 }, Recovered { group_id_hex: String, index: u32 }, Reset }
+enum ChatListAttachmentKindFfi { Photo, Video, Audio, File, Mixed }
+enum ChatListConditionFfi { Active, Archived, Left, PendingInvite, Unread, ManualUnread, Mention, Pinned, PendingLeave, Disbanding, HasDraft, PendingSend, FailedSend, Direct, Group, Muted }
+enum ChatListFilterNodeFfi { All { children: [u32] }, Any { children: [u32] }, Not { child: u32 }, Condition { condition: ChatListConditionFfi }, GroupIds { group_ids: [String] }, Text { text: String }, MessageText { text: String } }
+enum ChatListMessageDeliveryStateFfi { NotApplicable, Pending, Delivered, Failed }
+enum ChatListPageDirectionFfi { Forward, Backward }
+enum ChatListQueryErrorFfi { TooDeep, TooManyNodes, TooManyGroupIds, ChildOutOfRange, ChildNotAfterParent, SharedChild, UnreachableNode, TextTooLong, MessageTextInWindow }
+enum ChatListSubscriptionUpdateFfi { Row { trigger: ChatListUpdateTriggerFfi, row: ChatListRowFfi }, RemoveRow { trigger: ChatListUpdateTriggerFfi, group_id_hex: String }, Snapshot { trigger: ChatListUpdateTriggerFfi, rows: [ChatListRowFfi] } }
+enum ChatListUpdateTriggerFfi { NewGroup, NewLastMessage, LastMessageDeleted, ArchiveChanged, PendingConfirmationChanged, MembershipChanged, UnreadChanged, ManualUnreadChanged, MuteChanged, ConversationKindChanged, LatestMessageDeliveryChanged, PinOrderChanged, SnapshotRefresh, Removed, LastMessageContentChanged }
+enum ChatListViewFfi { Chats, Unread, Archived, Left }
+enum CompromiseWarningReasonFfi { RejectedSignIn, ForeignOwnSlotKeyPackage }
+enum ConversationAnchorKindFfi { Empty, Latest, FirstUnread, Message, Retained, RecoveredNext, RecoveredPrevious }
+enum ConversationOpenModeFfi { Automatic, Latest, Message }
+enum ConversationPageDirectionFfi { Older, Newer }
+enum ConversationParticipationFfi { PendingInvitation, Active, Leaving, Left, Removed, Disbanded, Unavailable, DeviceRemoved }
+enum CursorPersistenceFfi { Advance, Frozen }
+enum DeletionSourceFfi { Unknown, Author, Admin }
+enum DeviceGroupMoveStateFfi { WaitingForWelcome, Joining, Made, Failed }
+enum DeviceLinkEndReasonFfi { Cancelled, CancelledElsewhere, CodesDiffer, VerificationFailed, TimedOut, AnsweredElsewhere, CannotLink, Rejected, LinkFailed }
+enum DeviceLinkPromptStateFfi { Preparing, Comparing { code: [DeviceLinkEmojiFfi] }, CompetingRequests, RateLimited { retry_at: u64 }, CannotLink { missing: [String] }, TooManyDevices, Linking, Linked, AddedElsewhere { device_label: String, added_by_label: String }, Ended { reason: DeviceLinkEndReasonFfi } }
+enum DiagnosticsExporterStatusFfi { Disabled, ConsentRequired, Unconfigured, UnsupportedBuild, Ready, ConfigurationRejected }
+enum DisbandFailureReasonFfi { NoLongerAdmin, NoLongerMember }
+enum DisbandRequestFfi { Pending { requested_at_ms: u64 }, Failed { requested_at_ms: u64, reason: DisbandFailureReasonFfi } }
+enum DiscardFailedSendOutcomeFfi { Discarded, StillSending, NotFailedSend }
+enum EmojiSkipReasonFfi { InvalidShortcode, InvalidUrl, Duplicate, OverCap, DownloadFailed, TooLarge, UnsupportedImage, MimeMismatch }
+enum EncryptedMediaVersionFfi { V1, V2 }
+enum EventSizeClassFfi { Under64Kib, From64To128Kib, From128To256Kib, From256To512Kib, From512KibTo1Mib, From1To2Mib, From2To4Mib, Over4Mib }
+enum FollowAvailabilityRefreshPhaseFfi { Idle, Running, Complete, Partial, Cancelled, Throttled, Failed }
+enum FollowAvailabilitySourceFfi { None, Network }
+enum FollowAvailabilityStateFfi { Ready, Unknown, NotFound }
+enum GroupCommitRefusalCauseFfi { TooLarge, Rejected }
+enum GroupEventKindFfi { GroupCreated, GroupJoined { via_welcome_hex: String, welcomer_id_hex: String? }, TransportObjectResourceRefused { message_id_hex: String, resource: String }, MessageReceived { sender_id_hex: String, epoch: u64 }, AppMessageInvalidated { message_id_hex: String, epoch: u64, reason: String, decrypted_payload_ref: String? }, GroupStateChanged { epoch: u64, actor_id_hex: String?, change: String, origin_commit_id_hex: String? }, GroupHydrationQuarantined { reason: AppGroupHydrationQuarantineReasonFfi }, EpochChanged { from: u64, to: u64 }, CommitRolledBack { invalidated_commit_id_hex: String }, GroupStateInvalidated { epoch: u64, invalidated_commit_id_hex: String, reason: String }, GroupStateRevalidated { epoch: u64, revalidated_commit_id_hex: String }, GroupUnrecoverable, PendingCommitRecovered { recovered_epoch: u64 }, GroupHydrationRecovered { recovered_epoch: u64 }, LocalGroupCopyTerminated { voluntary: bool }, LocalGroupCopyRestored, GroupMemberLeavesRemoved { epoch: u64 }, QueuedIntentRefused { intent_id_hex: String, intent_kind: String, reason: String, artifact: OversizedArtifactFfi?, size_class: EventSizeClassFfi? }, GroupChangeNotDelivered { commit_id_hex: String, intent_kind: String, reason: String } }
+enum GroupEvolutionPhaseFfi { Preparing, Prepared, Attempting, Confirmed, SupersededByConvergence }
+enum GroupLifecycleStateFfi { Stable, PendingPublish, Merging, Recovering, Unrecoverable, Disbanded }
+enum GroupPendingCommitStateFfi { Sending, Stuck }
+enum GroupSystemEventProvenanceFfi { AuthenticatedGroupState, MemberAuthored }
+enum HistoryImportProvenanceFfi { Device { device_slot_id_hex: String }, Backup { source: BackupHistorySourceFfi } }
+enum HistoryNoticeCauseFfi { DeliveryLoss, NotificationLoss, EpochGap, IncrementalHistory, ExplicitRepair, KnownEvent, MaintenanceBoundary, UnprovenHistory, BeforeRejoin }
+enum HostPerformanceOperationFfi { SplashReady, ForegroundLocalReady, OutboundMessageVisible, InboundMessageVisible, ConversationLocalVisible, ConversationComposerReady, LinuxStartupBeforeVault, LinuxStartupAfterVault, WindowInit, FontsInit, RuntimeInit, AccountLoad, AccountSwitch, FrameUpdate, FrameLayout, FrameDraw, FramePresent, LinuxFramePostPresent, LinuxFrameUntilPresent, LinuxFrameIdleWait, ChatListLoad, ContactsLoad, ArchivedChatListLoad, ProfileLoad, ProfileRead, TimelineOpen, TimelinePage, TimelineHandoff, TimelineApply, MessageSend, MessageSearch, ConversationSearch, MediaQueueWait, MediaPrepare, MediaLoad, MediaCacheRead, MediaDecode, MediaApply, LinuxVaultDeriveKey, LinuxVaultOpen, LinuxVaultCreate, LinuxVaultPersist, SettingsSave }
+enum HostPerformanceOutcomeFfi { Success, Failure, Cancelled, Timeout, Unavailable }
+enum InviteCancelReasonFfi { SupersededByGroupChange, Withdrawn }
+enum InviteDeliveryProblemFfi { NoInboxRelays, RefusedByRelays, RelaysUnreachable, Mixed, TooLarge, KeyPackageRetired, InboxLookupFailed }
+enum InviteDeliveryStateFfi { Waiting, Sending { last_problem: InviteDeliveryProblemFfi? }, RelayAccepted, Undeliverable { cause: InviteDeliveryProblemFfi }, Cancelled { reason: InviteCancelReasonFfi } }
+enum LinkedDeviceStatusFfi { Active, Inactive, Leaving, Moved }
+enum LocalSendStatusFfi { Queued { message_id_hex: String }, EngineOwned { message_id_hex: String }, Completed { summary: SendSummaryFfi }, Rejected, RefusedNewMembers }
+enum MaintenancePhaseFfi { CatchUp, EoseTimeout, Grace, Quiet, Jitter, Overdue, Paused, ClockSkewBlocked, PendingPublication, Fanout, Retry, SupersededByConvergence, Complete, Failed }
+enum MaintenanceTriggerFfi { PostJoin, Periodic, Manual }
+enum MarkdownAlignmentFfi { None, Left, Center, Right }
+enum MarkdownAutolinkKindFfi { Uri, Email, Www }
+enum MarkdownBlockFfi { Paragraph { inlines: [MarkdownInlineFfi] }, Heading { level: u8, inlines: [MarkdownInlineFfi] }, ThematicBreak, CodeBlock { kind: MarkdownCodeBlockKindFfi, info: String, content: String }, BlockQuote { blocks: [MarkdownBlockFfi], blank_lines_before: Bytes }, ListBlock { kind: MarkdownListKindFfi, tight: bool, items: [MarkdownListItemFfi] }, Table { alignments: [MarkdownAlignmentFfi], header: [MarkdownTableCellFfi], rows: [[MarkdownTableCellFfi]] }, MathBlock { content: String }, Details { summary: [MarkdownInlineFfi], open: bool, body: [MarkdownBlockFfi], blank_lines_before: Bytes } }
+enum MarkdownCodeBlockKindFfi { Indented, Fenced }
+enum MarkdownInlineFfi { Text { content: String }, SoftBreak, HardBreak, Code { content: String }, Emph { children: [MarkdownInlineFfi] }, Strong { children: [MarkdownInlineFfi] }, Strikethrough { children: [MarkdownInlineFfi] }, Link { dest: String, title: String?, children: [MarkdownInlineFfi], classification: MarkdownLinkDestinationKindFfi }, Image { dest: String, title: String?, alt: [MarkdownInlineFfi], classification: MarkdownLinkDestinationKindFfi }, Autolink { url: String, kind: MarkdownAutolinkKindFfi, classification: MarkdownLinkDestinationKindFfi }, Math { content: String }, NostrMention { entity: MarkdownNostrEntityFfi }, NostrUri { entity: MarkdownNostrEntityFfi }, Timestamp { unix_seconds: i64, style: MarkdownTimestampStyleFfi } }
+enum MarkdownLinkDestinationKindFfi { Web, Contact, App, Nostr, Relative, Unknown, Dangerous, Sensitive }
+enum MarkdownListKindFfi { Bullet { marker: String }, Ordered { start: u32, delimiter: String } }
+enum MarkdownNostrHrpFfi { Npub, Note, Nevent, Nprofile, Naddr, Nrelay }
+enum MarkdownTimestampStyleFfi { ShortTime, LongTime, ShortDate, LongDate, ShortDateTime, LongDateTime, CompactDateTime, CompactDateTimeSeconds, Relative }
+enum MarmotEventFfi { GroupJoined { account_id_hex: String, account_label: String, group_id_hex: String }, GroupStateUpdated { account_id_hex: String, account_label: String, group_id_hex: String }, MessageReceived { received: RuntimeMessageReceivedFfi }, ProjectionUpdated { update: RuntimeProjectionUpdateFfi }, GroupEvent { account_id_hex: String, account_label: String, group_id_hex: String, event: GroupEventKindFfi }, AccountError { account_id_hex: String, account_label: String, message: String }, WelcomeDeliveryPending { account_id_hex: String, account_label: String, group_id_hex: String, message_id_hex: String, recipient_hex: String, size_class: EventSizeClassFfi? }, InviteDeliveryChanged { account_id_hex: String, account_label: String, delivery: InviteDeliveryFfi }, EpochStallEscalated { account_id_hex: String, account_label: String, group_id_hex: String, stalled_epoch: u64, arms: u32 }, GroupChangeSuperseded { account_id_hex: String, account_label: String, group_id_hex: String, commit_id_hex: String, kind: String, outcome: String, reason: String }, HistoryNoticesChanged { account_id_hex: String, account_label: String }, LinkedDevicesChanged { account_id_hex: String, account_label: String }, KeyPackageRefreshOverdueChanged { account_id_hex: String, account_label: String }, RelayHealthChanged { account_id_hex: String, account_label: String }, UnrecognizedSignInsChanged { account_id_hex: String, account_label: String }, CompromiseWarningChanged { account_id_hex: String, account_label: String }, DeviceLinkChanged { account_id_hex: String, account_label: String }, ChatHistoryImportsChanged { account_id_hex: String, account_label: String }, RecoveryStatusChanged { account_id_hex: String, account_label: String }, DeviceUnlinked { account_id_hex: String, account_label: String } }
+error_enum MarmotKitError { UserBlocked, BlockListUnavailable, BlockPublicationUncertain, ModerationReportingNotConfigured, InvalidModerationReportConfig { details: String }, InvalidReportedPublicKey, CannotReportSelf, ModerationReportRateLimited, InvalidEditTarget, ConsentRequired, InvalidProductAnalyticsConfiguration, InvalidProductObservation, DuplicateIdentity { account: String }, UnknownAccount { account_ref: String }, UnknownGroup { group_id_hex: String }, GroupInviteNotPending, CreatedGroupProjectionUnavailable { group_id_hex: String }, CreatedGroupMemberReportUnavailable { group_id_hex: String }, InvalidGroupMembershipPage { max_groups: u64 }, InvalidCachedIdentityPage { max_accounts: u64 }, InvalidPublicEventReferences { max_references: u64 }, GroupHydrationPending { group_id_hex: String }, DirectConversationIndexNotReady, ChatPresentationNotReady, InvalidChatPin { details: String }, InvalidMessageDraft { details: String }, InvalidMediaReference { details: String }, MediaReferenceStaleEpoch { source_epoch: u64, current_epoch: u64 }, MediaReferenceEpochUnsettled { source_epoch: u64 }, MediaAttachmentRejected { kind: MediaAttachmentRejectionKindFfi, details: String }, MediaUnfetchable { details: String }, MediaDownloadFailed { details: String }, InvalidHex { details: String }, InvalidIdentity { details: String }, InvalidKeyPackageEvent { details: String }, MissingKeyPackage { account: String, reason: MissingKeyPackageReasonFfi }, MissingMemberInboxRoute { account: String }, DirectoryLookupIncomplete { account: String }, Publish { details: String }, EventTooLarge { artifact: OversizedArtifactFfi, size_class: EventSizeClassFfi }, NoUsableRelay, FollowListUnavailable, FollowListTooLarge, TransportClosed, RuntimeBusy, AccountSessionBusy, AccountSetupRecoveryRequired, AccountSetupRetryRequired, OnboardingActionUnavailable, OnboardingRequired, AccountSetupResetNotApplicable, AccountSetupKeyPackageRecoveryAvailable, RuntimeStopping, AttachmentModeRequired, AttachmentAccountSignedOut, AccountCatchUp { details: String }, NotGroupAdmin { group_id_hex: String }, AdminCannotSelfRemove { group_id_hex: String }, LeaveAlreadyRequested { group_id_hex: String }, LeaveNotBlocked { group_id_hex: String }, WouldRemoveLastAdmin { group_id_hex: String }, DisbandingUnsupportedMembers { group_id_hex: String, member_ids_hex: [String] }, DisbandingNotEnabled { group_id_hex: String }, AccountDevicesActivationRefused { group_id_hex: String, reason: AccountDevicesActivationFfi }, GroupDisbanding { group_id_hex: String }, GroupRemoved { group_id_hex: String }, GroupCatchingUp { group_id_hex: String }, GroupCommitUndelivered { group_id_hex: String }, GroupCommitPending { group_id_hex: String }, MemberNotInGroup { group_id_hex: String, member_id_hex: String }, AlreadyAdmin { group_id_hex: String, member_id_hex: String }, NotAdmin { group_id_hex: String, member_id_hex: String }, StorageBusy { details: String }, StorageClosed { details: String }, StorageFull { details: String }, SecretNotFound { details: String }, KeystoreUnavailable { details: String }, EmptyPassphrase, EncryptionFailed { details: String }, Io { details: String }, ExternalSignerUnavailable { account: String }, ExternalSignerMismatch, Nip46 { reason: Nip46ErrorFfi }, ExternalSignerRejected, GroupSendQueueFull { group_id_hex: String }, GroupUnrecoverableRepairRequired { group_id_hex: String }, InvalidSticker { details: String }, StickerNotFound, StickerNetwork { details: String }, StickerImport { details: String }, StickerImportUnsupported, InvalidEmojiSet { details: String }, EmojiSetNotFound, EmojiSetNetwork { details: String }, EmojiImageTooLarge { details: String }, EmojiImageUnsupported { details: String }, EmojiSetLimit { details: String }, EmojiSetChanged { current_event_id_hex: String }, EmojiSetInstallCancelled, AccountUnlinked { account_ref: String }, GroupRecoveryUnsettled { group_id_hex: String }, GroupRecoverySourceMismatch { group_id_hex: String }, Runtime { details: String }, AccountWorkerBusy, AccountWorkerResponseTimedOut, ChatWindowInvalidLimit, ChatWindowStale, ChatWindowAnchorOutside, ChatWindowClosed, ChatWindowQuery { details: String }, InvalidChatListQuery { reason: ChatListQueryErrorFfi }, ConversationWindowInvalidLimit, MessageDraftRevisionConflict, ConversationWindowStale, ConversationWindowWrongGeneration, ConversationWindowAnchorOutside, ConversationWindowClosed, ConversationWindowNotReady, ConversationWindowTimedOut, ConversationWindowInvalidTarget, ConversationWindowQuery { details: String }, ConversationWindowPresentation { details: String }, ConversationWindowMessageNotRetained, InvalidAppComponent { details: String }, ReactionNotFound, IncompatibleKeyPackage, RelayCheckRunning }
+enum MatchQualityFfi { Exact, Prefix, Contains }
+enum MatchedFieldFfi { Name, Nip05, DisplayName, About, Npub, Pubkey }
+enum MediaAttachmentOutcomeFfi { Accepted { attachment_index: u32, reference: MediaAttachmentReferenceFfi }, Rejected { attachment_index: u32, rejection: MediaAttachmentRejectionFfi } }
+enum MediaAttachmentRejectionKindFfi { InvalidStructure, UnsupportedFormat, MissingField, DuplicateField, MalformedField }
+enum MemberResolutionStatusFfi { Selected, MissingKeyPackage, ObsoleteKeyPackage, InvalidKeyPackage, IncompatibleKeyPackage, MissingInboxRoute, Incomplete }
+enum MessageDraftAttachmentInputFfi { Inline { attachment: MessageDraftAttachmentFfi }, Retained { id: String }, Removed { id: String } }
+enum MessageUpdateFfi { Message { received: RuntimeMessageReceivedFfi } }
+enum MissingKeyPackageReasonFfi { NotFound, ObsoleteOnly }
+enum MissingRelayListKindFfi { Nip65, Inbox }
+enum ModerationReportOriginFfi { Report, BlockAndReport }
+enum NativeStartupOutcomeFfi { Active, Success, Failure, Abandoned }
+enum NativeStartupStageFfi { AttachmentTaskQueued, AccountResolution, AccountStorageCache, StorageAdmission, DatabaseOpenLock, SigningKeys, ExternalDatabaseSecret, KeyDerivation, SaltRead, RecoveryProbe, RecoveryRekey, EncryptedStoreOpen, CipherConfiguration, CipherKeyApplication, OperationalPragmas, MigrationInspection, MigrationApply, AttachmentLocalRead, AttachmentFutureWait, ProductAnalyticsAdmission }
+enum NewDeviceLinkStateFfi { WaitingForAnswer, Comparing { code: [DeviceLinkEmojiFfi] }, WaitingForOtherDevice, Joining, Linked, Ended { reason: DeviceLinkEndReasonFfi } }
+error_enum Nip46ErrorFfi { Invalid, ProxyConfig, Unavailable, RelayPublish, Rejected, Mismatch, Timeout, Cancelled, LoggedOut, Unsupported, PermissionApprovalRequired, Storage, Busy, Disconnected, RequestNotFound }
+enum Nip46StateFfi { Unavailable, PermissionApproval, Connecting, Ready, Approval, Disconnected, Cancelled, LoggedOut, Reconnecting, Listening }
+enum NotificationCollectionStatusFfi { NewData, NoData, Failed }
+enum NotificationTrafficClassFfi { Standard }
+enum NotificationTriggerFfi { NewMessage, GroupInvite, RemovedFromGroup, MadeAdmin, RemovedAsAdmin }
+enum NotificationWakeSourceFfi { ApnsNse, FcmDataMessage, AndroidForegroundService, ManualCatchUp }
+enum OnboardingActionFfi { Retry, ContinueWithout, UseRecommendedRelays, EditRelays, EditProfile, EditFollows, ApproveRepair, CancelRepair, ReconnectSigner, EditDiscoveryRelays, ContinueAnyway, CancelOnboarding, RemoveUnusableRelays }
+enum OnboardingCheckOutcomeFfi { Unknown, Success, Failure }
+enum OnboardingCheckPurposeFfi { Unknown, RecordLookup, DeclarationValidation, DirectoryQuery, SourceFreshness, EventPublication }
+enum OnboardingDeviceDiscoveryFfi { NoneFound, OtherInstallationPossible, Unknown }
+enum OnboardingFindingContextFfi { Unknown, RecordDiscovery, PublishedDeclaration, DeclaredRoute, RepairApproval, RepairPublication }
+enum OnboardingIssueFfi { Missing, Malformed, FutureDated, InvalidRelay, RetiredRelay, UnsafeRelay, Unreachable, TimedOut, AuthenticationRequired, PaymentRequired, AccessRestricted, NoUsableRoute, PublicationFailed, SignerUnavailable, SignerRejected, RecordChanged, Interrupted, TooManyRelays, MultiDeviceUnsupported, OtherInstallationPossible, DiscoveryIncomplete, InspectionCompleted, RateLimited }
+enum OnboardingRelayCapabilityFfi { None, Read, Write, ReadAndWrite, Inbox }
+enum OnboardingRelayRemovalReasonFfi { None, Retired, AuthenticationRequired, PaymentRequired }
+enum OnboardingRelayRepairModeFfi { ManualReview, RemovalOnly, Additive, RemovalAndAdditive }
+enum OnboardingRelayTagDispositionFfi { Retained, Removed, Added }
+enum OnboardingRelayTagRoleFfi { Other, Unmarked, Read, Write, Inbox }
+enum OnboardingStatusFfi { Pending, Checking, Passed, NeedsInput, RetryableFailure, WaitingForSigner, Skipped }
+enum OnboardingStepFfi { Profile, Follows, Relays, InboxRelays, SingleDevice, KeyPackage }
+enum OversizedArtifactFfi { Commit, Welcome, ApplicationMessage, Other }
+enum PeriodicMaintenancePolicyFfi { EnabledForNewGroups, Disabled }
+enum PollTypeFfi { SingleChoice, MultipleChoice }
+enum PreparedGroupImageUploadStateFfi { Staged, Uploading, Uploaded, Failed, Consumed }
+enum PresentationResolutionFfi { Cached, LastKnown, Fallback }
+enum PresentationSourceFfi { Group, PeerProfile, PeerFallback, GroupFallback, UnknownFallback }
+enum PresentationTextFfi { Literal { text: String }, UnnamedGroup { member_count: u64? }, UnavailableConversation }
+enum ProductAnalyticsActivityFfi { Foreground, Background, AccountChanged, ForegroundNotification, ForegroundDeepLink }
+enum ProductEventModeFfi { Journey, Aggregate }
+enum ProductPropertyKindFfi { Enum, Boolean, CountBucket, DurationBucket }
+enum ProductRecordResultFfi { Recorded, IgnoredDisabled, IgnoredUnconfigured, IgnoredDuplicate, DroppedCapacity }
+enum PublicEventPreviewStateFfi { Present, Deleted, Missing, Unsupported }
+enum PushPlatformFfi { Apns, Fcm }
+enum PushRegistrationShareStatusFfi { Complete, Pending }
+enum RelayEndpointPolicyFfi { Allowed, Retired, Invalid, Unsafe }
+enum RelayHealthFaultFfi { Retired, Invalid, Unsafe, AuthenticationRequired, PaymentRequired, Restricted, Unreachable, TimedOut, Unexplained }
+enum RelayHealthStateFfi { Unchecked, Healthy, Suspected, Failing, NotAllowed }
+enum RelayListPresenceFfi { Unknown, Published }
+enum RelayPolicyFfi { PublicOnly, AllowLoopback, AllowLoopbackRelaysAndBlobs }
+enum RelayRepairActionFfi { AddInboxRelay, RemoveInboxRelay }
+enum RelayRoleFfi { Inbox, Write, Read }
+enum RelayStatusFfi { Unknown, Connecting, Connected, Offline }
+enum RelayWarningKindFfi { InboxListEmpty, NoAllowedInboxRelay, InboxRelaysNotAllowed, SingleInboxRelay, InboxRelayFailing }
+enum RelayWarningSeverityFfi { Notice, Warning, Critical }
+enum ReportReasonFfi { Nudity, Malware, Profanity, Illegal, Spam, Impersonation, Other }
+enum RetentionSweepStatusFfi { NoExpiredMessages, Pruned, DeferredClockSkew, DeferredUnread, Failed }
+enum SearchUpdateTriggerFfi { RadiusStarted { radius: u8 }, ResultsFound { radius: u8 }, DiscoveryResultsFound, CachedResultsFound, RadiusCompleted { radius: u8 }, RadiusTimeout { radius: u8 }, RadiusTruncated { radius: u8 }, SearchCompleted, Error { message: String } }
+enum SelectedAvatarFfi { RemoteImage { url: String, cache_key: String }, EncryptedGroupImage { image: ChatListAvatarFfi, cache_key: String }, Placeholder { stable_seed: String, source: PresentationSourceFfi } }
+enum SelectedChatPreviewFfi { Draft { draft: ChatListDraftPreviewFfi }, Message, Invitation, Empty }
+enum SelfMembershipFfi { Member, Left, Removed, DeviceRemoved }
+enum SendAcceptDispositionFfi { Published, AcceptedPending, CompletionUnknown }
+enum SendMaintenanceDispositionFfi { Ready, PostJoinRotationPendingRetryable }
+enum SignInResponseFfi { NotNow, Reject, Dismiss }
+enum TimelineMessageChangeFfi { Upsert { trigger: TimelineUpdateTriggerFfi, message: TimelineMessageRecordFfi }, Remove { message_id_hex: String, reason: TimelineRemoveReasonFfi } }
+enum TimelineRemoveReasonFfi { Invalidated, Cleared, Pruned, NoLongerMatchesQuery }
+enum TimelineSubscriptionUpdateFfi { Page { page: TimelinePageFfi }, Projection { update: RuntimeProjectionUpdateFfi } }
+enum TimelineUpdateTriggerFfi { NewMessage, MessageEditedOrReprojected, ReactionAdded, ReactionRemoved, MessageDeleted, ReplyPreviewChanged, AgentItem, GroupSystem, CustomEvent, DeliveryOrSendStateChanged, ReceiptChanged, SnapshotRefresh }
+enum UnrecognizedSignInStateFfi { Prompt, NotNow, LinkedElsewhere, RejectedElsewhere }
+enum UsageDiagnosticsDecisionFfi { AcceptanceRequired, Declined, Granted }
+defaults-not-carried
+  Marmot.create_identity(inbox_relays) = EmptySequence
+  Marmot.create_identity_with_initial_profile(inbox_relays) = EmptySequence
+  Marmot.create_identity_with_profile(inbox_relays) = EmptySequence
+  Marmot.login(inbox_relays) = EmptySequence
+  Marmot.login_external_signer(inbox_relays) = EmptySequence
+  Marmot.login_recovering_incomplete_setup(inbox_relays) = EmptySequence
+  Marmot.publish_relay_lists(inbox_relays) = EmptySequence
+dart-renamed
+  ProductPropertyKindFfi::Enum -> enum_

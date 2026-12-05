@@ -1,0 +1,32 @@
+# cargo-about 0.9.3 config for THIRD_PARTY_LICENSES.md (tool/bump.sh runs it).
+# Build scripts, proc macros and dev-dependencies don't end up in the native library.
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+# Every licence the dependency graph's expressions need. An expression with OR takes the first
+# id listed here that it allows.
+accepted = [
+    "MIT",
+    "Apache-2.0",
+    "MPL-2.0",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+    "CDLA-Permissive-2.0",
+    "CC0-1.0",
+    "MIT-0",
+    "Unlicense",
+]
+
+# Upstream's workspace is MIT; these two crates don't declare it.
+[marmot-markdown.clarify]
+license = "MIT"
+[[marmot-markdown.clarify.git]]
+path = "LICENSE"
+checksum = "ec82e39802b46dd9e0c80c198c46617680d49a79c38ffc7feb42f0b3b0fd1be2"
+
+[marmot-markdown-ast.clarify]
+license = "MIT"
+[[marmot-markdown-ast.clarify.git]]
+path = "LICENSE"
+checksum = "ec82e39802b46dd9e0c80c198c46617680d49a79c38ffc7feb42f0b3b0fd1be2"

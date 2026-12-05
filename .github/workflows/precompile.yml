@@ -1,0 +1,230 @@
+name: Precompile
+# Builds, signs and uploads the Rust library for every platform to the release `precompiled_<crate hash>`
+# (cargokit's scheme, see MAINTAINING.md). Every job runs in environment `precompile`: once the signing key lives
+# there and the environment only admits `main`, no other ref can sign.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/**'
+      - MARMOT_VERSION
+      - 'cargokit/**'
+      - .github/workflows/precompile.yml
+      - '.github/actions/setup-odin/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Two runs for the same ref must not race to create the same release.
+concurrency:
+  group: precompile-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  RUST_MIN_STACK: "4194304"
+  # Match the podspecs (ios 18.0, macos 15.0); nothing else sets these in CI.
+  IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+  MACOSX_DEPLOYMENT_TARGET: "15.0"
+  # Upstream's MarmotKit Android builds use this NDK (mdk .github/workflows/bindings.yaml).
+  ANDROID_NDK_VERSION: "27.2.12479018"
+
+jobs:
+  # cargokit creates the release itself when it is missing, which the parallel matrix jobs would race on.
+  # Create it once here, every matrix job then only finds it and uploads.
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: precompile
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+      - name: Create release for the crate hash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          hash=$(tool/crate_hash.sh)
+          tag="precompiled_$hash"
+          # a dispatch from another branch with the same hash may create it first: tolerate losing that race
+          gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+              --title "Precompiled binaries ${hash:0:8}" \
+              --notes "Precompiled binaries for crate marmot_flutter, crate hash $hash." \
+            || gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null
+
+  build:
+    needs: release
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    environment: precompile
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Apple: one macOS arm64 runner builds all of them. x86_64-apple-ios is what Xcode asks for on an Intel simulator.
+          - { os: macos-latest, target: aarch64-apple-ios }
+          - { os: macos-latest, target: aarch64-apple-ios-sim }
+          - { os: macos-latest, target: x86_64-apple-ios }
+          - { os: macos-latest, target: aarch64-apple-darwin }
+          - { os: macos-latest, target: x86_64-apple-darwin }
+          # Android: min SDK 26, NDK $ANDROID_NDK_VERSION.
+          - { os: ubuntu-latest, target: armv7-linux-androideabi, android: true }
+          - { os: ubuntu-latest, target: aarch64-linux-android, android: true }
+          - { os: ubuntu-latest, target: i686-linux-android, android: true }
+          - { os: ubuntu-latest, target: x86_64-linux-android, android: true }
+          # Linux: oldest GitHub image, so the binaries need glibc 2.35 at most (cargokit's --glibc-version needs cargo-zigbuild).
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu }
+          - { os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: echo "CARGOKIT_TOOL_TEMP_DIR=$RUNNER_TEMP/cargokit_tool" >> "$GITHUB_ENV"
+        shell: bash
+      - name: System packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config
+      - uses: ./.github/actions/setup-odin # zizmor: ignore[self-repository] actionlint doesn't know `$/` yet
+      # flutter-action has no linux arm64 SDK, so non-Windows jobs only need a Dart on PATH
+      # (run_build_tool.sh falls back to `dart` when FLUTTER_ROOT is unset). Windows needs FLUTTER_ROOT for the .cmd.
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+        if: runner.os != 'Windows'
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        if: runner.os == 'Windows'
+        with:
+          channel: stable
+      # cargokit installs the target but only a bare toolchain (no components); upstream's build.rs needs llvm-tools.
+      - name: Rust toolchain with llvm-tools
+        shell: bash
+        run: rustup toolchain install "$(sed -n 's/^rust=//p' MARMOT_VERSION)" --profile minimal -c llvm-tools-preview
+      - name: Build, sign and upload
+        if: runner.os != 'Windows'
+        shell: bash
+        env:
+          PRIVATE_KEY: ${{ secrets.CARGOKIT_PRIVATE_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET: ${{ matrix.target }}
+          ANDROID: ${{ matrix.android }}
+        run: |
+          args=()
+          if [ "$ANDROID" = true ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ANDROID_NDK_VERSION"
+            args+=(--android-sdk-location "$ANDROID_HOME" --android-ndk-version "$ANDROID_NDK_VERSION" --android-min-sdk-version 26)
+          fi
+          case $TARGET in
+            *-linux-*)
+              # cargokit splits the .so into a .debug asset and strips it (cargokit patch 4)
+              rust=$(sed -n 's/^rust=//p' MARMOT_VERSION)
+              OBJCOPY="$(rustc +"$rust" --print sysroot)/lib/rustlib/$(rustc +"$rust" -vV | sed -n 's/^host: //p')/bin/llvm-objcopy"
+              # The split needs a build-id, which the Android link doesn't add by itself. cargokit appends its
+              # Android flags to this variable (cargo ignores RUSTFLAGS once it is set).
+              CARGO_ENCODED_RUSTFLAGS=-Clink-arg=-Wl,--build-id=sha1
+              export OBJCOPY CARGO_ENCODED_RUSTFLAGS
+              ;;
+          esac
+          # cargokit's runner script and the tool both resolve paths from a temp dir: pass absolute ones.
+          # The temp dir stays after the run, for the checks below.
+          "$GITHUB_WORKSPACE/cargokit/run_build_tool.sh" precompile-binaries \
+            --manifest-dir="$GITHUB_WORKSPACE/rust" --repository="$GITHUB_REPOSITORY" --target="$TARGET" \
+            --temp-dir="$RUNNER_TEMP/pc" "${args[@]}"
+      # For the xcframework job: cargo builds the dylib next to the .a (crate-type lists cdylib).
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: contains(matrix.target, '-apple-')
+        with:
+          name: dylib-${{ matrix.target }}
+          path: ${{ runner.temp }}/pc/${{ matrix.target }}/release/libmarmot_flutter.dylib
+          if-no-files-found: ignore
+      # Both checks see a library only when this run built it; a target that was already published is skipped.
+      - name: JNI exports
+        if: matrix.android
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          so="$RUNNER_TEMP/pc/$TARGET/release/libmarmot_flutter.so"
+          if [ ! -f "$so" ]; then echo "::notice::$TARGET already published, nothing built to check"; exit 0; fi
+          tool/check_android_symbols.sh "$so"
+      - name: 16 KB page alignment
+        if: matrix.target == 'aarch64-linux-android' || matrix.target == 'x86_64-linux-android'
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          so="$RUNNER_TEMP/pc/$TARGET/release/libmarmot_flutter.so"
+          if [ ! -f "$so" ]; then echo "::notice::$TARGET already published, nothing built to check"; exit 0; fi
+          # rustup's llvm-tools has llvm-readobj, no llvm-readelf
+          rust=$(sed -n 's/^rust=//p' MARMOT_VERSION)
+          readobj="$(rustc +"$rust" --print sysroot)/lib/rustlib/$(rustc +"$rust" -vV | sed -n 's/^host: //p')/bin/llvm-readobj"
+          aligns=$("$readobj" --elf-output-style=GNU -lW "$so" | awk '$1=="LOAD"{print $NF}' | sort -u)
+          echo "LOAD alignments: $aligns"
+          # Google Play rejects 64-bit libraries that aren't 16 KB aligned.
+          [ "$aligns" = 0x4000 ] || { echo "::error::$TARGET: LOAD segments not all aligned to 0x4000"; exit 1; }
+      - name: Build, sign and upload (windows)
+        if: runner.os == 'Windows'
+        shell: cmd # zizmor: ignore[misfeature] cargokit's Windows runner is a .cmd
+        env:
+          PRIVATE_KEY: ${{ secrets.CARGOKIT_PRIVATE_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENSSL_SRC_PERL: C:\Strawberry\perl\bin\perl.exe
+          TARGET: ${{ matrix.target }}
+        run: |
+          rem a short temp dir keeps vendored OpenSSL under MAX_PATH
+          "%GITHUB_WORKSPACE%\cargokit\run_build_tool.cmd" precompile-binaries --manifest-dir="%GITHUB_WORKSPACE%\rust" --repository="%GITHUB_REPOSITORY%" --target=%TARGET% --temp-dir=C:\pc
+
+  # SPM can't run cargo, so Swift packages get the Apple dylibs as one MarmotFlutterRust.xcframework.zip in the
+  # same release. Runs when a non-Apple build fails too; it needs only the 5 Apple dylibs.
+  xcframework:
+    needs: build
+    if: ${{ !cancelled() && needs.build.result != 'skipped' }}
+    runs-on: macos-latest
+    timeout-minutes: 30
+    environment: precompile
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+      - name: Release tag
+        id: tag
+        run: |
+          tag="precompiled_$(tool/crate_hash.sh)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -qx MarmotFlutterRust.xcframework.zip; then
+            echo "::notice::$tag already has MarmotFlutterRust.xcframework.zip"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.tag.outputs.skip != 'true'
+        with:
+          pattern: dylib-*
+          path: ${{ runner.temp }}/dylibs
+      - name: Build and upload MarmotFlutterRust.xcframework.zip
+        if: steps.tag.outputs.skip != 'true'
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          d="$RUNNER_TEMP/dylibs"
+          targets=(aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios aarch64-apple-darwin x86_64-apple-darwin)
+          for t in "${targets[@]}"; do
+            # a target published by an earlier run built nothing here
+            [ -f "$d/dylib-$t/libmarmot_flutter.dylib" ] || { echo "::error::xcframework: missing dylib-$t; delete that target's assets from $TAG, then re-run"; exit 1; }
+            mv "$d/dylib-$t" "$d/$t"
+          done
+          tool/xcframework.sh --dylibs "$d" "${targets[@]}"
+          gh release upload "$TAG" build/spm/MarmotFlutterRust.xcframework.zip -R "$GITHUB_REPOSITORY"

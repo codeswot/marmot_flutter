@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+  - package-ecosystem: pub
+    directories: [/, /example]
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    ignore:
+      # must equal the Rust crate and codegen version (tool/check_pin.sh); move all three together
+      - dependency-name: flutter_rust_bridge

@@ -1,0 +1,72 @@
+import 'package:marmot_flutter/marmot_flutter.dart';
+
+class MapStore implements SecretStore {
+  final secrets = <String, String>{};
+  final calls = <String>[];
+
+  /// When set, `loadSecret` throws it.
+  Object? loadThrows;
+
+  /// When set, `loadSecret` waits for it before answering.
+  Future<void>? loadGate;
+
+  @override
+  Future<bool> hasSecretForLabel(String label) async =>
+      secrets.containsKey(label);
+  @override
+  Future<bool> hasSecretForAccountId(String id) async =>
+      secrets.containsKey(id);
+  @override
+  Future<void> writeSecret(String label, String id, String hex) async {
+    calls.add('write');
+    secrets[label] = hex;
+    secrets[id] = hex;
+  }
+
+  @override
+  Future<String> loadSecret(String label, String id) async {
+    calls.add('load');
+    await loadGate;
+    if (loadThrows case final e?) throw e;
+    return secrets[id] ??
+        secrets[label] ??
+        (throw MarmotKitError.secretNotFound(details: id));
+  }
+
+  @override
+  Future<void> removeSecret(String label, String id) async {
+    secrets.remove(label);
+    secrets.remove(id);
+  }
+}
+
+class BadToString {
+  @override
+  String toString() => throw StateError('toString throws');
+}
+
+/// Signer whose `publicKey` runs [onPublicKey]; every other call throws.
+class FnSigner implements ExternalAccountSignerFfi {
+  FnSigner(this.onPublicKey);
+  final Future<String> Function() onPublicKey;
+
+  @override
+  Future<String> publicKey() => onPublicKey();
+  @override
+  Future<String> signEvent(String unsignedEventJson) async =>
+      throw StateError('no');
+  @override
+  Future<String> nip04Encrypt(String publicKey, String content) async =>
+      throw StateError('no');
+  @override
+  Future<String> nip04Decrypt(
+    String publicKey,
+    String encryptedContent,
+  ) async => throw StateError('no');
+  @override
+  Future<String> nip44Encrypt(String publicKey, String content) async =>
+      throw StateError('no');
+  @override
+  Future<String> nip44Decrypt(String publicKey, String payload) async =>
+      throw StateError('no');
+}

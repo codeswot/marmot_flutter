@@ -26,6 +26,12 @@ function(apply_cargokit target manifest_dir lib_name any_symbol_name)
         set(OUTPUT_LIB "${CMAKE_CURRENT_BINARY_DIR}/${CARGOKIT_LIB_FULL_NAME}")
     endif()
     set(CARGOKIT_TEMP_DIR "${CMAKE_CURRENT_BINARY_DIR}/cargokit_build")
+    # marmot_flutter: OpenSSL's Windows build fails past MAX_PATH; build under a short per-project dir.
+    if (WIN32 AND DEFINED ENV{LOCALAPPDATA})
+        string(MD5 CARGOKIT_DIR_HASH "${CMAKE_CURRENT_BINARY_DIR}")
+        string(SUBSTRING "${CARGOKIT_DIR_HASH}" 0 12 CARGOKIT_DIR_HASH)
+        file(TO_CMAKE_PATH "$ENV{LOCALAPPDATA}/cargokit/${CARGOKIT_DIR_HASH}" CARGOKIT_TEMP_DIR)
+    endif()
 
     if (FLUTTER_TARGET_PLATFORM)
         set(CARGOKIT_TARGET_PLATFORM "${FLUTTER_TARGET_PLATFORM}")
