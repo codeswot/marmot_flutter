@@ -347,7 +347,7 @@ fn marmot_constructors_are_internal_functions_with_owner_port() {
         c.contains("use crate::api::callbacks::{DartSecretStore};"),
         "{c}"
     );
-    // Marmot's constructors open storage: async in Dart, like today.
+    // Marmot's constructors are async in Dart: they open storage.
     assert!(!c.contains("#[frb(sync)]"), "{c}");
     let o = emitted(&s, &rules, "objects.rs");
     assert!(

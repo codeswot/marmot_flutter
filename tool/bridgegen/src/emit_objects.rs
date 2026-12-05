@@ -394,7 +394,7 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
         )?,
     );
     let mut ctors_rs = header(tag);
-    ctors_rs.push_str("// `Marmot`'s constructors, each through the hot-restart registry. Dart reaches them through the\n// `Marmot` statics in objects.rs, which pass the calling isolate's owner port.\n");
+    ctors_rs.push_str("// `Marmot`'s constructors, each through the hot-restart registry. Dart reaches them through the\n// `Marmot` statics in objects.dart (declared through `dart_code` in objects.rs), which pass the\n// calling isolate's owner port.\n");
     let marmot_ctors = || s.constructors.iter().filter(|c| c.self_name == "Marmot");
     uses(
         &mut ctors_rs,

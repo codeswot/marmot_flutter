@@ -118,18 +118,16 @@ void main() {
     await m.shutdownAndClose();
   }, timeout: const Timeout(Duration(minutes: 1)));
 
-  test('open_after_owner_isolate_exits_replaces_stale_instance', () async {
-    final lib = Platform.environment['MARMOT_LIB']!;
+  test('stale_instance_is_replaced_with_the_callers_arguments', () async {
     final path = root.path;
-    // Stands in for a hot restart: the opening isolate exits without closing.
-    await Isolate.run(() async {
-      await RustLib.init(externalLibrary: ExternalLibrary.open(lib));
-      await Marmot.newWithConfiguration(
+    // The stranded instance uses the platform keyring; the replacement must use this store.
+    await strandInDeadIsolate(
+      () async => Marmot.newWithConfiguration(
         rootPath: path,
-        relayUrls: const [],
+        relayUrls: [relay],
         options: await options(),
-      );
-    });
+      ),
+    );
     final store = MapStore();
     final m = await Marmot.newWithConfiguration(
       rootPath: path,
@@ -148,7 +146,8 @@ void main() {
     expect(
       store.calls,
       contains('write'),
-      reason: 'the new store, not the dead isolate\'s, is used',
+      reason:
+          'the caller\'s store, not the stranded instance\'s keyring, is used',
     );
     await m.shutdownAndClose();
   }, timeout: const Timeout(Duration(minutes: 2)));
