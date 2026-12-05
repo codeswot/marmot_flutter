@@ -16,6 +16,9 @@ import 'rust/api/generated/types.dart';
 
 /// Foreign-implemented storage for account signing keys.
 ///
+/// Calls can overlap: the runtime may call again before an earlier call has
+/// returned, and one handle can serve several roots at once.
+///
 /// This is a storage boundary, not a security boundary. The plaintext
 /// secret-key hex crosses it in both directions; whatever protection the
 /// key gets (encryption, an OS keystore, a password-derived seal) is the
@@ -47,6 +50,9 @@ abstract interface class SecretStore {
 
 /// An external account signer (Amber, NIP-55). Throw
 /// `MarmotKitError.externalSignerRejected()` when the user cancels.
+///
+/// Calls can overlap: the runtime may call again before an earlier call has
+/// returned.
 abstract interface class ExternalAccountSignerFfi {
   /// Return the signer account public key as hex or npub.
   Future<String> publicKey();

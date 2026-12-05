@@ -6,7 +6,7 @@ Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.13
 
 - **Breaking:** the 0.0.x API is replaced. [MIGRATION.md](MIGRATION.md) maps it method by method.
 - **Breaking:** 0.0.x groups and databases don't carry over; users re-import their nsec. Stay on `marmot_dart: 0.0.8` (the old name) if you can't migrate yet.
-- Open with upstream's `Marmot.newWithConfiguration(rootPath:, relayUrls:, options:)`; call `await RustLib.init()` first. Every `Marmot` constructor survives a hot restart: an instance whose isolate is gone is shut down and replaced, and a live one still answers `RuntimeBusy`.
+- Open with upstream's `Marmot.newWithConfiguration(rootPath:, relayUrls:, options:)`; call `await RustLib.init()` first. Every `Marmot` constructor survives a hot restart: an instance whose isolate is gone is shut down and replaced, and a live one answers `RuntimeBusy`.
 - **Breaking:** every upstream `u64`/`i64` is a Dart `int` (was `BigInt`).
 - Every upstream record has `copyWith`, and compares and hashes by value: `marmotDeploymentNeutral().copyWith(keychainService: 'com.example.app')`.
 - Upstream's pure functions are synchronous: `marmotDeploymentNeutral()`, `marmotDeploymentWhiteNoise()`, `maxFileMediaCiphertextBytes()`, `parseMediaImetaTag(...)`, `verifyPublicNostrEventJson(...)`, and the `MediaFileTransferControlFfi()` and `EmojiSetInstallControlFfi()` constructors. Everything that can touch storage, the runtime or a callback stays `async`.
@@ -19,7 +19,6 @@ Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.13
 - Debug Android builds compile only the ABIs Flutter asks for; the x86 emulator ABIs are added only for Gradle-direct builds.
 - Android and Linux precompiled binaries are stripped; their debug symbols are published alongside as `.so.debug` files (README "Debugging native crashes").
 - 64-bit Android links with 16 KB pages.
-- The registry no longer keeps a disposed `Marmot` alive, so its root can be opened again.
 - Host callbacks have no timeout, as in upstream's Kotlin and Swift hosts. A `MarmotKitError` a callback throws reaches upstream as is (`secretNotFound` from `loadSecret` for a missing key, `externalSignerRejected()` for a user cancel); any other exception reaches it as its text.
 - No native logger in any build (upstream installs none).
 - Upstream's telemetry export, product analytics and app-performance features are compiled in and opt-in at runtime: no endpoint is built in, and nothing is sent until the app grants consent and supplies its own endpoint. The Apple privacy manifest is upstream's, with analytics declared.

@@ -47,7 +47,7 @@ All need `ODIN=/path/to/odin` (Odin `dev-2026-10`) unless noted. See the `justfi
 
 PRs opened with `GITHUB_TOKEN` don't trigger `ci.yml`, so the watch job runs the Linux tests itself. For macOS and Windows coverage, push an empty commit to the branch, re-run CI, or switch the job to a PAT or GitHub App token.
 
-### Reviewing a bump PR
+### Checking a bump PR
 
 1. Read the upstream integration guide linked in the PR, especially the storage migration notes.
 2. Read the `api/surface.txt` diff: removed or changed names break app code and `MIGRATION.md`-style docs.
