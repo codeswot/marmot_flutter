@@ -17,11 +17,11 @@ fn camel(s: &str) -> String {
     out
 }
 
-/// The Dart type frb gives `t` (primitive sequences are typed lists).
+/// The Dart type frb gives `t` (primitive sequences are typed lists, except 64-bit ones: `List<int>`).
 fn dart_ty(t: &Type) -> Result<String> {
     Ok(match t {
-        Type::UInt8 | Type::Int8 | Type::UInt16 | Type::Int16 | Type::UInt32 | Type::Int32 | Type::Int64 => "int".into(),
-        Type::UInt64 => "BigInt".into(),
+        // 64-bit too: flutter_rust_bridge.yaml sets `type_64bit_int`.
+        Type::UInt8 | Type::Int8 | Type::UInt16 | Type::Int16 | Type::UInt32 | Type::Int32 | Type::UInt64 | Type::Int64 => "int".into(),
         Type::Float32 | Type::Float64 => "double".into(),
         Type::Boolean => "bool".into(),
         Type::String => "String".into(),
@@ -35,8 +35,6 @@ fn dart_ty(t: &Type) -> Result<String> {
             Type::Int16 => "Int16List".into(),
             Type::UInt32 => "Uint32List".into(),
             Type::Int32 => "Int32List".into(),
-            Type::UInt64 => "Uint64List".into(),
-            Type::Int64 => "Int64List".into(),
             Type::Float32 => "Float32List".into(),
             Type::Float64 => "Float64List".into(),
             _ => format!("List<{}>", dart_ty(inner_type)?),

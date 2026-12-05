@@ -2,11 +2,13 @@
 
 Renamed to `marmot_flutter`; 0.0.x was published as `marmot_dart`. Update imports to `package:marmot_flutter/marmot_flutter.dart`.
 
-Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.12.0. The whole upstream API is exposed under upstream's names in lowerCamelCase, and the runtime now owns relays, welcomes, key packages and message processing.
+Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.13.0. The whole upstream API is exposed under upstream's names in lowerCamelCase, and the runtime now owns relays, welcomes, key packages and message processing.
 
 - **Breaking:** the 0.0.x API is replaced. [MIGRATION.md](MIGRATION.md) maps it method by method.
 - **Breaking:** 0.0.x groups and databases don't carry over; users re-import their nsec. Stay on `marmot_dart: 0.0.8` (the old name) if you can't migrate yet.
 - Entry point is `Marmot.open`; call `await RustLib.init()` first.
+- **Breaking:** every upstream `u64`/`i64` is a Dart `int` (was `BigInt`).
+- No web stub is generated.
 - New `watchX` stream helper for every `subscribeX`, and `watch()` on every subscription.
 - Keys live in the OS keychain by default (Secret Service on Linux), or in your own `MarmotSecretStore`. External signers are supported.
 - Minimums: Android API 26 (consuming app on AGP 9.0+, Gradle 9.1+, JDK 17), iOS 18.0, macOS 15.0, Flutter 3.47.8.

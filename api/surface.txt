@@ -962,7 +962,6 @@ enum TimelineUpdateTriggerFfi { NewMessage, MessageEditedOrReprojected, Reaction
 enum UnrecognizedSignInStateFfi { Prompt, NotNow, LinkedElsewhere, RejectedElsewhere }
 enum UsageDiagnosticsDecisionFfi { AcceptanceRequired, Declined, Granted }
 defaults-not-carried
-  AttachmentStorageUsageFfi.draft_bytes = UInt(0, Decimal, UInt64)
   Marmot.create_identity(inbox_relays) = EmptySequence
   Marmot.create_identity_with_initial_profile(inbox_relays) = EmptySequence
   Marmot.create_identity_with_profile(inbox_relays) = EmptySequence

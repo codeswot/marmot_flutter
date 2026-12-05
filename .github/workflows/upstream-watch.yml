@@ -71,7 +71,7 @@ jobs:
         if: steps.tag.outputs.todo == 'true'
         with:
           tool: just
-      - run: cargo install flutter_rust_bridge_codegen --version 2.12.0 --locked
+      - run: cargo install flutter_rust_bridge_codegen --version 2.13.0 --locked
         if: steps.tag.outputs.todo == 'true'
       # The new tag may need a newer Rust or Odin than the current pin: rewrite the pin files first,
       # install the toolchain from the rewritten MARMOT_VERSION, then run the full bump.

@@ -75,7 +75,7 @@ jobs:
       - uses: taiki-e/install-action@v2
         with:
           tool: just
-      - run: cargo install flutter_rust_bridge_codegen --version 2.12.0 --locked
+      - run: cargo install flutter_rust_bridge_codegen --version 2.13.0 --locked
       - run: flutter pub get
       - name: Bridgegen tests
         run: just test-bridgegen

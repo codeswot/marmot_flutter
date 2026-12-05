@@ -821,6 +821,7 @@ pub struct _AttachmentStorageUsageFfi {
     pub cache_bytes: u64,
     /// Composer-draft attachments staged as media-store files. Freed when
     /// the draft drops them, is cleared, or is sent.
+    #[frb(default = 0)]
     pub draft_bytes: u64,
 }
 

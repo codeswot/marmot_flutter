@@ -47,8 +47,33 @@ PRs opened with `GITHUB_TOKEN` don't trigger `ci.yml`, so the watch job runs the
 3. Look for new callback interfaces or error variants. The generator stops with a named error on any construct it has no rule for; a new host callback needs a hand-written adapter in `rust/src/api/callbacks.rs` and `lib/src/callbacks.dart`.
 4. The `upstream` features in `rust/Cargo.toml` and the manifest's `--product-analytics` flag follow upstream's MarmotKit release feature set (bindings.yaml); re-check both on a bump.
 5. Check the copied files in the diff: `Keyring.kt` (the JNI symbols, via `tool/check_android_symbols.sh`), the privacy manifests, `[patch.crates-io]`.
-6. Run `just parity` and `just e2e` locally (and `just e2e-apple` for a device if the keychain or Android code changed).
-7. Update `CHANGELOG.md` and the version in `pubspec.yaml`, merge, wait for the Precompile workflow run on the merge commit to finish green (about an hour; until the binaries exist, users without `rustup` fail to build), then tag and `flutter pub publish`.
+6. Re-run the 64-bit checks below. In this repo: `grep -o "[a-z_0-9]*: \(Option<\)\?u64" api/surface.txt | sort -u` and `grep -n -- "-> u64\|\[u64\]" api/surface.txt`; any new name that could be a hash, a random id or a bit set needs a closer look. In upstream at the new tag: `grep -rn "u64::MAX" crates/marmot-uniffi/src crates/marmot-app/src | grep -v test`, for new producers.
+7. Run `just parity` and `just e2e` locally (and `just e2e-apple` for a device if the keychain or Android code changed).
+8. Update `CHANGELOG.md` and the version in `pubspec.yaml`, merge, wait for the Precompile workflow run on the merge commit to finish green (about an hour; until the binaries exist, users without `rustup` fail to build), then tag and `flutter pub publish`.
+
+## 64-bit integers
+
+`flutter_rust_bridge.yaml` sets `type_64bit_int: true`, so every upstream `u64` and `i64` is a Dart `int`. A Dart `int` is a signed 64-bit integer. frb reads a `u64` as a `BigInt` and calls `toInt()` on it (`lib/src/rust/frb_generated.dart`):
+
+```dart
+int sse_decode_CastedPrimitive_u_64(SseDeserializer deserializer) {
+  // Codec=Sse (Serialization based), see doc to use other codecs
+  var inner = sse_decode_u_64(deserializer);
+  return inner.toInt();
+}
+
+BigInt sse_decode_u_64(SseDeserializer deserializer) {
+  // Codec=Sse (Serialization based), see doc to use other codecs
+  return deserializer.buffer.getBigUint64();
+}
+```
+
+`BigInt.toInt()` clamps, so a value above 2^63−1 arrives as 2^63−1 (`9223372036854775807`), not negative. Lists of `u64` decode the same way.
+
+At v0.20.0 that never matters:
+
+- Every `u64` in `api/surface.txt` is a timestamp, duration, count, size, epoch, revision, sequence, generation, offset, id counter or Nostr kind. None is a hash, a random id or a bit set. The counters (`operation_id`, `token`, `generation`) count up by one; agent-item `seq` and `version` are capped at `i64::MAX` upstream, the most SQLite stores.
+- Outside tests, upstream produces `u64::MAX` only as saturating fallbacks: `marmot-app/src/startup_diagnostics.rs:171,177` (startup elapsed times, which reach the API), `moderation_reports.rs:910,916`, `audit_log/retention.rs:111`, `runtime/account_worker.rs:3090` and `client/audit_v5_app_update.rs:22`. The other hits (`audit_v5_app_update.rs:111,188`, `audit_v5_probe.rs:132`, `read_state.rs:1502`, `history_recovery/recovery_runner.rs:2709`, `recovery_runner/policy.rs:174,197`, `recovery_runner/select.rs:375`, `history_recovery/epoch_stall.rs:578`, `audit_log/retention.rs:143,267`, `lib.rs:3764`, `notifications/lists.rs:288`, `runtime/onboarding/recovery.rs:76`) are logs, audit rows, internal bounds or comparisons, and don't reach the API.
 
 ## Vendored cargokit
 
@@ -60,7 +85,7 @@ PRs opened with `GITHUB_TOKEN` don't trigger `ci.yml`, so the watch job runs the
 
 ## Publishing
 
-`flutter pub publish --dry-run` should show no errors. The remaining warnings are expected: `flutter_rust_bridge` is pinned to exactly `2.12.0` (the Rust crate must match), and the dry run flags uncommitted files. `.pubignore` replaces `.gitignore` for pub, so keep its copy of the ignore rules in sync and keep `docs/`, `.superpowers/` and build output out of the archive.
+`flutter pub publish --dry-run` should show no errors. The remaining warnings are expected: `flutter_rust_bridge` is pinned to exactly `2.13.0` (the Rust crate must match), and the dry run flags uncommitted files. `.pubignore` replaces `.gitignore` for pub, so keep its copy of the ignore rules in sync and keep `docs/`, `.superpowers/` and build output out of the archive.
 
 `RUST_MIN_STACK` in `rust/.cargo/config.toml` only applies to processes cargo launches (tests and binaries, same as upstream's own config). Pub doesn't package hidden directories, so the file isn't in the archive. That changes nothing for apps: upstream's runtime (`crates/marmot-uniffi/src/tokio_runtime.rs`) builds with default thread stacks, as Swift and Kotlin hosts do.
 

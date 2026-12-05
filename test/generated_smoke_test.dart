@@ -41,6 +41,13 @@ void main() {
     await m.shutdownAndClose();
   });
 
+  test('u64_reaches_dart_as_int', () async {
+    expect(
+      await maxFileMediaCiphertextBytes(),
+      isA<int>().having((v) => v > 0, 'positive', isTrue),
+    );
+  });
+
   test('idle_subscription_cancel_releases_next', () async {
     final m = await open(root.path);
     final sub = await m.subscribeEvents();

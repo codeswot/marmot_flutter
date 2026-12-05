@@ -170,9 +170,10 @@ pub fn docs(o: &mut String, indent: &str, doc: &Option<String>) {
 fn default_attr(lit: &LiteralMetadata, t: &Type) -> Option<String> {
     match (lit, t) {
         (LiteralMetadata::Boolean(b), _) => Some(b.to_string()),
-        // u64/i64 are BigInt in Dart, which has no const constructor for a default.
-        (LiteralMetadata::UInt(v, ..), Type::UInt8 | Type::UInt16 | Type::UInt32) => Some(v.to_string()),
-        (LiteralMetadata::Int(v, ..), Type::Int8 | Type::Int16 | Type::Int32) => Some(v.to_string()),
+        // u64/i64 are Dart `int` too (`type_64bit_int` in flutter_rust_bridge.yaml); a u64 above
+        // i64::MAX has no Dart literal.
+        (LiteralMetadata::UInt(v, ..), Type::UInt8 | Type::UInt16 | Type::UInt32 | Type::UInt64) if i64::try_from(*v).is_ok() => Some(v.to_string()),
+        (LiteralMetadata::Int(v, ..), Type::Int8 | Type::Int16 | Type::Int32 | Type::Int64) => Some(v.to_string()),
         (LiteralMetadata::EmptySequence, Type::Sequence { .. }) => Some("\"const []\"".into()),
         (LiteralMetadata::None, Type::Optional { .. }) => Some("\"null\"".into()),
         _ => None,

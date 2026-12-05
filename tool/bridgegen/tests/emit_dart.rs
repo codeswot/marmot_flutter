@@ -71,7 +71,7 @@ fn emits_marmot_watch_with_subscribe_arguments() {
     let d = emit(&surface(), "v0.20.0").unwrap();
     assert!(d.contains("extension MarmotWatch on Marmot {"), "{d}");
     assert!(
-        d.contains("Stream<TimelinePageFfi> watchTimelineMessages({\n    required String accountRef,\n    int? limit,\n    Uint64List? kinds,\n  })"),
+        d.contains("Stream<TimelinePageFfi> watchTimelineMessages({\n    required String accountRef,\n    int? limit,\n    List<int>? kinds,\n  })"),
         "{d}"
     );
     assert!(d.contains("subscribeTimelineMessages(\n      accountRef: accountRef,\n      limit: limit,\n      kinds: kinds,\n    )"), "{d}");
@@ -109,4 +109,18 @@ fn watch_output_is_dart_format_clean() {
     let status = std::process::Command::new("dart").args(["format", "--output=none", "--set-exit-if-changed"]).arg(&file).status().unwrap();
     std::fs::remove_dir_all(&dir).unwrap();
     assert!(status.success(), "dart format would change the emitted watch.g.dart");
+}
+
+#[test]
+fn u64_maps_to_dart_int() {
+    let mut s = surface();
+    s.methods.push(method(
+        "Marmot",
+        "subscribe_timeline_after",
+        vec![FnParamMetadata::simple("after", Type::UInt64)],
+        Some(obj_t("TimelineMessagesSubscription")),
+    ));
+    let d = emit(&s, "v0.20.0").unwrap();
+    assert!(d.contains("watchTimelineAfter({required int after})"), "{d}");
+    assert!(!d.contains("BigInt"), "{d}");
 }

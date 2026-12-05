@@ -4,7 +4,7 @@
 #   tool/bump.sh <tag> [--pin-only]
 # --pin-only stops after rewriting the pin files (CI then installs the new Rust and Odin from
 # MARMOT_VERSION and runs the full script again, which finds the pin files already current).
-# Needs network, git, just, ODIN (for generate/test) and flutter_rust_bridge_codegen 2.12.0.
+# Needs network, git, just, ODIN (for generate/test) and flutter_rust_bridge_codegen@2.13.0.
 # Optional env: BUMP_LOG (append command output), BUMP_SUMMARY (write the markdown summary there).
 set -euo pipefail
 cd "$(dirname "$0")/.."

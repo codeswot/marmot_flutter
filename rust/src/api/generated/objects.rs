@@ -532,7 +532,7 @@ impl GroupStateSubscription {
     }
 }
 
-#[frb(opaque, dart_code = "/// Opens the Marmot app at `rootPath`. Call `await RustLib.init()` first.\n  static Future<Marmot> open({required String rootPath, required List<String> relayUrls, required MarmotOptions options}) =>\n      openMarmotRuntime(rootPath: rootPath, relayUrls: relayUrls, options: options);")]
+#[frb(opaque, dart_code = "/// Opens (or, after a hot restart, replaces) the Marmot app at `rootPath`.\n  /// `await RustLib.init()` must have run first. Same as `newWithConfiguration`,\n  /// plus hot-restart safety and the Android context check.\n  static Future<Marmot> open({required String rootPath, required List<String> relayUrls, required MarmotOptions options}) =>\n      openMarmotRuntime(rootPath: rootPath, relayUrls: relayUrls, options: options);")]
 pub struct Marmot {
     pub(crate) inner: Arc<upstream::Marmot>,
 }
@@ -554,6 +554,8 @@ impl Marmot {
     /// remains held until the final `Marmot`/runtime handle is dropped, even
     /// after [`Marmot::shutdown`]. Call [`Marmot::start`] before subscribing
     /// to events.
+    ///
+    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.
     pub fn new(root_path: String, relay_urls: Vec<String>, deployment: MarmotDeploymentFfi) -> Result<Marmot, MarmotKitError> {
         Ok(Marmot::from(Arc::<upstream::Marmot>::from(upstream::Marmot::new(root_path, relay_urls, deployment)?)))
     }
@@ -561,12 +563,16 @@ impl Marmot {
     /// Existing constructors remain untagged. Whitespace-only labels, and labels
     /// longer than 64 bytes once trimmed, are omitted rather than truncated.
     /// Hosts must supply this on every foreground/background runtime construction.
+    ///
+    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.
     pub fn new_with_client_name(root_path: String, relay_urls: Vec<String>, client_name: Option<String>, cursor_persistence: CursorPersistenceFfi, secret_store: Option<DartSecretStore>, deployment: MarmotDeploymentFfi) -> Result<Marmot, MarmotKitError> {
         Ok(Marmot::from(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_client_name(root_path, relay_urls, client_name, cursor_persistence, secret_store.map(|v| std::sync::Arc::new(v) as std::sync::Arc<dyn upstream::SecretStore>), deployment)?)))
     }
     /// Open with any combination of runtime options, including the required
     /// deployment. The other constructors are wrappers around this entry
     /// point and take the deployment as their last argument.
+    ///
+    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.
     pub fn new_with_configuration(root_path: String, relay_urls: Vec<String>, options: MarmotOptions) -> Result<Marmot, MarmotKitError> {
         Ok(Marmot::from(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_configuration(root_path, relay_urls, options.into())?)))
     }
@@ -581,6 +587,8 @@ impl Marmot {
     /// projects everything, but a sub-second drain on cold sockets can never
     /// ratchet the durable `since` floor past events it did not receive (the
     /// wake-collection trigger). Foreground app processes keep [`Marmot::new`].
+    ///
+    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.
     pub fn new_with_cursor_persistence(root_path: String, relay_urls: Vec<String>, cursor_persistence: CursorPersistenceFfi, deployment: MarmotDeploymentFfi) -> Result<Marmot, MarmotKitError> {
         Ok(Marmot::from(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_cursor_persistence(root_path, relay_urls, cursor_persistence, deployment)?)))
     }
@@ -588,11 +596,15 @@ impl Marmot {
     /// now opens with multi-device on (device linking, the device roster,
     /// linked devices, backups and admin step-down on Leave). Kept so
     /// existing hosts keep compiling.
+    ///
+    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.
     pub fn new_with_experimental_device_groups(root_path: String, relay_urls: Vec<String>, options: MarmotOptions) -> Result<Marmot, MarmotKitError> {
         Ok(Marmot::from(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_experimental_device_groups(root_path, relay_urls, options.into())?)))
     }
     /// Open with an explicit relay policy and optional host-owned key storage.
     /// Existing constructors retain their public-only relay policy.
+    ///
+    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.
     pub fn new_with_options(root_path: String, relay_urls: Vec<String>, relay_policy: RelayPolicyFfi, secret_store: Option<DartSecretStore>, deployment: MarmotDeploymentFfi) -> Result<Marmot, MarmotKitError> {
         Ok(Marmot::from(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_options(root_path, relay_urls, relay_policy, secret_store.map(|v| std::sync::Arc::new(v) as std::sync::Arc<dyn upstream::SecretStore>), deployment)?)))
     }
@@ -609,6 +621,8 @@ impl Marmot {
     ///
     /// `secret_store` is called from runtime worker threads and may be called
     /// concurrently; implementations must be thread-safe.
+    ///
+    /// Prefer [Marmot.open]: it adds hot-restart safety and the Android context check.
     pub fn new_with_secret_store(root_path: String, relay_urls: Vec<String>, secret_store: DartSecretStore, deployment: MarmotDeploymentFfi) -> Result<Marmot, MarmotKitError> {
         Ok(Marmot::from(Arc::<upstream::Marmot>::from(upstream::Marmot::new_with_secret_store(root_path, relay_urls, std::sync::Arc::new(secret_store) as std::sync::Arc<dyn upstream::SecretStore>, deployment)?)))
     }

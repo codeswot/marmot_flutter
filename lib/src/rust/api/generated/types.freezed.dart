@@ -1117,7 +1117,7 @@ return imported(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( bool retrying)?  receiving,TResult Function( HistoryImportSourceFfi from,  BigInt at)?  imported,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( bool retrying)?  receiving,TResult Function( HistoryImportSourceFfi from,  int at)?  imported,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case ChatHistoryImportStateFfi_Receiving() when receiving != null:
 return receiving(_that.retrying);case ChatHistoryImportStateFfi_Imported() when imported != null:
@@ -1139,7 +1139,7 @@ return imported(_that.from,_that.at);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( bool retrying)  receiving,required TResult Function( HistoryImportSourceFfi from,  BigInt at)  imported,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( bool retrying)  receiving,required TResult Function( HistoryImportSourceFfi from,  int at)  imported,}) {final _that = this;
 switch (_that) {
 case ChatHistoryImportStateFfi_Receiving():
 return receiving(_that.retrying);case ChatHistoryImportStateFfi_Imported():
@@ -1157,7 +1157,7 @@ return imported(_that.from,_that.at);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( bool retrying)?  receiving,TResult? Function( HistoryImportSourceFfi from,  BigInt at)?  imported,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( bool retrying)?  receiving,TResult? Function( HistoryImportSourceFfi from,  int at)?  imported,}) {final _that = this;
 switch (_that) {
 case ChatHistoryImportStateFfi_Receiving() when receiving != null:
 return receiving(_that.retrying);case ChatHistoryImportStateFfi_Imported() when imported != null:
@@ -1243,7 +1243,7 @@ class ChatHistoryImportStateFfi_Imported extends ChatHistoryImportStateFfi {
   
 
  final  HistoryImportSourceFfi from;
- final  BigInt at;
+ final  int at;
 
 /// Create a copy of ChatHistoryImportStateFfi
 /// with the given fields replaced by the non-null parameter values.
@@ -1275,7 +1275,7 @@ abstract mixin class $ChatHistoryImportStateFfi_ImportedCopyWith<$Res> implement
   factory $ChatHistoryImportStateFfi_ImportedCopyWith(ChatHistoryImportStateFfi_Imported value, $Res Function(ChatHistoryImportStateFfi_Imported) _then) = _$ChatHistoryImportStateFfi_ImportedCopyWithImpl;
 @useResult
 $Res call({
- HistoryImportSourceFfi from, BigInt at
+ HistoryImportSourceFfi from, int at
 });
 
 
@@ -1296,7 +1296,7 @@ class _$ChatHistoryImportStateFfi_ImportedCopyWithImpl<$Res>
   return _then(ChatHistoryImportStateFfi_Imported(
 from: null == from ? _self.from : from // ignore: cast_nullable_to_non_nullable
 as HistoryImportSourceFfi,at: null == at ? _self.at : at // ignore: cast_nullable_to_non_nullable
-as BigInt,
+as int,
   ));
 }
 
@@ -2872,7 +2872,7 @@ return ended(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  preparing,TResult Function( List<DeviceLinkEmojiFfi> code)?  comparing,TResult Function()?  competingRequests,TResult Function( BigInt retryAt)?  rateLimited,TResult Function( List<String> missing)?  cannotLink,TResult Function()?  tooManyDevices,TResult Function()?  linking,TResult Function()?  linked,TResult Function( String deviceLabel,  String addedByLabel)?  addedElsewhere,TResult Function( DeviceLinkEndReasonFfi reason)?  ended,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  preparing,TResult Function( List<DeviceLinkEmojiFfi> code)?  comparing,TResult Function()?  competingRequests,TResult Function( int retryAt)?  rateLimited,TResult Function( List<String> missing)?  cannotLink,TResult Function()?  tooManyDevices,TResult Function()?  linking,TResult Function()?  linked,TResult Function( String deviceLabel,  String addedByLabel)?  addedElsewhere,TResult Function( DeviceLinkEndReasonFfi reason)?  ended,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case DeviceLinkPromptStateFfi_Preparing() when preparing != null:
 return preparing();case DeviceLinkPromptStateFfi_Comparing() when comparing != null:
@@ -2902,7 +2902,7 @@ return ended(_that.reason);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  preparing,required TResult Function( List<DeviceLinkEmojiFfi> code)  comparing,required TResult Function()  competingRequests,required TResult Function( BigInt retryAt)  rateLimited,required TResult Function( List<String> missing)  cannotLink,required TResult Function()  tooManyDevices,required TResult Function()  linking,required TResult Function()  linked,required TResult Function( String deviceLabel,  String addedByLabel)  addedElsewhere,required TResult Function( DeviceLinkEndReasonFfi reason)  ended,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  preparing,required TResult Function( List<DeviceLinkEmojiFfi> code)  comparing,required TResult Function()  competingRequests,required TResult Function( int retryAt)  rateLimited,required TResult Function( List<String> missing)  cannotLink,required TResult Function()  tooManyDevices,required TResult Function()  linking,required TResult Function()  linked,required TResult Function( String deviceLabel,  String addedByLabel)  addedElsewhere,required TResult Function( DeviceLinkEndReasonFfi reason)  ended,}) {final _that = this;
 switch (_that) {
 case DeviceLinkPromptStateFfi_Preparing():
 return preparing();case DeviceLinkPromptStateFfi_Comparing():
@@ -2928,7 +2928,7 @@ return ended(_that.reason);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  preparing,TResult? Function( List<DeviceLinkEmojiFfi> code)?  comparing,TResult? Function()?  competingRequests,TResult? Function( BigInt retryAt)?  rateLimited,TResult? Function( List<String> missing)?  cannotLink,TResult? Function()?  tooManyDevices,TResult? Function()?  linking,TResult? Function()?  linked,TResult? Function( String deviceLabel,  String addedByLabel)?  addedElsewhere,TResult? Function( DeviceLinkEndReasonFfi reason)?  ended,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  preparing,TResult? Function( List<DeviceLinkEmojiFfi> code)?  comparing,TResult? Function()?  competingRequests,TResult? Function( int retryAt)?  rateLimited,TResult? Function( List<String> missing)?  cannotLink,TResult? Function()?  tooManyDevices,TResult? Function()?  linking,TResult? Function()?  linked,TResult? Function( String deviceLabel,  String addedByLabel)?  addedElsewhere,TResult? Function( DeviceLinkEndReasonFfi reason)?  ended,}) {final _that = this;
 switch (_that) {
 case DeviceLinkPromptStateFfi_Preparing() when preparing != null:
 return preparing();case DeviceLinkPromptStateFfi_Comparing() when comparing != null:
@@ -3091,7 +3091,7 @@ class DeviceLinkPromptStateFfi_RateLimited extends DeviceLinkPromptStateFfi {
   const DeviceLinkPromptStateFfi_RateLimited({required this.retryAt}): super._();
   
 
- final  BigInt retryAt;
+ final  int retryAt;
 
 /// Create a copy of DeviceLinkPromptStateFfi
 /// with the given fields replaced by the non-null parameter values.
@@ -3123,7 +3123,7 @@ abstract mixin class $DeviceLinkPromptStateFfi_RateLimitedCopyWith<$Res> impleme
   factory $DeviceLinkPromptStateFfi_RateLimitedCopyWith(DeviceLinkPromptStateFfi_RateLimited value, $Res Function(DeviceLinkPromptStateFfi_RateLimited) _then) = _$DeviceLinkPromptStateFfi_RateLimitedCopyWithImpl;
 @useResult
 $Res call({
- BigInt retryAt
+ int retryAt
 });
 
 
@@ -3143,7 +3143,7 @@ class _$DeviceLinkPromptStateFfi_RateLimitedCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? retryAt = null,}) {
   return _then(DeviceLinkPromptStateFfi_RateLimited(
 retryAt: null == retryAt ? _self.retryAt : retryAt // ignore: cast_nullable_to_non_nullable
-as BigInt,
+as int,
   ));
 }
 
@@ -3455,7 +3455,7 @@ as DeviceLinkEndReasonFfi,
 /// @nodoc
 mixin _$DisbandRequestFfi {
 
- BigInt get requestedAtMs;
+ int get requestedAtMs;
 /// Create a copy of DisbandRequestFfi
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -3486,7 +3486,7 @@ abstract mixin class $DisbandRequestFfiCopyWith<$Res>  {
   factory $DisbandRequestFfiCopyWith(DisbandRequestFfi value, $Res Function(DisbandRequestFfi) _then) = _$DisbandRequestFfiCopyWithImpl;
 @useResult
 $Res call({
- BigInt requestedAtMs
+ int requestedAtMs
 });
 
 
@@ -3506,7 +3506,7 @@ class _$DisbandRequestFfiCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? requestedAtMs = null,}) {
   return _then(_self.copyWith(
 requestedAtMs: null == requestedAtMs ? _self.requestedAtMs : requestedAtMs // ignore: cast_nullable_to_non_nullable
-as BigInt,
+as int,
   ));
 }
 
@@ -3591,7 +3591,7 @@ return failed(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( BigInt requestedAtMs)?  pending,TResult Function( BigInt requestedAtMs,  DisbandFailureReasonFfi reason)?  failed,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int requestedAtMs)?  pending,TResult Function( int requestedAtMs,  DisbandFailureReasonFfi reason)?  failed,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case DisbandRequestFfi_Pending() when pending != null:
 return pending(_that.requestedAtMs);case DisbandRequestFfi_Failed() when failed != null:
@@ -3613,7 +3613,7 @@ return failed(_that.requestedAtMs,_that.reason);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( BigInt requestedAtMs)  pending,required TResult Function( BigInt requestedAtMs,  DisbandFailureReasonFfi reason)  failed,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int requestedAtMs)  pending,required TResult Function( int requestedAtMs,  DisbandFailureReasonFfi reason)  failed,}) {final _that = this;
 switch (_that) {
 case DisbandRequestFfi_Pending():
 return pending(_that.requestedAtMs);case DisbandRequestFfi_Failed():
@@ -3631,7 +3631,7 @@ return failed(_that.requestedAtMs,_that.reason);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( BigInt requestedAtMs)?  pending,TResult? Function( BigInt requestedAtMs,  DisbandFailureReasonFfi reason)?  failed,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int requestedAtMs)?  pending,TResult? Function( int requestedAtMs,  DisbandFailureReasonFfi reason)?  failed,}) {final _that = this;
 switch (_that) {
 case DisbandRequestFfi_Pending() when pending != null:
 return pending(_that.requestedAtMs);case DisbandRequestFfi_Failed() when failed != null:
@@ -3650,7 +3650,7 @@ class DisbandRequestFfi_Pending extends DisbandRequestFfi {
   const DisbandRequestFfi_Pending({required this.requestedAtMs}): super._();
   
 
-@override final  BigInt requestedAtMs;
+@override final  int requestedAtMs;
 
 /// Create a copy of DisbandRequestFfi
 /// with the given fields replaced by the non-null parameter values.
@@ -3682,7 +3682,7 @@ abstract mixin class $DisbandRequestFfi_PendingCopyWith<$Res> implements $Disban
   factory $DisbandRequestFfi_PendingCopyWith(DisbandRequestFfi_Pending value, $Res Function(DisbandRequestFfi_Pending) _then) = _$DisbandRequestFfi_PendingCopyWithImpl;
 @override @useResult
 $Res call({
- BigInt requestedAtMs
+ int requestedAtMs
 });
 
 
@@ -3702,7 +3702,7 @@ class _$DisbandRequestFfi_PendingCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? requestedAtMs = null,}) {
   return _then(DisbandRequestFfi_Pending(
 requestedAtMs: null == requestedAtMs ? _self.requestedAtMs : requestedAtMs // ignore: cast_nullable_to_non_nullable
-as BigInt,
+as int,
   ));
 }
 
@@ -3716,7 +3716,7 @@ class DisbandRequestFfi_Failed extends DisbandRequestFfi {
   const DisbandRequestFfi_Failed({required this.requestedAtMs, required this.reason}): super._();
   
 
-@override final  BigInt requestedAtMs;
+@override final  int requestedAtMs;
  final  DisbandFailureReasonFfi reason;
 
 /// Create a copy of DisbandRequestFfi
@@ -3749,7 +3749,7 @@ abstract mixin class $DisbandRequestFfi_FailedCopyWith<$Res> implements $Disband
   factory $DisbandRequestFfi_FailedCopyWith(DisbandRequestFfi_Failed value, $Res Function(DisbandRequestFfi_Failed) _then) = _$DisbandRequestFfi_FailedCopyWithImpl;
 @override @useResult
 $Res call({
- BigInt requestedAtMs, DisbandFailureReasonFfi reason
+ int requestedAtMs, DisbandFailureReasonFfi reason
 });
 
 
@@ -3769,7 +3769,7 @@ class _$DisbandRequestFfi_FailedCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? requestedAtMs = null,Object? reason = null,}) {
   return _then(DisbandRequestFfi_Failed(
 requestedAtMs: null == requestedAtMs ? _self.requestedAtMs : requestedAtMs // ignore: cast_nullable_to_non_nullable
-as BigInt,reason: null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
+as int,reason: null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
 as DisbandFailureReasonFfi,
   ));
 }
@@ -3936,7 +3936,7 @@ return groupChangeNotDelivered(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  groupCreated,TResult Function( String viaWelcomeHex,  String? welcomerIdHex)?  groupJoined,TResult Function( String messageIdHex,  String resource)?  transportObjectResourceRefused,TResult Function( String senderIdHex,  BigInt epoch)?  messageReceived,TResult Function( String messageIdHex,  BigInt epoch,  String reason,  String? decryptedPayloadRef)?  appMessageInvalidated,TResult Function( BigInt epoch,  String? actorIdHex,  String change,  String? originCommitIdHex)?  groupStateChanged,TResult Function( AppGroupHydrationQuarantineReasonFfi reason)?  groupHydrationQuarantined,TResult Function( BigInt from,  BigInt to)?  epochChanged,TResult Function( String invalidatedCommitIdHex)?  commitRolledBack,TResult Function( BigInt epoch,  String invalidatedCommitIdHex,  String reason)?  groupStateInvalidated,TResult Function( BigInt epoch,  String revalidatedCommitIdHex)?  groupStateRevalidated,TResult Function()?  groupUnrecoverable,TResult Function( BigInt recoveredEpoch)?  pendingCommitRecovered,TResult Function( BigInt recoveredEpoch)?  groupHydrationRecovered,TResult Function( bool voluntary)?  localGroupCopyTerminated,TResult Function()?  localGroupCopyRestored,TResult Function( BigInt epoch)?  groupMemberLeavesRemoved,TResult Function( String intentIdHex,  String intentKind,  String reason,  OversizedArtifactFfi? artifact,  EventSizeClassFfi? sizeClass)?  queuedIntentRefused,TResult Function( String commitIdHex,  String intentKind,  String reason)?  groupChangeNotDelivered,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  groupCreated,TResult Function( String viaWelcomeHex,  String? welcomerIdHex)?  groupJoined,TResult Function( String messageIdHex,  String resource)?  transportObjectResourceRefused,TResult Function( String senderIdHex,  int epoch)?  messageReceived,TResult Function( String messageIdHex,  int epoch,  String reason,  String? decryptedPayloadRef)?  appMessageInvalidated,TResult Function( int epoch,  String? actorIdHex,  String change,  String? originCommitIdHex)?  groupStateChanged,TResult Function( AppGroupHydrationQuarantineReasonFfi reason)?  groupHydrationQuarantined,TResult Function( int from,  int to)?  epochChanged,TResult Function( String invalidatedCommitIdHex)?  commitRolledBack,TResult Function( int epoch,  String invalidatedCommitIdHex,  String reason)?  groupStateInvalidated,TResult Function( int epoch,  String revalidatedCommitIdHex)?  groupStateRevalidated,TResult Function()?  groupUnrecoverable,TResult Function( int recoveredEpoch)?  pendingCommitRecovered,TResult Function( int recoveredEpoch)?  groupHydrationRecovered,TResult Function( bool voluntary)?  localGroupCopyTerminated,TResult Function()?  localGroupCopyRestored,TResult Function( int epoch)?  groupMemberLeavesRemoved,TResult Function( String intentIdHex,  String intentKind,  String reason,  OversizedArtifactFfi? artifact,  EventSizeClassFfi? sizeClass)?  queuedIntentRefused,TResult Function( String commitIdHex,  String intentKind,  String reason)?  groupChangeNotDelivered,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case GroupEventKindFfi_GroupCreated() when groupCreated != null:
 return groupCreated();case GroupEventKindFfi_GroupJoined() when groupJoined != null:
@@ -3975,7 +3975,7 @@ return groupChangeNotDelivered(_that.commitIdHex,_that.intentKind,_that.reason);
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  groupCreated,required TResult Function( String viaWelcomeHex,  String? welcomerIdHex)  groupJoined,required TResult Function( String messageIdHex,  String resource)  transportObjectResourceRefused,required TResult Function( String senderIdHex,  BigInt epoch)  messageReceived,required TResult Function( String messageIdHex,  BigInt epoch,  String reason,  String? decryptedPayloadRef)  appMessageInvalidated,required TResult Function( BigInt epoch,  String? actorIdHex,  String change,  String? originCommitIdHex)  groupStateChanged,required TResult Function( AppGroupHydrationQuarantineReasonFfi reason)  groupHydrationQuarantined,required TResult Function( BigInt from,  BigInt to)  epochChanged,required TResult Function( String invalidatedCommitIdHex)  commitRolledBack,required TResult Function( BigInt epoch,  String invalidatedCommitIdHex,  String reason)  groupStateInvalidated,required TResult Function( BigInt epoch,  String revalidatedCommitIdHex)  groupStateRevalidated,required TResult Function()  groupUnrecoverable,required TResult Function( BigInt recoveredEpoch)  pendingCommitRecovered,required TResult Function( BigInt recoveredEpoch)  groupHydrationRecovered,required TResult Function( bool voluntary)  localGroupCopyTerminated,required TResult Function()  localGroupCopyRestored,required TResult Function( BigInt epoch)  groupMemberLeavesRemoved,required TResult Function( String intentIdHex,  String intentKind,  String reason,  OversizedArtifactFfi? artifact,  EventSizeClassFfi? sizeClass)  queuedIntentRefused,required TResult Function( String commitIdHex,  String intentKind,  String reason)  groupChangeNotDelivered,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  groupCreated,required TResult Function( String viaWelcomeHex,  String? welcomerIdHex)  groupJoined,required TResult Function( String messageIdHex,  String resource)  transportObjectResourceRefused,required TResult Function( String senderIdHex,  int epoch)  messageReceived,required TResult Function( String messageIdHex,  int epoch,  String reason,  String? decryptedPayloadRef)  appMessageInvalidated,required TResult Function( int epoch,  String? actorIdHex,  String change,  String? originCommitIdHex)  groupStateChanged,required TResult Function( AppGroupHydrationQuarantineReasonFfi reason)  groupHydrationQuarantined,required TResult Function( int from,  int to)  epochChanged,required TResult Function( String invalidatedCommitIdHex)  commitRolledBack,required TResult Function( int epoch,  String invalidatedCommitIdHex,  String reason)  groupStateInvalidated,required TResult Function( int epoch,  String revalidatedCommitIdHex)  groupStateRevalidated,required TResult Function()  groupUnrecoverable,required TResult Function( int recoveredEpoch)  pendingCommitRecovered,required TResult Function( int recoveredEpoch)  groupHydrationRecovered,required TResult Function( bool voluntary)  localGroupCopyTerminated,required TResult Function()  localGroupCopyRestored,required TResult Function( int epoch)  groupMemberLeavesRemoved,required TResult Function( String intentIdHex,  String intentKind,  String reason,  OversizedArtifactFfi? artifact,  EventSizeClassFfi? sizeClass)  queuedIntentRefused,required TResult Function( String commitIdHex,  String intentKind,  String reason)  groupChangeNotDelivered,}) {final _that = this;
 switch (_that) {
 case GroupEventKindFfi_GroupCreated():
 return groupCreated();case GroupEventKindFfi_GroupJoined():
@@ -4010,7 +4010,7 @@ return groupChangeNotDelivered(_that.commitIdHex,_that.intentKind,_that.reason);
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  groupCreated,TResult? Function( String viaWelcomeHex,  String? welcomerIdHex)?  groupJoined,TResult? Function( String messageIdHex,  String resource)?  transportObjectResourceRefused,TResult? Function( String senderIdHex,  BigInt epoch)?  messageReceived,TResult? Function( String messageIdHex,  BigInt epoch,  String reason,  String? decryptedPayloadRef)?  appMessageInvalidated,TResult? Function( BigInt epoch,  String? actorIdHex,  String change,  String? originCommitIdHex)?  groupStateChanged,TResult? Function( AppGroupHydrationQuarantineReasonFfi reason)?  groupHydrationQuarantined,TResult? Function( BigInt from,  BigInt to)?  epochChanged,TResult? Function( String invalidatedCommitIdHex)?  commitRolledBack,TResult? Function( BigInt epoch,  String invalidatedCommitIdHex,  String reason)?  groupStateInvalidated,TResult? Function( BigInt epoch,  String revalidatedCommitIdHex)?  groupStateRevalidated,TResult? Function()?  groupUnrecoverable,TResult? Function( BigInt recoveredEpoch)?  pendingCommitRecovered,TResult? Function( BigInt recoveredEpoch)?  groupHydrationRecovered,TResult? Function( bool voluntary)?  localGroupCopyTerminated,TResult? Function()?  localGroupCopyRestored,TResult? Function( BigInt epoch)?  groupMemberLeavesRemoved,TResult? Function( String intentIdHex,  String intentKind,  String reason,  OversizedArtifactFfi? artifact,  EventSizeClassFfi? sizeClass)?  queuedIntentRefused,TResult? Function( String commitIdHex,  String intentKind,  String reason)?  groupChangeNotDelivered,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  groupCreated,TResult? Function( String viaWelcomeHex,  String? welcomerIdHex)?  groupJoined,TResult? Function( String messageIdHex,  String resource)?  transportObjectResourceRefused,TResult? Function( String senderIdHex,  int epoch)?  messageReceived,TResult? Function( String messageIdHex,  int epoch,  String reason,  String? decryptedPayloadRef)?  appMessageInvalidated,TResult? Function( int epoch,  String? actorIdHex,  String change,  String? originCommitIdHex)?  groupStateChanged,TResult? Function( AppGroupHydrationQuarantineReasonFfi reason)?  groupHydrationQuarantined,TResult? Function( int from,  int to)?  epochChanged,TResult? Function( String invalidatedCommitIdHex)?  commitRolledBack,TResult? Function( int epoch,  String invalidatedCommitIdHex,  String reason)?  groupStateInvalidated,TResult? Function( int epoch,  String revalidatedCommitIdHex)?  groupStateRevalidated,TResult? Function()?  groupUnrecoverable,TResult? Function( int recoveredEpoch)?  pendingCommitRecovered,TResult? Function( int recoveredEpoch)?  groupHydrationRecovered,TResult? Function( bool voluntary)?  localGroupCopyTerminated,TResult? Function()?  localGroupCopyRestored,TResult? Function( int epoch)?  groupMemberLeavesRemoved,TResult? Function( String intentIdHex,  String intentKind,  String reason,  OversizedArtifactFfi? artifact,  EventSizeClassFfi? sizeClass)?  queuedIntentRefused,TResult? Function( String commitIdHex,  String intentKind,  String reason)?  groupChangeNotDelivered,}) {final _that = this;
 switch (_that) {
 case GroupEventKindFfi_GroupCreated() when groupCreated != null:
 return groupCreated();case GroupEventKindFfi_GroupJoined() when groupJoined != null:
@@ -4215,7 +4215,7 @@ class GroupEventKindFfi_MessageReceived extends GroupEventKindFfi {
   
 
  final  String senderIdHex;
- final  BigInt epoch;
+ final  int epoch;
 
 /// Create a copy of GroupEventKindFfi
 /// with the given fields replaced by the non-null parameter values.
@@ -4247,7 +4247,7 @@ abstract mixin class $GroupEventKindFfi_MessageReceivedCopyWith<$Res> implements
   factory $GroupEventKindFfi_MessageReceivedCopyWith(GroupEventKindFfi_MessageReceived value, $Res Function(GroupEventKindFfi_MessageReceived) _then) = _$GroupEventKindFfi_MessageReceivedCopyWithImpl;
 @useResult
 $Res call({
- String senderIdHex, BigInt epoch
+ String senderIdHex, int epoch
 });
 
 
@@ -4268,7 +4268,7 @@ class _$GroupEventKindFfi_MessageReceivedCopyWithImpl<$Res>
   return _then(GroupEventKindFfi_MessageReceived(
 senderIdHex: null == senderIdHex ? _self.senderIdHex : senderIdHex // ignore: cast_nullable_to_non_nullable
 as String,epoch: null == epoch ? _self.epoch : epoch // ignore: cast_nullable_to_non_nullable
-as BigInt,
+as int,
   ));
 }
 
@@ -4283,7 +4283,7 @@ class GroupEventKindFfi_AppMessageInvalidated extends GroupEventKindFfi {
   
 
  final  String messageIdHex;
- final  BigInt epoch;
+ final  int epoch;
  final  String reason;
  final  String? decryptedPayloadRef;
 
@@ -4317,7 +4317,7 @@ abstract mixin class $GroupEventKindFfi_AppMessageInvalidatedCopyWith<$Res> impl
   factory $GroupEventKindFfi_AppMessageInvalidatedCopyWith(GroupEventKindFfi_AppMessageInvalidated value, $Res Function(GroupEventKindFfi_AppMessageInvalidated) _then) = _$GroupEventKindFfi_AppMessageInvalidatedCopyWithImpl;
 @useResult
 $Res call({
- String messageIdHex, BigInt epoch, String reason, String? decryptedPayloadRef
+ String messageIdHex, int epoch, String reason, String? decryptedPayloadRef
 });
 
 
@@ -4338,7 +4338,7 @@ class _$GroupEventKindFfi_AppMessageInvalidatedCopyWithImpl<$Res>
   return _then(GroupEventKindFfi_AppMessageInvalidated(
 messageIdHex: null == messageIdHex ? _self.messageIdHex : messageIdHex // ignore: cast_nullable_to_non_nullable
 as String,epoch: null == epoch ? _self.epoch : epoch // ignore: cast_nullable_to_non_nullable
-as BigInt,reason: null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
+as int,reason: null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
 as String,decryptedPayloadRef: freezed == decryptedPayloadRef ? _self.decryptedPayloadRef : decryptedPayloadRef // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -4354,7 +4354,7 @@ class GroupEventKindFfi_GroupStateChanged extends GroupEventKindFfi {
   const GroupEventKindFfi_GroupStateChanged({required this.epoch, this.actorIdHex, required this.change, this.originCommitIdHex}): super._();
   
 
- final  BigInt epoch;
+ final  int epoch;
  final  String? actorIdHex;
  final  String change;
  final  String? originCommitIdHex;
@@ -4389,7 +4389,7 @@ abstract mixin class $GroupEventKindFfi_GroupStateChangedCopyWith<$Res> implemen
   factory $GroupEventKindFfi_GroupStateChangedCopyWith(GroupEventKindFfi_GroupStateChanged value, $Res Function(GroupEventKindFfi_GroupStateChanged) _then) = _$GroupEventKindFfi_GroupStateChangedCopyWithImpl;
 @useResult
 $Res call({
- BigInt epoch, String? actorIdHex, String change, String? originCommitIdHex
+ int epoch, String? actorIdHex, String change, String? originCommitIdHex
 });
 
 
@@ -4409,7 +4409,7 @@ class _$GroupEventKindFfi_GroupStateChangedCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? epoch = null,Object? actorIdHex = freezed,Object? change = null,Object? originCommitIdHex = freezed,}) {
   return _then(GroupEventKindFfi_GroupStateChanged(
 epoch: null == epoch ? _self.epoch : epoch // ignore: cast_nullable_to_non_nullable
-as BigInt,actorIdHex: freezed == actorIdHex ? _self.actorIdHex : actorIdHex // ignore: cast_nullable_to_non_nullable
+as int,actorIdHex: freezed == actorIdHex ? _self.actorIdHex : actorIdHex // ignore: cast_nullable_to_non_nullable
 as String?,change: null == change ? _self.change : change // ignore: cast_nullable_to_non_nullable
 as String,originCommitIdHex: freezed == originCommitIdHex ? _self.originCommitIdHex : originCommitIdHex // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -4492,8 +4492,8 @@ class GroupEventKindFfi_EpochChanged extends GroupEventKindFfi {
   const GroupEventKindFfi_EpochChanged({required this.from, required this.to}): super._();
   
 
- final  BigInt from;
- final  BigInt to;
+ final  int from;
+ final  int to;
 
 /// Create a copy of GroupEventKindFfi
 /// with the given fields replaced by the non-null parameter values.
@@ -4525,7 +4525,7 @@ abstract mixin class $GroupEventKindFfi_EpochChangedCopyWith<$Res> implements $G
   factory $GroupEventKindFfi_EpochChangedCopyWith(GroupEventKindFfi_EpochChanged value, $Res Function(GroupEventKindFfi_EpochChanged) _then) = _$GroupEventKindFfi_EpochChangedCopyWithImpl;
 @useResult
 $Res call({
- BigInt from, BigInt to
+ int from, int to
 });
 
 
@@ -4545,8 +4545,8 @@ class _$GroupEventKindFfi_EpochChangedCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? from = null,Object? to = null,}) {
   return _then(GroupEventKindFfi_EpochChanged(
 from: null == from ? _self.from : from // ignore: cast_nullable_to_non_nullable
-as BigInt,to: null == to ? _self.to : to // ignore: cast_nullable_to_non_nullable
-as BigInt,
+as int,to: null == to ? _self.to : to // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
@@ -4626,7 +4626,7 @@ class GroupEventKindFfi_GroupStateInvalidated extends GroupEventKindFfi {
   const GroupEventKindFfi_GroupStateInvalidated({required this.epoch, required this.invalidatedCommitIdHex, required this.reason}): super._();
   
 
- final  BigInt epoch;
+ final  int epoch;
  final  String invalidatedCommitIdHex;
  final  String reason;
 
@@ -4660,7 +4660,7 @@ abstract mixin class $GroupEventKindFfi_GroupStateInvalidatedCopyWith<$Res> impl
   factory $GroupEventKindFfi_GroupStateInvalidatedCopyWith(GroupEventKindFfi_GroupStateInvalidated value, $Res Function(GroupEventKindFfi_GroupStateInvalidated) _then) = _$GroupEventKindFfi_GroupStateInvalidatedCopyWithImpl;
 @useResult
 $Res call({
- BigInt epoch, String invalidatedCommitIdHex, String reason
+ int epoch, String invalidatedCommitIdHex, String reason
 });
 
 
@@ -4680,7 +4680,7 @@ class _$GroupEventKindFfi_GroupStateInvalidatedCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? epoch = null,Object? invalidatedCommitIdHex = null,Object? reason = null,}) {
   return _then(GroupEventKindFfi_GroupStateInvalidated(
 epoch: null == epoch ? _self.epoch : epoch // ignore: cast_nullable_to_non_nullable
-as BigInt,invalidatedCommitIdHex: null == invalidatedCommitIdHex ? _self.invalidatedCommitIdHex : invalidatedCommitIdHex // ignore: cast_nullable_to_non_nullable
+as int,invalidatedCommitIdHex: null == invalidatedCommitIdHex ? _self.invalidatedCommitIdHex : invalidatedCommitIdHex // ignore: cast_nullable_to_non_nullable
 as String,reason: null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -4696,7 +4696,7 @@ class GroupEventKindFfi_GroupStateRevalidated extends GroupEventKindFfi {
   const GroupEventKindFfi_GroupStateRevalidated({required this.epoch, required this.revalidatedCommitIdHex}): super._();
   
 
- final  BigInt epoch;
+ final  int epoch;
  final  String revalidatedCommitIdHex;
 
 /// Create a copy of GroupEventKindFfi
@@ -4729,7 +4729,7 @@ abstract mixin class $GroupEventKindFfi_GroupStateRevalidatedCopyWith<$Res> impl
   factory $GroupEventKindFfi_GroupStateRevalidatedCopyWith(GroupEventKindFfi_GroupStateRevalidated value, $Res Function(GroupEventKindFfi_GroupStateRevalidated) _then) = _$GroupEventKindFfi_GroupStateRevalidatedCopyWithImpl;
 @useResult
 $Res call({
- BigInt epoch, String revalidatedCommitIdHex
+ int epoch, String revalidatedCommitIdHex
 });
 
 
@@ -4749,7 +4749,7 @@ class _$GroupEventKindFfi_GroupStateRevalidatedCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? epoch = null,Object? revalidatedCommitIdHex = null,}) {
   return _then(GroupEventKindFfi_GroupStateRevalidated(
 epoch: null == epoch ? _self.epoch : epoch // ignore: cast_nullable_to_non_nullable
-as BigInt,revalidatedCommitIdHex: null == revalidatedCommitIdHex ? _self.revalidatedCommitIdHex : revalidatedCommitIdHex // ignore: cast_nullable_to_non_nullable
+as int,revalidatedCommitIdHex: null == revalidatedCommitIdHex ? _self.revalidatedCommitIdHex : revalidatedCommitIdHex // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -4796,7 +4796,7 @@ class GroupEventKindFfi_PendingCommitRecovered extends GroupEventKindFfi {
   const GroupEventKindFfi_PendingCommitRecovered({required this.recoveredEpoch}): super._();
   
 
- final  BigInt recoveredEpoch;
+ final  int recoveredEpoch;
 
 /// Create a copy of GroupEventKindFfi
 /// with the given fields replaced by the non-null parameter values.
@@ -4828,7 +4828,7 @@ abstract mixin class $GroupEventKindFfi_PendingCommitRecoveredCopyWith<$Res> imp
   factory $GroupEventKindFfi_PendingCommitRecoveredCopyWith(GroupEventKindFfi_PendingCommitRecovered value, $Res Function(GroupEventKindFfi_PendingCommitRecovered) _then) = _$GroupEventKindFfi_PendingCommitRecoveredCopyWithImpl;
 @useResult
 $Res call({
- BigInt recoveredEpoch
+ int recoveredEpoch
 });
 
 
@@ -4848,7 +4848,7 @@ class _$GroupEventKindFfi_PendingCommitRecoveredCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? recoveredEpoch = null,}) {
   return _then(GroupEventKindFfi_PendingCommitRecovered(
 recoveredEpoch: null == recoveredEpoch ? _self.recoveredEpoch : recoveredEpoch // ignore: cast_nullable_to_non_nullable
-as BigInt,
+as int,
   ));
 }
 
@@ -4862,7 +4862,7 @@ class GroupEventKindFfi_GroupHydrationRecovered extends GroupEventKindFfi {
   const GroupEventKindFfi_GroupHydrationRecovered({required this.recoveredEpoch}): super._();
   
 
- final  BigInt recoveredEpoch;
+ final  int recoveredEpoch;
 
 /// Create a copy of GroupEventKindFfi
 /// with the given fields replaced by the non-null parameter values.
@@ -4894,7 +4894,7 @@ abstract mixin class $GroupEventKindFfi_GroupHydrationRecoveredCopyWith<$Res> im
   factory $GroupEventKindFfi_GroupHydrationRecoveredCopyWith(GroupEventKindFfi_GroupHydrationRecovered value, $Res Function(GroupEventKindFfi_GroupHydrationRecovered) _then) = _$GroupEventKindFfi_GroupHydrationRecoveredCopyWithImpl;
 @useResult
 $Res call({
- BigInt recoveredEpoch
+ int recoveredEpoch
 });
 
 
@@ -4914,7 +4914,7 @@ class _$GroupEventKindFfi_GroupHydrationRecoveredCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? recoveredEpoch = null,}) {
   return _then(GroupEventKindFfi_GroupHydrationRecovered(
 recoveredEpoch: null == recoveredEpoch ? _self.recoveredEpoch : recoveredEpoch // ignore: cast_nullable_to_non_nullable
-as BigInt,
+as int,
   ));
 }
 
@@ -5026,7 +5026,7 @@ class GroupEventKindFfi_GroupMemberLeavesRemoved extends GroupEventKindFfi {
   const GroupEventKindFfi_GroupMemberLeavesRemoved({required this.epoch}): super._();
   
 
- final  BigInt epoch;
+ final  int epoch;
 
 /// Create a copy of GroupEventKindFfi
 /// with the given fields replaced by the non-null parameter values.
@@ -5058,7 +5058,7 @@ abstract mixin class $GroupEventKindFfi_GroupMemberLeavesRemovedCopyWith<$Res> i
   factory $GroupEventKindFfi_GroupMemberLeavesRemovedCopyWith(GroupEventKindFfi_GroupMemberLeavesRemoved value, $Res Function(GroupEventKindFfi_GroupMemberLeavesRemoved) _then) = _$GroupEventKindFfi_GroupMemberLeavesRemovedCopyWithImpl;
 @useResult
 $Res call({
- BigInt epoch
+ int epoch
 });
 
 
@@ -5078,7 +5078,7 @@ class _$GroupEventKindFfi_GroupMemberLeavesRemovedCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? epoch = null,}) {
   return _then(GroupEventKindFfi_GroupMemberLeavesRemoved(
 epoch: null == epoch ? _self.epoch : epoch // ignore: cast_nullable_to_non_nullable
-as BigInt,
+as int,
   ));
 }
 
@@ -7394,7 +7394,7 @@ return timestamp(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String content)?  text,TResult Function()?  softBreak,TResult Function()?  hardBreak,TResult Function( String content)?  code,TResult Function( List<MarkdownInlineFfi> children)?  emph,TResult Function( List<MarkdownInlineFfi> children)?  strong,TResult Function( List<MarkdownInlineFfi> children)?  strikethrough,TResult Function( String dest,  String? title,  List<MarkdownInlineFfi> children,  MarkdownLinkDestinationKindFfi classification)?  link,TResult Function( String dest,  String? title,  List<MarkdownInlineFfi> alt,  MarkdownLinkDestinationKindFfi classification)?  image,TResult Function( String url,  MarkdownAutolinkKindFfi kind,  MarkdownLinkDestinationKindFfi classification)?  autolink,TResult Function( String content)?  math,TResult Function( MarkdownNostrEntityFfi entity)?  nostrMention,TResult Function( MarkdownNostrEntityFfi entity)?  nostrUri,TResult Function( PlatformInt64 unixSeconds,  MarkdownTimestampStyleFfi style)?  timestamp,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String content)?  text,TResult Function()?  softBreak,TResult Function()?  hardBreak,TResult Function( String content)?  code,TResult Function( List<MarkdownInlineFfi> children)?  emph,TResult Function( List<MarkdownInlineFfi> children)?  strong,TResult Function( List<MarkdownInlineFfi> children)?  strikethrough,TResult Function( String dest,  String? title,  List<MarkdownInlineFfi> children,  MarkdownLinkDestinationKindFfi classification)?  link,TResult Function( String dest,  String? title,  List<MarkdownInlineFfi> alt,  MarkdownLinkDestinationKindFfi classification)?  image,TResult Function( String url,  MarkdownAutolinkKindFfi kind,  MarkdownLinkDestinationKindFfi classification)?  autolink,TResult Function( String content)?  math,TResult Function( MarkdownNostrEntityFfi entity)?  nostrMention,TResult Function( MarkdownNostrEntityFfi entity)?  nostrUri,TResult Function( int unixSeconds,  MarkdownTimestampStyleFfi style)?  timestamp,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case MarkdownInlineFfi_Text() when text != null:
 return text(_that.content);case MarkdownInlineFfi_SoftBreak() when softBreak != null:
@@ -7428,7 +7428,7 @@ return timestamp(_that.unixSeconds,_that.style);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String content)  text,required TResult Function()  softBreak,required TResult Function()  hardBreak,required TResult Function( String content)  code,required TResult Function( List<MarkdownInlineFfi> children)  emph,required TResult Function( List<MarkdownInlineFfi> children)  strong,required TResult Function( List<MarkdownInlineFfi> children)  strikethrough,required TResult Function( String dest,  String? title,  List<MarkdownInlineFfi> children,  MarkdownLinkDestinationKindFfi classification)  link,required TResult Function( String dest,  String? title,  List<MarkdownInlineFfi> alt,  MarkdownLinkDestinationKindFfi classification)  image,required TResult Function( String url,  MarkdownAutolinkKindFfi kind,  MarkdownLinkDestinationKindFfi classification)  autolink,required TResult Function( String content)  math,required TResult Function( MarkdownNostrEntityFfi entity)  nostrMention,required TResult Function( MarkdownNostrEntityFfi entity)  nostrUri,required TResult Function( PlatformInt64 unixSeconds,  MarkdownTimestampStyleFfi style)  timestamp,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String content)  text,required TResult Function()  softBreak,required TResult Function()  hardBreak,required TResult Function( String content)  code,required TResult Function( List<MarkdownInlineFfi> children)  emph,required TResult Function( List<MarkdownInlineFfi> children)  strong,required TResult Function( List<MarkdownInlineFfi> children)  strikethrough,required TResult Function( String dest,  String? title,  List<MarkdownInlineFfi> children,  MarkdownLinkDestinationKindFfi classification)  link,required TResult Function( String dest,  String? title,  List<MarkdownInlineFfi> alt,  MarkdownLinkDestinationKindFfi classification)  image,required TResult Function( String url,  MarkdownAutolinkKindFfi kind,  MarkdownLinkDestinationKindFfi classification)  autolink,required TResult Function( String content)  math,required TResult Function( MarkdownNostrEntityFfi entity)  nostrMention,required TResult Function( MarkdownNostrEntityFfi entity)  nostrUri,required TResult Function( int unixSeconds,  MarkdownTimestampStyleFfi style)  timestamp,}) {final _that = this;
 switch (_that) {
 case MarkdownInlineFfi_Text():
 return text(_that.content);case MarkdownInlineFfi_SoftBreak():
@@ -7458,7 +7458,7 @@ return timestamp(_that.unixSeconds,_that.style);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String content)?  text,TResult? Function()?  softBreak,TResult? Function()?  hardBreak,TResult? Function( String content)?  code,TResult? Function( List<MarkdownInlineFfi> children)?  emph,TResult? Function( List<MarkdownInlineFfi> children)?  strong,TResult? Function( List<MarkdownInlineFfi> children)?  strikethrough,TResult? Function( String dest,  String? title,  List<MarkdownInlineFfi> children,  MarkdownLinkDestinationKindFfi classification)?  link,TResult? Function( String dest,  String? title,  List<MarkdownInlineFfi> alt,  MarkdownLinkDestinationKindFfi classification)?  image,TResult? Function( String url,  MarkdownAutolinkKindFfi kind,  MarkdownLinkDestinationKindFfi classification)?  autolink,TResult? Function( String content)?  math,TResult? Function( MarkdownNostrEntityFfi entity)?  nostrMention,TResult? Function( MarkdownNostrEntityFfi entity)?  nostrUri,TResult? Function( PlatformInt64 unixSeconds,  MarkdownTimestampStyleFfi style)?  timestamp,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String content)?  text,TResult? Function()?  softBreak,TResult? Function()?  hardBreak,TResult? Function( String content)?  code,TResult? Function( List<MarkdownInlineFfi> children)?  emph,TResult? Function( List<MarkdownInlineFfi> children)?  strong,TResult? Function( List<MarkdownInlineFfi> children)?  strikethrough,TResult? Function( String dest,  String? title,  List<MarkdownInlineFfi> children,  MarkdownLinkDestinationKindFfi classification)?  link,TResult? Function( String dest,  String? title,  List<MarkdownInlineFfi> alt,  MarkdownLinkDestinationKindFfi classification)?  image,TResult? Function( String url,  MarkdownAutolinkKindFfi kind,  MarkdownLinkDestinationKindFfi classification)?  autolink,TResult? Function( String content)?  math,TResult? Function( MarkdownNostrEntityFfi entity)?  nostrMention,TResult? Function( MarkdownNostrEntityFfi entity)?  nostrUri,TResult? Function( int unixSeconds,  MarkdownTimestampStyleFfi style)?  timestamp,}) {final _that = this;
 switch (_that) {
 case MarkdownInlineFfi_Text() when text != null:
 return text(_that.content);case MarkdownInlineFfi_SoftBreak() when softBreak != null:
@@ -8325,7 +8325,7 @@ class MarkdownInlineFfi_Timestamp extends MarkdownInlineFfi {
   const MarkdownInlineFfi_Timestamp({required this.unixSeconds, required this.style}): super._();
   
 
- final  PlatformInt64 unixSeconds;
+ final  int unixSeconds;
  final  MarkdownTimestampStyleFfi style;
 
 /// Create a copy of MarkdownInlineFfi
@@ -8358,7 +8358,7 @@ abstract mixin class $MarkdownInlineFfi_TimestampCopyWith<$Res> implements $Mark
   factory $MarkdownInlineFfi_TimestampCopyWith(MarkdownInlineFfi_Timestamp value, $Res Function(MarkdownInlineFfi_Timestamp) _then) = _$MarkdownInlineFfi_TimestampCopyWithImpl;
 @useResult
 $Res call({
- PlatformInt64 unixSeconds, MarkdownTimestampStyleFfi style
+ int unixSeconds, MarkdownTimestampStyleFfi style
 });
 
 
@@ -8378,7 +8378,7 @@ class _$MarkdownInlineFfi_TimestampCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? unixSeconds = null,Object? style = null,}) {
   return _then(MarkdownInlineFfi_Timestamp(
 unixSeconds: null == unixSeconds ? _self.unixSeconds : unixSeconds // ignore: cast_nullable_to_non_nullable
-as PlatformInt64,style: null == style ? _self.style : style // ignore: cast_nullable_to_non_nullable
+as int,style: null == style ? _self.style : style // ignore: cast_nullable_to_non_nullable
 as MarkdownTimestampStyleFfi,
   ));
 }
@@ -8842,7 +8842,7 @@ return deviceUnlinked(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex)?  groupJoined,TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex)?  groupStateUpdated,TResult Function( RuntimeMessageReceivedFfi received)?  messageReceived,TResult Function( RuntimeProjectionUpdateFfi update)?  projectionUpdated,TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex,  GroupEventKindFfi event)?  groupEvent,TResult Function( String accountIdHex,  String accountLabel,  String message)?  accountError,TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex,  String messageIdHex,  String recipientHex,  EventSizeClassFfi? sizeClass)?  welcomeDeliveryPending,TResult Function( String accountIdHex,  String accountLabel,  InviteDeliveryFfi delivery)?  inviteDeliveryChanged,TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex,  BigInt stalledEpoch,  int arms)?  epochStallEscalated,TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex,  String commitIdHex,  String kind,  String outcome,  String reason)?  groupChangeSuperseded,TResult Function( String accountIdHex,  String accountLabel)?  historyNoticesChanged,TResult Function( String accountIdHex,  String accountLabel)?  linkedDevicesChanged,TResult Function( String accountIdHex,  String accountLabel)?  keyPackageRefreshOverdueChanged,TResult Function( String accountIdHex,  String accountLabel)?  relayHealthChanged,TResult Function( String accountIdHex,  String accountLabel)?  unrecognizedSignInsChanged,TResult Function( String accountIdHex,  String accountLabel)?  compromiseWarningChanged,TResult Function( String accountIdHex,  String accountLabel)?  deviceLinkChanged,TResult Function( String accountIdHex,  String accountLabel)?  chatHistoryImportsChanged,TResult Function( String accountIdHex,  String accountLabel)?  recoveryStatusChanged,TResult Function( String accountIdHex,  String accountLabel)?  deviceUnlinked,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex)?  groupJoined,TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex)?  groupStateUpdated,TResult Function( RuntimeMessageReceivedFfi received)?  messageReceived,TResult Function( RuntimeProjectionUpdateFfi update)?  projectionUpdated,TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex,  GroupEventKindFfi event)?  groupEvent,TResult Function( String accountIdHex,  String accountLabel,  String message)?  accountError,TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex,  String messageIdHex,  String recipientHex,  EventSizeClassFfi? sizeClass)?  welcomeDeliveryPending,TResult Function( String accountIdHex,  String accountLabel,  InviteDeliveryFfi delivery)?  inviteDeliveryChanged,TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex,  int stalledEpoch,  int arms)?  epochStallEscalated,TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex,  String commitIdHex,  String kind,  String outcome,  String reason)?  groupChangeSuperseded,TResult Function( String accountIdHex,  String accountLabel)?  historyNoticesChanged,TResult Function( String accountIdHex,  String accountLabel)?  linkedDevicesChanged,TResult Function( String accountIdHex,  String accountLabel)?  keyPackageRefreshOverdueChanged,TResult Function( String accountIdHex,  String accountLabel)?  relayHealthChanged,TResult Function( String accountIdHex,  String accountLabel)?  unrecognizedSignInsChanged,TResult Function( String accountIdHex,  String accountLabel)?  compromiseWarningChanged,TResult Function( String accountIdHex,  String accountLabel)?  deviceLinkChanged,TResult Function( String accountIdHex,  String accountLabel)?  chatHistoryImportsChanged,TResult Function( String accountIdHex,  String accountLabel)?  recoveryStatusChanged,TResult Function( String accountIdHex,  String accountLabel)?  deviceUnlinked,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case MarmotEventFfi_GroupJoined() when groupJoined != null:
 return groupJoined(_that.accountIdHex,_that.accountLabel,_that.groupIdHex);case MarmotEventFfi_GroupStateUpdated() when groupStateUpdated != null:
@@ -8882,7 +8882,7 @@ return deviceUnlinked(_that.accountIdHex,_that.accountLabel);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex)  groupJoined,required TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex)  groupStateUpdated,required TResult Function( RuntimeMessageReceivedFfi received)  messageReceived,required TResult Function( RuntimeProjectionUpdateFfi update)  projectionUpdated,required TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex,  GroupEventKindFfi event)  groupEvent,required TResult Function( String accountIdHex,  String accountLabel,  String message)  accountError,required TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex,  String messageIdHex,  String recipientHex,  EventSizeClassFfi? sizeClass)  welcomeDeliveryPending,required TResult Function( String accountIdHex,  String accountLabel,  InviteDeliveryFfi delivery)  inviteDeliveryChanged,required TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex,  BigInt stalledEpoch,  int arms)  epochStallEscalated,required TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex,  String commitIdHex,  String kind,  String outcome,  String reason)  groupChangeSuperseded,required TResult Function( String accountIdHex,  String accountLabel)  historyNoticesChanged,required TResult Function( String accountIdHex,  String accountLabel)  linkedDevicesChanged,required TResult Function( String accountIdHex,  String accountLabel)  keyPackageRefreshOverdueChanged,required TResult Function( String accountIdHex,  String accountLabel)  relayHealthChanged,required TResult Function( String accountIdHex,  String accountLabel)  unrecognizedSignInsChanged,required TResult Function( String accountIdHex,  String accountLabel)  compromiseWarningChanged,required TResult Function( String accountIdHex,  String accountLabel)  deviceLinkChanged,required TResult Function( String accountIdHex,  String accountLabel)  chatHistoryImportsChanged,required TResult Function( String accountIdHex,  String accountLabel)  recoveryStatusChanged,required TResult Function( String accountIdHex,  String accountLabel)  deviceUnlinked,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex)  groupJoined,required TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex)  groupStateUpdated,required TResult Function( RuntimeMessageReceivedFfi received)  messageReceived,required TResult Function( RuntimeProjectionUpdateFfi update)  projectionUpdated,required TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex,  GroupEventKindFfi event)  groupEvent,required TResult Function( String accountIdHex,  String accountLabel,  String message)  accountError,required TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex,  String messageIdHex,  String recipientHex,  EventSizeClassFfi? sizeClass)  welcomeDeliveryPending,required TResult Function( String accountIdHex,  String accountLabel,  InviteDeliveryFfi delivery)  inviteDeliveryChanged,required TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex,  int stalledEpoch,  int arms)  epochStallEscalated,required TResult Function( String accountIdHex,  String accountLabel,  String groupIdHex,  String commitIdHex,  String kind,  String outcome,  String reason)  groupChangeSuperseded,required TResult Function( String accountIdHex,  String accountLabel)  historyNoticesChanged,required TResult Function( String accountIdHex,  String accountLabel)  linkedDevicesChanged,required TResult Function( String accountIdHex,  String accountLabel)  keyPackageRefreshOverdueChanged,required TResult Function( String accountIdHex,  String accountLabel)  relayHealthChanged,required TResult Function( String accountIdHex,  String accountLabel)  unrecognizedSignInsChanged,required TResult Function( String accountIdHex,  String accountLabel)  compromiseWarningChanged,required TResult Function( String accountIdHex,  String accountLabel)  deviceLinkChanged,required TResult Function( String accountIdHex,  String accountLabel)  chatHistoryImportsChanged,required TResult Function( String accountIdHex,  String accountLabel)  recoveryStatusChanged,required TResult Function( String accountIdHex,  String accountLabel)  deviceUnlinked,}) {final _that = this;
 switch (_that) {
 case MarmotEventFfi_GroupJoined():
 return groupJoined(_that.accountIdHex,_that.accountLabel,_that.groupIdHex);case MarmotEventFfi_GroupStateUpdated():
@@ -8918,7 +8918,7 @@ return deviceUnlinked(_that.accountIdHex,_that.accountLabel);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String accountIdHex,  String accountLabel,  String groupIdHex)?  groupJoined,TResult? Function( String accountIdHex,  String accountLabel,  String groupIdHex)?  groupStateUpdated,TResult? Function( RuntimeMessageReceivedFfi received)?  messageReceived,TResult? Function( RuntimeProjectionUpdateFfi update)?  projectionUpdated,TResult? Function( String accountIdHex,  String accountLabel,  String groupIdHex,  GroupEventKindFfi event)?  groupEvent,TResult? Function( String accountIdHex,  String accountLabel,  String message)?  accountError,TResult? Function( String accountIdHex,  String accountLabel,  String groupIdHex,  String messageIdHex,  String recipientHex,  EventSizeClassFfi? sizeClass)?  welcomeDeliveryPending,TResult? Function( String accountIdHex,  String accountLabel,  InviteDeliveryFfi delivery)?  inviteDeliveryChanged,TResult? Function( String accountIdHex,  String accountLabel,  String groupIdHex,  BigInt stalledEpoch,  int arms)?  epochStallEscalated,TResult? Function( String accountIdHex,  String accountLabel,  String groupIdHex,  String commitIdHex,  String kind,  String outcome,  String reason)?  groupChangeSuperseded,TResult? Function( String accountIdHex,  String accountLabel)?  historyNoticesChanged,TResult? Function( String accountIdHex,  String accountLabel)?  linkedDevicesChanged,TResult? Function( String accountIdHex,  String accountLabel)?  keyPackageRefreshOverdueChanged,TResult? Function( String accountIdHex,  String accountLabel)?  relayHealthChanged,TResult? Function( String accountIdHex,  String accountLabel)?  unrecognizedSignInsChanged,TResult? Function( String accountIdHex,  String accountLabel)?  compromiseWarningChanged,TResult? Function( String accountIdHex,  String accountLabel)?  deviceLinkChanged,TResult? Function( String accountIdHex,  String accountLabel)?  chatHistoryImportsChanged,TResult? Function( String accountIdHex,  String accountLabel)?  recoveryStatusChanged,TResult? Function( String accountIdHex,  String accountLabel)?  deviceUnlinked,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String accountIdHex,  String accountLabel,  String groupIdHex)?  groupJoined,TResult? Function( String accountIdHex,  String accountLabel,  String groupIdHex)?  groupStateUpdated,TResult? Function( RuntimeMessageReceivedFfi received)?  messageReceived,TResult? Function( RuntimeProjectionUpdateFfi update)?  projectionUpdated,TResult? Function( String accountIdHex,  String accountLabel,  String groupIdHex,  GroupEventKindFfi event)?  groupEvent,TResult? Function( String accountIdHex,  String accountLabel,  String message)?  accountError,TResult? Function( String accountIdHex,  String accountLabel,  String groupIdHex,  String messageIdHex,  String recipientHex,  EventSizeClassFfi? sizeClass)?  welcomeDeliveryPending,TResult? Function( String accountIdHex,  String accountLabel,  InviteDeliveryFfi delivery)?  inviteDeliveryChanged,TResult? Function( String accountIdHex,  String accountLabel,  String groupIdHex,  int stalledEpoch,  int arms)?  epochStallEscalated,TResult? Function( String accountIdHex,  String accountLabel,  String groupIdHex,  String commitIdHex,  String kind,  String outcome,  String reason)?  groupChangeSuperseded,TResult? Function( String accountIdHex,  String accountLabel)?  historyNoticesChanged,TResult? Function( String accountIdHex,  String accountLabel)?  linkedDevicesChanged,TResult? Function( String accountIdHex,  String accountLabel)?  keyPackageRefreshOverdueChanged,TResult? Function( String accountIdHex,  String accountLabel)?  relayHealthChanged,TResult? Function( String accountIdHex,  String accountLabel)?  unrecognizedSignInsChanged,TResult? Function( String accountIdHex,  String accountLabel)?  compromiseWarningChanged,TResult? Function( String accountIdHex,  String accountLabel)?  deviceLinkChanged,TResult? Function( String accountIdHex,  String accountLabel)?  chatHistoryImportsChanged,TResult? Function( String accountIdHex,  String accountLabel)?  recoveryStatusChanged,TResult? Function( String accountIdHex,  String accountLabel)?  deviceUnlinked,}) {final _that = this;
 switch (_that) {
 case MarmotEventFfi_GroupJoined() when groupJoined != null:
 return groupJoined(_that.accountIdHex,_that.accountLabel,_that.groupIdHex);case MarmotEventFfi_GroupStateUpdated() when groupStateUpdated != null:
@@ -9530,7 +9530,7 @@ class MarmotEventFfi_EpochStallEscalated extends MarmotEventFfi {
  final  String accountIdHex;
  final  String accountLabel;
  final  String groupIdHex;
- final  BigInt stalledEpoch;
+ final  int stalledEpoch;
  final  int arms;
 
 /// Create a copy of MarmotEventFfi
@@ -9563,7 +9563,7 @@ abstract mixin class $MarmotEventFfi_EpochStallEscalatedCopyWith<$Res> implement
   factory $MarmotEventFfi_EpochStallEscalatedCopyWith(MarmotEventFfi_EpochStallEscalated value, $Res Function(MarmotEventFfi_EpochStallEscalated) _then) = _$MarmotEventFfi_EpochStallEscalatedCopyWithImpl;
 @useResult
 $Res call({
- String accountIdHex, String accountLabel, String groupIdHex, BigInt stalledEpoch, int arms
+ String accountIdHex, String accountLabel, String groupIdHex, int stalledEpoch, int arms
 });
 
 
@@ -9586,7 +9586,7 @@ accountIdHex: null == accountIdHex ? _self.accountIdHex : accountIdHex // ignore
 as String,accountLabel: null == accountLabel ? _self.accountLabel : accountLabel // ignore: cast_nullable_to_non_nullable
 as String,groupIdHex: null == groupIdHex ? _self.groupIdHex : groupIdHex // ignore: cast_nullable_to_non_nullable
 as String,stalledEpoch: null == stalledEpoch ? _self.stalledEpoch : stalledEpoch // ignore: cast_nullable_to_non_nullable
-as BigInt,arms: null == arms ? _self.arms : arms // ignore: cast_nullable_to_non_nullable
+as int,arms: null == arms ? _self.arms : arms // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
@@ -10835,7 +10835,7 @@ return relayCheckRunning(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  userBlocked,TResult Function()?  blockListUnavailable,TResult Function()?  blockPublicationUncertain,TResult Function()?  moderationReportingNotConfigured,TResult Function( String details)?  invalidModerationReportConfig,TResult Function()?  invalidReportedPublicKey,TResult Function()?  cannotReportSelf,TResult Function()?  moderationReportRateLimited,TResult Function()?  invalidEditTarget,TResult Function()?  consentRequired,TResult Function()?  invalidProductAnalyticsConfiguration,TResult Function()?  invalidProductObservation,TResult Function( String account)?  duplicateIdentity,TResult Function( String accountRef)?  unknownAccount,TResult Function( String groupIdHex)?  unknownGroup,TResult Function()?  groupInviteNotPending,TResult Function( String groupIdHex)?  createdGroupProjectionUnavailable,TResult Function( String groupIdHex)?  createdGroupMemberReportUnavailable,TResult Function( BigInt maxGroups)?  invalidGroupMembershipPage,TResult Function( BigInt maxAccounts)?  invalidCachedIdentityPage,TResult Function( BigInt maxReferences)?  invalidPublicEventReferences,TResult Function( String groupIdHex)?  groupHydrationPending,TResult Function()?  directConversationIndexNotReady,TResult Function()?  chatPresentationNotReady,TResult Function( String details)?  invalidChatPin,TResult Function( String details)?  invalidMessageDraft,TResult Function( String details)?  invalidMediaReference,TResult Function( BigInt sourceEpoch,  BigInt currentEpoch)?  mediaReferenceStaleEpoch,TResult Function( BigInt sourceEpoch)?  mediaReferenceEpochUnsettled,TResult Function( MediaAttachmentRejectionKindFfi kind,  String details)?  mediaAttachmentRejected,TResult Function( String details)?  mediaUnfetchable,TResult Function( String details)?  mediaDownloadFailed,TResult Function( String details)?  invalidHex,TResult Function( String details)?  invalidIdentity,TResult Function( String details)?  invalidKeyPackageEvent,TResult Function( String account,  MissingKeyPackageReasonFfi reason)?  missingKeyPackage,TResult Function( String account)?  missingMemberInboxRoute,TResult Function( String account)?  directoryLookupIncomplete,TResult Function( String details)?  publish,TResult Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)?  eventTooLarge,TResult Function()?  noUsableRelay,TResult Function()?  followListUnavailable,TResult Function()?  followListTooLarge,TResult Function()?  transportClosed,TResult Function()?  runtimeBusy,TResult Function()?  accountSessionBusy,TResult Function()?  accountSetupRecoveryRequired,TResult Function()?  accountSetupRetryRequired,TResult Function()?  onboardingActionUnavailable,TResult Function()?  onboardingRequired,TResult Function()?  accountSetupResetNotApplicable,TResult Function()?  accountSetupKeyPackageRecoveryAvailable,TResult Function()?  runtimeStopping,TResult Function()?  attachmentModeRequired,TResult Function()?  attachmentAccountSignedOut,TResult Function( String details)?  accountCatchUp,TResult Function( String groupIdHex)?  notGroupAdmin,TResult Function( String groupIdHex)?  adminCannotSelfRemove,TResult Function( String groupIdHex)?  leaveAlreadyRequested,TResult Function( String groupIdHex)?  leaveNotBlocked,TResult Function( String groupIdHex)?  wouldRemoveLastAdmin,TResult Function( String groupIdHex,  List<String> memberIdsHex)?  disbandingUnsupportedMembers,TResult Function( String groupIdHex)?  disbandingNotEnabled,TResult Function( String groupIdHex,  AccountDevicesActivationFfi reason)?  accountDevicesActivationRefused,TResult Function( String groupIdHex)?  groupDisbanding,TResult Function( String groupIdHex)?  groupRemoved,TResult Function( String groupIdHex)?  groupCatchingUp,TResult Function( String groupIdHex)?  groupCommitUndelivered,TResult Function( String groupIdHex)?  groupCommitPending,TResult Function( String groupIdHex,  String memberIdHex)?  memberNotInGroup,TResult Function( String groupIdHex,  String memberIdHex)?  alreadyAdmin,TResult Function( String groupIdHex,  String memberIdHex)?  notAdmin,TResult Function( String details)?  storageBusy,TResult Function( String details)?  storageClosed,TResult Function( String details)?  storageFull,TResult Function( String details)?  secretNotFound,TResult Function( String details)?  keystoreUnavailable,TResult Function()?  emptyPassphrase,TResult Function( String details)?  encryptionFailed,TResult Function( String details)?  io,TResult Function( String account)?  externalSignerUnavailable,TResult Function()?  externalSignerMismatch,TResult Function( Nip46ErrorFfi reason)?  nip46,TResult Function()?  externalSignerRejected,TResult Function( String groupIdHex)?  groupSendQueueFull,TResult Function( String groupIdHex)?  groupUnrecoverableRepairRequired,TResult Function( String details)?  invalidSticker,TResult Function()?  stickerNotFound,TResult Function( String details)?  stickerNetwork,TResult Function( String details)?  stickerImport,TResult Function()?  stickerImportUnsupported,TResult Function( String details)?  invalidEmojiSet,TResult Function()?  emojiSetNotFound,TResult Function( String details)?  emojiSetNetwork,TResult Function( String details)?  emojiImageTooLarge,TResult Function( String details)?  emojiImageUnsupported,TResult Function( String details)?  emojiSetLimit,TResult Function( String currentEventIdHex)?  emojiSetChanged,TResult Function()?  emojiSetInstallCancelled,TResult Function( String accountRef)?  accountUnlinked,TResult Function( String groupIdHex)?  groupRecoveryUnsettled,TResult Function( String groupIdHex)?  groupRecoverySourceMismatch,TResult Function( String details)?  runtime,TResult Function()?  accountWorkerBusy,TResult Function()?  accountWorkerResponseTimedOut,TResult Function()?  chatWindowInvalidLimit,TResult Function()?  chatWindowStale,TResult Function()?  chatWindowAnchorOutside,TResult Function()?  chatWindowClosed,TResult Function( String details)?  chatWindowQuery,TResult Function( ChatListQueryErrorFfi reason)?  invalidChatListQuery,TResult Function()?  conversationWindowInvalidLimit,TResult Function()?  messageDraftRevisionConflict,TResult Function()?  conversationWindowStale,TResult Function()?  conversationWindowWrongGeneration,TResult Function()?  conversationWindowAnchorOutside,TResult Function()?  conversationWindowClosed,TResult Function()?  conversationWindowNotReady,TResult Function()?  conversationWindowTimedOut,TResult Function()?  conversationWindowInvalidTarget,TResult Function( String details)?  conversationWindowQuery,TResult Function( String details)?  conversationWindowPresentation,TResult Function()?  conversationWindowMessageNotRetained,TResult Function( String details)?  invalidAppComponent,TResult Function()?  reactionNotFound,TResult Function()?  incompatibleKeyPackage,TResult Function()?  relayCheckRunning,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  userBlocked,TResult Function()?  blockListUnavailable,TResult Function()?  blockPublicationUncertain,TResult Function()?  moderationReportingNotConfigured,TResult Function( String details)?  invalidModerationReportConfig,TResult Function()?  invalidReportedPublicKey,TResult Function()?  cannotReportSelf,TResult Function()?  moderationReportRateLimited,TResult Function()?  invalidEditTarget,TResult Function()?  consentRequired,TResult Function()?  invalidProductAnalyticsConfiguration,TResult Function()?  invalidProductObservation,TResult Function( String account)?  duplicateIdentity,TResult Function( String accountRef)?  unknownAccount,TResult Function( String groupIdHex)?  unknownGroup,TResult Function()?  groupInviteNotPending,TResult Function( String groupIdHex)?  createdGroupProjectionUnavailable,TResult Function( String groupIdHex)?  createdGroupMemberReportUnavailable,TResult Function( int maxGroups)?  invalidGroupMembershipPage,TResult Function( int maxAccounts)?  invalidCachedIdentityPage,TResult Function( int maxReferences)?  invalidPublicEventReferences,TResult Function( String groupIdHex)?  groupHydrationPending,TResult Function()?  directConversationIndexNotReady,TResult Function()?  chatPresentationNotReady,TResult Function( String details)?  invalidChatPin,TResult Function( String details)?  invalidMessageDraft,TResult Function( String details)?  invalidMediaReference,TResult Function( int sourceEpoch,  int currentEpoch)?  mediaReferenceStaleEpoch,TResult Function( int sourceEpoch)?  mediaReferenceEpochUnsettled,TResult Function( MediaAttachmentRejectionKindFfi kind,  String details)?  mediaAttachmentRejected,TResult Function( String details)?  mediaUnfetchable,TResult Function( String details)?  mediaDownloadFailed,TResult Function( String details)?  invalidHex,TResult Function( String details)?  invalidIdentity,TResult Function( String details)?  invalidKeyPackageEvent,TResult Function( String account,  MissingKeyPackageReasonFfi reason)?  missingKeyPackage,TResult Function( String account)?  missingMemberInboxRoute,TResult Function( String account)?  directoryLookupIncomplete,TResult Function( String details)?  publish,TResult Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)?  eventTooLarge,TResult Function()?  noUsableRelay,TResult Function()?  followListUnavailable,TResult Function()?  followListTooLarge,TResult Function()?  transportClosed,TResult Function()?  runtimeBusy,TResult Function()?  accountSessionBusy,TResult Function()?  accountSetupRecoveryRequired,TResult Function()?  accountSetupRetryRequired,TResult Function()?  onboardingActionUnavailable,TResult Function()?  onboardingRequired,TResult Function()?  accountSetupResetNotApplicable,TResult Function()?  accountSetupKeyPackageRecoveryAvailable,TResult Function()?  runtimeStopping,TResult Function()?  attachmentModeRequired,TResult Function()?  attachmentAccountSignedOut,TResult Function( String details)?  accountCatchUp,TResult Function( String groupIdHex)?  notGroupAdmin,TResult Function( String groupIdHex)?  adminCannotSelfRemove,TResult Function( String groupIdHex)?  leaveAlreadyRequested,TResult Function( String groupIdHex)?  leaveNotBlocked,TResult Function( String groupIdHex)?  wouldRemoveLastAdmin,TResult Function( String groupIdHex,  List<String> memberIdsHex)?  disbandingUnsupportedMembers,TResult Function( String groupIdHex)?  disbandingNotEnabled,TResult Function( String groupIdHex,  AccountDevicesActivationFfi reason)?  accountDevicesActivationRefused,TResult Function( String groupIdHex)?  groupDisbanding,TResult Function( String groupIdHex)?  groupRemoved,TResult Function( String groupIdHex)?  groupCatchingUp,TResult Function( String groupIdHex)?  groupCommitUndelivered,TResult Function( String groupIdHex)?  groupCommitPending,TResult Function( String groupIdHex,  String memberIdHex)?  memberNotInGroup,TResult Function( String groupIdHex,  String memberIdHex)?  alreadyAdmin,TResult Function( String groupIdHex,  String memberIdHex)?  notAdmin,TResult Function( String details)?  storageBusy,TResult Function( String details)?  storageClosed,TResult Function( String details)?  storageFull,TResult Function( String details)?  secretNotFound,TResult Function( String details)?  keystoreUnavailable,TResult Function()?  emptyPassphrase,TResult Function( String details)?  encryptionFailed,TResult Function( String details)?  io,TResult Function( String account)?  externalSignerUnavailable,TResult Function()?  externalSignerMismatch,TResult Function( Nip46ErrorFfi reason)?  nip46,TResult Function()?  externalSignerRejected,TResult Function( String groupIdHex)?  groupSendQueueFull,TResult Function( String groupIdHex)?  groupUnrecoverableRepairRequired,TResult Function( String details)?  invalidSticker,TResult Function()?  stickerNotFound,TResult Function( String details)?  stickerNetwork,TResult Function( String details)?  stickerImport,TResult Function()?  stickerImportUnsupported,TResult Function( String details)?  invalidEmojiSet,TResult Function()?  emojiSetNotFound,TResult Function( String details)?  emojiSetNetwork,TResult Function( String details)?  emojiImageTooLarge,TResult Function( String details)?  emojiImageUnsupported,TResult Function( String details)?  emojiSetLimit,TResult Function( String currentEventIdHex)?  emojiSetChanged,TResult Function()?  emojiSetInstallCancelled,TResult Function( String accountRef)?  accountUnlinked,TResult Function( String groupIdHex)?  groupRecoveryUnsettled,TResult Function( String groupIdHex)?  groupRecoverySourceMismatch,TResult Function( String details)?  runtime,TResult Function()?  accountWorkerBusy,TResult Function()?  accountWorkerResponseTimedOut,TResult Function()?  chatWindowInvalidLimit,TResult Function()?  chatWindowStale,TResult Function()?  chatWindowAnchorOutside,TResult Function()?  chatWindowClosed,TResult Function( String details)?  chatWindowQuery,TResult Function( ChatListQueryErrorFfi reason)?  invalidChatListQuery,TResult Function()?  conversationWindowInvalidLimit,TResult Function()?  messageDraftRevisionConflict,TResult Function()?  conversationWindowStale,TResult Function()?  conversationWindowWrongGeneration,TResult Function()?  conversationWindowAnchorOutside,TResult Function()?  conversationWindowClosed,TResult Function()?  conversationWindowNotReady,TResult Function()?  conversationWindowTimedOut,TResult Function()?  conversationWindowInvalidTarget,TResult Function( String details)?  conversationWindowQuery,TResult Function( String details)?  conversationWindowPresentation,TResult Function()?  conversationWindowMessageNotRetained,TResult Function( String details)?  invalidAppComponent,TResult Function()?  reactionNotFound,TResult Function()?  incompatibleKeyPackage,TResult Function()?  relayCheckRunning,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case MarmotKitError_UserBlocked() when userBlocked != null:
 return userBlocked();case MarmotKitError_BlockListUnavailable() when blockListUnavailable != null:
@@ -10982,7 +10982,7 @@ return relayCheckRunning();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  userBlocked,required TResult Function()  blockListUnavailable,required TResult Function()  blockPublicationUncertain,required TResult Function()  moderationReportingNotConfigured,required TResult Function( String details)  invalidModerationReportConfig,required TResult Function()  invalidReportedPublicKey,required TResult Function()  cannotReportSelf,required TResult Function()  moderationReportRateLimited,required TResult Function()  invalidEditTarget,required TResult Function()  consentRequired,required TResult Function()  invalidProductAnalyticsConfiguration,required TResult Function()  invalidProductObservation,required TResult Function( String account)  duplicateIdentity,required TResult Function( String accountRef)  unknownAccount,required TResult Function( String groupIdHex)  unknownGroup,required TResult Function()  groupInviteNotPending,required TResult Function( String groupIdHex)  createdGroupProjectionUnavailable,required TResult Function( String groupIdHex)  createdGroupMemberReportUnavailable,required TResult Function( BigInt maxGroups)  invalidGroupMembershipPage,required TResult Function( BigInt maxAccounts)  invalidCachedIdentityPage,required TResult Function( BigInt maxReferences)  invalidPublicEventReferences,required TResult Function( String groupIdHex)  groupHydrationPending,required TResult Function()  directConversationIndexNotReady,required TResult Function()  chatPresentationNotReady,required TResult Function( String details)  invalidChatPin,required TResult Function( String details)  invalidMessageDraft,required TResult Function( String details)  invalidMediaReference,required TResult Function( BigInt sourceEpoch,  BigInt currentEpoch)  mediaReferenceStaleEpoch,required TResult Function( BigInt sourceEpoch)  mediaReferenceEpochUnsettled,required TResult Function( MediaAttachmentRejectionKindFfi kind,  String details)  mediaAttachmentRejected,required TResult Function( String details)  mediaUnfetchable,required TResult Function( String details)  mediaDownloadFailed,required TResult Function( String details)  invalidHex,required TResult Function( String details)  invalidIdentity,required TResult Function( String details)  invalidKeyPackageEvent,required TResult Function( String account,  MissingKeyPackageReasonFfi reason)  missingKeyPackage,required TResult Function( String account)  missingMemberInboxRoute,required TResult Function( String account)  directoryLookupIncomplete,required TResult Function( String details)  publish,required TResult Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)  eventTooLarge,required TResult Function()  noUsableRelay,required TResult Function()  followListUnavailable,required TResult Function()  followListTooLarge,required TResult Function()  transportClosed,required TResult Function()  runtimeBusy,required TResult Function()  accountSessionBusy,required TResult Function()  accountSetupRecoveryRequired,required TResult Function()  accountSetupRetryRequired,required TResult Function()  onboardingActionUnavailable,required TResult Function()  onboardingRequired,required TResult Function()  accountSetupResetNotApplicable,required TResult Function()  accountSetupKeyPackageRecoveryAvailable,required TResult Function()  runtimeStopping,required TResult Function()  attachmentModeRequired,required TResult Function()  attachmentAccountSignedOut,required TResult Function( String details)  accountCatchUp,required TResult Function( String groupIdHex)  notGroupAdmin,required TResult Function( String groupIdHex)  adminCannotSelfRemove,required TResult Function( String groupIdHex)  leaveAlreadyRequested,required TResult Function( String groupIdHex)  leaveNotBlocked,required TResult Function( String groupIdHex)  wouldRemoveLastAdmin,required TResult Function( String groupIdHex,  List<String> memberIdsHex)  disbandingUnsupportedMembers,required TResult Function( String groupIdHex)  disbandingNotEnabled,required TResult Function( String groupIdHex,  AccountDevicesActivationFfi reason)  accountDevicesActivationRefused,required TResult Function( String groupIdHex)  groupDisbanding,required TResult Function( String groupIdHex)  groupRemoved,required TResult Function( String groupIdHex)  groupCatchingUp,required TResult Function( String groupIdHex)  groupCommitUndelivered,required TResult Function( String groupIdHex)  groupCommitPending,required TResult Function( String groupIdHex,  String memberIdHex)  memberNotInGroup,required TResult Function( String groupIdHex,  String memberIdHex)  alreadyAdmin,required TResult Function( String groupIdHex,  String memberIdHex)  notAdmin,required TResult Function( String details)  storageBusy,required TResult Function( String details)  storageClosed,required TResult Function( String details)  storageFull,required TResult Function( String details)  secretNotFound,required TResult Function( String details)  keystoreUnavailable,required TResult Function()  emptyPassphrase,required TResult Function( String details)  encryptionFailed,required TResult Function( String details)  io,required TResult Function( String account)  externalSignerUnavailable,required TResult Function()  externalSignerMismatch,required TResult Function( Nip46ErrorFfi reason)  nip46,required TResult Function()  externalSignerRejected,required TResult Function( String groupIdHex)  groupSendQueueFull,required TResult Function( String groupIdHex)  groupUnrecoverableRepairRequired,required TResult Function( String details)  invalidSticker,required TResult Function()  stickerNotFound,required TResult Function( String details)  stickerNetwork,required TResult Function( String details)  stickerImport,required TResult Function()  stickerImportUnsupported,required TResult Function( String details)  invalidEmojiSet,required TResult Function()  emojiSetNotFound,required TResult Function( String details)  emojiSetNetwork,required TResult Function( String details)  emojiImageTooLarge,required TResult Function( String details)  emojiImageUnsupported,required TResult Function( String details)  emojiSetLimit,required TResult Function( String currentEventIdHex)  emojiSetChanged,required TResult Function()  emojiSetInstallCancelled,required TResult Function( String accountRef)  accountUnlinked,required TResult Function( String groupIdHex)  groupRecoveryUnsettled,required TResult Function( String groupIdHex)  groupRecoverySourceMismatch,required TResult Function( String details)  runtime,required TResult Function()  accountWorkerBusy,required TResult Function()  accountWorkerResponseTimedOut,required TResult Function()  chatWindowInvalidLimit,required TResult Function()  chatWindowStale,required TResult Function()  chatWindowAnchorOutside,required TResult Function()  chatWindowClosed,required TResult Function( String details)  chatWindowQuery,required TResult Function( ChatListQueryErrorFfi reason)  invalidChatListQuery,required TResult Function()  conversationWindowInvalidLimit,required TResult Function()  messageDraftRevisionConflict,required TResult Function()  conversationWindowStale,required TResult Function()  conversationWindowWrongGeneration,required TResult Function()  conversationWindowAnchorOutside,required TResult Function()  conversationWindowClosed,required TResult Function()  conversationWindowNotReady,required TResult Function()  conversationWindowTimedOut,required TResult Function()  conversationWindowInvalidTarget,required TResult Function( String details)  conversationWindowQuery,required TResult Function( String details)  conversationWindowPresentation,required TResult Function()  conversationWindowMessageNotRetained,required TResult Function( String details)  invalidAppComponent,required TResult Function()  reactionNotFound,required TResult Function()  incompatibleKeyPackage,required TResult Function()  relayCheckRunning,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  userBlocked,required TResult Function()  blockListUnavailable,required TResult Function()  blockPublicationUncertain,required TResult Function()  moderationReportingNotConfigured,required TResult Function( String details)  invalidModerationReportConfig,required TResult Function()  invalidReportedPublicKey,required TResult Function()  cannotReportSelf,required TResult Function()  moderationReportRateLimited,required TResult Function()  invalidEditTarget,required TResult Function()  consentRequired,required TResult Function()  invalidProductAnalyticsConfiguration,required TResult Function()  invalidProductObservation,required TResult Function( String account)  duplicateIdentity,required TResult Function( String accountRef)  unknownAccount,required TResult Function( String groupIdHex)  unknownGroup,required TResult Function()  groupInviteNotPending,required TResult Function( String groupIdHex)  createdGroupProjectionUnavailable,required TResult Function( String groupIdHex)  createdGroupMemberReportUnavailable,required TResult Function( int maxGroups)  invalidGroupMembershipPage,required TResult Function( int maxAccounts)  invalidCachedIdentityPage,required TResult Function( int maxReferences)  invalidPublicEventReferences,required TResult Function( String groupIdHex)  groupHydrationPending,required TResult Function()  directConversationIndexNotReady,required TResult Function()  chatPresentationNotReady,required TResult Function( String details)  invalidChatPin,required TResult Function( String details)  invalidMessageDraft,required TResult Function( String details)  invalidMediaReference,required TResult Function( int sourceEpoch,  int currentEpoch)  mediaReferenceStaleEpoch,required TResult Function( int sourceEpoch)  mediaReferenceEpochUnsettled,required TResult Function( MediaAttachmentRejectionKindFfi kind,  String details)  mediaAttachmentRejected,required TResult Function( String details)  mediaUnfetchable,required TResult Function( String details)  mediaDownloadFailed,required TResult Function( String details)  invalidHex,required TResult Function( String details)  invalidIdentity,required TResult Function( String details)  invalidKeyPackageEvent,required TResult Function( String account,  MissingKeyPackageReasonFfi reason)  missingKeyPackage,required TResult Function( String account)  missingMemberInboxRoute,required TResult Function( String account)  directoryLookupIncomplete,required TResult Function( String details)  publish,required TResult Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)  eventTooLarge,required TResult Function()  noUsableRelay,required TResult Function()  followListUnavailable,required TResult Function()  followListTooLarge,required TResult Function()  transportClosed,required TResult Function()  runtimeBusy,required TResult Function()  accountSessionBusy,required TResult Function()  accountSetupRecoveryRequired,required TResult Function()  accountSetupRetryRequired,required TResult Function()  onboardingActionUnavailable,required TResult Function()  onboardingRequired,required TResult Function()  accountSetupResetNotApplicable,required TResult Function()  accountSetupKeyPackageRecoveryAvailable,required TResult Function()  runtimeStopping,required TResult Function()  attachmentModeRequired,required TResult Function()  attachmentAccountSignedOut,required TResult Function( String details)  accountCatchUp,required TResult Function( String groupIdHex)  notGroupAdmin,required TResult Function( String groupIdHex)  adminCannotSelfRemove,required TResult Function( String groupIdHex)  leaveAlreadyRequested,required TResult Function( String groupIdHex)  leaveNotBlocked,required TResult Function( String groupIdHex)  wouldRemoveLastAdmin,required TResult Function( String groupIdHex,  List<String> memberIdsHex)  disbandingUnsupportedMembers,required TResult Function( String groupIdHex)  disbandingNotEnabled,required TResult Function( String groupIdHex,  AccountDevicesActivationFfi reason)  accountDevicesActivationRefused,required TResult Function( String groupIdHex)  groupDisbanding,required TResult Function( String groupIdHex)  groupRemoved,required TResult Function( String groupIdHex)  groupCatchingUp,required TResult Function( String groupIdHex)  groupCommitUndelivered,required TResult Function( String groupIdHex)  groupCommitPending,required TResult Function( String groupIdHex,  String memberIdHex)  memberNotInGroup,required TResult Function( String groupIdHex,  String memberIdHex)  alreadyAdmin,required TResult Function( String groupIdHex,  String memberIdHex)  notAdmin,required TResult Function( String details)  storageBusy,required TResult Function( String details)  storageClosed,required TResult Function( String details)  storageFull,required TResult Function( String details)  secretNotFound,required TResult Function( String details)  keystoreUnavailable,required TResult Function()  emptyPassphrase,required TResult Function( String details)  encryptionFailed,required TResult Function( String details)  io,required TResult Function( String account)  externalSignerUnavailable,required TResult Function()  externalSignerMismatch,required TResult Function( Nip46ErrorFfi reason)  nip46,required TResult Function()  externalSignerRejected,required TResult Function( String groupIdHex)  groupSendQueueFull,required TResult Function( String groupIdHex)  groupUnrecoverableRepairRequired,required TResult Function( String details)  invalidSticker,required TResult Function()  stickerNotFound,required TResult Function( String details)  stickerNetwork,required TResult Function( String details)  stickerImport,required TResult Function()  stickerImportUnsupported,required TResult Function( String details)  invalidEmojiSet,required TResult Function()  emojiSetNotFound,required TResult Function( String details)  emojiSetNetwork,required TResult Function( String details)  emojiImageTooLarge,required TResult Function( String details)  emojiImageUnsupported,required TResult Function( String details)  emojiSetLimit,required TResult Function( String currentEventIdHex)  emojiSetChanged,required TResult Function()  emojiSetInstallCancelled,required TResult Function( String accountRef)  accountUnlinked,required TResult Function( String groupIdHex)  groupRecoveryUnsettled,required TResult Function( String groupIdHex)  groupRecoverySourceMismatch,required TResult Function( String details)  runtime,required TResult Function()  accountWorkerBusy,required TResult Function()  accountWorkerResponseTimedOut,required TResult Function()  chatWindowInvalidLimit,required TResult Function()  chatWindowStale,required TResult Function()  chatWindowAnchorOutside,required TResult Function()  chatWindowClosed,required TResult Function( String details)  chatWindowQuery,required TResult Function( ChatListQueryErrorFfi reason)  invalidChatListQuery,required TResult Function()  conversationWindowInvalidLimit,required TResult Function()  messageDraftRevisionConflict,required TResult Function()  conversationWindowStale,required TResult Function()  conversationWindowWrongGeneration,required TResult Function()  conversationWindowAnchorOutside,required TResult Function()  conversationWindowClosed,required TResult Function()  conversationWindowNotReady,required TResult Function()  conversationWindowTimedOut,required TResult Function()  conversationWindowInvalidTarget,required TResult Function( String details)  conversationWindowQuery,required TResult Function( String details)  conversationWindowPresentation,required TResult Function()  conversationWindowMessageNotRetained,required TResult Function( String details)  invalidAppComponent,required TResult Function()  reactionNotFound,required TResult Function()  incompatibleKeyPackage,required TResult Function()  relayCheckRunning,}) {final _that = this;
 switch (_that) {
 case MarmotKitError_UserBlocked():
 return userBlocked();case MarmotKitError_BlockListUnavailable():
@@ -11125,7 +11125,7 @@ return relayCheckRunning();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  userBlocked,TResult? Function()?  blockListUnavailable,TResult? Function()?  blockPublicationUncertain,TResult? Function()?  moderationReportingNotConfigured,TResult? Function( String details)?  invalidModerationReportConfig,TResult? Function()?  invalidReportedPublicKey,TResult? Function()?  cannotReportSelf,TResult? Function()?  moderationReportRateLimited,TResult? Function()?  invalidEditTarget,TResult? Function()?  consentRequired,TResult? Function()?  invalidProductAnalyticsConfiguration,TResult? Function()?  invalidProductObservation,TResult? Function( String account)?  duplicateIdentity,TResult? Function( String accountRef)?  unknownAccount,TResult? Function( String groupIdHex)?  unknownGroup,TResult? Function()?  groupInviteNotPending,TResult? Function( String groupIdHex)?  createdGroupProjectionUnavailable,TResult? Function( String groupIdHex)?  createdGroupMemberReportUnavailable,TResult? Function( BigInt maxGroups)?  invalidGroupMembershipPage,TResult? Function( BigInt maxAccounts)?  invalidCachedIdentityPage,TResult? Function( BigInt maxReferences)?  invalidPublicEventReferences,TResult? Function( String groupIdHex)?  groupHydrationPending,TResult? Function()?  directConversationIndexNotReady,TResult? Function()?  chatPresentationNotReady,TResult? Function( String details)?  invalidChatPin,TResult? Function( String details)?  invalidMessageDraft,TResult? Function( String details)?  invalidMediaReference,TResult? Function( BigInt sourceEpoch,  BigInt currentEpoch)?  mediaReferenceStaleEpoch,TResult? Function( BigInt sourceEpoch)?  mediaReferenceEpochUnsettled,TResult? Function( MediaAttachmentRejectionKindFfi kind,  String details)?  mediaAttachmentRejected,TResult? Function( String details)?  mediaUnfetchable,TResult? Function( String details)?  mediaDownloadFailed,TResult? Function( String details)?  invalidHex,TResult? Function( String details)?  invalidIdentity,TResult? Function( String details)?  invalidKeyPackageEvent,TResult? Function( String account,  MissingKeyPackageReasonFfi reason)?  missingKeyPackage,TResult? Function( String account)?  missingMemberInboxRoute,TResult? Function( String account)?  directoryLookupIncomplete,TResult? Function( String details)?  publish,TResult? Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)?  eventTooLarge,TResult? Function()?  noUsableRelay,TResult? Function()?  followListUnavailable,TResult? Function()?  followListTooLarge,TResult? Function()?  transportClosed,TResult? Function()?  runtimeBusy,TResult? Function()?  accountSessionBusy,TResult? Function()?  accountSetupRecoveryRequired,TResult? Function()?  accountSetupRetryRequired,TResult? Function()?  onboardingActionUnavailable,TResult? Function()?  onboardingRequired,TResult? Function()?  accountSetupResetNotApplicable,TResult? Function()?  accountSetupKeyPackageRecoveryAvailable,TResult? Function()?  runtimeStopping,TResult? Function()?  attachmentModeRequired,TResult? Function()?  attachmentAccountSignedOut,TResult? Function( String details)?  accountCatchUp,TResult? Function( String groupIdHex)?  notGroupAdmin,TResult? Function( String groupIdHex)?  adminCannotSelfRemove,TResult? Function( String groupIdHex)?  leaveAlreadyRequested,TResult? Function( String groupIdHex)?  leaveNotBlocked,TResult? Function( String groupIdHex)?  wouldRemoveLastAdmin,TResult? Function( String groupIdHex,  List<String> memberIdsHex)?  disbandingUnsupportedMembers,TResult? Function( String groupIdHex)?  disbandingNotEnabled,TResult? Function( String groupIdHex,  AccountDevicesActivationFfi reason)?  accountDevicesActivationRefused,TResult? Function( String groupIdHex)?  groupDisbanding,TResult? Function( String groupIdHex)?  groupRemoved,TResult? Function( String groupIdHex)?  groupCatchingUp,TResult? Function( String groupIdHex)?  groupCommitUndelivered,TResult? Function( String groupIdHex)?  groupCommitPending,TResult? Function( String groupIdHex,  String memberIdHex)?  memberNotInGroup,TResult? Function( String groupIdHex,  String memberIdHex)?  alreadyAdmin,TResult? Function( String groupIdHex,  String memberIdHex)?  notAdmin,TResult? Function( String details)?  storageBusy,TResult? Function( String details)?  storageClosed,TResult? Function( String details)?  storageFull,TResult? Function( String details)?  secretNotFound,TResult? Function( String details)?  keystoreUnavailable,TResult? Function()?  emptyPassphrase,TResult? Function( String details)?  encryptionFailed,TResult? Function( String details)?  io,TResult? Function( String account)?  externalSignerUnavailable,TResult? Function()?  externalSignerMismatch,TResult? Function( Nip46ErrorFfi reason)?  nip46,TResult? Function()?  externalSignerRejected,TResult? Function( String groupIdHex)?  groupSendQueueFull,TResult? Function( String groupIdHex)?  groupUnrecoverableRepairRequired,TResult? Function( String details)?  invalidSticker,TResult? Function()?  stickerNotFound,TResult? Function( String details)?  stickerNetwork,TResult? Function( String details)?  stickerImport,TResult? Function()?  stickerImportUnsupported,TResult? Function( String details)?  invalidEmojiSet,TResult? Function()?  emojiSetNotFound,TResult? Function( String details)?  emojiSetNetwork,TResult? Function( String details)?  emojiImageTooLarge,TResult? Function( String details)?  emojiImageUnsupported,TResult? Function( String details)?  emojiSetLimit,TResult? Function( String currentEventIdHex)?  emojiSetChanged,TResult? Function()?  emojiSetInstallCancelled,TResult? Function( String accountRef)?  accountUnlinked,TResult? Function( String groupIdHex)?  groupRecoveryUnsettled,TResult? Function( String groupIdHex)?  groupRecoverySourceMismatch,TResult? Function( String details)?  runtime,TResult? Function()?  accountWorkerBusy,TResult? Function()?  accountWorkerResponseTimedOut,TResult? Function()?  chatWindowInvalidLimit,TResult? Function()?  chatWindowStale,TResult? Function()?  chatWindowAnchorOutside,TResult? Function()?  chatWindowClosed,TResult? Function( String details)?  chatWindowQuery,TResult? Function( ChatListQueryErrorFfi reason)?  invalidChatListQuery,TResult? Function()?  conversationWindowInvalidLimit,TResult? Function()?  messageDraftRevisionConflict,TResult? Function()?  conversationWindowStale,TResult? Function()?  conversationWindowWrongGeneration,TResult? Function()?  conversationWindowAnchorOutside,TResult? Function()?  conversationWindowClosed,TResult? Function()?  conversationWindowNotReady,TResult? Function()?  conversationWindowTimedOut,TResult? Function()?  conversationWindowInvalidTarget,TResult? Function( String details)?  conversationWindowQuery,TResult? Function( String details)?  conversationWindowPresentation,TResult? Function()?  conversationWindowMessageNotRetained,TResult? Function( String details)?  invalidAppComponent,TResult? Function()?  reactionNotFound,TResult? Function()?  incompatibleKeyPackage,TResult? Function()?  relayCheckRunning,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  userBlocked,TResult? Function()?  blockListUnavailable,TResult? Function()?  blockPublicationUncertain,TResult? Function()?  moderationReportingNotConfigured,TResult? Function( String details)?  invalidModerationReportConfig,TResult? Function()?  invalidReportedPublicKey,TResult? Function()?  cannotReportSelf,TResult? Function()?  moderationReportRateLimited,TResult? Function()?  invalidEditTarget,TResult? Function()?  consentRequired,TResult? Function()?  invalidProductAnalyticsConfiguration,TResult? Function()?  invalidProductObservation,TResult? Function( String account)?  duplicateIdentity,TResult? Function( String accountRef)?  unknownAccount,TResult? Function( String groupIdHex)?  unknownGroup,TResult? Function()?  groupInviteNotPending,TResult? Function( String groupIdHex)?  createdGroupProjectionUnavailable,TResult? Function( String groupIdHex)?  createdGroupMemberReportUnavailable,TResult? Function( int maxGroups)?  invalidGroupMembershipPage,TResult? Function( int maxAccounts)?  invalidCachedIdentityPage,TResult? Function( int maxReferences)?  invalidPublicEventReferences,TResult? Function( String groupIdHex)?  groupHydrationPending,TResult? Function()?  directConversationIndexNotReady,TResult? Function()?  chatPresentationNotReady,TResult? Function( String details)?  invalidChatPin,TResult? Function( String details)?  invalidMessageDraft,TResult? Function( String details)?  invalidMediaReference,TResult? Function( int sourceEpoch,  int currentEpoch)?  mediaReferenceStaleEpoch,TResult? Function( int sourceEpoch)?  mediaReferenceEpochUnsettled,TResult? Function( MediaAttachmentRejectionKindFfi kind,  String details)?  mediaAttachmentRejected,TResult? Function( String details)?  mediaUnfetchable,TResult? Function( String details)?  mediaDownloadFailed,TResult? Function( String details)?  invalidHex,TResult? Function( String details)?  invalidIdentity,TResult? Function( String details)?  invalidKeyPackageEvent,TResult? Function( String account,  MissingKeyPackageReasonFfi reason)?  missingKeyPackage,TResult? Function( String account)?  missingMemberInboxRoute,TResult? Function( String account)?  directoryLookupIncomplete,TResult? Function( String details)?  publish,TResult? Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)?  eventTooLarge,TResult? Function()?  noUsableRelay,TResult? Function()?  followListUnavailable,TResult? Function()?  followListTooLarge,TResult? Function()?  transportClosed,TResult? Function()?  runtimeBusy,TResult? Function()?  accountSessionBusy,TResult? Function()?  accountSetupRecoveryRequired,TResult? Function()?  accountSetupRetryRequired,TResult? Function()?  onboardingActionUnavailable,TResult? Function()?  onboardingRequired,TResult? Function()?  accountSetupResetNotApplicable,TResult? Function()?  accountSetupKeyPackageRecoveryAvailable,TResult? Function()?  runtimeStopping,TResult? Function()?  attachmentModeRequired,TResult? Function()?  attachmentAccountSignedOut,TResult? Function( String details)?  accountCatchUp,TResult? Function( String groupIdHex)?  notGroupAdmin,TResult? Function( String groupIdHex)?  adminCannotSelfRemove,TResult? Function( String groupIdHex)?  leaveAlreadyRequested,TResult? Function( String groupIdHex)?  leaveNotBlocked,TResult? Function( String groupIdHex)?  wouldRemoveLastAdmin,TResult? Function( String groupIdHex,  List<String> memberIdsHex)?  disbandingUnsupportedMembers,TResult? Function( String groupIdHex)?  disbandingNotEnabled,TResult? Function( String groupIdHex,  AccountDevicesActivationFfi reason)?  accountDevicesActivationRefused,TResult? Function( String groupIdHex)?  groupDisbanding,TResult? Function( String groupIdHex)?  groupRemoved,TResult? Function( String groupIdHex)?  groupCatchingUp,TResult? Function( String groupIdHex)?  groupCommitUndelivered,TResult? Function( String groupIdHex)?  groupCommitPending,TResult? Function( String groupIdHex,  String memberIdHex)?  memberNotInGroup,TResult? Function( String groupIdHex,  String memberIdHex)?  alreadyAdmin,TResult? Function( String groupIdHex,  String memberIdHex)?  notAdmin,TResult? Function( String details)?  storageBusy,TResult? Function( String details)?  storageClosed,TResult? Function( String details)?  storageFull,TResult? Function( String details)?  secretNotFound,TResult? Function( String details)?  keystoreUnavailable,TResult? Function()?  emptyPassphrase,TResult? Function( String details)?  encryptionFailed,TResult? Function( String details)?  io,TResult? Function( String account)?  externalSignerUnavailable,TResult? Function()?  externalSignerMismatch,TResult? Function( Nip46ErrorFfi reason)?  nip46,TResult? Function()?  externalSignerRejected,TResult? Function( String groupIdHex)?  groupSendQueueFull,TResult? Function( String groupIdHex)?  groupUnrecoverableRepairRequired,TResult? Function( String details)?  invalidSticker,TResult? Function()?  stickerNotFound,TResult? Function( String details)?  stickerNetwork,TResult? Function( String details)?  stickerImport,TResult? Function()?  stickerImportUnsupported,TResult? Function( String details)?  invalidEmojiSet,TResult? Function()?  emojiSetNotFound,TResult? Function( String details)?  emojiSetNetwork,TResult? Function( String details)?  emojiImageTooLarge,TResult? Function( String details)?  emojiImageUnsupported,TResult? Function( String details)?  emojiSetLimit,TResult? Function( String currentEventIdHex)?  emojiSetChanged,TResult? Function()?  emojiSetInstallCancelled,TResult? Function( String accountRef)?  accountUnlinked,TResult? Function( String groupIdHex)?  groupRecoveryUnsettled,TResult? Function( String groupIdHex)?  groupRecoverySourceMismatch,TResult? Function( String details)?  runtime,TResult? Function()?  accountWorkerBusy,TResult? Function()?  accountWorkerResponseTimedOut,TResult? Function()?  chatWindowInvalidLimit,TResult? Function()?  chatWindowStale,TResult? Function()?  chatWindowAnchorOutside,TResult? Function()?  chatWindowClosed,TResult? Function( String details)?  chatWindowQuery,TResult? Function( ChatListQueryErrorFfi reason)?  invalidChatListQuery,TResult? Function()?  conversationWindowInvalidLimit,TResult? Function()?  messageDraftRevisionConflict,TResult? Function()?  conversationWindowStale,TResult? Function()?  conversationWindowWrongGeneration,TResult? Function()?  conversationWindowAnchorOutside,TResult? Function()?  conversationWindowClosed,TResult? Function()?  conversationWindowNotReady,TResult? Function()?  conversationWindowTimedOut,TResult? Function()?  conversationWindowInvalidTarget,TResult? Function( String details)?  conversationWindowQuery,TResult? Function( String details)?  conversationWindowPresentation,TResult? Function()?  conversationWindowMessageNotRetained,TResult? Function( String details)?  invalidAppComponent,TResult? Function()?  reactionNotFound,TResult? Function()?  incompatibleKeyPackage,TResult? Function()?  relayCheckRunning,}) {final _that = this;
 switch (_that) {
 case MarmotKitError_UserBlocked() when userBlocked != null:
 return userBlocked();case MarmotKitError_BlockListUnavailable() when blockListUnavailable != null:
@@ -12049,7 +12049,7 @@ class MarmotKitError_InvalidGroupMembershipPage extends MarmotKitError {
   const MarmotKitError_InvalidGroupMembershipPage({required this.maxGroups}): super._();
   
 
- final  BigInt maxGroups;
+ final  int maxGroups;
 
 /// Create a copy of MarmotKitError
 /// with the given fields replaced by the non-null parameter values.
@@ -12081,7 +12081,7 @@ abstract mixin class $MarmotKitError_InvalidGroupMembershipPageCopyWith<$Res> im
   factory $MarmotKitError_InvalidGroupMembershipPageCopyWith(MarmotKitError_InvalidGroupMembershipPage value, $Res Function(MarmotKitError_InvalidGroupMembershipPage) _then) = _$MarmotKitError_InvalidGroupMembershipPageCopyWithImpl;
 @useResult
 $Res call({
- BigInt maxGroups
+ int maxGroups
 });
 
 
@@ -12101,7 +12101,7 @@ class _$MarmotKitError_InvalidGroupMembershipPageCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? maxGroups = null,}) {
   return _then(MarmotKitError_InvalidGroupMembershipPage(
 maxGroups: null == maxGroups ? _self.maxGroups : maxGroups // ignore: cast_nullable_to_non_nullable
-as BigInt,
+as int,
   ));
 }
 
@@ -12115,7 +12115,7 @@ class MarmotKitError_InvalidCachedIdentityPage extends MarmotKitError {
   const MarmotKitError_InvalidCachedIdentityPage({required this.maxAccounts}): super._();
   
 
- final  BigInt maxAccounts;
+ final  int maxAccounts;
 
 /// Create a copy of MarmotKitError
 /// with the given fields replaced by the non-null parameter values.
@@ -12147,7 +12147,7 @@ abstract mixin class $MarmotKitError_InvalidCachedIdentityPageCopyWith<$Res> imp
   factory $MarmotKitError_InvalidCachedIdentityPageCopyWith(MarmotKitError_InvalidCachedIdentityPage value, $Res Function(MarmotKitError_InvalidCachedIdentityPage) _then) = _$MarmotKitError_InvalidCachedIdentityPageCopyWithImpl;
 @useResult
 $Res call({
- BigInt maxAccounts
+ int maxAccounts
 });
 
 
@@ -12167,7 +12167,7 @@ class _$MarmotKitError_InvalidCachedIdentityPageCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? maxAccounts = null,}) {
   return _then(MarmotKitError_InvalidCachedIdentityPage(
 maxAccounts: null == maxAccounts ? _self.maxAccounts : maxAccounts // ignore: cast_nullable_to_non_nullable
-as BigInt,
+as int,
   ));
 }
 
@@ -12181,7 +12181,7 @@ class MarmotKitError_InvalidPublicEventReferences extends MarmotKitError {
   const MarmotKitError_InvalidPublicEventReferences({required this.maxReferences}): super._();
   
 
- final  BigInt maxReferences;
+ final  int maxReferences;
 
 /// Create a copy of MarmotKitError
 /// with the given fields replaced by the non-null parameter values.
@@ -12213,7 +12213,7 @@ abstract mixin class $MarmotKitError_InvalidPublicEventReferencesCopyWith<$Res> 
   factory $MarmotKitError_InvalidPublicEventReferencesCopyWith(MarmotKitError_InvalidPublicEventReferences value, $Res Function(MarmotKitError_InvalidPublicEventReferences) _then) = _$MarmotKitError_InvalidPublicEventReferencesCopyWithImpl;
 @useResult
 $Res call({
- BigInt maxReferences
+ int maxReferences
 });
 
 
@@ -12233,7 +12233,7 @@ class _$MarmotKitError_InvalidPublicEventReferencesCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? maxReferences = null,}) {
   return _then(MarmotKitError_InvalidPublicEventReferences(
 maxReferences: null == maxReferences ? _self.maxReferences : maxReferences // ignore: cast_nullable_to_non_nullable
-as BigInt,
+as int,
   ));
 }
 
@@ -12575,8 +12575,8 @@ class MarmotKitError_MediaReferenceStaleEpoch extends MarmotKitError {
   const MarmotKitError_MediaReferenceStaleEpoch({required this.sourceEpoch, required this.currentEpoch}): super._();
   
 
- final  BigInt sourceEpoch;
- final  BigInt currentEpoch;
+ final  int sourceEpoch;
+ final  int currentEpoch;
 
 /// Create a copy of MarmotKitError
 /// with the given fields replaced by the non-null parameter values.
@@ -12608,7 +12608,7 @@ abstract mixin class $MarmotKitError_MediaReferenceStaleEpochCopyWith<$Res> impl
   factory $MarmotKitError_MediaReferenceStaleEpochCopyWith(MarmotKitError_MediaReferenceStaleEpoch value, $Res Function(MarmotKitError_MediaReferenceStaleEpoch) _then) = _$MarmotKitError_MediaReferenceStaleEpochCopyWithImpl;
 @useResult
 $Res call({
- BigInt sourceEpoch, BigInt currentEpoch
+ int sourceEpoch, int currentEpoch
 });
 
 
@@ -12628,8 +12628,8 @@ class _$MarmotKitError_MediaReferenceStaleEpochCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? sourceEpoch = null,Object? currentEpoch = null,}) {
   return _then(MarmotKitError_MediaReferenceStaleEpoch(
 sourceEpoch: null == sourceEpoch ? _self.sourceEpoch : sourceEpoch // ignore: cast_nullable_to_non_nullable
-as BigInt,currentEpoch: null == currentEpoch ? _self.currentEpoch : currentEpoch // ignore: cast_nullable_to_non_nullable
-as BigInt,
+as int,currentEpoch: null == currentEpoch ? _self.currentEpoch : currentEpoch // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
@@ -12643,7 +12643,7 @@ class MarmotKitError_MediaReferenceEpochUnsettled extends MarmotKitError {
   const MarmotKitError_MediaReferenceEpochUnsettled({required this.sourceEpoch}): super._();
   
 
- final  BigInt sourceEpoch;
+ final  int sourceEpoch;
 
 /// Create a copy of MarmotKitError
 /// with the given fields replaced by the non-null parameter values.
@@ -12675,7 +12675,7 @@ abstract mixin class $MarmotKitError_MediaReferenceEpochUnsettledCopyWith<$Res> 
   factory $MarmotKitError_MediaReferenceEpochUnsettledCopyWith(MarmotKitError_MediaReferenceEpochUnsettled value, $Res Function(MarmotKitError_MediaReferenceEpochUnsettled) _then) = _$MarmotKitError_MediaReferenceEpochUnsettledCopyWithImpl;
 @useResult
 $Res call({
- BigInt sourceEpoch
+ int sourceEpoch
 });
 
 
@@ -12695,7 +12695,7 @@ class _$MarmotKitError_MediaReferenceEpochUnsettledCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? sourceEpoch = null,}) {
   return _then(MarmotKitError_MediaReferenceEpochUnsettled(
 sourceEpoch: null == sourceEpoch ? _self.sourceEpoch : sourceEpoch // ignore: cast_nullable_to_non_nullable
-as BigInt,
+as int,
   ));
 }
 
@@ -19301,7 +19301,7 @@ return unavailableConversation(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String text)?  literal,TResult Function( BigInt? memberCount)?  unnamedGroup,TResult Function()?  unavailableConversation,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String text)?  literal,TResult Function( int? memberCount)?  unnamedGroup,TResult Function()?  unavailableConversation,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case PresentationTextFfi_Literal() when literal != null:
 return literal(_that.text);case PresentationTextFfi_UnnamedGroup() when unnamedGroup != null:
@@ -19324,7 +19324,7 @@ return unavailableConversation();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String text)  literal,required TResult Function( BigInt? memberCount)  unnamedGroup,required TResult Function()  unavailableConversation,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String text)  literal,required TResult Function( int? memberCount)  unnamedGroup,required TResult Function()  unavailableConversation,}) {final _that = this;
 switch (_that) {
 case PresentationTextFfi_Literal():
 return literal(_that.text);case PresentationTextFfi_UnnamedGroup():
@@ -19343,7 +19343,7 @@ return unavailableConversation();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String text)?  literal,TResult? Function( BigInt? memberCount)?  unnamedGroup,TResult? Function()?  unavailableConversation,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String text)?  literal,TResult? Function( int? memberCount)?  unnamedGroup,TResult? Function()?  unavailableConversation,}) {final _that = this;
 switch (_that) {
 case PresentationTextFfi_Literal() when literal != null:
 return literal(_that.text);case PresentationTextFfi_UnnamedGroup() when unnamedGroup != null:
@@ -19429,7 +19429,7 @@ class PresentationTextFfi_UnnamedGroup extends PresentationTextFfi {
   const PresentationTextFfi_UnnamedGroup({this.memberCount}): super._();
   
 
- final  BigInt? memberCount;
+ final  int? memberCount;
 
 /// Create a copy of PresentationTextFfi
 /// with the given fields replaced by the non-null parameter values.
@@ -19461,7 +19461,7 @@ abstract mixin class $PresentationTextFfi_UnnamedGroupCopyWith<$Res> implements 
   factory $PresentationTextFfi_UnnamedGroupCopyWith(PresentationTextFfi_UnnamedGroup value, $Res Function(PresentationTextFfi_UnnamedGroup) _then) = _$PresentationTextFfi_UnnamedGroupCopyWithImpl;
 @useResult
 $Res call({
- BigInt? memberCount
+ int? memberCount
 });
 
 
@@ -19481,7 +19481,7 @@ class _$PresentationTextFfi_UnnamedGroupCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? memberCount = freezed,}) {
   return _then(PresentationTextFfi_UnnamedGroup(
 memberCount: freezed == memberCount ? _self.memberCount : memberCount // ignore: cast_nullable_to_non_nullable
-as BigInt?,
+as int?,
   ));
 }
 

@@ -7,7 +7,7 @@ edition = "2024"
 crate-type = ["cdylib", "staticlib"]
 
 [dependencies]
-flutter_rust_bridge = "=2.12.0"
+flutter_rust_bridge = "=2.13.0"
 # thread-pool: api/executor.rs polls upstream futures outside any Tokio runtime.
 futures = { version = "0.3", features = ["thread-pool"] }
 futures-timer = "3"
