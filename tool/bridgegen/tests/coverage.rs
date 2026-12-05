@@ -1,4 +1,4 @@
-use bridgegen::coverage::compare;
+use bridgegen::coverage::{compare, count_dart_symbols};
 use bridgegen::load::Surface;
 use uniffi_meta::{ConstructorMetadata, FnMetadata, MethodMetadata, TraitMethodMetadata};
 
@@ -77,4 +77,11 @@ fn surface_extra_name_fails_naming_it() {
         e.contains("Marmot::renamed") && e.contains("Marmot::list_accounts"),
         "{e}"
     );
+}
+
+#[test]
+fn dart_symbol_count_includes_sync_and_async_functions() {
+    let src = "import 'x.dart';\n\nint syncFn() => 1;\nFuture<int> asyncFn() => x;\nStream<int> streamFn() => x;\nMarmotDeploymentFfi sync2({\n  required int a,\n}) => y;\ntypedef F = void Function();\nfinal x = foo(1);\nclass A {\n  int member() => 1;\n  Future<void> m() => x;\n}\nextension E on A {}\n";
+    // 4 functions + class + extension; not the import, typedef, final, or members.
+    assert_eq!(count_dart_symbols(src), 6);
 }

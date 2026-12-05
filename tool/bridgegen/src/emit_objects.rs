@@ -9,6 +9,20 @@ use std::fmt::Write;
 use uniffi_meta::{FnParamMetadata, MethodMetadata, ObjectImpl, Type};
 
 /// Subscription receive methods: they also end when the handle's `cancel()` is called.
+/// Upstream's pure free functions and no-arg handle constructors, run on the calling thread. The
+/// generator can't see "touches storage", so each name here was checked against upstream's source.
+const SYNC_FUNCTIONS: [&str; 5] = [
+    "marmot_deployment_neutral",
+    "marmot_deployment_white_noise",
+    "max_file_media_ciphertext_bytes",
+    "parse_media_imeta_tag",
+    "verify_public_nostr_event_json",
+];
+const SYNC_CONSTRUCTORS: [&str; 2] = [
+    "EmojiSetInstallControlFfi.new",
+    "MediaFileTransferControlFfi.new",
+];
+
 const RECEIVE: [&str; 2] = ["next", "next_update"];
 
 /// `Marmot.open(...)`, the entry point: a real static on the generated Dart class (an extension's
@@ -377,9 +391,12 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
                 if c.throws.is_some() { "?" } else { "" }
             );
             docs(&mut o, "    ", &c.docstring);
-            // A no-arg `new` on a handle only builds an empty control object: no runtime, storage or
-            // callback. Marmot's constructors open storage, so they stay async.
+            // Marmot's constructors open storage, so they stay async; a no-arg `new` on any other
+            // handle must be on the list.
             if x.name != "Marmot" && c.name == "new" && c.inputs.is_empty() {
+                if !SYNC_CONSTRUCTORS.contains(&at.as_str()) {
+                    bail!("no-arg constructor `{at}` would become sync: check upstream that it touches no runtime, storage or callback, then add it to SYNC_CONSTRUCTORS, or make it async by hand");
+                }
                 o.push_str("    #[frb(sync)]\n");
             }
             if x.name == "Marmot" {
@@ -432,9 +449,12 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
         writeln!(f).unwrap();
         docs(&mut f, "", &x.docstring);
         name_attr(&mut f, "", at, at, &mut renamed);
-        // Upstream's free functions are non-async and take no receiver; with no callback they
-        // touch no runtime or storage, so they run on the calling thread.
+        // Async free functions bailed above; one without a callback can still block, so it must be
+        // on the list.
         if !has_callback(&x.inputs) {
+            if !SYNC_FUNCTIONS.contains(&at.as_str()) {
+                bail!("free function `{at}` would become sync: check upstream that it touches no runtime, storage or callback, then add it to SYNC_FUNCTIONS, or leave it async");
+            }
             f.push_str("#[frb(sync)]\n");
         }
         writeln!(f, "pub fn {at}({}){ret} {{", decls.join(", ")).unwrap();

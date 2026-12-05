@@ -381,9 +381,13 @@ fn function(name: &str, is_async: bool, inputs: Vec<FnParamMetadata>) -> uniffi_
 #[test]
 fn free_function_without_callback_is_sync() {
     let (mut s, rules) = fixture();
-    s.functions.push(function("max_bytes", false, vec![]));
+    s.functions
+        .push(function("max_file_media_ciphertext_bytes", false, vec![]));
     let f = emitted(&s, &rules, "functions.rs");
-    assert!(f.contains("#[frb(sync)]\npub fn max_bytes() -> u64"), "{f}");
+    assert!(
+        f.contains("#[frb(sync)]\npub fn max_file_media_ciphertext_bytes() -> u64"),
+        "{f}"
+    );
 }
 
 #[test]
@@ -408,7 +412,8 @@ fn free_function_with_callback_param_stays_async() {
 
 #[test]
 fn no_arg_new_on_a_handle_is_sync_but_not_marmot_or_args() {
-    let (mut s, rules) = fixture();
+    let (mut s, mut rules) = fixture();
+    rules.insert("MediaFileTransferControlFfi".into(), TypeRule::Opaque);
     let ctor = |owner: &str, name: &str, inputs: Vec<FnParamMetadata>| ConstructorMetadata {
         module_path: M.into(),
         self_name: owner.into(),
@@ -419,8 +424,10 @@ fn no_arg_new_on_a_handle_is_sync_but_not_marmot_or_args() {
         checksum: None,
         docstring: None,
     };
+    s.objects
+        .push(object("MediaFileTransferControlFfi", ObjectImpl::Struct));
     s.constructors
-        .push(ctor("EventsSubscription", "new", vec![]));
+        .push(ctor("MediaFileTransferControlFfi", "new", vec![]));
     s.constructors.push(ctor("Marmot", "new", vec![]));
     s.constructors.push(ctor(
         "EventsSubscription",
@@ -429,11 +436,42 @@ fn no_arg_new_on_a_handle_is_sync_but_not_marmot_or_args() {
     ));
     let o = emitted(&s, &rules, "objects.rs");
     assert!(
-        o.contains("#[frb(sync)]\n    pub fn new() -> EventsSubscription"),
+        o.contains("#[frb(sync)]\n    pub fn new() -> MediaFileTransferControlFfi"),
         "{o}"
     );
     assert!(o.contains("\n    pub fn new() -> Marmot"), "{o}");
     assert!(o.contains("\n    pub fn new_with(x: String)"), "{o}");
     // Subscription cancel() plus the one constructor.
     assert_eq!(o.matches("#[frb(sync)]").count(), 2, "{o}");
+}
+
+#[test]
+fn unlisted_sync_candidate_fails_generation() {
+    let (mut s, rules) = fixture();
+    s.functions
+        .push(function("read_the_database", false, vec![]));
+    let e = format!("{:#}", emit(&s, &rules, "v0.20.0").err().unwrap());
+    assert!(
+        e.contains("read_the_database")
+            && e.contains("check upstream")
+            && e.contains("SYNC_FUNCTIONS"),
+        "{e}"
+    );
+
+    let (mut s, rules) = fixture();
+    s.constructors.push(ConstructorMetadata {
+        module_path: M.into(),
+        self_name: "EventsSubscription".into(),
+        name: "new".into(),
+        is_async: false,
+        inputs: vec![],
+        throws: None,
+        checksum: None,
+        docstring: None,
+    });
+    let e = format!("{:#}", emit(&s, &rules, "v0.20.0").err().unwrap());
+    assert!(
+        e.contains("EventsSubscription.new") && e.contains("SYNC_CONSTRUCTORS"),
+        "{e}"
+    );
 }

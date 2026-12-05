@@ -91,9 +91,9 @@ pub fn report(
     o
 }
 
-/// Top-level declarations in generated Dart source: classes, enums, extensions, and async/stream functions.
+/// Top-level declarations in generated Dart source: classes, enums, extensions, mixins, and functions (sync or async).
 pub fn count_dart_symbols(src: &str) -> usize {
-    const DECLS: [&str; 9] = [
+    const DECLS: [&str; 7] = [
         "class ",
         "abstract class ",
         "sealed class ",
@@ -101,10 +101,24 @@ pub fn count_dart_symbols(src: &str) -> usize {
         "enum ",
         "extension ",
         "mixin ",
-        "Future<",
-        "Stream<",
     ];
     src.lines()
-        .filter(|l| DECLS.iter().any(|d| l.starts_with(d)))
+        .filter(|l| DECLS.iter().any(|d| l.starts_with(d)) || is_function(l))
         .count()
+}
+
+/// A column-0 line shaped `Type name(`: a return type, a name, then the parameter list, with no
+/// `=` before it (so not a `final x = f(` or a typedef).
+fn is_function(l: &str) -> bool {
+    let Some(head) = l.split('(').next().filter(|h| h.len() < l.len()) else {
+        return false;
+    };
+    l.starts_with(|c: char| c.is_ascii_alphabetic())
+        && !head.contains(['=', ';'])
+        && ![
+            "import ", "export ", "part ", "typedef ", "return ", "final ", "const ", "var ",
+        ]
+        .iter()
+        .any(|k| l.starts_with(k))
+        && head.trim_end().contains(' ')
 }

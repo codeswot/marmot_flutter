@@ -21,7 +21,7 @@ Upstream: `marmot-uniffi` v0.20.0
 
 | File | Count |
 | --- | --- |
-| functions.dart | 0 |
+| functions.dart | 5 |
 | objects.dart | 29 |
 | types.dart | 437 |
 | watch.g.dart | 18 |

@@ -8,6 +8,7 @@ Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.13
 - **Breaking:** 0.0.x groups and databases don't carry over; users re-import their nsec. Stay on `marmot_dart: 0.0.8` (the old name) if you can't migrate yet.
 - Entry point is `Marmot.open`; call `await RustLib.init()` first.
 - **Breaking:** every upstream `u64`/`i64` is a Dart `int` (was `BigInt`).
+- Upstream's pure functions are synchronous: `marmotDeploymentNeutral()`, `marmotDeploymentWhiteNoise()`, `maxFileMediaCiphertextBytes()`, `parseMediaImetaTag(...)`, `verifyPublicNostrEventJson(...)`, and the `MediaFileTransferControlFfi()` and `EmojiSetInstallControlFfi()` constructors. Everything that can touch storage, the runtime or a callback stays `async`.
 - Web builds of apps that import the package no longer compile; web isn't a supported platform.
 - New `watchX` stream helper for every `subscribeX`, and `watch()` on every subscription.
 - Keys live in the OS keychain by default (Secret Service on Linux), or in your own `MarmotSecretStore`. External signers are supported.
