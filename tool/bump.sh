@@ -4,7 +4,7 @@
 #   tool/bump.sh <tag> [--pin-only]
 # --pin-only stops after rewriting the pin files (CI then installs the new Rust and Odin from
 # MARMOT_VERSION and runs the full script again, which finds the pin files already current).
-# Needs network, git, just, ODIN (for generate/test) and flutter_rust_bridge_codegen@2.13.0.
+# Needs network, git, just, ODIN (for generate/test), flutter_rust_bridge_codegen@2.13.0 and cargo-about 0.9.3.
 # Optional env: BUMP_LOG (append command output), BUMP_SUMMARY (write the markdown summary there).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -103,6 +103,8 @@ echo "pin files rewritten for $tag ($commit)"
 
 step "check-pin" just check-pin
 step "generate" just generate
+# after generate: the build has settled rust/Cargo.lock
+step "licences" cargo about generate --manifest-path rust/Cargo.toml -c tool/about/about.toml tool/about/about.hbs -o THIRD_PARTY_LICENSES.md
 step "coverage" just coverage
 step "test-bridgegen" just test-bridgegen
 step "test" just test
