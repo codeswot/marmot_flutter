@@ -165,7 +165,8 @@ void main() {
     expect(details, isNot(contains('MarmotKitError')));
   }, timeout: const Timeout(Duration(minutes: 2)));
 
-  // Upstream folds any other variant into an opaque store failure, keeping its message.
+  // The adapter passes the variant on intact; upstream then folds every variant but SecretNotFound
+  // and KeystoreUnavailable into KeystoreUnavailable, keeping its message (secret_store.rs:122-131).
   test('other_marmot_error_reaches_upstream_unchanged', () async {
     final error = await revealWhenLoadThrows(
       const MarmotKitError.runtime(details: 'disk on fire'),

@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:marmot_flutter/marmot_flutter.dart';
 import 'mapstore.dart';
 
-Future<MarmotOptions> options() async => MarmotOptions(
+MarmotOptions options() => MarmotOptions(
   relayPolicy: RelayPolicyFfi.allowLoopback,
   deployment: marmotDeploymentNeutral(),
 );
@@ -66,13 +66,13 @@ void main() {
     final a = await Marmot.newWithConfiguration(
       rootPath: root.path,
       relayUrls: const [],
-      options: await options(),
+      options: options(),
     );
     await expectLater(
       Marmot.newWithConfiguration(
         rootPath: root.path,
         relayUrls: const [],
-        options: await options(),
+        options: options(),
       ),
       throwsA(const MarmotKitError.runtimeBusy()),
     );
@@ -84,7 +84,7 @@ void main() {
     final a = await Marmot.newWithConfiguration(
       rootPath: root.path,
       relayUrls: const [],
-      options: await options(),
+      options: options(),
     );
     await expectLater(
       Marmot.newWithCursorPersistence(
@@ -112,7 +112,7 @@ void main() {
     final m = await Marmot.newWithConfiguration(
       rootPath: path,
       relayUrls: const [],
-      options: await options(),
+      options: options(),
     ).timeout(const Duration(seconds: 10));
     expect(await m.storageIsClosed(), isFalse);
     await m.shutdownAndClose();
@@ -125,7 +125,7 @@ void main() {
       () async => Marmot.newWithConfiguration(
         rootPath: path,
         relayUrls: [relay],
-        options: await options(),
+        options: options(),
       ),
     );
     final store = MapStore();
@@ -156,14 +156,14 @@ void main() {
     final a = await Marmot.newWithConfiguration(
       rootPath: root.path,
       relayUrls: const [],
-      options: await options(),
+      options: options(),
     );
     await a.shutdownAndClose();
     expect(await a.storageIsClosed(), isTrue);
     final b = await Marmot.newWithConfiguration(
       rootPath: root.path,
       relayUrls: const [],
-      options: await options(),
+      options: options(),
     );
     expect(await b.storageIsClosed(), isFalse);
     await b.shutdownAndClose();
@@ -173,14 +173,14 @@ void main() {
     final a = await Marmot.newWithConfiguration(
       rootPath: root.path,
       relayUrls: const [],
-      options: await options(),
+      options: options(),
     );
     await a.shutdown();
     a.dispose();
     final b = await Marmot.newWithConfiguration(
       rootPath: root.path,
       relayUrls: const [],
-      options: await options(),
+      options: options(),
     );
     expect(await b.storageIsClosed(), isFalse);
     await b.shutdownAndClose();
@@ -192,20 +192,20 @@ void main() {
       () async => Marmot.newWithConfiguration(
         rootPath: path,
         relayUrls: [relay],
-        options: await options(),
+        options: options(),
       ),
     );
     final m = await Marmot.newWithConfiguration(
       rootPath: path,
       relayUrls: const [],
-      options: await options(),
+      options: options(),
     ).timeout(const Duration(seconds: 10));
     await m.listAccounts();
     await m.shutdownAndClose();
   }, timeout: const Timeout(Duration(minutes: 1)));
 
   test('open_without_rustlib_init_is_a_clear_error', () async {
-    final opts = await options();
+    final opts = options();
     final path = root.path;
     // A fresh isolate has not run RustLib.init.
     await expectLater(
