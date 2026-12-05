@@ -1,8 +1,9 @@
-name: marmot_dart
+name: marmot_flutter
 description: "End-to-end encrypted group messaging for Flutter, built on the Marmot protocol (MLS over Nostr) via MDK."
-version: 0.0.8
-homepage: https://github.com/codeswot/marmot_dart
-repository: https://github.com/codeswot/marmot_dart
+version: 1.0.0
+homepage: https://github.com/codeswot/marmot_flutter
+repository: https://github.com/codeswot/marmot_flutter
+issue_tracker: https://github.com/codeswot/marmot_flutter/issues
 topics:
   - nostr
   - mls
@@ -12,32 +13,34 @@ topics:
 
 environment:
   sdk: ^3.12.0
-  flutter: ">=3.3.0"
+  flutter: ">=3.47.8"
 
 dependencies:
   flutter:
     sdk: flutter
-  flutter_rust_bridge: ^2.12.0
+  flutter_rust_bridge: 2.12.0
   freezed_annotation: ^3.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  integration_test:
-    sdk: flutter
   freezed: ^3.2.5
   build_runner: ^2.15.0
+  integration_test:
+    sdk: flutter
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
 # This is an FFI plugin: the Rust layer is compiled and linked by cargokit
-# through flutter_rust_bridge. There is no hand-written platform-native code.
+# through flutter_rust_bridge. Android adds one small Kotlin class (keyring Context hook).
 flutter:
   plugin:
     platforms:
       android:
         ffiPlugin: true
+        package: com.codeswot.marmot_flutter
+        pluginClass: MarmotFlutterPlugin
       ios:
         ffiPlugin: true
       linux:

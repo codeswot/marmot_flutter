@@ -1,8 +1,11 @@
-pub mod error;
-pub mod groups;
-pub mod identity;
-pub mod init;
-pub mod key_packages;
-#[cfg(feature = "mip04")]
-pub mod media;
-pub mod messages;
+pub mod callbacks;
+pub mod runtime;
+pub mod generated;
+pub mod executor;
+pub mod android;
+use flutter_rust_bridge::frb;
+
+#[frb(init)]
+pub fn init_app() {
+    flutter_rust_bridge::setup_default_user_utils();
+}

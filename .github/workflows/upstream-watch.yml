@@ -1,0 +1,173 @@
+name: Upstream watch
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Upstream tag to bump to (default is the latest non-prerelease v* release of marmot-protocol/mdk)
+        required: false
+
+# PRs opened with GITHUB_TOKEN do not trigger other workflows, so ci.yml does not run on the bump PR;
+# the bump job runs the pin check, generate, bridgegen tests and host tests itself and the PR body reports them.
+# For ci.yml on the PR too, push with a PAT or GitHub App token secret instead of GITHUB_TOKEN.
+#
+# Two jobs: `bump` runs cargo, build.rs and bump.sh with a read-only token and hands the result over as an
+# artifact; `pr` holds the write-scoped token and never runs cargo or bump.sh.
+permissions:
+  contents: read
+
+env:
+  RUST_MIN_STACK: "4194304"
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    outputs:
+      todo: ${{ steps.tag.outputs.todo }}
+      old: ${{ steps.tag.outputs.old }}
+      new: ${{ steps.tag.outputs.new }}
+      outcome: ${{ steps.bump.outcome }}
+      sha: ${{ steps.tag.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Resolve target tag
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          # releases also include marmotkit-v*, marmotc-v*, wn-agent-v*: only plain v* are the crate releases
+          new=${INPUT_TAG:-$(gh release list -R marmot-protocol/mdk --exclude-pre-releases --limit 100 --json tagName -q '.[].tagName' | grep '^v' | sort -V | tail -n1)}
+          [ -n "$new" ] || { echo "no upstream release found" >&2; exit 1; }
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          old=$(sed -n 's/^tag=//p' MARMOT_VERSION)
+          echo "old=$old" >> "$GITHUB_OUTPUT"
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+          if [ "$new" = "$old" ]; then
+            echo "already current ($old)"; echo "todo=false" >> "$GITHUB_OUTPUT"
+          elif [ -n "$(git ls-remote --heads origin "bump/marmot-$new")" ]; then
+            # an open PR, a closed-unmerged PR or a leftover branch: do not fight it, delete the branch to retry
+            echo "::notice::branch bump/marmot-$new already exists, skipping $new (delete the branch to retry)"; echo "todo=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "todo=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: System packages
+        if: steps.tag.outputs.todo == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config
+      - uses: subosito/flutter-action@v2
+        if: steps.tag.outputs.todo == 'true'
+        with:
+          channel: stable
+      - uses: taiki-e/install-action@v2
+        if: steps.tag.outputs.todo == 'true'
+        with:
+          tool: just
+      - run: cargo install flutter_rust_bridge_codegen --version 2.12.0 --locked
+        if: steps.tag.outputs.todo == 'true'
+      # The new tag may need a newer Rust or Odin than the current pin: rewrite the pin files first,
+      # install the toolchain from the rewritten MARMOT_VERSION, then run the full bump.
+      - name: Rewrite pin files
+        if: steps.tag.outputs.todo == 'true'
+        env:
+          NEW: ${{ steps.tag.outputs.new }}
+        run: |
+          bash tool/bump.sh "$NEW" --pin-only || { echo "::error::cannot pin upstream $NEW (see log above): tag missing, files missing upstream, or an unparsable pin"; exit 1; }
+      - name: Rust from the new pin
+        if: steps.tag.outputs.todo == 'true'
+        run: |
+          rust=$(sed -n 's/^rust=//p' MARMOT_VERSION)
+          rustup toolchain install "$rust" --profile minimal -c llvm-tools-preview -c rustfmt
+          rustup default "$rust"
+      - uses: ./.github/actions/setup-odin
+        if: steps.tag.outputs.todo == 'true'
+      - run: flutter pub get
+        if: steps.tag.outputs.todo == 'true'
+      - name: Bump
+        id: bump
+        if: steps.tag.outputs.todo == 'true'
+        continue-on-error: true
+        env:
+          NEW: ${{ steps.tag.outputs.new }}
+        run: BUMP_LOG="$RUNNER_TEMP/bump.log" BUMP_SUMMARY="$RUNNER_TEMP/summary.md" bash tool/bump.sh "$NEW"
+      - name: Package result
+        if: steps.tag.outputs.todo == 'true'
+        env:
+          NEW: ${{ steps.tag.outputs.new }}
+          OUTCOME: ${{ steps.bump.outcome }}
+        run: |
+          out="$RUNNER_TEMP/result"; mkdir -p "$out"
+          git add -A
+          git diff --cached --binary > "$out/changes.patch"
+          cp "$RUNNER_TEMP/summary.md" "$out/summary.md" 2>/dev/null || echo "bump produced no summary" > "$out/summary.md"
+          tail -n 80 "$RUNNER_TEMP/bump.log" > "$out/log-tail.txt" 2>/dev/null || true
+          if [ ! -s "$out/changes.patch" ]; then
+            echo "::error::bump to $NEW ($OUTCOME) changed no files, nothing to open a PR for"; cat "$out/log-tail.txt"; exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.tag.outputs.todo == 'true'
+        with:
+          name: bump-result
+          path: ${{ runner.temp }}/result
+
+  pr:
+    needs: bump
+    if: needs.bump.outputs.todo == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.bump.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: bump-result
+          path: ${{ runner.temp }}/result
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+          OLD: ${{ needs.bump.outputs.old }}
+          NEW: ${{ needs.bump.outputs.new }}
+          OUTCOME: ${{ needs.bump.outputs.outcome }}
+        run: |
+          res="$RUNNER_TEMP/result"
+          branch="bump/marmot-$NEW"
+          version=${NEW#v}
+          if gh api "repos/marmot-protocol/mdk/contents/docs/integration/$version.md?ref=$NEW" >/dev/null 2>&1; then
+            docs_line="Integration notes: https://github.com/marmot-protocol/mdk/blob/$NEW/docs/integration/$version.md"
+          else
+            docs_line="No integration notes at $NEW (docs/integration/$version.md does not exist)."
+          fi
+          {
+            echo "Bump upstream Marmot: \`$OLD\` -> \`$NEW\`"
+            echo
+            echo "$docs_line"
+            echo
+            cat "$res/summary.md"
+            if [ "$OUTCOME" != success ]; then
+              echo
+              echo "### Failing log (tail)"
+              echo '```'; cat "$res/log-tail.txt"; echo '```'
+            fi
+          } > "$RUNNER_TEMP/body.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git apply --index "$res/changes.patch"
+          git commit -m "chore: bump upstream Marmot to $NEW"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
+          draft=(); [ "$OUTCOME" = success ] || draft=(--draft)
+          gh pr create --base "$BASE" --head "$branch" --title "Bump upstream Marmot to $NEW" --body-file "$RUNNER_TEMP/body.md" "${draft[@]}"
