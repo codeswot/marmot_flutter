@@ -24,6 +24,11 @@ Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.13
 - Windows is experimental (not an upstream target).
 - The README documents backups, lifecycle, deployment, push limits and diagnostics consent.
 - The example excludes its root from backups and closes the runtime on pause. It uses the neutral deployment whatever the relay, and sets `clientName` and `devicePlatform`.
+- Android: the plugin ships a consumer R8 rule that keeps `io.crates.keyring.Keyring` and its companion, whose JNI symbol is bound by name.
+- `LICENSE` carries upstream's MIT notice for the files copied or generated from marmot-protocol/mdk. New `THIRD_PARTY_LICENSES.md` lists the licences of the Rust crates in the native binaries.
+- The Dart sources follow `dart format`; `just lint` checks it.
+- Flutter floor stays 3.47.8. 3.44.0 fails `flutter pub get`: the example's `material_ui ^1.12.0` needs Dart ^3.13.0. 3.47.0 fails `flutter test`: its compiler rejects the generated freezed code (`required final` parameters, "Can't have modifier 'final' here").
+- New SECURITY.md (private vulnerability reports) and CONTRIBUTING.md.
 
 ## 0.0.8
 

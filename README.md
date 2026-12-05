@@ -42,6 +42,8 @@ Source builds need:
 
 ## Platform setup
 
+Flutter 3.47.8 or newer.
+
 | Platform | Minimum | Notes |
 | --- | --- | --- |
 | Android | minSdk 26 | Your app needs Android Gradle Plugin 9.0+ (the plugin uses AGP 9's built-in Kotlin), Gradle 9.1+ and JDK 17. The example builds with AGP 9.0.1, Gradle 9.1.0 and JDK 17. The plugin sets up the keyring context itself. Not yet run on an API 26 device. |
