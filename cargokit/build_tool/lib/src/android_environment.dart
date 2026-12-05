@@ -128,7 +128,14 @@ class AndroidEnvironment {
 
     final ndkVersionParsed = Version.parse(ndkVersion);
     final rustFlagsKey = 'CARGO_ENCODED_RUSTFLAGS';
-    final rustFlagsValue = _libGccWorkaround(targetTempDir, ndkVersionParsed);
+    var rustFlagsValue = _libGccWorkaround(targetTempDir, ndkVersionParsed);
+    // marmot_flutter: 16 KB pages on 64-bit Android, as upstream kotlin-bindings.sh:280-284.
+    if (target.rust == 'aarch64-linux-android' ||
+        target.rust == 'x86_64-linux-android') {
+      rustFlagsValue =
+          '$rustFlagsValue\x1f-Clink-arg=-Wl,-z,max-page-size=16384'
+          '\x1f-Clink-arg=-Wl,-z,common-page-size=16384';
+    }
 
     final runRustTool =
         Platform.isWindows ? 'run_build_tool.cmd' : 'run_build_tool.sh';

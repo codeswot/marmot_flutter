@@ -13,6 +13,8 @@ Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.13
 - Keys live in the OS keychain by default (Secret Service on Linux), or in your own `MarmotSecretStore`. External signers are supported.
 - Minimums: Android API 26 (consuming app on AGP 9.0+, Gradle 9.1+, JDK 17), iOS 18.0, macOS 15.0, Flutter 3.47.8.
 - The native library ships as signed precompiled binaries (iOS, macOS, Android, Linux, Windows). With rustup installed, builds use source unless the app opts in with `cargokit_options.yaml`; see README Install.
+- Android and Linux precompiled binaries are stripped; their debug symbols are published alongside as `.so.debug` files (README "Debugging native crashes").
+- 64-bit Android links with 16 KB pages.
 - The registry no longer keeps a disposed `Marmot` alive, so its root can be opened again.
 - Host callbacks have no timeout, as in upstream's Kotlin and Swift hosts. Signer errors keep their message; a signer throws `MarmotKitError.externalSignerRejected()` for a user cancel.
 - No native logger in any build (upstream installs none).

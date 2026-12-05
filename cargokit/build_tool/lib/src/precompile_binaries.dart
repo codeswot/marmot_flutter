@@ -16,8 +16,44 @@ import 'crate_hash.dart';
 import 'options.dart';
 import 'rustup.dart';
 import 'target.dart';
+import 'util.dart';
 
 final _log = Logger('precompile_binaries');
+
+// marmot_flutter: split debug info and strip ELF artifacts when OBJCOPY is set.
+// Same result as upstream's CARGO_PROFILE_RELEASE_STRIP=symbols, but the
+// symbols survive in <library>.debug for symbolicating crashes.
+
+/// The GNU build-id of [file], from `<readelf> --notes`.
+String? buildId(String readelf, String file) {
+  final out = runCommand(readelf, ['--elf-output-style=GNU', '--notes', file]);
+  return RegExp(r'Build ID: ([0-9a-f]+)')
+      .firstMatch(out.stdout as String)
+      ?.group(1);
+}
+
+/// Writes `<library>.debug`, strips [library] in place and links it to the
+/// debug file. Returns the debug file's path.
+Future<String> splitDebugInfo({
+  required String objcopy,
+  required String library,
+}) async {
+  // rustup's llvm-tools has llvm-readobj, no llvm-readelf.
+  final readelf = objcopy.replaceFirst(RegExp(r'objcopy$'), 'readobj');
+  final debug = '$library.debug';
+  runCommand(objcopy, ['--only-keep-debug', library, debug]);
+  runCommand(objcopy, [
+    '--strip-all',
+    '--add-gnu-debuglink=$debug',
+    library,
+  ]);
+  final a = buildId(readelf, library);
+  final b = buildId(readelf, debug);
+  if (a == null || a != b) {
+    throw Exception('marmot_flutter: build-id missing or mismatched: $a vs $b');
+  }
+  return debug;
+}
 
 class PrecompileBinaries {
   PrecompileBinaries({
@@ -133,6 +169,20 @@ class PrecompileBinaries {
           throw Exception('Missing artifact: ${file.path}');
         }
 
+        // marmot_flutter: split debug info and strip ELF artifacts when OBJCOPY is set.
+        final objcopy = Platform.environment['OBJCOPY'];
+        if (objcopy != null && name.endsWith('.so')) {
+          final debug = await splitDebugInfo(
+            objcopy: objcopy,
+            library: file.path,
+          );
+          assets.add(CreateReleaseAsset(
+            name: '${PrecompileBinaries.fileName(target, name)}.debug',
+            contentType: "application/octet-stream",
+            assetData: File(debug).readAsBytesSync(),
+          ));
+        }
+
         final data = file.readAsBytesSync();
         final create = CreateReleaseAsset(
           name: PrecompileBinaries.fileName(target, name),
@@ -174,8 +224,12 @@ class PrecompileBinaries {
       }
     }
 
-    _log.info('Cleaning up');
-    tempDir.deleteSync(recursive: true);
+    // marmot_flutter: keep the build output when --temp-dir was given; CI
+    // checks the stripped .so after this step.
+    if (this.tempDir == null) {
+      _log.info('Cleaning up');
+      tempDir.deleteSync(recursive: true);
+    }
   }
 
   Future<Release> _getOrCreateRelease({

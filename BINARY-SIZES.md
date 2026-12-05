@@ -2,7 +2,7 @@
 
 Updated by hand after each precompile run that publishes a new `precompiled_<hash>` release.
 
-Current: marmot-uniffi `v0.20.0` with features `otlp-export`, `product-analytics-export` and `app-performance-telemetry`. Release `precompiled_25661e4d8fcbc9ec4a0d4f46f68b821a`, built 2026-12-04 with Rust 1.97.1.
+Current: marmot-uniffi `v0.20.0` with features `otlp-export`, `product-analytics-export` and `app-performance-telemetry`. Release `precompiled_25661e4d8fcbc9ec4a0d4f46f68b821a`, built 2026-12-04 with Rust 1.97.1, before Android and Linux were stripped.
 
 | Target | Artifact | Size (MB) |
 |---|---|---:|
@@ -21,7 +21,7 @@ Current: marmot-uniffi `v0.20.0` with features `otlp-export`, `product-analytics
 
 Sizes are of the downloaded artifacts, in decimal MB, from the GitHub release assets. A build downloads only the artifacts for its own targets.
 
-The artifacts aren't stripped. The release profile copies upstream's `strip = "none"`, and upstream's own MarmotKit assets aren't stripped either: `marmotkit-android-0.20.0.zip` is 112 MB.
+Android and Linux artifacts are stripped, with their symbols split into `<target>_libmarmot_flutter.so.debug` assets of the same release (see README "Debugging native crashes"). Upstream strips its Android libraries too (`kotlin-bindings.sh:292`); its 112 MB `marmotkit-android-0.20.0.zip` holds 4 ABIs, zip-compressed. Apple `.a` files stay unstripped: the app's linker and Xcode strip them. The Windows DLL has no debug info in it (the PDB is a separate file). The release profile keeps `strip = "none"`; stripping happens after the build, so the symbols can be kept.
 
 What ships inside an app is smaller:
 - Apple: the `.a` files are static libraries. The linker keeps only the code the app uses, and Xcode strips the app for release.

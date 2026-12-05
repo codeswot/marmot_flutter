@@ -26,6 +26,8 @@ env:
   # Match the podspecs (ios 18.0, macos 15.0); nothing else sets these in CI.
   IPHONEOS_DEPLOYMENT_TARGET: "18.0"
   MACOSX_DEPLOYMENT_TARGET: "15.0"
+  # Upstream's MarmotKit Android builds use this NDK (mdk .github/workflows/bindings.yaml).
+  ANDROID_NDK_VERSION: "27.2.12479018"
 
 jobs:
   # cargokit creates the release itself when it is missing, which the parallel matrix jobs would race on.
@@ -81,7 +83,7 @@ jobs:
           - { os: macos-latest, target: x86_64-apple-ios }
           - { os: macos-latest, target: aarch64-apple-darwin }
           - { os: macos-latest, target: x86_64-apple-darwin }
-          # Android: min SDK 26, NDK of the runner image.
+          # Android: min SDK 26, NDK $ANDROID_NDK_VERSION.
           - { os: ubuntu-latest, target: armv7-linux-androideabi, android: true }
           - { os: ubuntu-latest, target: aarch64-linux-android, android: true }
           - { os: ubuntu-latest, target: i686-linux-android, android: true }
@@ -125,11 +127,50 @@ jobs:
         run: |
           args=()
           if [ "$ANDROID" = true ]; then
-            args+=(--android-sdk-location "$ANDROID_HOME" --android-ndk-version "$(basename "$ANDROID_NDK_LATEST_HOME")" --android-min-sdk-version 26)
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ANDROID_NDK_VERSION"
+            args+=(--android-sdk-location "$ANDROID_HOME" --android-ndk-version "$ANDROID_NDK_VERSION" --android-min-sdk-version 26)
           fi
-          # cargokit's runner script and the tool both resolve paths from a temp dir: pass absolute ones
+          case $TARGET in
+            *-linux-*)
+              # cargokit splits the .so into a .debug asset and strips it (cargokit patch 4)
+              rust=$(sed -n 's/^rust=//p' MARMOT_VERSION)
+              OBJCOPY="$(rustc +"$rust" --print sysroot)/lib/rustlib/$(rustc +"$rust" -vV | sed -n 's/^host: //p')/bin/llvm-objcopy"
+              # The split needs a build-id, which the Android link doesn't add by itself. cargokit appends its
+              # Android flags to this variable (cargo ignores RUSTFLAGS once it is set).
+              CARGO_ENCODED_RUSTFLAGS=-Clink-arg=-Wl,--build-id=sha1
+              export OBJCOPY CARGO_ENCODED_RUSTFLAGS
+              ;;
+          esac
+          # cargokit's runner script and the tool both resolve paths from a temp dir: pass absolute ones.
+          # The temp dir stays after the run, for the checks below.
           "$GITHUB_WORKSPACE/cargokit/run_build_tool.sh" precompile-binaries \
-            --manifest-dir="$GITHUB_WORKSPACE/rust" --repository="$GITHUB_REPOSITORY" --target="$TARGET" "${args[@]}"
+            --manifest-dir="$GITHUB_WORKSPACE/rust" --repository="$GITHUB_REPOSITORY" --target="$TARGET" \
+            --temp-dir="$RUNNER_TEMP/pc" "${args[@]}"
+      # Both checks see a library only when this run built it; a target that was already published is skipped.
+      - name: JNI exports
+        if: matrix.android
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          so="$RUNNER_TEMP/pc/$TARGET/release/libmarmot_flutter.so"
+          if [ ! -f "$so" ]; then echo "::notice::$TARGET already published, nothing built to check"; exit 0; fi
+          tool/check_android_symbols.sh "$so"
+      - name: 16 KB page alignment
+        if: matrix.target == 'aarch64-linux-android' || matrix.target == 'x86_64-linux-android'
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          so="$RUNNER_TEMP/pc/$TARGET/release/libmarmot_flutter.so"
+          if [ ! -f "$so" ]; then echo "::notice::$TARGET already published, nothing built to check"; exit 0; fi
+          # rustup's llvm-tools has llvm-readobj, no llvm-readelf
+          rust=$(sed -n 's/^rust=//p' MARMOT_VERSION)
+          readobj="$(rustc +"$rust" --print sysroot)/lib/rustlib/$(rustc +"$rust" -vV | sed -n 's/^host: //p')/bin/llvm-readobj"
+          aligns=$("$readobj" --elf-output-style=GNU -lW "$so" | awk '$1=="LOAD"{print $NF}' | sort -u)
+          echo "LOAD alignments: $aligns"
+          # Google Play rejects 64-bit libraries that aren't 16 KB aligned.
+          [ "$aligns" = 0x4000 ] || { echo "::error::$TARGET: LOAD segments not all aligned to 0x4000"; exit 1; }
       - name: Build, sign and upload (windows)
         if: runner.os == 'Windows'
         shell: cmd
