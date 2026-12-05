@@ -3,6 +3,7 @@
 library;
 
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:ed25519_edwards/ed25519_edwards.dart';
 import 'package:github/github.dart';
@@ -80,12 +81,13 @@ class PrecompileBinaries {
   final String? tempDir;
   final String? glibcVersion;
 
+  // marmot_flutter: gzip precompiled assets; the signature covers the compressed bytes.
   static String fileName(Target target, String name) {
-    return '${target.rust}_$name';
+    return '${target.rust}_$name.gz';
   }
 
   static String signatureFileName(Target target, String name) {
-    return '${target.rust}_$name.sig';
+    return '${target.rust}_$name.gz.sig';
   }
 
   Future<void> run() async {
@@ -177,13 +179,14 @@ class PrecompileBinaries {
             library: file.path,
           );
           assets.add(CreateReleaseAsset(
-            name: '${PrecompileBinaries.fileName(target, name)}.debug',
+            name: '${target.rust}_$name.debug',
             contentType: "application/octet-stream",
             assetData: File(debug).readAsBytesSync(),
           ));
         }
 
-        final data = file.readAsBytesSync();
+        // marmot_flutter: gzip precompiled assets; the signature covers the compressed bytes.
+        final data = Uint8List.fromList(gzip.encode(file.readAsBytesSync()));
         final create = CreateReleaseAsset(
           name: PrecompileBinaries.fileName(target, name),
           contentType: "application/octet-stream",

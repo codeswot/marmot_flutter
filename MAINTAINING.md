@@ -49,7 +49,7 @@ PRs opened with `GITHUB_TOKEN` don't trigger `ci.yml`, so the watch job runs the
 5. Check the copied files in the diff: `Keyring.kt` (the JNI symbols, via `tool/check_android_symbols.sh`), the privacy manifests, `[patch.crates-io]`.
 6. Re-run the 64-bit checks below. In this repo: `grep -o "[a-z_0-9]*: \(Option<\)\?u64" api/surface.txt | sort -u` and `grep -n -- "-> u64\|\[u64\]" api/surface.txt`; any new name that could be a hash, a random id or a bit set needs a closer look. In upstream at the new tag: `grep -rn "u64::MAX" crates/marmot-uniffi/src crates/marmot-app/src | grep -v test`, for new producers.
 7. Run `just parity` and `just e2e` locally (and `just e2e-apple` for a device if the keychain or Android code changed).
-8. Update `CHANGELOG.md` and the version in `pubspec.yaml`, merge, wait for the Precompile workflow run on the merge commit to finish green (about an hour; until the binaries exist, users without `rustup` fail to build), then tag and `flutter pub publish`.
+8. Update `CHANGELOG.md` and the version in `pubspec.yaml`, merge, wait for the Precompile workflow run on the merge commit to finish green (about an hour; until the binaries exist, app builds fall back to source and fail without Rust and Odin), then tag and `flutter pub publish`.
 
 ## 64-bit integers
 
@@ -77,13 +77,16 @@ At v0.20.0 that never matters:
 
 ## Vendored cargokit
 
-`cargokit/` is vendored. Five local patches, each marked `marmot_flutter:`; re-apply them after any cargokit update (`grep -rn "marmot_flutter:" cargokit`):
+`cargokit/` is vendored. Eight local patches, each marked `marmot_flutter:`; re-apply them after any cargokit update (`grep -rn "marmot_flutter:" cargokit`):
 
 1. `cargokit/build_tool/lib/src/builder.dart`: use the `channel` from `rust/rust-toolchain.toml` when present (stock cargokit only knows stable, beta, nightly).
 2. `cargokit/build_tool/lib/src/android_environment.dart`: also export `ANDROID_NDK_HOME`, `AR_<target>` and `ANDROID_API` (upstream's Odin build step needs them).
 3. `cargokit/cmake/cargokit.cmake`: on `WIN32`, build under `%LOCALAPPDATA%/cargokit/<12 hex of MD5(binary dir)>` to stay under MAX_PATH (vendored OpenSSL fails otherwise).
 4. `cargokit/build_tool/lib/src/precompile_binaries.dart`: when `OBJCOPY` is set, every `.so` artifact is split with `llvm-objcopy --only-keep-debug`, then stripped in place with `--strip-all --add-gnu-debuglink=libmarmot_flutter.so.debug`. The build fails unless both files carry the same build-id (read with `llvm-readobj --elf-output-style=GNU --notes`, next to `OBJCOPY`). The `.debug` is uploaded as `<target>_libmarmot_flutter.so.debug`, uncompressed and unsigned. Also keeps the temp dir when `--temp-dir` is passed, so CI can check the built library afterwards. Test: `cd cargokit/build_tool && OBJCOPY=<rustup sysroot>/lib/rustlib/<host>/bin/llvm-objcopy dart run test/split_debug_test.dart` (skips without `OBJCOPY`; `dart test` needs a newer `test` than cargokit's lock pins).
 5. `cargokit/build_tool/lib/src/android_environment.dart`: `aarch64-linux-android` and `x86_64-linux-android` link with `-z max-page-size=16384 -z common-page-size=16384`, for source builds too (16 KB pages, as upstream's `kotlin-bindings.sh:280-284`).
+6. `cargokit/gradle/plugin.gradle`: debug builds add the x86 emulator ABIs only when the `target-platform` property is absent. flutter_tools always passes it, so `flutter run` builds the device's ABI only and `flutter build apk --debug` builds Flutter's defaults (arm, arm64, x64). Gradle-direct builds still get `android-x86` and `android-x64`.
+7. `cargokit/build_tool/lib/src/options.dart`: `defaultUsePrecompiledBinaries()` returns `true` (stock cargokit builds from source whenever rustup is installed). `artifacts_provider.dart` falls back to a source build when no binary matches.
+8. `cargokit/build_tool/lib/src/precompile_binaries.dart` and `artifacts_provider.dart`: binaries are uploaded gzip-compressed as `<target>_<library>.gz`, and `<target>_<library>.gz.sig` signs the compressed bytes. The downloader verifies the signature, then inflates (`verifyAndInflate`); a bad signature or broken gzip falls back to a source build. Patch 4's `.debug` keeps its own name, uncompressed and unsigned. Test: `cd cargokit/build_tool && dart run test/gzip_verify_test.dart`.
 
 ## Publishing
 
@@ -93,7 +96,7 @@ At v0.20.0 that never matters:
 
 ## Precompiled binaries
 
-`.github/workflows/precompile.yml` runs on pushes to `main` and `v[0-9]*` branches that touch `rust/**`, `MARMOT_VERSION`, `cargokit/**` or the workflow itself, and on manual dispatch (which only exists once the file is on the default branch). A `release` job first creates the GitHub release `precompiled_<crate hash>` if it is missing (cargokit would otherwise do that itself from every parallel matrix job and race). Then one job per target runs `cargokit/run_build_tool.sh precompile-binaries`, which builds, signs (`PRIVATE_KEY` from the secret `CARGOKIT_PRIVATE_KEY`) and uploads `<target>_<library>` plus `.sig` assets, skipping any target whose assets already exist. Android and Linux jobs set `OBJCOPY` to rustup's `llvm-objcopy`, so their `.so` is stripped and a `<target>_libmarmot_flutter.so.debug` is uploaded too (patch 4; see README "[Debugging native crashes](README.md#debugging-native-crashes)"). They also set `CARGO_ENCODED_RUSTFLAGS=-Clink-arg=-Wl,--build-id=sha1`: the Android link adds no build-id by itself, and the split needs one (cargokit appends its Android flags to that variable, and cargo ignores `RUSTFLAGS` once it is set). Targets: iOS device, simulator (arm64 and x86_64) and macOS (arm64, x86_64) on macOS; Android (4 ABIs, min SDK 26, NDK `27.2.12479018` as upstream's `bindings.yaml`, installed with `sdkmanager`) and Linux x86_64 and arm64 (Ubuntu 22.04, so glibc 2.35) on Ubuntu; Windows x86_64. `IPHONEOS_DEPLOYMENT_TARGET` (18.0) and `MACOSX_DEPLOYMENT_TARGET` (15.0) match the podspecs.
+`.github/workflows/precompile.yml` runs on pushes to `main` and `v[0-9]*` branches that touch `rust/**`, `MARMOT_VERSION`, `cargokit/**` or the workflow itself, and on manual dispatch (which only exists once the file is on the default branch). A `release` job first creates the GitHub release `precompiled_<crate hash>` if it is missing (cargokit would otherwise do that itself from every parallel matrix job and race). Then one job per target runs `cargokit/run_build_tool.sh precompile-binaries`, which builds, signs (`PRIVATE_KEY` from the secret `CARGOKIT_PRIVATE_KEY`) and uploads `<target>_<library>.gz` plus `.gz.sig` assets (patch 8), skipping any target whose assets already exist. Android and Linux jobs set `OBJCOPY` to rustup's `llvm-objcopy`, so their `.so` is stripped and a `<target>_libmarmot_flutter.so.debug` is uploaded too (patch 4; see README "[Debugging native crashes](README.md#debugging-native-crashes)"). They also set `CARGO_ENCODED_RUSTFLAGS=-Clink-arg=-Wl,--build-id=sha1`: the Android link adds no build-id by itself, and the split needs one (cargokit appends its Android flags to that variable, and cargo ignores `RUSTFLAGS` once it is set). Targets: iOS device, simulator (arm64 and x86_64) and macOS (arm64, x86_64) on macOS; Android (4 ABIs, min SDK 26, NDK `27.2.12479018` as upstream's `bindings.yaml`, installed with `sdkmanager`) and Linux x86_64 and arm64 (Ubuntu 22.04, so glibc 2.35) on Ubuntu; Windows x86_64. `IPHONEOS_DEPLOYMENT_TARGET` (18.0) and `MACOSX_DEPLOYMENT_TARGET` (15.0) match the podspecs.
 
 After the upload, Android jobs run `tool/check_android_symbols.sh` on the stripped library ("JNI exports"), and the arm64 and x86_64 Android jobs fail unless every `LOAD` segment is aligned to `0x4000` ("16 KB page alignment"; Google Play rejects 4 KB alignment). Both read `$RUNNER_TEMP/pc/<target>/release/libmarmot_flutter.so` and pass with a notice when the target was already published and nothing was built. A failed check means the bad assets are already in the release: delete that target's assets from `precompiled_<hash>` and re-run. Same after an upload that failed halfway: an asset name that already exists can't be uploaded again.
 
@@ -103,7 +106,9 @@ The tag hash is cargokit's crate hash (`cargokit/build_tool/lib/src/crate_hash.d
 
 cargokit passes `PRIVATE_KEY` and the write-scoped `GITHUB_TOKEN` through to `cargo build`, so dependency build scripts can read them. Fine here: every dependency is pinned by the upstream-seeded `Cargo.lock`, and the workflow only runs on push and dispatch, never on forks or PRs.
 
-No `cargokit_options.yaml` here — cargokit reads it from the app, and one here would put the example on downloads. Apps get cargokit's default (see the README).
+`example/cargokit_options.yaml` sets `use_precompiled_binaries: false`, so the example app and CI always build from source. Apps get patch 7's default: precompiled when published, source otherwise (see the README).
+
+Releases published before patch 8 hold uncompressed `<target>_<library>` assets only. The current cargokit asks for `.gz` and builds those crate hashes from source. To serve one again, delete its assets and dispatch Precompile on a branch with that commit's `rust/` and the current `cargokit/` (`cargokit/` isn't part of the hash).
 
 ## Signing precompiled binaries
 

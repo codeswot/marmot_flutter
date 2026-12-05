@@ -12,7 +12,8 @@ Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.13
 - New `watchX` stream helper for every `subscribeX`, and `watch()` on every subscription.
 - Keys live in the OS keychain by default (Secret Service on Linux), or in your own `MarmotSecretStore`. External signers are supported.
 - Minimums: Android API 26 (consuming app on AGP 9.0+, Gradle 9.1+, JDK 17), iOS 18.0, macOS 15.0, Flutter 3.47.8.
-- The native library ships as signed precompiled binaries (iOS, macOS, Android, Linux, Windows). With rustup installed, builds use source unless the app opts in with `cargokit_options.yaml`; see README Install.
+- The native library ships as signed precompiled binaries (iOS, macOS, Android, Linux, Windows). Builds prefer them, rustup or not, and download them gzip-compressed; they build from source only when no binary matches or the app sets `use_precompiled_binaries: false` in `cargokit_options.yaml`. See README Install.
+- Debug Android builds compile only the ABIs Flutter asks for; the x86 emulator ABIs are added only for Gradle-direct builds.
 - Android and Linux precompiled binaries are stripped; their debug symbols are published alongside as `.so.debug` files (README "Debugging native crashes").
 - 64-bit Android links with 16 KB pages.
 - The registry no longer keeps a disposed `Marmot` alive, so its root can be opened again.

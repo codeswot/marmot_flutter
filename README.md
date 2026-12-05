@@ -19,21 +19,19 @@ dependencies:
 
 or `flutter pub add marmot_flutter`.
 
-The Rust library comes as signed precompiled binaries or is built from source. The binaries are published as GitHub releases `precompiled_<hash>` of this repo and checked against the public key in `rust/cargokit.yaml`. Cargokit's default applies:
+The Rust library comes as a signed precompiled binary whenever one is published for the package's sources. The binaries are GitHub releases `precompiled_<hash>` of this repo. Downloads are gzip-compressed and checked against the public key in `rust/cargokit.yaml` before use.
 
-- No `rustup` on the machine: the build downloads the precompiled binary.
-- `rustup` installed: it builds from source, unless your app opts in to the binaries (below).
-- No binary published for the current sources and target: it builds from source, and fails without `rustup`.
+The build compiles from source only when no binary matches the sources and target, or when your app opts out with a `cargokit_options.yaml` next to its `pubspec.yaml`:
+
+```yaml
+use_precompiled_binaries: false
+```
+
+Then the prerequisites below apply. A build that fails with "Odin is required; install dev-2026-10 or set ODIN" fell back to source.
 
 Precompiled Linux binaries are built on Ubuntu 22.04 and need glibc 2.35 or newer.
 
-To use the binaries when `rustup` is installed, put this in `cargokit_options.yaml` next to your app's `pubspec.yaml`:
-
-```yaml
-use_precompiled_binaries: true
-```
-
-A build that fails with "Odin is required; install dev-2026-10 or set ODIN" fell back to source. Add that file or install the source-build prerequisites below.
+Debug Android source builds compile only the ABIs Flutter asks for (`flutter run` asks for the device's). The x86 emulator ABIs are added only when Gradle runs without Flutter's target platform, for example `./gradlew assembleDebug`.
 
 Source builds need:
 

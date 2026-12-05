@@ -3,6 +3,7 @@
 library;
 
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:ed25519_edwards/ed25519_edwards.dart';
 import 'package:http/http.dart';
@@ -133,7 +134,12 @@ class ArtifactProvider {
 
       for (final artifact in requiredArtifacts) {
         final fileName = PrecompileBinaries.fileName(target, artifact);
-        final downloadedPath = path.join(downloadedArtifactsDir, fileName);
+        // marmot_flutter: gzip precompiled assets; the cache holds the
+        // inflated file, so it drops the .gz suffix.
+        final downloadedPath = path.join(
+          downloadedArtifactsDir,
+          '${target.rust}_$artifact',
+        );
         if (!File(downloadedPath).existsSync()) {
           final signatureFileName = PrecompileBinaries.signatureFileName(
             target,
@@ -217,15 +223,33 @@ class ArtifactProvider {
       _log.severe('Failed to download binary $url: status ${res.statusCode}');
       return;
     }
-    if (verify(
-      precompiledBinaries.publicKey,
+    // marmot_flutter: gzip precompiled assets; the signature covers the compressed bytes.
+    final data = verifyAndInflate(
       res.bodyBytes,
       signature.bodyBytes,
-    )) {
-      File(finalPath).writeAsBytesSync(res.bodyBytes);
+      precompiledBinaries.publicKey,
+    );
+    if (data != null) {
+      File(finalPath).writeAsBytesSync(data);
     } else {
-      _log.shout('Signature verification failed! Ignoring binary.');
+      _log.shout('Signature verification or gzip decode failed! Ignoring binary.');
     }
+  }
+}
+
+// marmot_flutter: gzip precompiled assets; the signature covers the compressed bytes.
+/// The inflated [compressed] bytes, or null when [signature] doesn't verify
+/// against [key] or the signed bytes aren't valid gzip.
+Uint8List? verifyAndInflate(
+  Uint8List compressed,
+  Uint8List signature,
+  PublicKey key,
+) {
+  if (!verify(key, compressed, signature)) return null;
+  try {
+    return Uint8List.fromList(gzip.decode(compressed));
+  } on FormatException {
+    return null;
   }
 }
 

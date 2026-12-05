@@ -19,7 +19,7 @@ Current: marmot-uniffi `v0.20.0` with features `otlp-export`, `product-analytics
 | aarch64-unknown-linux-gnu | `libmarmot_flutter.so` | 121.7 |
 | x86_64-pc-windows-msvc | `marmot_flutter.dll` | 129.2 |
 
-Sizes are of the downloaded artifacts, in decimal MB, from the GitHub release assets. A build downloads only the artifacts for its own targets.
+Sizes are of the release assets, in decimal MB. This release predates compression; newer releases publish `<target>_<library>.gz`, so a build downloads the `.gz` and unpacks it to the library. A build downloads only the artifacts for its own targets.
 
 Android and Linux artifacts are stripped, with their symbols split into `<target>_libmarmot_flutter.so.debug` assets of the same release (see README "Debugging native crashes"). Upstream strips its Android libraries too (`kotlin-bindings.sh:292`); its 112 MB `marmotkit-android-0.20.0.zip` holds 4 ABIs, zip-compressed. Apple `.a` files stay unstripped: the app's linker and Xcode strip them. The Windows DLL has no debug info in it (the PDB is a separate file). The release profile keeps `strip = "none"`; stripping happens after the build, so the symbols can be kept.
 
