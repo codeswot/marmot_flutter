@@ -84,8 +84,10 @@ class _AccountsPageState extends State<AccountsPage> {
                       ),
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
-                          builder: (_) =>
-                              ChatsPage(marmot: widget.marmot, account: a),
+                          builder: (context) => withMarmot(
+                            context,
+                            (marmot) => ChatsPage(marmot: marmot, account: a),
+                          ),
                         ),
                       ),
                       trailing: IconButton(

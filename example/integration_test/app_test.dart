@@ -1,6 +1,7 @@
 // Drives the example app's UI against a local relay: create two identities, list them, create a
 // group from one, accept the invitation in the other, and send a message back. Both accounts live
 // in one Marmot instance. Run with `just e2e-app`. Image upload is not covered (needs a Blossom server).
+// Also: pausing closes the runtime and resuming opens a new one.
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -175,4 +176,99 @@ void main() {
       () => find.textContaining('👍 1').evaluate().isNotEmpty,
     );
   }, timeout: const Timeout(Duration(minutes: 4)));
+
+  testWidgets('lifecycle_pause_closes_and_resume_reopens', (tester) async {
+    if (relay.isEmpty || relay == defaultRelay) {
+      fail(
+        'run with --dart-define=MARMOT_RELAY=<local relay> (just e2e-app does)',
+      );
+    }
+    final dir = await (await getApplicationSupportDirectory()).createTemp(
+      'app-test',
+    );
+    addTearDown(() => dir.delete(recursive: true));
+    final opened = <Marmot>[];
+    addTearDown(() async {
+      for (final m in opened) {
+        if (!await m.storageIsClosed()) await m.shutdownAndClose();
+      }
+    });
+    // The store moves into each open; the keys it holds outlive the instance.
+    final keys = MemoryStore();
+
+    await tester.pumpWidget(
+      ExampleApp(
+        relay: relay,
+        closeOnPause: true,
+        open: () async {
+          final m = await openExampleMarmot(
+            root: '${dir.path}/m',
+            relay: relay,
+            secretStore: await buildSecretStore(keys),
+          );
+          opened.add(m);
+          return m;
+        },
+      ),
+    );
+    await pumpUntil(
+      tester,
+      'accounts page',
+      () => find.text('Accounts').evaluate().isNotEmpty,
+    );
+    await tester.tap(find.text('Create identity'));
+    await pumpUntil(
+      tester,
+      'account listed',
+      () => find.byType(ListTile).evaluate().length == 1,
+    );
+    await tester.tap(find.byType(ListTile));
+    await pumpUntil(
+      tester,
+      'chats page',
+      () => find.textContaining('Chats:').evaluate().isNotEmpty,
+    );
+
+    // Step through the states the platform reports; AppLifecycleListener asserts on skips.
+    void lifecycle(List<AppLifecycleState> states) {
+      for (final s in states) {
+        tester.binding.handleAppLifecycleStateChanged(s);
+      }
+    }
+
+    lifecycle([
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ]);
+    final first = opened.single;
+    await tester.runAsync(() async {
+      final clock = Stopwatch()..start();
+      while (!await first.storageIsClosed()) {
+        if (clock.elapsed > const Duration(seconds: 30)) {
+          fail('never closed on pause');
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+    });
+    await pumpUntil(
+      tester,
+      'loading while closed',
+      () => find.textContaining('Chats:').evaluate().isEmpty,
+    );
+
+    lifecycle([
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]);
+    await pumpUntil(
+      tester,
+      'chats page on the new instance',
+      () =>
+          opened.length == 2 &&
+          find.textContaining('Chats:').evaluate().isNotEmpty,
+    );
+    expect(await tester.runAsync(opened.last.storageIsClosed), isFalse);
+  }, timeout: const Timeout(Duration(minutes: 2)));
 }

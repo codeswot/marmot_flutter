@@ -21,6 +21,9 @@ Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.13
 - Host callbacks have no timeout, as in upstream's Kotlin and Swift hosts. Signer errors keep their message; a signer throws `MarmotKitError.externalSignerRejected()` for a user cancel.
 - No native logger in any build (upstream installs none).
 - Upstream's telemetry export, product analytics and app-performance features are compiled in and opt-in at runtime: no endpoint is built in, and nothing is sent until the app grants consent and supplies its own endpoint. The Apple privacy manifest is upstream's, with analytics declared.
+- Windows is experimental (not an upstream target).
+- The README documents backups, lifecycle, deployment, push limits and diagnostics consent.
+- The example excludes its root from backups and closes the runtime on pause. It uses the neutral deployment whatever the relay, and sets `clientName` and `devicePlatform`.
 
 ## 0.0.8
 

@@ -151,10 +151,13 @@ class _ChatsPageState extends State<ChatsPage> {
                         ? null
                         : () => Navigator.of(context).push(
                             MaterialPageRoute<void>(
-                              builder: (_) => ConversationPage(
-                                marmot: widget.marmot,
-                                account: widget.account,
-                                groupIdHex: p.row.groupIdHex,
+                              builder: (context) => withMarmot(
+                                context,
+                                (marmot) => ConversationPage(
+                                  marmot: marmot,
+                                  account: widget.account,
+                                  groupIdHex: p.row.groupIdHex,
+                                ),
                               ),
                             ),
                           ),

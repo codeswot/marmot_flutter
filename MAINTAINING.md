@@ -95,6 +95,8 @@ At v0.20.0 that never matters:
 
 Before publishing a change to `rust/`, wait for the Precompile run on `main` to finish green, then run `just stamp-spm`, commit `chore: stamp SPM binary for precompiled_<hash>`, and run `just stamp-spm --check` (exit 0). The stamp commit doesn't change the crate hash, so it doesn't start another Precompile run.
 
+Windows-only failures don't block a release; note them in the CHANGELOG.
+
 `flutter pub publish --dry-run` should show no errors. The remaining warnings are expected: `flutter_rust_bridge` is pinned to exactly `2.13.0` (the Rust crate must match), and the dry run flags uncommitted files. `.pubignore` replaces `.gitignore` for pub, so keep its copy of the ignore rules in sync and keep `docs/`, `.superpowers/` and build output out of the archive.
 
 `RUST_MIN_STACK` in `rust/.cargo/config.toml` only applies to processes cargo launches (tests and binaries, same as upstream's own config). Pub doesn't package hidden directories, so the file isn't in the archive. That changes nothing for apps: upstream's runtime (`crates/marmot-uniffi/src/tokio_runtime.rs`) builds with default thread stacks, as Swift and Kotlin hosts do.
