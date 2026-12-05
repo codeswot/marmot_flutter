@@ -58,7 +58,7 @@ dependencies:
 | `sendMessage(rumorJson, groupId)` | `sendText(accountRef:, groupIdHex:, text:)`. |
 | `sendStructured(...)` | `sendCustomEvent(accountRef:, groupIdHex:, kind:, tags:, content:)`. Kinds MDK owns are rejected. |
 | `buildMediaRumor(...)` | Removed: `uploadMedia` builds, encrypts, uploads and sends. |
-| `processIncoming(eventJson)`, `processIncomingWithKind(...)` | Removed: the runtime processes incoming events. Subscribe with `watchEvents()` and the conversation window. |
+| `processIncoming(eventJson)`, `processIncomingWithKind(...)` | Removed: the runtime processes incoming events. Call `subscribeEvents()` and `watch()` the handle, and use the conversation window. |
 | `getMessages(groupId, params)` | `openConversationWindow(accountRef:, groupIdHex:, mode:, timeoutMs:)` (prepared). `messages` is the lower-level raw read. |
 | `getMessage(groupId, eventId)` | The conversation window; `openConversationWindow(mode: ConversationOpenModeFfi.message, messageIdHex:)` opens at a message. |
 | `getLastMessage(groupId)` | The last-message preview on the chat-list row from `openChatListWindow`. |

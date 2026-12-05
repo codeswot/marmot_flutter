@@ -90,10 +90,14 @@ void main() {
 
       // Diagnostics only: upstream's delivery barrier is the chat list, not a specific event.
       final bobEvents = <String>[];
-      final eventsSub = bob.watchEvents().listen(
+      final eventsHandle = await bob.subscribeEvents();
+      final eventsSub = eventsHandle.watch().listen(
         (e) => bobEvents.add(e.runtimeType.toString()),
       );
-      addTearDown(eventsSub.cancel);
+      addTearDown(() async {
+        await eventsSub.cancel();
+        eventsHandle.dispose();
+      });
 
       final creation = await alice.createGroup(
         accountRef: aliceAccount.label,

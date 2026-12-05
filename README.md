@@ -185,23 +185,26 @@ Future<void> main() async {
   final firstPage = await conversation.snapshot();
   final pageUpdates = conversation.watch().listen((snapshot) { /* ... */ });
 
-  final events = marmot.watchEvents().listen((event) { /* ... */ });
+  final eventsSub = await marmot.subscribeEvents();
+  final events = eventsSub.watch().listen((event) { /* ... */ });
 
-  // Done: cancel the listeners, dispose the windows, then close the runtime.
+  // Done: cancel the listeners, dispose the handles, then close the runtime.
   await chatUpdates.cancel();
   await pageUpdates.cancel();
   await events.cancel();
   chats.dispose();
   conversation.dispose();
+  eventsSub.dispose();
   await marmot.shutdownAndClose();
 }
 ```
 
 Notes:
 
-- `watch()` on any subscription, `marmot.watchEvents()`, `watchTimelineMessages(...)` and the other `watchX` helpers return a `Stream`. Cancelling the listener cancels the upstream subscription.
-- A `watchX` helper opens its own subscription and disposes it when the stream ends. Where upstream's `snapshot()` has the same type as `next()`, the stream starts with the snapshot, since initial state only arrives that way. Where the types differ (`watchChatList`, `watchMessages`, ...), the stream only carries `next()` results. For those, call `subscribeX`, `snapshot()` once, then `.watch()`.
-- Handles you open yourself (`subscribeX`, `openChatListWindow`, `openConversationWindow`) are yours to `dispose()` when you're done — after `cancel()` and after any `watch()` stream on them has finished. Otherwise the upstream subscription stays registered until the garbage collector finalises the handle.
+- `watch()` on any subscription returns a `Stream` of its `next()` results, one receive loop per handle as upstream asks. Initial state arrives through `snapshot()`; call it once before `watch()`.
+- You own the handles (`subscribeX`, `openChatListWindow`, `openConversationWindow`): `dispose()` each when you're done, after any `watch()` stream on it has finished. Otherwise the upstream subscription stays registered until the garbage collector finalises the handle.
+- `cancel()` ends the handle's receives for good (a stream listener's `cancel()` calls it). Upstream's Swift cancellation adapters only cancel the waiting task and leave the subscription open.
+- One `watch()` stream per handle, as upstream asks for one receive loop each. A second `watch()` on the same handle errors with a `StateError`.
 - `openChatListWindow` and `openConversationWindow` are upstream's prepared screens. API-GUIDE.md marks the raw `subscribeChats`, `subscribeMessages`, `messages` and `chatList` calls "Lower-level". Use them for custom clients only.
 - To keep keys somewhere other than the OS keychain, implement upstream's `SecretStore` and pass `MarmotOptions(secretStore: DartSecretStore.of(store))`. `loadSecret` throws `MarmotKitError.secretNotFound(details: ...)` when the account has no key. For an external signer (Amber, NIP-55), implement `ExternalAccountSignerFfi` and pass `DartExternalAccountSigner.of(signer)` to `loginExternalSigner`. Wrap once and pass the same handle to every open and every call, as upstream's hosts do.
 - Upstream calls your store and signer on its own runtime, and each call waits as long as it takes, so a biometric or Amber prompt can stay open. A `MarmotKitError` you throw reaches upstream as is: a signer throws `MarmotKitError.externalSignerRejected()` when the user cancels, a locked store throws `MarmotKitError.keystoreUnavailable(details: ...)`. Any other exception reaches it as its text (`'$e'`), as `KeystoreUnavailable` from a store and `Runtime` from a signer. The error your call then fails with is upstream's pick, with that text inside.

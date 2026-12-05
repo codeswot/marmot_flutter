@@ -10,7 +10,7 @@ Rewritten on upstream's `marmot-uniffi` v0.20.0 through flutter_rust_bridge 2.13
 - **Breaking:** every upstream `u64`/`i64` is a Dart `int` (was `BigInt`).
 - Upstream's pure functions are synchronous: `marmotDeploymentNeutral()`, `marmotDeploymentWhiteNoise()`, `maxFileMediaCiphertextBytes()`, `parseMediaImetaTag(...)`, `verifyPublicNostrEventJson(...)`, and the `MediaFileTransferControlFfi()` and `EmojiSetInstallControlFfi()` constructors. Everything that can touch storage, the runtime or a callback stays `async`.
 - Web builds of apps that import the package no longer compile; web isn't a supported platform.
-- New `watchX` stream helper for every `subscribeX`, and `watch()` on every subscription.
+- New `watch()` on every subscription — a `Stream` over its receive loop, one per handle. Hold the handle from `subscribeX`, `watch()` it, `dispose()` it. `cancel()` ends the handle's receives for good.
 - Keys live in the OS keychain by default (Secret Service on Linux), or in your own store: implement upstream's `SecretStore` and pass `DartSecretStore.of(store)`. External signers implement upstream's `ExternalAccountSignerFfi` and go in through `DartExternalAccountSigner.of(signer)`. One handle serves every open and every call.
 - Minimums: Android API 26 (consuming app on AGP 9.0+, Gradle 9.1+, JDK 17), iOS 18.0, macOS 15.0, Flutter 3.47.8.
 - The native library ships as signed precompiled binaries (iOS, macOS, Android, Linux, Windows). Builds prefer them, rustup or not, and download them gzip-compressed; they build from source only when no binary matches or the app sets `use_precompiled_binaries: false` in `cargokit_options.yaml`. See README Install.

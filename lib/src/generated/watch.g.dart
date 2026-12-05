@@ -6,11 +6,11 @@ import 'package:marmot_flutter/src/rust/api/generated/types.dart';
 import 'package:marmot_flutter/src/watch.dart';
 
 extension AccountAttentionSubscriptionWatch on AccountAttentionSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<AccountAttentionSnapshotFfi> watch() =>
       watchStream<AccountAttentionSubscription, AccountAttentionSnapshotFfi>(
-        () async => this,
+        () => claimWatch(this),
         (s) => s.cancel(),
         (s) => s.next(),
       );
@@ -18,74 +18,74 @@ extension AccountAttentionSubscriptionWatch on AccountAttentionSubscription {
 
 extension AttachmentTransferSubscriptionWatch
     on AttachmentTransferSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<AttachmentTransferSnapshotFfi> watch() =>
       watchStream<
         AttachmentTransferSubscription,
         AttachmentTransferSnapshotFfi
-      >(() async => this, (s) => s.cancel(), (s) => s.next());
+      >(() => claimWatch(this), (s) => s.cancel(), (s) => s.next());
 }
 
 extension BackupRestoreSubscriptionWatch on BackupRestoreSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<BackupRestoreStatusFfi> watch() =>
       watchStream<BackupRestoreSubscription, BackupRestoreStatusFfi>(
-        () async => this,
+        () => claimWatch(this),
         (s) => s.cancel(),
         (s) => s.next(),
       );
 }
 
 extension BlockListSubscriptionWatch on BlockListSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<BlockListSnapshotFfi> watch() =>
       watchStream<BlockListSubscription, BlockListSnapshotFfi>(
-        () async => this,
+        () => claimWatch(this),
         (s) => s.cancel(),
         (s) => s.next(),
       );
 }
 
 extension ChatListSubscriptionWatch on ChatListSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<ChatListRowFfi> watch() =>
       watchStream<ChatListSubscription, ChatListRowFfi>(
-        () async => this,
+        () => claimWatch(this),
         (s) => s.cancel(),
         (s) => s.next(),
       );
 
-  /// Every `nextUpdate` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `nextUpdate` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `nextUpdate` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<ChatListSubscriptionUpdateFfi> watchUpdates() =>
       watchStream<ChatListSubscription, ChatListSubscriptionUpdateFfi>(
-        () async => this,
+        () => claimWatch(this),
         (s) => s.cancel(),
         (s) => s.nextUpdate(),
       );
 }
 
 extension ChatListWindowSubscriptionWatch on ChatListWindowSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<ChatListWindowSnapshotFfi> watch() =>
       watchStream<ChatListWindowSubscription, ChatListWindowSnapshotFfi>(
-        () async => this,
+        () => claimWatch(this),
         (s) => s.cancel(),
         (s) => s.next(),
       );
 }
 
 extension ChatsSubscriptionWatch on ChatsSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<AppGroupRecordFfi> watch() =>
       watchStream<ChatsSubscription, AppGroupRecordFfi>(
-        () async => this,
+        () => claimWatch(this),
         (s) => s.cancel(),
         (s) => s.next(),
       );
@@ -93,276 +93,119 @@ extension ChatsSubscriptionWatch on ChatsSubscription {
 
 extension ConversationWindowSubscriptionWatch
     on ConversationWindowSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<ConversationWindowSnapshotFfi> watch() =>
       watchStream<
         ConversationWindowSubscription,
         ConversationWindowSnapshotFfi
-      >(() async => this, (s) => s.cancel(), (s) => s.next());
+      >(() => claimWatch(this), (s) => s.cancel(), (s) => s.next());
 }
 
 extension EventsSubscriptionWatch on EventsSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<MarmotEventFfi> watch() =>
       watchStream<EventsSubscription, MarmotEventFfi>(
-        () async => this,
+        () => claimWatch(this),
         (s) => s.cancel(),
         (s) => s.next(),
       );
 }
 
 extension GroupStateSubscriptionWatch on GroupStateSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<AppGroupRecordFfi> watch() =>
       watchStream<GroupStateSubscription, AppGroupRecordFfi>(
-        () async => this,
+        () => claimWatch(this),
         (s) => s.cancel(),
         (s) => s.next(),
       );
 }
 
 extension MessagesSubscriptionWatch on MessagesSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<MessageUpdateFfi> watch() =>
       watchStream<MessagesSubscription, MessageUpdateFfi>(
-        () async => this,
+        () => claimWatch(this),
         (s) => s.cancel(),
         (s) => s.next(),
       );
 }
 
 extension NotificationsSubscriptionWatch on NotificationsSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<NotificationUpdateFfi> watch() =>
       watchStream<NotificationsSubscription, NotificationUpdateFfi>(
-        () async => this,
+        () => claimWatch(this),
         (s) => s.cancel(),
         (s) => s.next(),
       );
 }
 
 extension OnboardingSubscriptionWatch on OnboardingSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<OnboardingSnapshotFfi> watch() =>
       watchStream<OnboardingSubscription, OnboardingSnapshotFfi>(
-        () async => this,
+        () => claimWatch(this),
         (s) => s.cancel(),
         (s) => s.next(),
       );
 }
 
 extension PresentedChatListSubscriptionWatch on PresentedChatListSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<PresentedChatListUpdateFfi> watch() =>
       watchStream<PresentedChatListSubscription, PresentedChatListUpdateFfi>(
-        () async => this,
+        () => claimWatch(this),
         (s) => s.cancel(),
         (s) => s.next(),
       );
 }
 
 extension RelayLivenessSubscriptionWatch on RelayLivenessSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<List<RelayLivenessFfi>> watch() =>
       watchStream<RelayLivenessSubscription, List<RelayLivenessFfi>>(
-        () async => this,
+        () => claimWatch(this),
         (s) => s.cancel(),
         (s) => s.next(),
       );
 }
 
 extension TimelineMessagesSubscriptionWatch on TimelineMessagesSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<TimelinePageFfi> watch() =>
       watchStream<TimelineMessagesSubscription, TimelinePageFfi>(
-        () async => this,
+        () => claimWatch(this),
         (s) => s.cancel(),
         (s) => s.next(),
       );
 
-  /// Every `nextUpdate` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `nextUpdate` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `nextUpdate` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<TimelineSubscriptionUpdateFfi> watchUpdates() =>
       watchStream<TimelineMessagesSubscription, TimelineSubscriptionUpdateFfi>(
-        () async => this,
+        () => claimWatch(this),
         (s) => s.cancel(),
         (s) => s.nextUpdate(),
       );
 }
 
 extension UserSearchSubscriptionWatch on UserSearchSubscription {
-  /// Every `nextUpdate` result until the stream is cancelled or the subscription ends. An error from
+  /// Every `nextUpdate` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
   /// `nextUpdate` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
   Stream<UserSearchUpdateFfi> watchUpdates() =>
       watchStream<UserSearchSubscription, UserSearchUpdateFfi>(
-        () async => this,
+        () => claimWatch(this),
         (s) => s.cancel(),
         (s) => s.nextUpdate(),
       );
-}
-
-extension MarmotWatch on Marmot {
-  /// [subscribeAccountAttention] then `AccountAttentionSubscription.watch()`; emits `snapshot()` first, then every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
-  Stream<AccountAttentionSnapshotFfi> watchAccountAttention() =>
-      watchStream<AccountAttentionSubscription, AccountAttentionSnapshotFfi>(
-        () => subscribeAccountAttention(),
-        (s) => s.cancel(),
-        (s) => s.next(),
-        snapshot: (s) => s.snapshot(),
-        release: (s) => s.dispose(),
-      );
-
-  /// [subscribeAttachmentTransfers] then `AttachmentTransferSubscription.watch()`; emits every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
-  Stream<AttachmentTransferSnapshotFfi> watchAttachmentTransfers({
-    required String accountRef,
-    required String groupIdHex,
-    required List<AttachmentLocalTargetFfi> targets,
-  }) =>
-      watchStream<
-        AttachmentTransferSubscription,
-        AttachmentTransferSnapshotFfi
-      >(
-        () => subscribeAttachmentTransfers(
-          accountRef: accountRef,
-          groupIdHex: groupIdHex,
-          targets: targets,
-        ),
-        (s) => s.cancel(),
-        (s) => s.next(),
-        release: (s) => s.dispose(),
-      );
-
-  /// [subscribeBlockedUsers] then `BlockListSubscription.watch()`; emits `snapshot()` first, then every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
-  Stream<BlockListSnapshotFfi> watchBlockedUsers({
-    required String accountRef,
-  }) => watchStream<BlockListSubscription, BlockListSnapshotFfi>(
-    () => subscribeBlockedUsers(accountRef: accountRef),
-    (s) => s.cancel(),
-    (s) => s.next(),
-    snapshot: (s) => s.snapshot(),
-    release: (s) => s.dispose(),
-  );
-
-  /// [subscribeChatList] then `ChatListSubscription.watch()`; doesn't emit `snapshot()` (its type differs from the stream's; use the subscribe call, `snapshot()` and `.watch()`), only every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
-  Stream<ChatListRowFfi> watchChatList({
-    required String accountRef,
-    required bool includeArchived,
-  }) => watchStream<ChatListSubscription, ChatListRowFfi>(
-    () => subscribeChatList(
-      accountRef: accountRef,
-      includeArchived: includeArchived,
-    ),
-    (s) => s.cancel(),
-    (s) => s.next(),
-    release: (s) => s.dispose(),
-  );
-
-  /// [subscribeChats] then `ChatsSubscription.watch()`; doesn't emit `snapshot()` (its type differs from the stream's; use the subscribe call, `snapshot()` and `.watch()`), only every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
-  Stream<AppGroupRecordFfi> watchChats({
-    required String accountRef,
-    required bool includeArchived,
-  }) => watchStream<ChatsSubscription, AppGroupRecordFfi>(
-    () => subscribeChats(
-      accountRef: accountRef,
-      includeArchived: includeArchived,
-    ),
-    (s) => s.cancel(),
-    (s) => s.next(),
-    release: (s) => s.dispose(),
-  );
-
-  /// [subscribeEvents] then `EventsSubscription.watch()`; emits every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
-  Stream<MarmotEventFfi> watchEvents() =>
-      watchStream<EventsSubscription, MarmotEventFfi>(
-        () => subscribeEvents(),
-        (s) => s.cancel(),
-        (s) => s.next(),
-        release: (s) => s.dispose(),
-      );
-
-  /// [subscribeGroupState] then `GroupStateSubscription.watch()`; emits `snapshot()` first, then every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
-  Stream<AppGroupRecordFfi> watchGroupState({
-    required String accountRef,
-    required String groupIdHex,
-  }) => watchStream<GroupStateSubscription, AppGroupRecordFfi>(
-    () => subscribeGroupState(accountRef: accountRef, groupIdHex: groupIdHex),
-    (s) => s.cancel(),
-    (s) => s.next(),
-    snapshot: (s) => s.snapshot(),
-    release: (s) => s.dispose(),
-  );
-
-  /// [subscribeMessages] then `MessagesSubscription.watch()`; doesn't emit `snapshot()` (its type differs from the stream's; use the subscribe call, `snapshot()` and `.watch()`), only every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
-  Stream<MessageUpdateFfi> watchMessages({
-    required String accountRef,
-    String? groupIdHex,
-    int? limit,
-    List<int>? kinds,
-  }) => watchStream<MessagesSubscription, MessageUpdateFfi>(
-    () => subscribeMessages(
-      accountRef: accountRef,
-      groupIdHex: groupIdHex,
-      limit: limit,
-      kinds: kinds,
-    ),
-    (s) => s.cancel(),
-    (s) => s.next(),
-    release: (s) => s.dispose(),
-  );
-
-  /// [subscribeNotifications] then `NotificationsSubscription.watch()`; emits every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
-  Stream<NotificationUpdateFfi> watchNotifications() =>
-      watchStream<NotificationsSubscription, NotificationUpdateFfi>(
-        () => subscribeNotifications(),
-        (s) => s.cancel(),
-        (s) => s.next(),
-        release: (s) => s.dispose(),
-      );
-
-  /// [subscribeOnboarding] then `OnboardingSubscription.watch()`; emits `snapshot()` first, then every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
-  Stream<OnboardingSnapshotFfi> watchOnboarding({required String accountRef}) =>
-      watchStream<OnboardingSubscription, OnboardingSnapshotFfi>(
-        () => subscribeOnboarding(accountRef: accountRef),
-        (s) => s.cancel(),
-        (s) => s.next(),
-        snapshot: (s) => s.snapshot(),
-        release: (s) => s.dispose(),
-      );
-
-  /// [subscribeRelayLiveness] then `RelayLivenessSubscription.watch()`; emits `snapshot()` first, then every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
-  Stream<List<RelayLivenessFfi>> watchRelayLiveness({
-    required String accountRef,
-  }) => watchStream<RelayLivenessSubscription, List<RelayLivenessFfi>>(
-    () => subscribeRelayLiveness(accountRef: accountRef),
-    (s) => s.cancel(),
-    (s) => s.next(),
-    snapshot: (s) => s.snapshot(),
-    release: (s) => s.dispose(),
-  );
-
-  /// [subscribeTimelineMessages] then `TimelineMessagesSubscription.watch()`; emits `snapshot()` first, then every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.
-  Stream<TimelinePageFfi> watchTimelineMessages({
-    required String accountRef,
-    String? groupIdHex,
-    int? limit,
-  }) => watchStream<TimelineMessagesSubscription, TimelinePageFfi>(
-    () => subscribeTimelineMessages(
-      accountRef: accountRef,
-      groupIdHex: groupIdHex,
-      limit: limit,
-    ),
-    (s) => s.cancel(),
-    (s) => s.next(),
-    snapshot: (s) => s.snapshot(),
-    release: (s) => s.dispose(),
-  );
 }

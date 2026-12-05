@@ -2,7 +2,7 @@ use crate::emit_types::{adapter, header};
 use crate::load::Surface;
 use anyhow::{bail, Context, Result};
 use std::fmt::Write;
-use uniffi_meta::{FnParamMetadata, MethodMetadata, ObjectImpl, Type};
+use uniffi_meta::{MethodMetadata, ObjectImpl, Type};
 
 /// `snake_case` -> `lowerCamelCase`, the spelling frb gives the Dart method.
 pub(crate) fn camel(s: &str) -> String {
@@ -89,7 +89,7 @@ fn subscription_ext(
         let t = item(m)?;
         writeln!(
             o,
-            "  /// Every `{}` result until the stream is cancelled or the subscription ends. An error from\n  /// `{}` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.\n  Stream<{t}> {dart}() => watchStream<{name}, {t}>(() async => this, (s) => s.cancel(), (s) => s.{}());",
+            "  /// Every `{}` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from\n  /// `{}` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.\n  Stream<{t}> {dart}() => watchStream<{name}, {t}>(() => claimWatch(this), (s) => s.cancel(), (s) => s.{}());",
             camel(&m.name),
             camel(&m.name),
             camel(&m.name)
@@ -100,98 +100,7 @@ fn subscription_ext(
     Ok(())
 }
 
-fn marmot_watch(o: &mut String, s: &Surface) -> Result<()> {
-    let mut body = String::new();
-    for m in s
-        .methods
-        .iter()
-        .filter(|m| m.self_name == "Marmot" && m.name.starts_with("subscribe_"))
-    {
-        let Some(Type::Object { name: sub, .. }) = &m.return_type else {
-            bail!("`Marmot.{}` does not return a subscription", m.name)
-        };
-        let Some(next) = s
-            .methods
-            .iter()
-            .find(|n| n.self_name == *sub && n.name == "next")
-        else {
-            continue;
-        };
-        let watch = format!(
-            "watch{}",
-            camel(&format!("_{}", &m.name["subscribe_".len()..]))
-        );
-        if s.methods
-            .iter()
-            .any(|x| x.self_name == "Marmot" && camel(&x.name) == watch)
-        {
-            bail!("generated `{watch}` collides with an upstream Marmot method");
-        }
-        let (mut req, mut opt, mut args) = (Vec::new(), Vec::new(), Vec::new());
-        for FnParamMetadata { name, ty, .. } in &m.inputs {
-            let n = camel(name);
-            args.push(format!("{n}: {n}"));
-            match ty {
-                Type::Optional { .. } => opt.push(format!("{} {n}", dart_ty(ty)?)),
-                _ => req.push(format!("required {} {n}", dart_ty(ty)?)),
-            }
-        }
-        let params = if m.inputs.is_empty() {
-            String::new()
-        } else {
-            format!(
-                "{{{}}}",
-                req.into_iter().chain(opt).collect::<Vec<_>>().join(", ")
-            )
-        };
-        let t = item(next)?;
-        // Upstream delivers initial state only through `snapshot()` (take-once, before `next()`).
-        let snap = s
-            .methods
-            .iter()
-            .find(|n| n.self_name == *sub && n.name == "snapshot")
-            .filter(|n| match (&n.return_type, &next.return_type) {
-                (
-                    Some(Type::Optional { inner_type: a }),
-                    Some(Type::Optional { inner_type: b }),
-                ) => a == b,
-                (Some(a), Some(Type::Optional { inner_type: b })) => a == &**b,
-                _ => false,
-            });
-        let (first, extra) = if snap.is_some() {
-            (
-                "emits `snapshot()` first, then",
-                ", snapshot: (s) => s.snapshot()",
-            )
-        } else if s
-            .methods
-            .iter()
-            .any(|n| n.self_name == *sub && n.name == "snapshot")
-        {
-            ("doesn't emit `snapshot()` (its type differs from the stream's; use the subscribe call, `snapshot()` and `.watch()`), only", "")
-        } else {
-            ("emits", "")
-        };
-        if !body.is_empty() {
-            body.push('\n');
-        }
-        writeln!(
-            body,
-            "  /// [{}] then `{sub}.watch()`; {first} every `next()`. Ends on `null`; cancels and disposes the subscription it opened when the listener cancels.\n  Stream<{t}> {watch}({params}) =>\n      watchStream<{sub}, {t}>(() => {}({}), (s) => s.cancel(), (s) => s.next(){extra}, release: (s) => s.dispose());",
-            camel(&m.name),
-            camel(&m.name),
-            args.join(", ")
-        )
-        .unwrap();
-    }
-    if !body.is_empty() {
-        write!(o, "\nextension MarmotWatch on Marmot {{\n{body}}}\n").unwrap();
-    }
-    Ok(())
-}
-
-/// `watch.g.dart`: `Stream` helpers for every subscription (`watch()` / `watchUpdates()`) and
-/// `Marmot.watchX(args)` for every `Marmot.subscribeX(args)` whose subscription has `next`.
+/// `watch.g.dart`: `Stream` helpers on every subscription (`watch()` / `watchUpdates()`).
 pub fn emit(s: &Surface, tag: &str) -> Result<String> {
     let mut o = header(tag);
     o.push_str("// ignore_for_file: unused_import\nimport 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';\nimport 'package:marmot_flutter/src/rust/api/generated/objects.dart';\nimport 'package:marmot_flutter/src/rust/api/generated/types.dart';\nimport 'package:marmot_flutter/src/watch.dart';\n");
@@ -210,7 +119,6 @@ pub fn emit(s: &Surface, tag: &str) -> Result<String> {
             subscription_ext(&mut o, &x.name, next, update)?;
         }
     }
-    marmot_watch(&mut o, s)?;
     dart_format(&o)
 }
 
