@@ -113,6 +113,7 @@ void main() {
     expect(error, isA<MarmotKitError>());
     expect(error, isNot(isA<MarmotKitError_ExternalSignerRejected>()));
     expect(error.toString(), contains('amber not installed'));
+    expect(error.toString(), isNot(contains('#0 ')));
   }, timeout: const Timeout(Duration(minutes: 2)));
 
   test('external_signer_waits_past_ten_seconds', () async {

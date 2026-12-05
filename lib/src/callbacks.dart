@@ -44,15 +44,15 @@ abstract class MarmotExternalSigner {
 Future<CallbackResult> _guard(FutureOr<CallbackResult> Function() body) async {
   try {
     return await body();
-  } catch (e, st) {
-    return CallbackResult.failed(message: _describe(e, st));
+  } catch (e) {
+    return CallbackResult.failed(message: _describe(e));
   }
 }
 
 // Building the message runs user code (toString), which can throw too.
-String _describe(Object e, StackTrace st) {
+String _describe(Object e) {
   try {
-    return '$e\n$st';
+    return '$e';
   } catch (_) {
     try {
       return '${e.runtimeType}';
