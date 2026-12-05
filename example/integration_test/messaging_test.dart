@@ -49,7 +49,7 @@ void main() {
           options: MarmotOptions(
             relayPolicy: RelayPolicyFfi.allowLoopbackRelaysAndBlobs,
             secretStore: await buildSecretStore(MemoryStore()),
-            deployment: await marmotDeploymentNeutral(),
+            deployment: marmotDeploymentNeutral(),
           ),
         );
         // Registered after the root's delete, so it runs first.

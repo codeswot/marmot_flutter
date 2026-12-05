@@ -23,7 +23,7 @@ Future<Marmot> _open(String root) async => Marmot.open(
   options: MarmotOptions(
     relayPolicy: RelayPolicyFfi.allowLoopbackRelaysAndBlobs,
     secretStore: await buildSecretStore(MemoryStore()),
-    deployment: await marmotDeploymentNeutral(),
+    deployment: marmotDeploymentNeutral(),
   ),
 );
 

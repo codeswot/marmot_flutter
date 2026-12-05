@@ -13,7 +13,7 @@ Future<Marmot> open(String root) async => Marmot.open(
   relayUrls: const [],
   options: MarmotOptions(
     relayPolicy: RelayPolicyFfi.allowLoopback,
-    deployment: await marmotDeploymentNeutral(),
+    deployment: marmotDeploymentNeutral(),
   ),
 );
 
@@ -118,7 +118,7 @@ void main() {
       relayUrls: [relay],
       options: MarmotOptions(
         relayPolicy: RelayPolicyFfi.allowLoopbackRelaysAndBlobs,
-        deployment: await marmotDeploymentNeutral(),
+        deployment: marmotDeploymentNeutral(),
         secretStore: await buildSecretStore(MapStore()),
       ),
     );

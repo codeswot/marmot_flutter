@@ -13,7 +13,7 @@ Future<Marmot> open(String root) async => Marmot.newWithConfiguration(
   relayUrls: const [],
   options: MarmotOptions(
     relayPolicy: RelayPolicyFfi.allowLoopback,
-    deployment: await marmotDeploymentNeutral(),
+    deployment: marmotDeploymentNeutral(),
   ),
 );
 
@@ -48,7 +48,7 @@ void main() {
 
   test('u64_reaches_dart_as_int', () async {
     expect(
-      await maxFileMediaCiphertextBytes(),
+      maxFileMediaCiphertextBytes(),
       isA<int>().having((v) => v > 0, 'positive', isTrue),
     );
   });

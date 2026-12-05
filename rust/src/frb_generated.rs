@@ -2000,16 +2000,15 @@ fn wire__crate__api__generated__objects__EmojiSetInstallControlFfi_is_cancelled_
     )
 }
 fn wire__crate__api__generated__objects__EmojiSetInstallControlFfi_new_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "EmojiSetInstallControlFfi_new",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -2022,14 +2021,11 @@ fn wire__crate__api__generated__objects__EmojiSetInstallControlFfi_new_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(
-                        crate::api::generated::objects::EmojiSetInstallControlFfi::new(),
-                    )?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Ok::<_, ()>(crate::api::generated::objects::EmojiSetInstallControlFfi::new())?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -26138,16 +26134,15 @@ fn wire__crate__api__generated__objects__MediaFileTransferControlFfi_is_cancelle
     )
 }
 fn wire__crate__api__generated__objects__MediaFileTransferControlFfi_new_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "MediaFileTransferControlFfi_new",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -26160,14 +26155,12 @@ fn wire__crate__api__generated__objects__MediaFileTransferControlFfi_new_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(
-                        crate::api::generated::objects::MediaFileTransferControlFfi::new(),
-                    )?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(
+                    crate::api::generated::objects::MediaFileTransferControlFfi::new(),
+                )?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -28231,16 +28224,15 @@ fn wire__crate__api__init_app_impl(
     )
 }
 fn wire__crate__api__generated__functions__marmot_deployment_neutral_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "marmot_deployment_neutral",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -28253,27 +28245,24 @@ fn wire__crate__api__generated__functions__marmot_deployment_neutral_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::generated::functions::marmot_deployment_neutral())?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Ok::<_, ()>(crate::api::generated::functions::marmot_deployment_neutral())?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
 fn wire__crate__api__generated__functions__marmot_deployment_white_noise_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "marmot_deployment_white_noise",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -28286,28 +28275,24 @@ fn wire__crate__api__generated__functions__marmot_deployment_white_noise_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(
-                        crate::api::generated::functions::marmot_deployment_white_noise(),
-                    )?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Ok::<_, ()>(crate::api::generated::functions::marmot_deployment_white_noise())?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
 fn wire__crate__api__generated__functions__max_file_media_ciphertext_bytes_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "max_file_media_ciphertext_bytes",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -28320,14 +28305,12 @@ fn wire__crate__api__generated__functions__max_file_media_ciphertext_bytes_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(
-                        crate::api::generated::functions::max_file_media_ciphertext_bytes(),
-                    )?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(
+                    crate::api::generated::functions::max_file_media_ciphertext_bytes(),
+                )?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -28376,16 +28359,15 @@ fn wire__crate__api__runtime__open_marmot_impl(
     )
 }
 fn wire__crate__api__generated__functions__parse_media_imeta_tag_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "parse_media_imeta_tag",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -28401,31 +28383,27 @@ fn wire__crate__api__generated__functions__parse_media_imeta_tag_impl(
                 <crate::api::generated::types::MessageTagFfi>::sse_decode(&mut deserializer);
             let api_source_epoch = <u64>::sse_decode(&mut deserializer);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, crate::api::generated::types::MarmotKitError>(
-                    (move || {
-                        let output_ok = crate::api::generated::functions::parse_media_imeta_tag(
-                            api_tag,
-                            api_source_epoch,
-                        )?;
-                        std::result::Result::Ok(output_ok)
-                    })(),
-                )
-            }
+            transform_result_sse::<_, crate::api::generated::types::MarmotKitError>((move || {
+                let output_ok = crate::api::generated::functions::parse_media_imeta_tag(
+                    api_tag,
+                    api_source_epoch,
+                )?;
+                std::result::Result::Ok(output_ok)
+            })(
+            ))
         },
     )
 }
 fn wire__crate__api__generated__functions__verify_public_nostr_event_json_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "verify_public_nostr_event_json",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -28439,16 +28417,14 @@ fn wire__crate__api__generated__functions__verify_public_nostr_event_json_impl(
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_event_json = <String>::sse_decode(&mut deserializer);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(
-                        crate::api::generated::functions::verify_public_nostr_event_json(
-                            api_event_json,
-                        ),
-                    )?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(
+                    crate::api::generated::functions::verify_public_nostr_event_json(
+                        api_event_json,
+                    ),
+                )?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -45215,7 +45191,6 @@ fn pde_ffi_dispatcher_primary_impl(
 35 => wire__crate__api__callbacks__DartSecretStore_new_impl(port, ptr, rust_vec_len, data_len),
 36 => wire__crate__api__generated__objects__EmojiSetInstallControlFfi_cancel_impl(port, ptr, rust_vec_len, data_len),
 37 => wire__crate__api__generated__objects__EmojiSetInstallControlFfi_is_cancelled_impl(port, ptr, rust_vec_len, data_len),
-38 => wire__crate__api__generated__objects__EmojiSetInstallControlFfi_new_impl(port, ptr, rust_vec_len, data_len),
 39 => wire__crate__api__generated__objects__EmojiSetInstallControlFfi_progress_impl(port, ptr, rust_vec_len, data_len),
 41 => wire__crate__api__generated__objects__EventsSubscription_next_impl(port, ptr, rust_vec_len, data_len),
 43 => wire__crate__api__generated__objects__GroupStateSubscription_next_impl(port, ptr, rust_vec_len, data_len),
@@ -45631,7 +45606,6 @@ fn pde_ffi_dispatcher_primary_impl(
 453 => wire__crate__api__generated__objects__Marmot_withdraw_poll_vote_impl(port, ptr, rust_vec_len, data_len),
 454 => wire__crate__api__generated__objects__MediaFileTransferControlFfi_cancel_impl(port, ptr, rust_vec_len, data_len),
 455 => wire__crate__api__generated__objects__MediaFileTransferControlFfi_is_cancelled_impl(port, ptr, rust_vec_len, data_len),
-456 => wire__crate__api__generated__objects__MediaFileTransferControlFfi_new_impl(port, ptr, rust_vec_len, data_len),
 457 => wire__crate__api__generated__objects__MediaFileTransferControlFfi_processed_bytes_impl(port, ptr, rust_vec_len, data_len),
 458 => wire__crate__api__generated__objects__MessageDraftRevisionFfi_includes_chat_list_version_impl(port, ptr, rust_vec_len, data_len),
 460 => wire__crate__api__generated__objects__MessagesSubscription_next_impl(port, ptr, rust_vec_len, data_len),
@@ -45665,12 +45639,7 @@ fn pde_ffi_dispatcher_primary_impl(
 493 => wire__crate__api__generated__objects__TimelineMessagesSubscription_snapshot_impl(port, ptr, rust_vec_len, data_len),
 495 => wire__crate__api__generated__objects__UserSearchSubscription_next_update_impl(port, ptr, rust_vec_len, data_len),
 497 => wire__crate__api__init_app_impl(port, ptr, rust_vec_len, data_len),
-498 => wire__crate__api__generated__functions__marmot_deployment_neutral_impl(port, ptr, rust_vec_len, data_len),
-499 => wire__crate__api__generated__functions__marmot_deployment_white_noise_impl(port, ptr, rust_vec_len, data_len),
-500 => wire__crate__api__generated__functions__max_file_media_ciphertext_bytes_impl(port, ptr, rust_vec_len, data_len),
 501 => wire__crate__api__runtime__open_marmot_impl(port, ptr, rust_vec_len, data_len),
-502 => wire__crate__api__generated__functions__parse_media_imeta_tag_impl(port, ptr, rust_vec_len, data_len),
-503 => wire__crate__api__generated__functions__verify_public_nostr_event_json_impl(port, ptr, rust_vec_len, data_len),
                         _ => unreachable!(),
                     }
 }
@@ -45723,12 +45692,22 @@ fn pde_ffi_dispatcher_sync_impl(
             rust_vec_len,
             data_len,
         ),
+        38 => wire__crate__api__generated__objects__EmojiSetInstallControlFfi_new_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
         40 => wire__crate__api__generated__objects__EventsSubscription_cancel_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
         42 => wire__crate__api__generated__objects__GroupStateSubscription_cancel_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        456 => wire__crate__api__generated__objects__MediaFileTransferControlFfi_new_impl(
             ptr,
             rust_vec_len,
             data_len,
@@ -45769,6 +45748,31 @@ fn pde_ffi_dispatcher_sync_impl(
             data_len,
         ),
         496 => wire__crate__api__android__android_context_ready_impl(ptr, rust_vec_len, data_len),
+        498 => wire__crate__api__generated__functions__marmot_deployment_neutral_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        499 => wire__crate__api__generated__functions__marmot_deployment_white_noise_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        500 => wire__crate__api__generated__functions__max_file_media_ciphertext_bytes_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        502 => wire__crate__api__generated__functions__parse_media_imeta_tag_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        503 => wire__crate__api__generated__functions__verify_public_nostr_event_json_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
         _ => unreachable!(),
     }
 }

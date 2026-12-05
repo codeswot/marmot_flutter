@@ -354,3 +354,86 @@ fn marmot_constructors_point_at_open() {
         "{o}"
     );
 }
+
+fn emitted(s: &Surface, rules: &BTreeMap<String, TypeRule>, file: &str) -> String {
+    emit(s, rules, "v0.20.0")
+        .unwrap()
+        .files
+        .into_iter()
+        .find(|(n, _)| *n == file)
+        .unwrap()
+        .1
+}
+
+fn function(name: &str, is_async: bool, inputs: Vec<FnParamMetadata>) -> uniffi_meta::FnMetadata {
+    uniffi_meta::FnMetadata {
+        module_path: M.into(),
+        name: name.into(),
+        is_async,
+        inputs,
+        return_type: Some(Type::UInt64),
+        throws: None,
+        checksum: None,
+        docstring: None,
+    }
+}
+
+#[test]
+fn free_function_without_callback_is_sync() {
+    let (mut s, rules) = fixture();
+    s.functions.push(function("max_bytes", false, vec![]));
+    let f = emitted(&s, &rules, "functions.rs");
+    assert!(f.contains("#[frb(sync)]\npub fn max_bytes() -> u64"), "{f}");
+}
+
+#[test]
+fn free_function_with_callback_param_stays_async() {
+    let (mut s, rules) = fixture();
+    let cb = Type::Object {
+        module_path: M.into(),
+        name: "SecretStore".into(),
+        imp: ObjectImpl::CallbackTrait,
+    };
+    s.functions.push(function(
+        "with_store",
+        false,
+        vec![FnParamMetadata::simple("store", cb)],
+    ));
+    let f = emitted(&s, &rules, "functions.rs");
+    assert!(
+        f.contains("pub fn with_store(") && !f.contains("#[frb(sync)]"),
+        "{f}"
+    );
+}
+
+#[test]
+fn no_arg_new_on_a_handle_is_sync_but_not_marmot_or_args() {
+    let (mut s, rules) = fixture();
+    let ctor = |owner: &str, name: &str, inputs: Vec<FnParamMetadata>| ConstructorMetadata {
+        module_path: M.into(),
+        self_name: owner.into(),
+        name: name.into(),
+        is_async: false,
+        inputs,
+        throws: None,
+        checksum: None,
+        docstring: None,
+    };
+    s.constructors
+        .push(ctor("EventsSubscription", "new", vec![]));
+    s.constructors.push(ctor("Marmot", "new", vec![]));
+    s.constructors.push(ctor(
+        "EventsSubscription",
+        "new_with",
+        vec![FnParamMetadata::simple("x", Type::String)],
+    ));
+    let o = emitted(&s, &rules, "objects.rs");
+    assert!(
+        o.contains("#[frb(sync)]\n    pub fn new() -> EventsSubscription"),
+        "{o}"
+    );
+    assert!(o.contains("\n    pub fn new() -> Marmot"), "{o}");
+    assert!(o.contains("\n    pub fn new_with(x: String)"), "{o}");
+    // Subscription cancel() plus the one constructor.
+    assert_eq!(o.matches("#[frb(sync)]").count(), 2, "{o}");
+}

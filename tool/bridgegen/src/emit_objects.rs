@@ -251,6 +251,23 @@ fn cancel(o: &mut String, upstream_cancel: Option<&MethodMetadata>) -> Result<()
     Ok(())
 }
 
+/// Whether any parameter type mentions a callback trait.
+fn has_callback(ps: &[FnParamMetadata]) -> bool {
+    let mut found = false;
+    for p in ps {
+        walk(&p.ty, &mut |t| {
+            found |= matches!(
+                t,
+                Type::Object {
+                    imp: ObjectImpl::CallbackTrait,
+                    ..
+                }
+            )
+        });
+    }
+    found
+}
+
 /// Callback adapters named anywhere in the given parameter lists.
 fn adapters<'a>(ps: impl Iterator<Item = &'a FnParamMetadata>) -> Result<BTreeSet<&'static str>> {
     let mut names = BTreeSet::new();
@@ -360,6 +377,11 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
                 if c.throws.is_some() { "?" } else { "" }
             );
             docs(&mut o, "    ", &c.docstring);
+            // A no-arg `new` on a handle only builds an empty control object: no runtime, storage or
+            // callback. Marmot's constructors open storage, so they stay async.
+            if x.name != "Marmot" && c.name == "new" && c.inputs.is_empty() {
+                o.push_str("    #[frb(sync)]\n");
+            }
             if x.name == "Marmot" {
                 if c.docstring.is_some() {
                     o.push_str("    ///\n");
@@ -410,6 +432,11 @@ pub fn emit(s: &Surface, rules: &Rules, tag: &str) -> Result<Emitted> {
         writeln!(f).unwrap();
         docs(&mut f, "", &x.docstring);
         name_attr(&mut f, "", at, at, &mut renamed);
+        // Upstream's free functions are non-async and take no receiver; with no callback they
+        // touch no runtime or storage, so they run on the calling thread.
+        if !has_callback(&x.inputs) {
+            f.push_str("#[frb(sync)]\n");
+        }
         writeln!(f, "pub fn {at}({}){ret} {{", decls.join(", ")).unwrap();
         writeln!(
             f,

@@ -45,7 +45,7 @@ Future<Marmot> openExampleMarmot({
       devicePlatform: Platform.operatingSystem,
       secretStore: secretStore,
       // One deployment whatever the relay: its keychainService must never change after install.
-      deployment: await marmotDeploymentNeutral(),
+      deployment: marmotDeploymentNeutral(),
     ),
   );
   await marmot.start();

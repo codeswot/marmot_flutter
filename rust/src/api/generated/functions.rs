@@ -10,6 +10,7 @@ use crate::frb_generated::RustAutoOpaque;
 /// neutral keychain service `org.marmot-protocol.mdk`. With no media servers
 /// new groups are text-only; with no image servers group images can't load
 /// and profile images can't be uploaded.
+#[frb(sync)]
 pub fn marmot_deployment_neutral() -> MarmotDeploymentFfi {
     upstream::marmot_deployment_neutral()
 }
@@ -19,12 +20,14 @@ pub fn marmot_deployment_neutral() -> MarmotDeploymentFfi {
 /// keychain service `com.marmot.whitenoise` and its relays' 2 MiB event
 /// limit.
 /// White Noise apps pass it to every constructor.
+#[frb(sync)]
 pub fn marmot_deployment_white_noise() -> MarmotDeploymentFfi {
     upstream::marmot_deployment_white_noise()
 }
 
 /// Per-batch ciphertext ceiling for file-backed uploads. Larger files are
 /// refused before preparation; this is an implementation bound, not protocol.
+#[frb(sync)]
 pub fn max_file_media_ciphertext_bytes() -> u64 {
     upstream::max_file_media_ciphertext_bytes()
 }
@@ -39,6 +42,7 @@ pub fn max_file_media_ciphertext_bytes() -> u64 {
 /// same `kind` and `details` that a timeline row reports in its `Rejected`
 /// media outcome for the identical tag, because both run the one shared
 /// parser.
+#[frb(sync)]
 pub fn parse_media_imeta_tag(tag: MessageTagFfi, source_epoch: u64) -> Result<MediaAttachmentReferenceFfi, MarmotKitError> {
     Ok(upstream::parse_media_imeta_tag(tag, source_epoch)?)
 }
@@ -46,6 +50,7 @@ pub fn parse_media_imeta_tag(tag: MessageTagFfi, source_epoch: u64) -> Result<Me
 /// Verify both the canonical ID and BIP-340 signature of a public Nostr event.
 /// This requires no account, runtime, or secret key. Callers remain responsible
 /// for author, kind, and tag policy and for bounding untrusted JSON input.
+#[frb(sync)]
 pub fn verify_public_nostr_event_json(event_json: String) -> bool {
     upstream::verify_public_nostr_event_json(event_json)
 }

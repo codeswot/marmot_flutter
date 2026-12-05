@@ -10,7 +10,7 @@ import 'mapstore.dart';
 
 Future<MarmotOptions> options() async => MarmotOptions(
   relayPolicy: RelayPolicyFfi.allowLoopback,
-  deployment: await marmotDeploymentNeutral(),
+  deployment: marmotDeploymentNeutral(),
 );
 
 void main() {
@@ -63,7 +63,7 @@ void main() {
       relayUrls: [relay],
       options: MarmotOptions(
         relayPolicy: RelayPolicyFfi.allowLoopback,
-        deployment: await marmotDeploymentNeutral(),
+        deployment: marmotDeploymentNeutral(),
         secretStore: await buildSecretStore(store),
       ),
     );

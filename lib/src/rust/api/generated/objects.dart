@@ -201,8 +201,7 @@ abstract class EmojiSetInstallControlFfi implements RustOpaqueInterface {
 
   Future<bool> isCancelled();
 
-  // HINT: Make it `#[frb(sync)]` to let it become the default constructor of Dart class.
-  static Future<EmojiSetInstallControlFfi> newInstance() => RustLib.instance.api
+  factory EmojiSetInstallControlFfi() => RustLib.instance.api
       .crateApiGeneratedObjectsEmojiSetInstallControlFfiNew();
 
   Future<EmojiSetInstallProgressFfi> progress();
@@ -3847,10 +3846,7 @@ abstract class MediaFileTransferControlFfi implements RustOpaqueInterface {
 
   Future<bool> isCancelled();
 
-  // HINT: Make it `#[frb(sync)]` to let it become the default constructor of Dart class.
-  static Future<MediaFileTransferControlFfi> newInstance() => RustLib
-      .instance
-      .api
+  factory MediaFileTransferControlFfi() => RustLib.instance.api
       .crateApiGeneratedObjectsMediaFileTransferControlFfiNew();
 
   Future<int> processedBytes();

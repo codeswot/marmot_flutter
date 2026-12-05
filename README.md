@@ -142,7 +142,7 @@ Future<void> main() async {
     rootPath: root,
     relayUrls: relays,
     options: MarmotOptions(
-      deployment: await marmotDeploymentNeutral(),
+      deployment: marmotDeploymentNeutral(),
       clientName: 'my_app',
       devicePlatform: Platform.operatingSystem,
     ),
@@ -253,7 +253,7 @@ Two more calls belong here:
 Give your app its own keychain service. flutter_rust_bridge records have no `copyWith`, so copy the preset field by field:
 
 ```dart
-final neutral = await marmotDeploymentNeutral();
+final neutral = marmotDeploymentNeutral();
 final deployment = MarmotDeploymentFfi(
   recoveryOperatedRelays: neutral.recoveryOperatedRelays,
   discoveryIndexerRelays: neutral.discoveryIndexerRelays,

@@ -289,7 +289,7 @@ abstract class RustLibApi extends BaseApi {
     required EmojiSetInstallControlFfi that,
   });
 
-  Future<EmojiSetInstallControlFfi>
+  EmojiSetInstallControlFfi
   crateApiGeneratedObjectsEmojiSetInstallControlFfiNew();
 
   Future<EmojiSetInstallProgressFfi>
@@ -3085,7 +3085,7 @@ abstract class RustLibApi extends BaseApi {
     required MediaFileTransferControlFfi that,
   });
 
-  Future<MediaFileTransferControlFfi>
+  MediaFileTransferControlFfi
   crateApiGeneratedObjectsMediaFileTransferControlFfiNew();
 
   Future<int>
@@ -3273,13 +3273,11 @@ abstract class RustLibApi extends BaseApi {
 
   Future<void> crateApiInitApp();
 
-  Future<MarmotDeploymentFfi>
-  crateApiGeneratedFunctionsMarmotDeploymentNeutral();
+  MarmotDeploymentFfi crateApiGeneratedFunctionsMarmotDeploymentNeutral();
 
-  Future<MarmotDeploymentFfi>
-  crateApiGeneratedFunctionsMarmotDeploymentWhiteNoise();
+  MarmotDeploymentFfi crateApiGeneratedFunctionsMarmotDeploymentWhiteNoise();
 
-  Future<int> crateApiGeneratedFunctionsMaxFileMediaCiphertextBytes();
+  int crateApiGeneratedFunctionsMaxFileMediaCiphertextBytes();
 
   Future<Marmot> crateApiRuntimeOpenMarmot({
     required String rootPath,
@@ -3288,13 +3286,12 @@ abstract class RustLibApi extends BaseApi {
     required int ownerPort,
   });
 
-  Future<MediaAttachmentReferenceFfi>
-  crateApiGeneratedFunctionsParseMediaImetaTag({
+  MediaAttachmentReferenceFfi crateApiGeneratedFunctionsParseMediaImetaTag({
     required MessageTagFfi tag,
     required int sourceEpoch,
   });
 
-  Future<bool> crateApiGeneratedFunctionsVerifyPublicNostrEventJson({
+  bool crateApiGeneratedFunctionsVerifyPublicNostrEventJson({
     required String eventJson,
   });
 
@@ -5112,18 +5109,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<EmojiSetInstallControlFfi>
+  EmojiSetInstallControlFfi
   crateApiGeneratedObjectsEmojiSetInstallControlFfiNew() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 38,
-            port: port_,
-          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 38)!;
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -23480,18 +23472,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<MediaFileTransferControlFfi>
+  MediaFileTransferControlFfi
   crateApiGeneratedObjectsMediaFileTransferControlFfiNew() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
+          return pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
             funcId: 456,
-            port: port_,
-          );
+          )!;
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -25057,18 +25048,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "init_app", argNames: []);
 
   @override
-  Future<MarmotDeploymentFfi>
-  crateApiGeneratedFunctionsMarmotDeploymentNeutral() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  MarmotDeploymentFfi crateApiGeneratedFunctionsMarmotDeploymentNeutral() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
+          return pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
             funcId: 498,
-            port: port_,
-          );
+          )!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_marmot_deployment_ffi,
@@ -25086,18 +25075,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "marmot_deployment_neutral", argNames: []);
 
   @override
-  Future<MarmotDeploymentFfi>
-  crateApiGeneratedFunctionsMarmotDeploymentWhiteNoise() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  MarmotDeploymentFfi crateApiGeneratedFunctionsMarmotDeploymentWhiteNoise() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
+          return pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
             funcId: 499,
-            port: port_,
-          );
+          )!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_marmot_deployment_ffi,
@@ -25119,17 +25106,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<int> crateApiGeneratedFunctionsMaxFileMediaCiphertextBytes() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  int crateApiGeneratedFunctionsMaxFileMediaCiphertextBytes() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
+          return pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
             funcId: 500,
-            port: port_,
-          );
+          )!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_CastedPrimitive_u_64,
@@ -25190,23 +25176,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<MediaAttachmentReferenceFfi>
-  crateApiGeneratedFunctionsParseMediaImetaTag({
+  MediaAttachmentReferenceFfi crateApiGeneratedFunctionsParseMediaImetaTag({
     required MessageTagFfi tag,
     required int sourceEpoch,
   }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_box_autoadd_message_tag_ffi(tag, serializer);
           sse_encode_CastedPrimitive_u_64(sourceEpoch, serializer);
-          pdeCallFfi(
+          return pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
             funcId: 502,
-            port: port_,
-          );
+          )!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_media_attachment_reference_ffi,
@@ -25226,20 +25210,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<bool> crateApiGeneratedFunctionsVerifyPublicNostrEventJson({
+  bool crateApiGeneratedFunctionsVerifyPublicNostrEventJson({
     required String eventJson,
   }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(eventJson, serializer);
-          pdeCallFfi(
+          return pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
             funcId: 503,
-            port: port_,
-          );
+          )!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_bool,

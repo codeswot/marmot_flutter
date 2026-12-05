@@ -20,7 +20,7 @@ void main() {
       relayUrls: [relay],
       options: MarmotOptions(
         relayPolicy: RelayPolicyFfi.allowLoopback,
-        deployment: await marmotDeploymentNeutral(),
+        deployment: marmotDeploymentNeutral(),
         secretStore: await buildSecretStore(store),
       ),
     );

@@ -196,7 +196,7 @@ class _ConversationPageState extends State<ConversationPage> {
         ],
         send: false,
       ),
-      control: await MediaFileTransferControlFfi.newInstance(),
+      control: MediaFileTransferControlFfi(),
     );
     await widget.marmot.sendTaggedMedia(
       accountRef: _ref,

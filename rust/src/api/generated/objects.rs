@@ -453,6 +453,7 @@ impl From<Arc<upstream::EmojiSetInstallControlFfi>> for EmojiSetInstallControlFf
 }
 
 impl EmojiSetInstallControlFfi {
+    #[frb(sync)]
     pub fn new() -> EmojiSetInstallControlFfi {
         EmojiSetInstallControlFfi::from(Arc::<upstream::EmojiSetInstallControlFfi>::from(upstream::EmojiSetInstallControlFfi::new()))
     }
@@ -3630,6 +3631,7 @@ impl From<Arc<upstream::MediaFileTransferControlFfi>> for MediaFileTransferContr
 }
 
 impl MediaFileTransferControlFfi {
+    #[frb(sync)]
     pub fn new() -> MediaFileTransferControlFfi {
         MediaFileTransferControlFfi::from(Arc::<upstream::MediaFileTransferControlFfi>::from(upstream::MediaFileTransferControlFfi::new()))
     }

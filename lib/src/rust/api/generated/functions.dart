@@ -13,7 +13,7 @@ import 'types.dart';
 /// neutral keychain service `org.marmot-protocol.mdk`. With no media servers
 /// new groups are text-only; with no image servers group images can't load
 /// and profile images can't be uploaded.
-Future<MarmotDeploymentFfi> marmotDeploymentNeutral() =>
+MarmotDeploymentFfi marmotDeploymentNeutral() =>
     RustLib.instance.api.crateApiGeneratedFunctionsMarmotDeploymentNeutral();
 
 /// White Noise's deployment: its recovery relays, discovery indexers, media
@@ -21,12 +21,12 @@ Future<MarmotDeploymentFfi> marmotDeploymentNeutral() =>
 /// keychain service `com.marmot.whitenoise` and its relays' 2 MiB event
 /// limit.
 /// White Noise apps pass it to every constructor.
-Future<MarmotDeploymentFfi> marmotDeploymentWhiteNoise() =>
+MarmotDeploymentFfi marmotDeploymentWhiteNoise() =>
     RustLib.instance.api.crateApiGeneratedFunctionsMarmotDeploymentWhiteNoise();
 
 /// Per-batch ciphertext ceiling for file-backed uploads. Larger files are
 /// refused before preparation; this is an implementation bound, not protocol.
-Future<int> maxFileMediaCiphertextBytes() => RustLib.instance.api
+int maxFileMediaCiphertextBytes() => RustLib.instance.api
     .crateApiGeneratedFunctionsMaxFileMediaCiphertextBytes();
 
 /// Parse one authenticated encrypted-media `imeta` tag using MDK's frozen V1
@@ -39,7 +39,7 @@ Future<int> maxFileMediaCiphertextBytes() => RustLib.instance.api
 /// same `kind` and `details` that a timeline row reports in its `Rejected`
 /// media outcome for the identical tag, because both run the one shared
 /// parser.
-Future<MediaAttachmentReferenceFfi> parseMediaImetaTag({
+MediaAttachmentReferenceFfi parseMediaImetaTag({
   required MessageTagFfi tag,
   required int sourceEpoch,
 }) => RustLib.instance.api.crateApiGeneratedFunctionsParseMediaImetaTag(
@@ -50,7 +50,7 @@ Future<MediaAttachmentReferenceFfi> parseMediaImetaTag({
 /// Verify both the canonical ID and BIP-340 signature of a public Nostr event.
 /// This requires no account, runtime, or secret key. Callers remain responsible
 /// for author, kind, and tag policy and for bounding untrusted JSON input.
-Future<bool> verifyPublicNostrEventJson({required String eventJson}) => RustLib
+bool verifyPublicNostrEventJson({required String eventJson}) => RustLib
     .instance
     .api
     .crateApiGeneratedFunctionsVerifyPublicNostrEventJson(eventJson: eventJson);
