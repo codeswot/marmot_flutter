@@ -18,14 +18,14 @@ const relay = String.fromEnvironment('MARMOT_TEST_RELAY');
 const skipHook = bool.fromEnvironment('MARMOT_SKIP_ANDROID_HOOK');
 
 Future<Marmot> _open(String root) async => Marmot.open(
-      rootPath: root,
-      relayUrls: const [relay],
-      options: MarmotOptions(
-        relayPolicy: RelayPolicyFfi.allowLoopbackRelaysAndBlobs,
-        secretStore: await buildSecretStore(MemoryStore()),
-        deployment: await marmotDeploymentNeutral(),
-      ),
-    );
+  rootPath: root,
+  relayUrls: const [relay],
+  options: MarmotOptions(
+    relayPolicy: RelayPolicyFfi.allowLoopbackRelaysAndBlobs,
+    secretStore: await buildSecretStore(MemoryStore()),
+    deployment: await marmotDeploymentNeutral(),
+  ),
+);
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -33,23 +33,41 @@ void main() {
 
   test('open_on_device_creates_identity', skip: skipHook, () async {
     if (relay.isEmpty) fail('pass --dart-define=MARMOT_TEST_RELAY=<url>');
-    final dir = await (await getApplicationSupportDirectory()).createTemp('open-test');
+    final dir = await (await getApplicationSupportDirectory()).createTemp(
+      'open-test',
+    );
     addTearDown(() => dir.delete(recursive: true));
     final m = await _open('${dir.path}/m');
     addTearDown(() async {
       if (!await m.storageIsClosed()) await m.shutdownAndClose();
     });
-    await m.createIdentity(defaultRelays: const [relay], bootstrapRelays: const [relay], inboxRelays: const [relay]);
+    await m.createIdentity(
+      defaultRelays: const [relay],
+      bootstrapRelays: const [relay],
+      inboxRelays: const [relay],
+    );
     expect((await m.listAccounts()).length, 1);
     await m.shutdownAndClose();
   });
 
-  test('android_context_missing_is_clear', skip: !(Platform.isAndroid && skipHook), () async {
-    final dir = await (await getApplicationSupportDirectory()).createTemp('open-test');
-    addTearDown(() => dir.delete(recursive: true));
-    await expectLater(
-      _open('${dir.path}/m'),
-      throwsA(isA<StateError>().having((e) => e.message, 'message', 'marmot_flutter: Android context not initialised; is the plugin registered?')),
-    );
-  });
+  test(
+    'android_context_missing_is_clear',
+    skip: !(Platform.isAndroid && skipHook),
+    () async {
+      final dir = await (await getApplicationSupportDirectory()).createTemp(
+        'open-test',
+      );
+      addTearDown(() => dir.delete(recursive: true));
+      await expectLater(
+        _open('${dir.path}/m'),
+        throwsA(
+          isA<StateError>().having(
+            (e) => e.message,
+            'message',
+            'marmot_flutter: Android context not initialised; is the plugin registered?',
+          ),
+        ),
+      );
+    },
+  );
 }

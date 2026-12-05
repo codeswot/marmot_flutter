@@ -18,7 +18,7 @@ Release binary sizes live in `BINARY-SIZES.md`, not in `COVERAGE.md`. Update it 
 All need `ODIN=/path/to/odin` (Odin `dev-2026-10`) unless noted. See the `justfile`.
 
 - `just check`: `check-pin`, `build-rust` (fails on an unused `[patch]`) and `flutter analyze`.
-- `just lint`: `cargo fmt --check`, then `cargo clippy --locked --all-targets -- -D warnings`, over `rust/`, `tool/bridgegen` and `tool/test-relay`. The generated modules carry `#[rustfmt::skip]` and `#[allow(clippy::all)]` on their `mod` lines.
+- `just lint`: `dart format --set-exit-if-changed` over `lib`, `test`, `example/lib` and `example/integration_test` (default width 80), then `cargo fmt --check`, then `cargo clippy --locked --all-targets -- -D warnings`, over `rust/`, `tool/bridgegen` and `tool/test-relay`. The generated modules carry `#[rustfmt::skip]` and `#[allow(clippy::all)]` on their `mod` lines.
 - `just generate`: metadata-only build, then bridgegen, then `flutter_rust_bridge_codegen generate`, then a full build.
 - `just test-bridgegen`: bridgegen's own tests.
 - `just test`: host-library tests against a local relay.

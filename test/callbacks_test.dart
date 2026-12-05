@@ -26,13 +26,18 @@ void main() {
     );
   }
 
-  Future<AccountSummaryFfi> create(Marmot m) =>
-      m.createIdentity(defaultRelays: [relay], bootstrapRelays: [relay], inboxRelays: [relay]);
+  Future<AccountSummaryFfi> create(Marmot m) => m.createIdentity(
+    defaultRelays: [relay],
+    bootstrapRelays: [relay],
+    inboxRelays: [relay],
+  );
 
   setUpAll(() async {
     final lib = Platform.environment['MARMOT_LIB'];
     relay = Platform.environment['MARMOT_TEST_RELAY'] ?? '';
-    if (lib == null || relay.isEmpty) fail('set MARMOT_LIB and MARMOT_TEST_RELAY (use `just test`)');
+    if (lib == null || relay.isEmpty) {
+      fail('set MARMOT_LIB and MARMOT_TEST_RELAY (use `just test`)');
+    }
     await RustLib.init(externalLibrary: ExternalLibrary.open(lib));
   });
   tearDown(() {
@@ -58,7 +63,10 @@ void main() {
     final m = await open(store);
     final acct = await create(m);
     store.loadMode = Mode.throwRaw;
-    await expectLater(m.revealNsec(accountRef: acct.accountIdHex), throwsA(isA<MarmotKitError_KeystoreUnavailable>()));
+    await expectLater(
+      m.revealNsec(accountRef: acct.accountIdHex),
+      throwsA(isA<MarmotKitError_KeystoreUnavailable>()),
+    );
     await m.shutdownAndClose();
   }, timeout: const Timeout(Duration(minutes: 2)));
 
@@ -67,7 +75,10 @@ void main() {
     final m = await open(store);
     final acct = await create(m);
     store.loadMode = Mode.throwBadToString;
-    await expectLater(m.revealNsec(accountRef: acct.accountIdHex), throwsA(isA<MarmotKitError_KeystoreUnavailable>()));
+    await expectLater(
+      m.revealNsec(accountRef: acct.accountIdHex),
+      throwsA(isA<MarmotKitError_KeystoreUnavailable>()),
+    );
     await m.shutdownAndClose();
   }, timeout: const Timeout(Duration(minutes: 2)));
 
@@ -89,12 +100,16 @@ void main() {
   }
 
   test('external_signer_rejection_is_rejected', () async {
-    final error = await loginWith(() async => throw const MarmotKitError.externalSignerRejected());
+    final error = await loginWith(
+      () async => throw const MarmotKitError.externalSignerRejected(),
+    );
     expect(error, isA<MarmotKitError_ExternalSignerRejected>());
   }, timeout: const Timeout(Duration(minutes: 2)));
 
   test('external_signer_failure_keeps_its_message', () async {
-    final error = await loginWith(() async => throw StateError('amber not installed'));
+    final error = await loginWith(
+      () async => throw StateError('amber not installed'),
+    );
     expect(error, isA<MarmotKitError>());
     expect(error, isNot(isA<MarmotKitError_ExternalSignerRejected>()));
     expect(error.toString(), contains('amber not installed'));
@@ -115,7 +130,10 @@ void main() {
     final m = await open(store);
     final acct = await create(m);
     store.loadGate = Future<void>.delayed(const Duration(seconds: 12));
-    expect(await m.revealNsec(accountRef: acct.accountIdHex), startsWith('nsec1'));
+    expect(
+      await m.revealNsec(accountRef: acct.accountIdHex),
+      startsWith('nsec1'),
+    );
     await m.shutdownAndClose();
   }, timeout: const Timeout(Duration(minutes: 1)));
 
@@ -130,7 +148,11 @@ void main() {
     final m2 = await open(MapStore());
     final sw = Stopwatch()..start();
     await create(m2);
-    expect(sw.elapsed, lessThan(const Duration(seconds: 8)), reason: 'other root must not wait for the hung store');
+    expect(
+      sw.elapsed,
+      lessThan(const Duration(seconds: 8)),
+      reason: 'other root must not wait for the hung store',
+    );
 
     gate.complete();
     expect(await pending, startsWith('nsec1'));

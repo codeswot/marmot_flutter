@@ -9,13 +9,13 @@ import 'package:marmot_flutter/src/watch.dart';
 import 'mapstore.dart';
 
 Future<Marmot> open(String root) async => Marmot.open(
-      rootPath: root,
-      relayUrls: const [],
-      options: MarmotOptions(
-        relayPolicy: RelayPolicyFfi.allowLoopback,
-        deployment: await marmotDeploymentNeutral(),
-      ),
-    );
+  rootPath: root,
+  relayUrls: const [],
+  options: MarmotOptions(
+    relayPolicy: RelayPolicyFfi.allowLoopback,
+    deployment: await marmotDeploymentNeutral(),
+  ),
+);
 
 void main() {
   late Directory root;
@@ -23,7 +23,9 @@ void main() {
   // The host test library isn't on the default search path, so load it explicitly.
   setUpAll(() async {
     final lib = Platform.environment['MARMOT_LIB'];
-    if (lib == null) fail('set MARMOT_LIB to rust/target/debug/libmarmot_flutter.{dylib,so}');
+    if (lib == null) {
+      fail('set MARMOT_LIB to rust/target/debug/libmarmot_flutter.{dylib,so}');
+    }
     await RustLib.init(externalLibrary: ExternalLibrary.open(lib));
   });
   setUp(() => root = Directory.systemTemp.createTempSync('marmot_watch'));
@@ -69,7 +71,9 @@ void main() {
     final events = <Object>[];
     final done = Completer<void>();
     // Unknown account: upstream rejects the subscribe.
-    m.watchChats(accountRef: 'nobody', includeArchived: false).listen((_) {}, onError: events.add, onDone: done.complete);
+    m
+        .watchChats(accountRef: 'nobody', includeArchived: false)
+        .listen((_) {}, onError: events.add, onDone: done.complete);
     await done.future.timeout(const Duration(seconds: 5));
     expect(events, hasLength(1));
     expect(events.single, isA<MarmotKitError>());
@@ -118,13 +122,30 @@ void main() {
         secretStore: await buildSecretStore(MapStore()),
       ),
     );
-    final a = await m.createIdentity(defaultRelays: [relay], bootstrapRelays: [relay], inboxRelays: [relay]);
+    final a = await m.createIdentity(
+      defaultRelays: [relay],
+      bootstrapRelays: [relay],
+      inboxRelays: [relay],
+    );
     await m.start();
-    for (var i = 0; i < 100 && await m.accountSetupReadiness(accountRef: a.label) != AccountSetupReadinessFfi.networkReady; i++) {
+    for (
+      var i = 0;
+      i < 100 &&
+          await m.accountSetupReadiness(accountRef: a.label) !=
+              AccountSetupReadinessFfi.networkReady;
+      i++
+    ) {
       await Future<void>.delayed(const Duration(milliseconds: 100));
     }
-    final g = await m.createGroup(accountRef: a.label, name: 'solo', memberRefs: const []);
-    final first = await m.watchTimelineMessages(accountRef: a.label, groupIdHex: g.groupIdHex).first.timeout(const Duration(seconds: 10));
+    final g = await m.createGroup(
+      accountRef: a.label,
+      name: 'solo',
+      memberRefs: const [],
+    );
+    final first = await m
+        .watchTimelineMessages(accountRef: a.label, groupIdHex: g.groupIdHex)
+        .first
+        .timeout(const Duration(seconds: 10));
     expect(first, isA<TimelinePageFfi>());
     await m.shutdownAndClose();
   });

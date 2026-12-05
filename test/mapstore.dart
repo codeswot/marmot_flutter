@@ -11,9 +11,11 @@ class MapStore implements MarmotSecretStore {
   Future<void>? loadGate;
 
   @override
-  Future<bool> hasSecretForLabel(String label) async => secrets.containsKey(label);
+  Future<bool> hasSecretForLabel(String label) async =>
+      secrets.containsKey(label);
   @override
-  Future<bool> hasSecretForAccountId(String id) async => secrets.containsKey(id);
+  Future<bool> hasSecretForAccountId(String id) async =>
+      secrets.containsKey(id);
   @override
   Future<void> writeSecret(String label, String id, String hex) async {
     calls.add('write');
@@ -42,7 +44,6 @@ class MapStore implements MarmotSecretStore {
   }
 }
 
-
 class _BadToString {
   @override
   String toString() => throw StateError('toString throws');
@@ -56,13 +57,20 @@ class FnSigner implements MarmotExternalSigner {
   @override
   Future<String> publicKey() => onPublicKey();
   @override
-  Future<String> signEvent(String unsignedEventJson) async => throw StateError('no');
+  Future<String> signEvent(String unsignedEventJson) async =>
+      throw StateError('no');
   @override
-  Future<String> nip04Encrypt(String publicKey, String content) async => throw StateError('no');
+  Future<String> nip04Encrypt(String publicKey, String content) async =>
+      throw StateError('no');
   @override
-  Future<String> nip04Decrypt(String publicKey, String encryptedContent) async => throw StateError('no');
+  Future<String> nip04Decrypt(
+    String publicKey,
+    String encryptedContent,
+  ) async => throw StateError('no');
   @override
-  Future<String> nip44Encrypt(String publicKey, String content) async => throw StateError('no');
+  Future<String> nip44Encrypt(String publicKey, String content) async =>
+      throw StateError('no');
   @override
-  Future<String> nip44Decrypt(String publicKey, String payload) async => throw StateError('no');
+  Future<String> nip44Decrypt(String publicKey, String payload) async =>
+      throw StateError('no');
 }

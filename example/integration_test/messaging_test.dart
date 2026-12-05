@@ -18,7 +18,9 @@ const stageDeadline = Duration(seconds: 30);
 Future<void> waitUntil(String stage, Future<bool> Function() ready) async {
   final clock = Stopwatch()..start();
   while (!await ready()) {
-    if (clock.elapsed > stageDeadline) fail('timed out after ${stageDeadline.inSeconds} s: $stage');
+    if (clock.elapsed > stageDeadline) {
+      fail('timed out after ${stageDeadline.inSeconds} s: $stage');
+    }
     await Future<void>.delayed(const Duration(milliseconds: 50));
   }
 }
@@ -28,78 +30,147 @@ void main() {
   // marmotDeploymentNeutral(), buildSecretStore() and Marmot.open all need the library loaded.
   setUpAll(RustLib.init);
 
-  test('two accounts create, accept, send, receive and leave over a local relay', () async {
-    if (relay.isEmpty) fail('run with --dart-define=MARMOT_TEST_RELAY=<url> (just e2e does)');
-    final base = Directory('${(await getApplicationSupportDirectory()).path}/marmot-e2e');
-    final root = await (await base.create(recursive: true)).createTemp();
-    addTearDown(() => root.delete(recursive: true));
-
-    Future<Marmot> open(String name) async {
-      final m = await Marmot.open(
-        rootPath: '${root.path}/$name',
-        relayUrls: const [relay],
-        options: MarmotOptions(
-          relayPolicy: RelayPolicyFfi.allowLoopbackRelaysAndBlobs,
-          secretStore: await buildSecretStore(MemoryStore()),
-          deployment: await marmotDeploymentNeutral(),
-        ),
+  test(
+    'two accounts create, accept, send, receive and leave over a local relay',
+    () async {
+      if (relay.isEmpty) {
+        fail('run with --dart-define=MARMOT_TEST_RELAY=<url> (just e2e does)');
+      }
+      final base = Directory(
+        '${(await getApplicationSupportDirectory()).path}/marmot-e2e',
       );
-      // Registered after the root's delete, so it runs first.
-      addTearDown(() async {
-        if (!await m.storageIsClosed()) await m.shutdownAndClose();
-      });
-      await m.start();
-      return m;
-    }
+      final root = await (await base.create(recursive: true)).createTemp();
+      addTearDown(() => root.delete(recursive: true));
 
-    Future<AccountSummaryFfi> networkReadyIdentity(Marmot m, String who) async {
-      final account = await m.createIdentity(defaultRelays: const [relay], bootstrapRelays: const [relay], inboxRelays: const [relay]);
-      await waitUntil('$who account publication (NetworkReady)', () async {
-        final state = await m.accountSetupReadiness(accountRef: account.label);
-        if (state == AccountSetupReadinessFfi.recoveryRequired) fail('$who account setup requires recovery');
-        return state == AccountSetupReadinessFfi.networkReady;
-      });
-      return account;
-    }
+      Future<Marmot> open(String name) async {
+        final m = await Marmot.open(
+          rootPath: '${root.path}/$name',
+          relayUrls: const [relay],
+          options: MarmotOptions(
+            relayPolicy: RelayPolicyFfi.allowLoopbackRelaysAndBlobs,
+            secretStore: await buildSecretStore(MemoryStore()),
+            deployment: await marmotDeploymentNeutral(),
+          ),
+        );
+        // Registered after the root's delete, so it runs first.
+        addTearDown(() async {
+          if (!await m.storageIsClosed()) await m.shutdownAndClose();
+        });
+        await m.start();
+        return m;
+      }
 
-    final alice = await open('alice');
-    final bob = await open('bob');
-    final bobAccount = await networkReadyIdentity(bob, 'Bob');
-    final aliceAccount = await networkReadyIdentity(alice, 'Alice');
+      Future<AccountSummaryFfi> networkReadyIdentity(
+        Marmot m,
+        String who,
+      ) async {
+        final account = await m.createIdentity(
+          defaultRelays: const [relay],
+          bootstrapRelays: const [relay],
+          inboxRelays: const [relay],
+        );
+        await waitUntil('$who account publication (NetworkReady)', () async {
+          final state = await m.accountSetupReadiness(
+            accountRef: account.label,
+          );
+          if (state == AccountSetupReadinessFfi.recoveryRequired) {
+            fail('$who account setup requires recovery');
+          }
+          return state == AccountSetupReadinessFfi.networkReady;
+        });
+        return account;
+      }
 
-    // Diagnostics only: upstream's delivery barrier is the chat list, not a specific event.
-    final bobEvents = <String>[];
-    final eventsSub = bob.watchEvents().listen((e) => bobEvents.add(e.runtimeType.toString()));
-    addTearDown(eventsSub.cancel);
+      final alice = await open('alice');
+      final bob = await open('bob');
+      final bobAccount = await networkReadyIdentity(bob, 'Bob');
+      final aliceAccount = await networkReadyIdentity(alice, 'Alice');
 
-    final creation = await alice.createGroup(accountRef: aliceAccount.label, name: 'e2e', memberRefs: [bobAccount.accountIdHex]);
-    final group = creation.groupIdHex;
-    expect(group, isNotNull, reason: 'member outcomes: ${creation.memberOutcomes}');
-    final groupIdHex = group!;
+      // Diagnostics only: upstream's delivery barrier is the chat list, not a specific event.
+      final bobEvents = <String>[];
+      final eventsSub = bob.watchEvents().listen(
+        (e) => bobEvents.add(e.runtimeType.toString()),
+      );
+      addTearDown(eventsSub.cancel);
 
-    await waitUntil('Bob Welcome delivery (group in Bob\'s chat list)', () async {
-      final rows = await bob.chatList(accountRef: bobAccount.label, includeArchived: false);
-      return rows.any((r) => r.groupIdHex == groupIdHex);
-    });
-    await bob.acceptGroupInvite(accountRef: bobAccount.label, groupIdHex: groupIdHex);
+      final creation = await alice.createGroup(
+        accountRef: aliceAccount.label,
+        name: 'e2e',
+        memberRefs: [bobAccount.accountIdHex],
+      );
+      final group = creation.groupIdHex;
+      expect(
+        group,
+        isNotNull,
+        reason: 'member outcomes: ${creation.memberOutcomes}',
+      );
+      final groupIdHex = group!;
 
-    // Subscribed before sending, so the live update carrying the message cannot be missed.
-    final timeline = await bob.subscribeTimelineMessages(accountRef: bobAccount.label, groupIdHex: groupIdHex, limit: 20);
-    final delivered = timeline
-        .watch()
-        .firstWhere((page) => page.messages.any((m) => m.plaintext == 'hello' && m.sender == aliceAccount.accountIdHex))
-        .timeout(stageDeadline, onTimeout: () => fail('timed out after ${stageDeadline.inSeconds} s: Bob timeline receives "hello"'));
-    await alice.sendText(accountRef: aliceAccount.label, groupIdHex: groupIdHex, text: 'hello');
-    await delivered;
+      await waitUntil(
+        'Bob Welcome delivery (group in Bob\'s chat list)',
+        () async {
+          final rows = await bob.chatList(
+            accountRef: bobAccount.label,
+            includeArchived: false,
+          );
+          return rows.any((r) => r.groupIdHex == groupIdHex);
+        },
+      );
+      await bob.acceptGroupInvite(
+        accountRef: bobAccount.label,
+        groupIdHex: groupIdHex,
+      );
 
-    Future<bool> aliceSeesBob() async => (await alice.groupMembers(accountRef: aliceAccount.label, groupIdHex: groupIdHex))
-        .any((m) => m.memberIdHex == bobAccount.accountIdHex);
-    expect(await aliceSeesBob(), isTrue, reason: 'Bob is a member before leaving');
-    await bob.leaveGroup(accountRef: bobAccount.label, groupIdHex: groupIdHex);
-    // Bob publishes a SelfRemove proposal; Alice, the admin, auto-commits it.
-    await waitUntil('Alice\'s member list drops Bob', () async => !await aliceSeesBob());
+      // Subscribed before sending, so the live update carrying the message cannot be missed.
+      final timeline = await bob.subscribeTimelineMessages(
+        accountRef: bobAccount.label,
+        groupIdHex: groupIdHex,
+        limit: 20,
+      );
+      final delivered = timeline
+          .watch()
+          .firstWhere(
+            (page) => page.messages.any(
+              (m) =>
+                  m.plaintext == 'hello' &&
+                  m.sender == aliceAccount.accountIdHex,
+            ),
+          )
+          .timeout(
+            stageDeadline,
+            onTimeout: () => fail(
+              'timed out after ${stageDeadline.inSeconds} s: Bob timeline receives "hello"',
+            ),
+          );
+      await alice.sendText(
+        accountRef: aliceAccount.label,
+        groupIdHex: groupIdHex,
+        text: 'hello',
+      );
+      await delivered;
 
-    // ignore: avoid_print
-    print('E2E Bob events: $bobEvents');
-  }, timeout: const Timeout(Duration(minutes: 3)));
+      Future<bool> aliceSeesBob() async => (await alice.groupMembers(
+        accountRef: aliceAccount.label,
+        groupIdHex: groupIdHex,
+      )).any((m) => m.memberIdHex == bobAccount.accountIdHex);
+      expect(
+        await aliceSeesBob(),
+        isTrue,
+        reason: 'Bob is a member before leaving',
+      );
+      await bob.leaveGroup(
+        accountRef: bobAccount.label,
+        groupIdHex: groupIdHex,
+      );
+      // Bob publishes a SelfRemove proposal; Alice, the admin, auto-commits it.
+      await waitUntil(
+        'Alice\'s member list drops Bob',
+        () async => !await aliceSeesBob(),
+      );
+
+      // ignore: avoid_print
+      print('E2E Bob events: $bobEvents');
+    },
+    timeout: const Timeout(Duration(minutes: 3)),
+  );
 }

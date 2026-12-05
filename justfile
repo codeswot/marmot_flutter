@@ -37,8 +37,9 @@ analyze:
 
 check: check-pin build-rust analyze
 
-# rustfmt and clippy over the hand-written Rust; the generated modules carry #[rustfmt::skip] and #[allow(clippy::all)]. Needs ODIN.
+# dart format, then rustfmt and clippy over the hand-written Rust; the generated modules carry #[rustfmt::skip] and #[allow(clippy::all)]. Needs ODIN.
 lint:
+    dart format --output=none --set-exit-if-changed lib test example/lib example/integration_test
     cd rust && cargo fmt --check
     cd tool/bridgegen && cargo fmt --check
     cd tool/test-relay && cargo fmt --check

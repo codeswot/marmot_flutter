@@ -20,7 +20,11 @@ import 'rust/api/generated/types.dart';
 abstract class MarmotSecretStore {
   Future<bool> hasSecretForLabel(String label);
   Future<bool> hasSecretForAccountId(String accountIdHex);
-  Future<void> writeSecret(String label, String accountIdHex, String secretKeyHex);
+  Future<void> writeSecret(
+    String label,
+    String accountIdHex,
+    String secretKeyHex,
+  );
 
   /// Returns null when there is no such secret.
   Future<String?> loadSecret(String label, String accountIdHex);
@@ -58,15 +62,18 @@ String _describe(Object e, StackTrace st) {
   }
 }
 
-Future<CallbackResult> _value(FutureOr<String> Function() body) => _guard(() async => CallbackResult.ok(value: await body()));
+Future<CallbackResult> _value(FutureOr<String> Function() body) =>
+    _guard(() async => CallbackResult.ok(value: await body()));
 
-Future<CallbackResult> _done(FutureOr<void> Function() body) => _guard(() async {
+Future<CallbackResult> _done(FutureOr<void> Function() body) =>
+    _guard(() async {
       await body();
       return const CallbackResult.ok(value: '');
     });
 
 // Signer only: `missing` from the store's `loadSecret` means "no secret", not a cancel.
-Future<CallbackResult> _signed(FutureOr<String> Function() body) => _guard(() async {
+Future<CallbackResult> _signed(FutureOr<String> Function() body) =>
+    _guard(() async {
       try {
         return CallbackResult.ok(value: await body());
       } on MarmotKitError_ExternalSignerRejected {
@@ -75,20 +82,27 @@ Future<CallbackResult> _signed(FutureOr<String> Function() body) => _guard(() as
     });
 
 /// Builds the opaque store for `MarmotOptions.secretStore`.
-Future<DartSecretStore> buildSecretStore(MarmotSecretStore s) => DartSecretStore.newInstance(
-      hasSecretForLabel: (label) => _value(() async => '${await s.hasSecretForLabel(label)}'),
-      hasSecretForAccountId: (id) => _value(() async => '${await s.hasSecretForAccountId(id)}'),
-      writeSecret: (label, id, hex) => _done(() => s.writeSecret(label, id, hex)),
+Future<DartSecretStore> buildSecretStore(MarmotSecretStore s) =>
+    DartSecretStore.newInstance(
+      hasSecretForLabel: (label) =>
+          _value(() async => '${await s.hasSecretForLabel(label)}'),
+      hasSecretForAccountId: (id) =>
+          _value(() async => '${await s.hasSecretForAccountId(id)}'),
+      writeSecret: (label, id, hex) =>
+          _done(() => s.writeSecret(label, id, hex)),
       loadSecret: (label, id) => _guard(() async {
         final v = await s.loadSecret(label, id);
-        return v == null ? const CallbackResult.missing() : CallbackResult.ok(value: v);
+        return v == null
+            ? const CallbackResult.missing()
+            : CallbackResult.ok(value: v);
       }),
       removeSecret: (label, id) => _done(() => s.removeSecret(label, id)),
       ownerPort: ownerNativePort,
     );
 
 /// Builds the opaque signer for `loginExternalSigner`.
-Future<DartExternalAccountSigner> buildExternalSigner(MarmotExternalSigner s) => DartExternalAccountSigner.newInstance(
+Future<DartExternalAccountSigner> buildExternalSigner(MarmotExternalSigner s) =>
+    DartExternalAccountSigner.newInstance(
       publicKey: () => _signed(s.publicKey),
       signEvent: (json) => _signed(() => s.signEvent(json)),
       nip04Encrypt: (pk, c) => _signed(() => s.nip04Encrypt(pk, c)),

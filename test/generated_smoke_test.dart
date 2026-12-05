@@ -9,20 +9,22 @@ import 'package:marmot_flutter/src/rust/api/generated/types.dart';
 import 'package:marmot_flutter/src/rust/frb_generated.dart';
 
 Future<Marmot> open(String root) async => Marmot.newWithConfiguration(
-      rootPath: root,
-      relayUrls: const [],
-      options: MarmotOptions(
-        relayPolicy: RelayPolicyFfi.allowLoopback,
-        deployment: await marmotDeploymentNeutral(),
-      ),
-    );
+  rootPath: root,
+  relayUrls: const [],
+  options: MarmotOptions(
+    relayPolicy: RelayPolicyFfi.allowLoopback,
+    deployment: await marmotDeploymentNeutral(),
+  ),
+);
 
 void main() {
   late Directory root;
 
   setUpAll(() async {
     final lib = Platform.environment['MARMOT_LIB'];
-    if (lib == null) fail('set MARMOT_LIB to rust/target/debug/libmarmot_flutter.{dylib,so}');
+    if (lib == null) {
+      fail('set MARMOT_LIB to rust/target/debug/libmarmot_flutter.{dylib,so}');
+    }
     await RustLib.init(externalLibrary: ExternalLibrary.open(lib));
   });
   setUp(() => root = Directory.systemTemp.createTempSync('marmot_smoke'));
@@ -37,7 +39,10 @@ void main() {
 
   test('second_open_same_root_is_runtime_busy', () async {
     final m = await open(root.path);
-    await expectLater(open(root.path), throwsA(const MarmotKitError.runtimeBusy()));
+    await expectLater(
+      open(root.path),
+      throwsA(const MarmotKitError.runtimeBusy()),
+    );
     await m.shutdownAndClose();
   });
 
