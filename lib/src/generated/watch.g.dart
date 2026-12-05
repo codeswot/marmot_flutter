@@ -6,8 +6,9 @@ import 'package:marmot_flutter/src/rust/api/generated/types.dart';
 import 'package:marmot_flutter/src/watch.dart';
 
 extension AccountAttentionSubscriptionWatch on AccountAttentionSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `next` result until the stream is cancelled or the subscription ends.
+  /// An error from `next` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle: a second one errors.
   Stream<AccountAttentionSnapshotFfi> watch() =>
       watchStream<AccountAttentionSubscription, AccountAttentionSnapshotFfi>(
         () => claimWatch(this),
@@ -18,8 +19,9 @@ extension AccountAttentionSubscriptionWatch on AccountAttentionSubscription {
 
 extension AttachmentTransferSubscriptionWatch
     on AttachmentTransferSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `next` result until the stream is cancelled or the subscription ends.
+  /// An error from `next` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle: a second one errors.
   Stream<AttachmentTransferSnapshotFfi> watch() =>
       watchStream<
         AttachmentTransferSubscription,
@@ -28,8 +30,9 @@ extension AttachmentTransferSubscriptionWatch
 }
 
 extension BackupRestoreSubscriptionWatch on BackupRestoreSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `next` result until the stream is cancelled or the subscription ends.
+  /// An error from `next` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle: a second one errors.
   Stream<BackupRestoreStatusFfi> watch() =>
       watchStream<BackupRestoreSubscription, BackupRestoreStatusFfi>(
         () => claimWatch(this),
@@ -39,8 +42,9 @@ extension BackupRestoreSubscriptionWatch on BackupRestoreSubscription {
 }
 
 extension BlockListSubscriptionWatch on BlockListSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `next` result until the stream is cancelled or the subscription ends.
+  /// An error from `next` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle: a second one errors.
   Stream<BlockListSnapshotFfi> watch() =>
       watchStream<BlockListSubscription, BlockListSnapshotFfi>(
         () => claimWatch(this),
@@ -50,8 +54,10 @@ extension BlockListSubscriptionWatch on BlockListSubscription {
 }
 
 extension ChatListSubscriptionWatch on ChatListSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `next` result until the stream is cancelled or the subscription ends.
+  /// An error from `next` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle
+  /// (`watch()` or `watchUpdates()`): a second one errors.
   Stream<ChatListRowFfi> watch() =>
       watchStream<ChatListSubscription, ChatListRowFfi>(
         () => claimWatch(this),
@@ -59,8 +65,10 @@ extension ChatListSubscriptionWatch on ChatListSubscription {
         (s) => s.next(),
       );
 
-  /// Every `nextUpdate` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `nextUpdate` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `nextUpdate` result until the stream is cancelled or the subscription ends.
+  /// An error from `nextUpdate` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle
+  /// (`watch()` or `watchUpdates()`): a second one errors.
   Stream<ChatListSubscriptionUpdateFfi> watchUpdates() =>
       watchStream<ChatListSubscription, ChatListSubscriptionUpdateFfi>(
         () => claimWatch(this),
@@ -70,8 +78,9 @@ extension ChatListSubscriptionWatch on ChatListSubscription {
 }
 
 extension ChatListWindowSubscriptionWatch on ChatListWindowSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `next` result until the stream is cancelled or the subscription ends.
+  /// An error from `next` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle: a second one errors.
   Stream<ChatListWindowSnapshotFfi> watch() =>
       watchStream<ChatListWindowSubscription, ChatListWindowSnapshotFfi>(
         () => claimWatch(this),
@@ -81,8 +90,9 @@ extension ChatListWindowSubscriptionWatch on ChatListWindowSubscription {
 }
 
 extension ChatsSubscriptionWatch on ChatsSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `next` result until the stream is cancelled or the subscription ends.
+  /// An error from `next` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle: a second one errors.
   Stream<AppGroupRecordFfi> watch() =>
       watchStream<ChatsSubscription, AppGroupRecordFfi>(
         () => claimWatch(this),
@@ -93,8 +103,9 @@ extension ChatsSubscriptionWatch on ChatsSubscription {
 
 extension ConversationWindowSubscriptionWatch
     on ConversationWindowSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `next` result until the stream is cancelled or the subscription ends.
+  /// An error from `next` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle: a second one errors.
   Stream<ConversationWindowSnapshotFfi> watch() =>
       watchStream<
         ConversationWindowSubscription,
@@ -103,8 +114,9 @@ extension ConversationWindowSubscriptionWatch
 }
 
 extension EventsSubscriptionWatch on EventsSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `next` result until the stream is cancelled or the subscription ends.
+  /// An error from `next` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle: a second one errors.
   Stream<MarmotEventFfi> watch() =>
       watchStream<EventsSubscription, MarmotEventFfi>(
         () => claimWatch(this),
@@ -114,8 +126,9 @@ extension EventsSubscriptionWatch on EventsSubscription {
 }
 
 extension GroupStateSubscriptionWatch on GroupStateSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `next` result until the stream is cancelled or the subscription ends.
+  /// An error from `next` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle: a second one errors.
   Stream<AppGroupRecordFfi> watch() =>
       watchStream<GroupStateSubscription, AppGroupRecordFfi>(
         () => claimWatch(this),
@@ -125,8 +138,9 @@ extension GroupStateSubscriptionWatch on GroupStateSubscription {
 }
 
 extension MessagesSubscriptionWatch on MessagesSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `next` result until the stream is cancelled or the subscription ends.
+  /// An error from `next` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle: a second one errors.
   Stream<MessageUpdateFfi> watch() =>
       watchStream<MessagesSubscription, MessageUpdateFfi>(
         () => claimWatch(this),
@@ -136,8 +150,9 @@ extension MessagesSubscriptionWatch on MessagesSubscription {
 }
 
 extension NotificationsSubscriptionWatch on NotificationsSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `next` result until the stream is cancelled or the subscription ends.
+  /// An error from `next` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle: a second one errors.
   Stream<NotificationUpdateFfi> watch() =>
       watchStream<NotificationsSubscription, NotificationUpdateFfi>(
         () => claimWatch(this),
@@ -147,8 +162,9 @@ extension NotificationsSubscriptionWatch on NotificationsSubscription {
 }
 
 extension OnboardingSubscriptionWatch on OnboardingSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `next` result until the stream is cancelled or the subscription ends.
+  /// An error from `next` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle: a second one errors.
   Stream<OnboardingSnapshotFfi> watch() =>
       watchStream<OnboardingSubscription, OnboardingSnapshotFfi>(
         () => claimWatch(this),
@@ -158,8 +174,9 @@ extension OnboardingSubscriptionWatch on OnboardingSubscription {
 }
 
 extension PresentedChatListSubscriptionWatch on PresentedChatListSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `next` result until the stream is cancelled or the subscription ends.
+  /// An error from `next` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle: a second one errors.
   Stream<PresentedChatListUpdateFfi> watch() =>
       watchStream<PresentedChatListSubscription, PresentedChatListUpdateFfi>(
         () => claimWatch(this),
@@ -169,8 +186,9 @@ extension PresentedChatListSubscriptionWatch on PresentedChatListSubscription {
 }
 
 extension RelayLivenessSubscriptionWatch on RelayLivenessSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `next` result until the stream is cancelled or the subscription ends.
+  /// An error from `next` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle: a second one errors.
   Stream<List<RelayLivenessFfi>> watch() =>
       watchStream<RelayLivenessSubscription, List<RelayLivenessFfi>>(
         () => claimWatch(this),
@@ -180,8 +198,10 @@ extension RelayLivenessSubscriptionWatch on RelayLivenessSubscription {
 }
 
 extension TimelineMessagesSubscriptionWatch on TimelineMessagesSubscription {
-  /// Every `next` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `next` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `next` result until the stream is cancelled or the subscription ends.
+  /// An error from `next` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle
+  /// (`watch()` or `watchUpdates()`): a second one errors.
   Stream<TimelinePageFfi> watch() =>
       watchStream<TimelineMessagesSubscription, TimelinePageFfi>(
         () => claimWatch(this),
@@ -189,8 +209,10 @@ extension TimelineMessagesSubscriptionWatch on TimelineMessagesSubscription {
         (s) => s.next(),
       );
 
-  /// Every `nextUpdate` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `nextUpdate` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `nextUpdate` result until the stream is cancelled or the subscription ends.
+  /// An error from `nextUpdate` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle
+  /// (`watch()` or `watchUpdates()`): a second one errors.
   Stream<TimelineSubscriptionUpdateFfi> watchUpdates() =>
       watchStream<TimelineMessagesSubscription, TimelineSubscriptionUpdateFfi>(
         () => claimWatch(this),
@@ -200,8 +222,9 @@ extension TimelineMessagesSubscriptionWatch on TimelineMessagesSubscription {
 }
 
 extension UserSearchSubscriptionWatch on UserSearchSubscription {
-  /// Every `nextUpdate` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from
-  /// `nextUpdate` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.
+  /// Every `nextUpdate` result until the stream is cancelled or the subscription ends.
+  /// An error from `nextUpdate` is delivered to the stream, which then ends.
+  /// Cancelling the listener cancels the subscription. One stream per handle: a second one errors.
   Stream<UserSearchUpdateFfi> watchUpdates() =>
       watchStream<UserSearchSubscription, UserSearchUpdateFfi>(
         () => claimWatch(this),

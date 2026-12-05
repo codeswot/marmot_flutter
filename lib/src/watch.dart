@@ -2,11 +2,14 @@ import 'dart:async';
 
 final _receiving = Expando<bool>();
 
-/// [open] for a `watch()` on [handle]: upstream wants one receive loop per handle, and a second
-/// loop would split its updates, so a second claim fails.
+/// [open] for a `watch()` or `watchUpdates()` on [handle]: upstream wants one receive loop per
+/// handle, and a second loop would split its updates, so a second claim fails, even after the
+/// first stream has ended.
 Future<S> claimWatch<S extends Object>(S handle) async {
   if (_receiving[handle] == true) {
-    throw StateError('${handle.runtimeType} already has a watch() stream');
+    throw StateError(
+      '${handle.runtimeType} was already watched; a handle serves one stream',
+    );
   }
   _receiving[handle] = true;
   return handle;

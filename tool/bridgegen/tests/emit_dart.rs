@@ -126,6 +126,12 @@ fn emits_watch_for_next_and_next_update() {
         d.contains("Stream<TimelineUpdateFfi> watchUpdates()"),
         "{d}"
     );
+    // Both share the handle's one stream.
+    assert!(
+        d.contains("One stream per handle\n  /// (`watch()` or `watchUpdates()`)"),
+        "{d}"
+    );
+    assert!(d.lines().all(|l| l.len() <= 100), "{d}");
     assert!(
         d.contains("extension UserSearchSubscriptionWatch on UserSearchSubscription {")
             && !d.contains("Stream<UserSearchUpdateFfi> watch()"),

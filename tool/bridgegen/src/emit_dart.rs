@@ -81,6 +81,11 @@ fn subscription_ext(
     next_update: Option<&MethodMetadata>,
 ) -> Result<()> {
     writeln!(o, "\nextension {name}Watch on {name} {{").unwrap();
+    let one = if next.is_some() && next_update.is_some() {
+        "One stream per handle\n  /// (`watch()` or `watchUpdates()`): a second one errors."
+    } else {
+        "One stream per handle: a second one errors."
+    };
     for (m, dart) in [(next, "watch"), (next_update, "watchUpdates")] {
         let Some(m) = m else { continue };
         if !o.ends_with("{\n") {
@@ -89,10 +94,8 @@ fn subscription_ext(
         let t = item(m)?;
         writeln!(
             o,
-            "  /// Every `{}` result until the stream is cancelled or the subscription ends. One `watch()` per handle: a second stream on it errors. An error from\n  /// `{}` is delivered to the stream, which then ends. Cancelling the listener cancels the subscription.\n  Stream<{t}> {dart}() => watchStream<{name}, {t}>(() => claimWatch(this), (s) => s.cancel(), (s) => s.{}());",
-            camel(&m.name),
-            camel(&m.name),
-            camel(&m.name)
+            "  /// Every `{n}` result until the stream is cancelled or the subscription ends.\n  /// An error from `{n}` is delivered to the stream, which then ends.\n  /// Cancelling the listener cancels the subscription. {one}\n  Stream<{t}> {dart}() => watchStream<{name}, {t}>(() => claimWatch(this), (s) => s.cancel(), (s) => s.{n}());",
+            n = camel(&m.name),
         )
         .unwrap();
     }
