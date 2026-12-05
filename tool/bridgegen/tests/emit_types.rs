@@ -222,12 +222,20 @@ fn callback_record_as_async_argument_errors() {
 
 #[test]
 fn records_are_freezed() {
-    let s = surface();
-    let e = emit(&s, &classify(&s).unwrap(), "v0.20.0").unwrap();
-    let types = &e.files.iter().find(|(n, _)| *n == "types.rs").unwrap().1;
+    // Plain fields: a Mirror record.
+    let mirror = types(&surface());
     assert!(
-        types.contains("#[frb(dart_metadata = (\"freezed\"))]\npub struct Rule {")
-            || types.contains("#[frb(dart_metadata = (\"freezed\"))]\npub struct _Rule {"),
-        "{types}"
+        mirror.contains(
+            "#[frb(mirror(Rule))]\n#[frb(dart_metadata = (\"freezed\"))]\npub struct _Rule {"
+        ),
+        "{mirror}"
+    );
+    // A callback field: an Owned record.
+    let owned = types(&with_store_field());
+    assert!(
+        owned.contains(
+            "#[frb(non_opaque)]\n#[frb(dart_metadata = (\"freezed\"))]\npub struct Rule {"
+        ),
+        "{owned}"
     );
 }
