@@ -179,8 +179,7 @@ class _ConversationPageState extends State<ConversationPage> {
   });
 
   Future<void> _sendImage() => guarded(context, () async {
-    final picked = await FilePicker.platform.pickFiles(type: FileType.image);
-    final file = picked?.files.single;
+    final file = await FilePicker.pickFile(type: FileType.image);
     if (file == null || file.path == null) return;
     final ext = file.extension?.toLowerCase() ?? 'png';
     final uploaded = await widget.marmot.uploadMediaFiles(
