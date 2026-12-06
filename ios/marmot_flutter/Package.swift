@@ -5,8 +5,8 @@ import PackageDescription
 
 // The Rust library, a dynamic marmot_flutter.framework per platform. tool/stamp_spm.sh rewrites
 // these two lines for each precompiled_<crate hash> release.
-let rustURL = "https://github.com/codeswot/marmot_flutter/releases/download/precompiled_1ad1adbd96428d573fdb461a64faec79/MarmotFlutterRust.xcframework.zip"
-let rustChecksum = "0d24aec66150dcafa7b9b3db5d44a9f21d18bb4600050caf424f286950022419"
+let rustURL = "https://github.com/codeswot/marmot_flutter/releases/download/precompiled_303a75f317dcf7302c710fadb2eec37f/MarmotFlutterRust.xcframework.zip"
+let rustChecksum = "aa703fe53c7b610832800a203cad4047eefba08130119b296705accbebfeba19"
 
 // A local build (`just xcframework`) wins over the download.
 let rust: Target = FileManager.default.fileExists(atPath: Context.packageDirectory + "/MarmotFlutterRust.xcframework")
