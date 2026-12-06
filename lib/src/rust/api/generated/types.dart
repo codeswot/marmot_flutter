@@ -1830,6 +1830,7 @@ sealed class CreateGroupOptionsFfi with _$CreateGroupOptionsFfi {
     String? description,
     InitialGroupImageFfi? initialImage,
     required int disappearingMessageSecs,
+    @Default(const []) List<String> initialAdmins,
   }) = _CreateGroupOptionsFfi;
 }
 

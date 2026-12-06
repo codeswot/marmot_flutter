@@ -3,7 +3,7 @@
 [![pub package](https://img.shields.io/pub/v/marmot_flutter.svg)](https://pub.dev/packages/marmot_flutter)
 [![CI](https://github.com/codeswot/marmot_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/codeswot/marmot_flutter/actions/workflows/ci.yml)
 
-End-to-end encrypted group messaging for Flutter, built on the [Marmot protocol](https://github.com/marmot-protocol/marmot) (MLS over Nostr). It wraps upstream's `marmot-uniffi` `v0.20.0` through `flutter_rust_bridge`, so the Dart API is upstream's API and upstream's guides apply as written.
+End-to-end encrypted group messaging for Flutter, built on the [Marmot protocol](https://github.com/marmot-protocol/marmot) (MLS over Nostr). It wraps upstream's `marmot-uniffi` `v0.21.0` through `flutter_rust_bridge`, so the Dart API is upstream's API and upstream's guides apply as written.
 
 Upgrading from 0.0.x? Read [MIGRATION.md](MIGRATION.md).
 
@@ -162,7 +162,7 @@ await marmot.shutdownAndClose();
 
 ## API reference
 
-- Upstream's [API-REFERENCE.md](https://github.com/marmot-protocol/mdk/releases/download/marmotkit-v0.20.0/API-REFERENCE.md) for tag `marmotkit-v0.20.0`, and [API-GUIDE.md](https://github.com/marmot-protocol/mdk/blob/v0.20.0/crates/marmot-uniffi/API-GUIDE.md), which says which call to pick. The pinned tag is in [`MARMOT_VERSION`](MARMOT_VERSION).
+- Upstream's [API-REFERENCE.md](https://github.com/marmot-protocol/mdk/releases/download/marmotkit-v0.21.0/API-REFERENCE.md) for tag `marmotkit-v0.21.0`, and [API-GUIDE.md](https://github.com/marmot-protocol/mdk/blob/v0.21.0/crates/marmot-uniffi/API-GUIDE.md), which says which call to pick. The pinned tag is in [`MARMOT_VERSION`](MARMOT_VERSION).
 - [COVERAGE.md](COVERAGE.md) lists what's exposed.
 
 ## Help and contributing

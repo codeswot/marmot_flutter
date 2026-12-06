@@ -57,7 +57,7 @@ pub fn route(items: Vec<Metadata>) -> Result<Surface> {
             Metadata::Method(m) => s.methods.push(m),
             Metadata::TraitMethod(m) => s.trait_methods.push(m),
             Metadata::CustomType(c) => s.custom_types.push(c),
-            // Named error rather than an unstable Debug rendering: v0.20.0 has none; add a rule when one appears.
+            // Named error rather than an unstable Debug rendering: v0.21.0 has none; add a rule when one appears.
             Metadata::UniffiTrait(t) => bail!("unsupported metadata variant UniffiTrait: {t:?}"),
             Metadata::ObjectTraitImpl(t) => {
                 bail!("unsupported metadata variant ObjectTraitImpl: {} for {:?}", t.trait_name, t.ty)

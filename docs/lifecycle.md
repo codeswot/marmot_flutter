@@ -1,6 +1,6 @@
 # App lifecycle
 
-On iOS and Android, await `shutdownAndClose()` when the app goes to the background, and open a new runtime when it comes back ([upstream README](https://github.com/marmot-protocol/mdk/blob/v0.20.0/crates/marmot-uniffi/README.md#L203-L206)). It closes storage and releases the root's lock. iOS kills a suspended app that holds a file lock in a shared App Group container ([map-platforms.md](https://github.com/marmot-protocol/mdk/blob/v0.20.0/docs/marmot-architecture/review/map-platforms.md#L61-L63)).
+On iOS and Android, await `shutdownAndClose()` when the app goes to the background, and open a new runtime when it comes back ([upstream README](https://github.com/marmot-protocol/mdk/blob/v0.21.0/crates/marmot-uniffi/README.md#L203-L206)). It closes storage and releases the root's lock. iOS kills a suspended app that holds a file lock in a shared App Group container ([map-platforms.md](https://github.com/marmot-protocol/mdk/blob/v0.21.0/docs/marmot-architecture/review/map-platforms.md#L61-L63)).
 
 ```dart
 late final lifecycle = AppLifecycleListener(
@@ -37,5 +37,5 @@ Future<void> reopen() async {
 
 ## Connectivity and backups
 
-- `notifyConnectivityRestored()` after the device gets a usable connection back, for example from `connectivity_plus`'s `onConnectivityChanged`. It cuts short the retry backoff of queued outbound work ([API-GUIDE.md](https://github.com/marmot-protocol/mdk/blob/v0.20.0/crates/marmot-uniffi/API-GUIDE.md#L1831-L1835)).
-- `setRuntimeBackupBackgroundConditions(wifi:, charging:)` once per runtime, before `start()`, and again on every change (`connectivity_plus`, `battery_plus`). Background backups run only on Wi-Fi while charging, and a new runtime starts with both off, so call it again after every reopen ([upstream README](https://github.com/marmot-protocol/mdk/blob/v0.20.0/crates/marmot-uniffi/README.md#L2106-L2109)).
+- `notifyConnectivityRestored()` after the device gets a usable connection back, for example from `connectivity_plus`'s `onConnectivityChanged`. It cuts short the retry backoff of queued outbound work ([API-GUIDE.md](https://github.com/marmot-protocol/mdk/blob/v0.21.0/crates/marmot-uniffi/API-GUIDE.md#L1854-L1858)).
+- `setRuntimeBackupBackgroundConditions(wifi:, charging:)` once per runtime, before `start()`, and again on every change (`connectivity_plus`, `battery_plus`). Background backups run only on Wi-Fi while charging, and a new runtime starts with both off, so call it again after every reopen ([upstream README](https://github.com/marmot-protocol/mdk/blob/v0.21.0/crates/marmot-uniffi/README.md#L2111-L2114)).

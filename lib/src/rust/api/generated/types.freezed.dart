@@ -29807,7 +29807,7 @@ $ConversationAnchorOutcomeFfiCopyWith<$Res> get anchor {
 /// @nodoc
 mixin _$CreateGroupOptionsFfi {
 
- String? get description; InitialGroupImageFfi? get initialImage; int get disappearingMessageSecs;
+ String? get description; InitialGroupImageFfi? get initialImage; int get disappearingMessageSecs; List<String> get initialAdmins;
 /// Create a copy of CreateGroupOptionsFfi
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -29818,16 +29818,16 @@ $CreateGroupOptionsFfiCopyWith<CreateGroupOptionsFfi> get copyWith => _$CreateGr
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateGroupOptionsFfi&&(identical(other.description, description) || other.description == description)&&(identical(other.initialImage, initialImage) || other.initialImage == initialImage)&&(identical(other.disappearingMessageSecs, disappearingMessageSecs) || other.disappearingMessageSecs == disappearingMessageSecs));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateGroupOptionsFfi&&(identical(other.description, description) || other.description == description)&&(identical(other.initialImage, initialImage) || other.initialImage == initialImage)&&(identical(other.disappearingMessageSecs, disappearingMessageSecs) || other.disappearingMessageSecs == disappearingMessageSecs)&&const DeepCollectionEquality().equals(other.initialAdmins, initialAdmins));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,description,initialImage,disappearingMessageSecs);
+int get hashCode => Object.hash(runtimeType,description,initialImage,disappearingMessageSecs,const DeepCollectionEquality().hash(initialAdmins));
 
 @override
 String toString() {
-  return 'CreateGroupOptionsFfi(description: $description, initialImage: $initialImage, disappearingMessageSecs: $disappearingMessageSecs)';
+  return 'CreateGroupOptionsFfi(description: $description, initialImage: $initialImage, disappearingMessageSecs: $disappearingMessageSecs, initialAdmins: $initialAdmins)';
 }
 
 
@@ -29838,7 +29838,7 @@ abstract mixin class $CreateGroupOptionsFfiCopyWith<$Res>  {
   factory $CreateGroupOptionsFfiCopyWith(CreateGroupOptionsFfi value, $Res Function(CreateGroupOptionsFfi) _then) = _$CreateGroupOptionsFfiCopyWithImpl;
 @useResult
 $Res call({
- String? description, InitialGroupImageFfi? initialImage, int disappearingMessageSecs
+ String? description, InitialGroupImageFfi? initialImage, int disappearingMessageSecs, List<String> initialAdmins
 });
 
 
@@ -29855,12 +29855,13 @@ class _$CreateGroupOptionsFfiCopyWithImpl<$Res>
 
 /// Create a copy of CreateGroupOptionsFfi
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? description = freezed,Object? initialImage = freezed,Object? disappearingMessageSecs = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? description = freezed,Object? initialImage = freezed,Object? disappearingMessageSecs = null,Object? initialAdmins = null,}) {
   return _then(_self.copyWith(
 description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,initialImage: freezed == initialImage ? _self.initialImage : initialImage // ignore: cast_nullable_to_non_nullable
 as InitialGroupImageFfi?,disappearingMessageSecs: null == disappearingMessageSecs ? _self.disappearingMessageSecs : disappearingMessageSecs // ignore: cast_nullable_to_non_nullable
-as int,
+as int,initialAdmins: null == initialAdmins ? _self.initialAdmins : initialAdmins // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 /// Create a copy of CreateGroupOptionsFfi
@@ -29954,10 +29955,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? description,  InitialGroupImageFfi? initialImage,  int disappearingMessageSecs)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? description,  InitialGroupImageFfi? initialImage,  int disappearingMessageSecs,  List<String> initialAdmins)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CreateGroupOptionsFfi() when $default != null:
-return $default(_that.description,_that.initialImage,_that.disappearingMessageSecs);case _:
+return $default(_that.description,_that.initialImage,_that.disappearingMessageSecs,_that.initialAdmins);case _:
   return orElse();
 
 }
@@ -29975,10 +29976,10 @@ return $default(_that.description,_that.initialImage,_that.disappearingMessageSe
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? description,  InitialGroupImageFfi? initialImage,  int disappearingMessageSecs)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? description,  InitialGroupImageFfi? initialImage,  int disappearingMessageSecs,  List<String> initialAdmins)  $default,) {final _that = this;
 switch (_that) {
 case _CreateGroupOptionsFfi():
-return $default(_that.description,_that.initialImage,_that.disappearingMessageSecs);}
+return $default(_that.description,_that.initialImage,_that.disappearingMessageSecs,_that.initialAdmins);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -29992,10 +29993,10 @@ return $default(_that.description,_that.initialImage,_that.disappearingMessageSe
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? description,  InitialGroupImageFfi? initialImage,  int disappearingMessageSecs)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? description,  InitialGroupImageFfi? initialImage,  int disappearingMessageSecs,  List<String> initialAdmins)?  $default,) {final _that = this;
 switch (_that) {
 case _CreateGroupOptionsFfi() when $default != null:
-return $default(_that.description,_that.initialImage,_that.disappearingMessageSecs);case _:
+return $default(_that.description,_that.initialImage,_that.disappearingMessageSecs,_that.initialAdmins);case _:
   return null;
 
 }
@@ -30007,12 +30008,19 @@ return $default(_that.description,_that.initialImage,_that.disappearingMessageSe
 
 
 class _CreateGroupOptionsFfi implements CreateGroupOptionsFfi {
-  const _CreateGroupOptionsFfi({this.description, this.initialImage, required this.disappearingMessageSecs});
+  const _CreateGroupOptionsFfi({this.description, this.initialImage, required this.disappearingMessageSecs, final  List<String> initialAdmins = const []}): _initialAdmins = initialAdmins;
   
 
 @override final  String? description;
 @override final  InitialGroupImageFfi? initialImage;
 @override final  int disappearingMessageSecs;
+ final  List<String> _initialAdmins;
+@override@JsonKey() List<String> get initialAdmins {
+  if (_initialAdmins is EqualUnmodifiableListView) return _initialAdmins;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_initialAdmins);
+}
+
 
 /// Create a copy of CreateGroupOptionsFfi
 /// with the given fields replaced by the non-null parameter values.
@@ -30024,16 +30032,16 @@ _$CreateGroupOptionsFfiCopyWith<_CreateGroupOptionsFfi> get copyWith => __$Creat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateGroupOptionsFfi&&(identical(other.description, description) || other.description == description)&&(identical(other.initialImage, initialImage) || other.initialImage == initialImage)&&(identical(other.disappearingMessageSecs, disappearingMessageSecs) || other.disappearingMessageSecs == disappearingMessageSecs));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateGroupOptionsFfi&&(identical(other.description, description) || other.description == description)&&(identical(other.initialImage, initialImage) || other.initialImage == initialImage)&&(identical(other.disappearingMessageSecs, disappearingMessageSecs) || other.disappearingMessageSecs == disappearingMessageSecs)&&const DeepCollectionEquality().equals(other._initialAdmins, _initialAdmins));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,description,initialImage,disappearingMessageSecs);
+int get hashCode => Object.hash(runtimeType,description,initialImage,disappearingMessageSecs,const DeepCollectionEquality().hash(_initialAdmins));
 
 @override
 String toString() {
-  return 'CreateGroupOptionsFfi(description: $description, initialImage: $initialImage, disappearingMessageSecs: $disappearingMessageSecs)';
+  return 'CreateGroupOptionsFfi(description: $description, initialImage: $initialImage, disappearingMessageSecs: $disappearingMessageSecs, initialAdmins: $initialAdmins)';
 }
 
 
@@ -30044,7 +30052,7 @@ abstract mixin class _$CreateGroupOptionsFfiCopyWith<$Res> implements $CreateGro
   factory _$CreateGroupOptionsFfiCopyWith(_CreateGroupOptionsFfi value, $Res Function(_CreateGroupOptionsFfi) _then) = __$CreateGroupOptionsFfiCopyWithImpl;
 @override @useResult
 $Res call({
- String? description, InitialGroupImageFfi? initialImage, int disappearingMessageSecs
+ String? description, InitialGroupImageFfi? initialImage, int disappearingMessageSecs, List<String> initialAdmins
 });
 
 
@@ -30061,12 +30069,13 @@ class __$CreateGroupOptionsFfiCopyWithImpl<$Res>
 
 /// Create a copy of CreateGroupOptionsFfi
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? description = freezed,Object? initialImage = freezed,Object? disappearingMessageSecs = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? description = freezed,Object? initialImage = freezed,Object? disappearingMessageSecs = null,Object? initialAdmins = null,}) {
   return _then(_CreateGroupOptionsFfi(
 description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,initialImage: freezed == initialImage ? _self.initialImage : initialImage // ignore: cast_nullable_to_non_nullable
 as InitialGroupImageFfi?,disappearingMessageSecs: null == disappearingMessageSecs ? _self.disappearingMessageSecs : disappearingMessageSecs // ignore: cast_nullable_to_non_nullable
-as int,
+as int,initialAdmins: null == initialAdmins ? _self._initialAdmins : initialAdmins // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
