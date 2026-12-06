@@ -84,7 +84,7 @@ At v0.20.0 that never matters:
 
 ## Vendored cargokit
 
-`cargokit/` is vendored. Eight local patches, each marked `marmot_flutter:`; re-apply them after any cargokit update (`grep -rn "marmot_flutter:" cargokit`):
+`cargokit/` is vendored. Nine local patches, each marked `marmot_flutter:`; re-apply them after any cargokit update (`grep -rn "marmot_flutter:" cargokit`):
 
 1. `cargokit/build_tool/lib/src/builder.dart`: use the `channel` from `rust/rust-toolchain.toml` when present (stock cargokit only knows stable, beta, nightly).
 2. `cargokit/build_tool/lib/src/android_environment.dart`: also export `ANDROID_NDK_HOME`, `AR_<target>` and `ANDROID_API` (upstream's Odin build step needs them).
@@ -94,6 +94,7 @@ At v0.20.0 that never matters:
 6. `cargokit/gradle/plugin.gradle`: debug builds add the x86 emulator ABIs only when the `target-platform` property is absent. flutter_tools always passes it, so `flutter run` builds the device's ABI only and `flutter build apk --debug` builds Flutter's defaults (arm, arm64, x64). Gradle-direct builds still get `android-x86` and `android-x64`.
 7. `cargokit/build_tool/lib/src/options.dart`: `defaultUsePrecompiledBinaries()` returns `true` (stock cargokit builds from source whenever rustup is installed). `artifacts_provider.dart` falls back to a source build when no binary matches, and when the download fails (offline, DNS, any other error) instead of failing the build. Only the targets without a binary build from source, so one missing Android ABI doesn't rebuild the other three. A verified download is written to `<path>.part` and renamed, so a build cut off mid-write leaves no file the next build would trust. Tests: `cd cargokit/build_tool && dart run test/download_fallback_test.dart && dart run test/partial_fallback_test.dart`.
 8. `cargokit/build_tool/lib/src/precompile_binaries.dart` and `artifacts_provider.dart`: binaries are uploaded gzip-compressed as `<target>_<library>.gz`, and `<target>_<library>.gz.sig` signs the compressed bytes. The downloader verifies the signature, then inflates (`verifyAndInflate`); a bad signature or broken gzip falls back to a source build. Patch 4's `.debug` keeps its own name, uncompressed and unsigned. Test: `cd cargokit/build_tool && dart run test/gzip_verify_test.dart`.
+9. `cargokit/build_tool/lib/src/build_gradle.dart`: after copying, `removeStaleAbis` deletes the ABI directories in the Gradle output directory that this build didn't ask for. The directory is shared by every build of a build type and Gradle packages all of it, so a `--target-platform` build would otherwise ship libraries an earlier build left there. Test: `cd cargokit/build_tool && dart run test/stale_abi_test.dart`.
 
 ## Publishing
 

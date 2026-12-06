@@ -49,5 +49,20 @@ class BuildGradle {
         }
       }
     }
+    removeStaleAbis(Environment.outputDir, targets);
+  }
+}
+
+// marmot_flutter: the output directory is shared by every build of a build type,
+// and Gradle packages all of it, so an ABI left by an earlier build would ship.
+/// Deletes the Android ABI directories under [outputDir] that aren't in [targets].
+void removeStaleAbis(String outputDir, List<Target> targets) {
+  final keep = targets.map((t) => t.android).toSet();
+  for (final t in Target.androidTargets()) {
+    final dir = Directory(path.join(outputDir, t.android!));
+    if (!keep.contains(t.android) && dir.existsSync()) {
+      log.info('Removing stale ${t.android} from an earlier build');
+      dir.deleteSync(recursive: true);
+    }
   }
 }
