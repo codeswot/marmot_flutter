@@ -45,7 +45,7 @@ All need `ODIN=/path/to/odin` (Odin `dev-2026-10`) unless noted. See the `justfi
 3. It opens PR `bump/marmot-<tag>` titled "Bump upstream Marmot to <tag>" with old and new tag, the `api/surface.txt` diff summary, the upstream integration guide link (`https://github.com/marmot-protocol/mdk/blob/<tag>/docs/integration/<version>.md`) and per-step results. On failure it opens a draft with the log tail.
 4. If a `bump/marmot-<tag>` branch already exists (open PR, closed PR, failed run) that tag is skipped with a notice. Delete the branch to retry.
 
-PRs opened with `GITHUB_TOKEN` don't trigger `ci.yml`, so the watch job runs the Linux tests itself. For macOS and Windows coverage, push an empty commit to the branch, re-run CI, or switch the job to a PAT or GitHub App token.
+The `pr` job needs Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests"; without it the branch is pushed but no PR opens. PRs opened with `GITHUB_TOKEN` don't trigger `ci.yml`, so the watch job runs the Linux tests itself. For macOS and Windows coverage, push an empty commit to the branch, re-run CI, or switch the job to a PAT or GitHub App token.
 
 ### Checking a bump PR
 
