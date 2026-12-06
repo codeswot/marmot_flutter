@@ -9,7 +9,7 @@ export ODIN=/path/to/odin
 flutter run
 ```
 
-[`cargokit_options.yaml`](cargokit_options.yaml) sets `use_precompiled_binaries: false`, so the example always builds the Rust library from source; that needs the prerequisites in the main README, `ODIN` included. The app talks to `wss://relay.us.whitenoise.chat` unless you pass `--dart-define=MARMOT_RELAY=<url>`.
+[`cargokit_options.yaml`](cargokit_options.yaml) sets `use_precompiled_binaries: false`, so the example always builds the Rust library from source; that needs the prerequisites in [Building from source](../docs/building-from-source.md), `ODIN` included. The app talks to `wss://relay.us.whitenoise.chat` unless you pass `--dart-define=MARMOT_RELAY=<url>`.
 
 On iOS and macOS with Swift Package Manager on, `cargokit_options.yaml` doesn't apply: the example links `MarmotFlutterRust.xcframework`, and the published one fails `RustLib.init` once your Rust differs. Run `just xcframework` from the repo root first and again after each Rust change, and `flutter clean` after adding or removing the local copy (SwiftPM caches the manifest). Or turn it off with `flutter config --no-enable-swift-package-manager`. The integration tests below need the same on macOS.
 
