@@ -14,8 +14,6 @@ Upgrading from 0.0.x? Read [MIGRATION.md](MIGRATION.md).
 - **Keys**: the OS keychain by default, your own `SecretStore`, or an external signer (Amber, NIP-55).
 - **Push wakes**: collect notifications after an FCM or APNs wake.
 - **Opt-in diagnostics**: usage analytics and OTLP metrics, off until the user consents.
-- **No Rust toolchain needed**: signed precompiled binaries for every platform, Swift Package Manager or CocoaPods on Apple.
-- **Hot restart safe**: a runtime left by the old isolate is shut down and replaced.
 
 ## Platform support
 
