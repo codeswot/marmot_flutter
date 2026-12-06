@@ -2,8 +2,6 @@
 
 End-to-end encrypted group messaging for Flutter, built on the [Marmot protocol](https://github.com/marmot-protocol/marmot) (MLS over Nostr). It wraps upstream's `marmot-uniffi` crate through `flutter_rust_bridge`, so the Dart API is upstream's API.
 
-A pure-Dart `marmot_dart` core for CLIs and backends is planned, no date yet.
-
 Pinned upstream: `marmot-uniffi` `v0.20.0` (see `MARMOT_VERSION`). Upgrading from 0.0.x? Read [MIGRATION.md](MIGRATION.md).
 
 - Dart names are upstream's names in lowerCamelCase, the spelling Kotlin and Swift use. Types keep upstream's names (`AccountSummaryFfi`, `MarmotKitError`, ...).
