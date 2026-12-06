@@ -1,6 +1,6 @@
 // Two accounts create a group, accept, message and leave through a local relay. Mirrors
 // upstream's checked host recipe (marmot-uniffi tests/native_host_smoke.swift, NATIVE-HOST-TESTS.md
-// at v0.20.0): injected in-memory stores, explicit relay lists, NetworkReady before inviting,
+// at v0.21.0): injected in-memory stores, explicit relay lists, NetworkReady before inviting,
 // Bob's chat list as the Welcome barrier, 30-second stage deadlines. Run with `just e2e`.
 import 'dart:io';
 

@@ -1314,6 +1314,12 @@ abstract class Marmot implements RustOpaqueInterface {
 
   Future<void> flushProductAnalytics();
 
+  /// Local MLS group IDs with queued or unpublished sends, regardless of the chat preview.
+  Future<List<String>> folderPendingSends({required String accountRef});
+
+  /// Local MLS group IDs with an unread message tagged with this account's public key.
+  Future<List<String>> folderUnreadMentions({required String accountRef});
+
   /// Network-free availability of the selected account's direct follows.
   /// Results are keyset-paged by canonical account id, at most 100 rows.
   /// `Ready` means a current compatible KeyPackage was selected; it never

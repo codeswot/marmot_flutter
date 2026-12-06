@@ -77,10 +77,10 @@ BigInt sse_decode_u_64(SseDeserializer deserializer) {
 
 `BigInt.toInt()` clamps, so a value above 2^63−1 arrives as 2^63−1 (`9223372036854775807`), not negative. Lists of `u64` decode the same way.
 
-At v0.20.0 that never matters:
+At v0.21.0 that never matters:
 
 - Every `u64` in `api/surface.txt` is a timestamp, duration, count, size, epoch, revision, sequence, generation, offset, id counter or Nostr kind. None is a hash, a random id or a bit set. The counters (`operation_id`, `token`, `generation`) count up by one; agent-item `seq` and `version` are capped at `i64::MAX` upstream, the most SQLite stores.
-- Outside tests, upstream produces `u64::MAX` only as saturating fallbacks: `marmot-app/src/startup_diagnostics.rs:171,177` (startup elapsed times, which reach the API), `moderation_reports.rs:910,916`, `audit_log/retention.rs:111`, `runtime/account_worker.rs:3090` and `client/audit_v5_app_update.rs:22`. The other hits (`audit_v5_app_update.rs:111,188`, `audit_v5_probe.rs:132`, `read_state.rs:1502`, `history_recovery/recovery_runner.rs:2709`, `recovery_runner/policy.rs:174,197`, `recovery_runner/select.rs:375`, `history_recovery/epoch_stall.rs:578`, `audit_log/retention.rs:143,267`, `lib.rs:3764`, `notifications/lists.rs:288`, `runtime/onboarding/recovery.rs:76`) are logs, audit rows, internal bounds or comparisons, and don't reach the API.
+- Outside tests, upstream produces `u64::MAX` only as saturating fallbacks: `marmot-app/src/startup_diagnostics.rs:171,177` (startup elapsed times, which reach the API), `moderation_reports.rs:922,928`, `audit_log/retention.rs:111`, `runtime/account_worker.rs:3250` and `client/audit_v5_app_update.rs:22`. The other hits (`audit_v5_app_update.rs:111,188`, `audit_v5_probe.rs:132`, `read_state.rs:2017`, `history_recovery/recovery_runner.rs:2856`, `recovery_runner/policy.rs:246,269`, `recovery_runner/select.rs:410,493,498`, `history_recovery/epoch_stall.rs:578`, `audit_log/retention.rs:143,267`, `lib.rs:3817`, `notifications/lists.rs:288`, `runtime/onboarding/recovery.rs:76`) are logs, audit rows, internal bounds or comparisons, and don't reach the API.
 
 ## Vendored cargokit
 

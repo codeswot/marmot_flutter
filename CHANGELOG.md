@@ -1,3 +1,13 @@
+## 1.1.0
+
+On upstream's `marmot-uniffi` v0.21.0 ([integration notes](https://github.com/marmot-protocol/mdk/blob/v0.21.0/docs/integration/0.21.0.md)).
+
+- **Storage:** the account database migrates on first open. Once 1.1.0 has opened it, 1.0.0 can't.
+- New `Marmot.folderPendingSends(accountRef:)` (groups with queued or unpublished sends) and `Marmot.folderUnreadMentions(accountRef:)` (groups with an unread message that mentions the account). Both return group ids.
+- `CreateGroupOptionsFfi` takes `initialAdmins`: founding members to make admins in the initial Welcome. The creator is always an admin. It defaults to none.
+- Direct relay connections reject a hostname that resolves to a private, link-local or other non-public address. Loopback relays still need `RelayPolicyFfi.allowLoopbackRelaysAndBlobs`, as before.
+- Upstream's recovery, relay fanout and timeline fixes, and faster group creation and storage reads.
+
 ## 1.0.0
 
 Renamed to `marmot_flutter`; 0.0.x was published as `marmot_dart`. Update imports to `package:marmot_flutter/marmot_flutter.dart`.

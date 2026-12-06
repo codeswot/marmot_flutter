@@ -209,6 +209,8 @@ fn Marmot.fetch_emoji_set_cover(account_ref: String, coordinate: String, expecte
 fn Marmot.fetch_sticker_asset(account_ref: String, sticker_ref: StickerRefFfi) async -> StickerAssetFfi throws MarmotKitError
 fn Marmot.fetch_sticker_pack(account_ref: String, input: String) async -> StickerPackFfi throws MarmotKitError
 fn Marmot.flush_product_analytics() async throws MarmotKitError
+fn Marmot.folder_pending_sends(account_ref: String) -> [String] throws MarmotKitError
+fn Marmot.folder_unread_mentions(account_ref: String) -> [String] throws MarmotKitError
 fn Marmot.follow_availability_page(account_ref: String, after: String?, limit: u32) -> FollowAvailabilityPageFfi throws MarmotKitError
 fn Marmot.follow_availability_status(account_ref: String) -> FollowAvailabilityRefreshStatusFfi throws MarmotKitError
 fn Marmot.follow_user(account_ref: String, user_ref: String) async -> [String] throws MarmotKitError
@@ -616,7 +618,7 @@ record ConversationReactionsFfi { total_count: u64, total_kinds: u64, items: [Co
 record ConversationSystemReferencesFfi { system_type: String, actor: String?, subject: String? }
 record ConversationWindowRevisionFfi { generation: String, sequence: u64 }
 record ConversationWindowSnapshotFfi { revision: ConversationWindowRevisionFfi, header: ConversationHeaderFfi, messages: [ConversationMessageFfi], identities: [ConversationIdentityFfi], read_state: ConversationOpenReadStateFfi, draft: SelectedMessageDraftFfi, pending_confirmation: bool, anchor: ConversationAnchorOutcomeFfi, has_more_before: bool, has_more_after: bool }
-record CreateGroupOptionsFfi { description: String?, initial_image: InitialGroupImageFfi?, disappearing_message_secs: u64 }
+record CreateGroupOptionsFfi { description: String?, initial_image: InitialGroupImageFfi?, disappearing_message_secs: u64, initial_admins: [String] }
 record CreatedGroupFfi { group_id_hex: String, chat_list_row: ChatListRowFfi }
 record DetailedGroupCreationResultFfi { created: CreatedGroupFfi?, member_outcomes: [MemberResolutionOutcomeFfi] }
 record DeviceGroupMoveSiblingFfi { slot_id_hex: String, label: String, question_suppressed: bool }

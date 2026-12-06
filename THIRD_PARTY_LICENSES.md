@@ -1551,7 +1551,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
- http://www.apache.org/licenses/LICENSE-2.0
+	http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -3036,7 +3036,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
- http://www.apache.org/licenses/LICENSE-2.0
+	http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -8424,8 +8424,8 @@ SOFTWARE.
 
 Used by:
 
-- marmot-markdown-ast 0.20.0
-- marmot-markdown 0.20.0
+- marmot-markdown-ast 0.21.0
+- marmot-markdown 0.21.0
 
 ```text
 MIT License
@@ -8520,23 +8520,23 @@ SOFTWARE.
 
 Used by:
 
-- cgka-engine 0.20.0
-- cgka-traits 0.20.0
-- fs-private 0.20.0
-- marmot-account 0.20.0
-- marmot-app 0.20.0
-- marmot-forensics 0.20.0
-- marmot-observability 0.20.0
-- marmot-pairing 0.20.0
-- marmot-session 0.20.0
-- marmot-uniffi-macros 0.20.0
-- marmot-uniffi 0.20.0
-- media-store 0.20.0
-- nostr-directory 0.20.0
-- storage-sqlite 0.20.0
-- transport-nostr-adapter 0.20.0
-- transport-nostr-peeler 0.20.0
-- transport-nostr 0.20.0
+- cgka-engine 0.21.0
+- cgka-traits 0.21.0
+- fs-private 0.21.0
+- marmot-account 0.21.0
+- marmot-app 0.21.0
+- marmot-forensics 0.21.0
+- marmot-observability 0.21.0
+- marmot-pairing 0.21.0
+- marmot-session 0.21.0
+- marmot-uniffi-macros 0.21.0
+- marmot-uniffi 0.21.0
+- media-store 0.21.0
+- nostr-directory 0.21.0
+- storage-sqlite 0.21.0
+- transport-nostr-adapter 0.21.0
+- transport-nostr-peeler 0.21.0
+- transport-nostr 0.21.0
 - [openmls 0.9.0](https://github.com/openmls/openmls/)
 - [openmls_basic_credential 0.6.0](https://github.com/openmls/openmls/tree/main/basic_credential)
 - [openmls_memory_storage 0.6.0](https://github.com/openmls/openmls/tree/main/memory_storage)
@@ -10209,3 +10209,4 @@ the following restrictions:
 
 3. This notice may not be removed or altered from any source distribution.
 ```
+

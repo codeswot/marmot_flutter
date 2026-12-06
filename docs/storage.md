@@ -1,6 +1,6 @@
 # Storage location and backups
 
-Keep the Marmot root out of iCloud, Time Machine and Android auto-backup. Attachments are encrypted with device-bound keys, so a restored copy can't be read, and each account's `handoff/` folder holds plaintext copies lent to OS surfaces ([upstream README](https://github.com/marmot-protocol/mdk/blob/v0.20.0/crates/marmot-uniffi/README.md#L481-L484), [ATTACHMENT-ACCESS.md](https://github.com/marmot-protocol/mdk/blob/v0.20.0/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#L114-L118)). The plugin doesn't do it for you. The example app does; copy from it.
+Keep the Marmot root out of iCloud, Time Machine and Android auto-backup. Attachments are encrypted with device-bound keys, so a restored copy can't be read, and each account's `handoff/` folder holds plaintext copies lent to OS surfaces ([upstream README](https://github.com/marmot-protocol/mdk/blob/v0.21.0/crates/marmot-uniffi/README.md#L481-L484), [ATTACHMENT-ACCESS.md](https://github.com/marmot-protocol/mdk/blob/v0.21.0/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#L114-L118)). The plugin doesn't do it for you. The example app does; copy from it.
 
 ## iOS and macOS
 
@@ -56,4 +56,4 @@ Put the root under `%LOCALAPPDATA%`, for example `%LOCALAPPDATA%\<your app>\marm
 
 ## Downgrades
 
-Downgrades aren't supported: 0.20.0 migrates the account database one way ([0.20.0 integration guide](https://github.com/marmot-protocol/mdk/blob/v0.20.0/docs/integration/0.20.0.md#L19-L21)). Update every process that opens the root together.
+Downgrades aren't supported: each upstream release can migrate the account database one way ([0.21.0 integration guide](https://github.com/marmot-protocol/mdk/blob/v0.21.0/docs/integration/0.21.0.md#L18-L20)). Update every process that opens the root together.
