@@ -6,6 +6,7 @@
 use std::collections::HashMap;
 use std::path::{Component, Path, PathBuf};
 use std::sync::{Arc, LazyLock, Mutex, Weak};
+use std::time::{Duration, Instant};
 
 use super::generated::objects::Marmot;
 use super::generated::types::MarmotKitError;
@@ -59,15 +60,24 @@ pub(crate) fn owner_alive(port: i64) -> bool {
     allo_isolate::Isolate::new(port).post(0i64)
 }
 
+/// How long an open waits for another instance of the same root in this process to close.
+const CLOSE_WAIT: Duration = Duration::from_secs(10);
+
 /// Runs one of upstream's `Marmot` constructors (`construct`) for the root at `root`.
 ///
 /// `owner_port` is a native port of a receive port the calling isolate keeps open for its
-/// lifetime. A live instance whose owner is still alive is not shared: construction goes ahead
-/// and upstream answers `RuntimeBusy`. A live instance whose owner is gone (hot restart, exited
-/// isolate) is shut down and closed first, then replaced by what `construct` builds.
+/// lifetime. Another instance of the root in this process is handled first:
+///
+/// - Its owner is gone (hot restart, exited isolate): it is shut down and closed, then replaced.
+/// - Its owner is alive: the open waits up to [`CLOSE_WAIT`] for it to close, as when Android
+///   starts a new engine while the old one is still closing the root. Still open after that,
+///   construction goes ahead and upstream answers `RuntimeBusy`.
+///
+/// A root held by another process is upstream's alone: it answers `RuntimeBusy` at once.
 ///
 /// Runs on frb's thread pool, which has no Tokio runtime, so upstream uses its own runtime like
-/// any other host. The map lock is held only to find the root's slot.
+/// any other host. The map lock is held only to find the root's slot; the slot's lock is held
+/// throughout, so opens of one root run one at a time.
 pub(crate) fn open(
     root: &str,
     owner_port: i64,
@@ -80,18 +90,28 @@ pub(crate) fn open(
         .or_default()
         .clone();
     let mut live = slot.lock().unwrap_or_else(|e| e.into_inner());
-    // An entry that no longer upgrades was dropped: nothing to shut down, just replace it.
-    let stale = live.as_ref().and_then(|e| {
+    let deadline = Instant::now() + CLOSE_WAIT;
+    // An entry that no longer upgrades was dropped, and a closed one released the root: nothing
+    // to wait for. Upstream drops its root lease before it reports the storage closed.
+    while let Some((old, owner_port)) = live.as_ref().and_then(|e| {
         e.marmot
             .upgrade()
-            .filter(|m| !m.storage_is_closed() && !owner_alive(e.owner_port))
-    });
-    if let Some(old) = stale {
-        // Stale: its Dart callbacks died with the old isolate. Result ignored; upstream closes every
-        // database even on error.
-        let _ = futures::executor::block_on(super::executor::run(async move {
-            old.__ffi_shutdown_and_close().await
-        }));
+            .filter(|m| !m.storage_is_closed())
+            .map(|m| (m, e.owner_port))
+    }) {
+        if !owner_alive(owner_port) {
+            // Stale: its Dart callbacks died with the old isolate. Result ignored; upstream closes
+            // every database even on error.
+            let _ = futures::executor::block_on(super::executor::run(async move {
+                old.__ffi_shutdown_and_close().await
+            }));
+            break;
+        }
+        if Instant::now() >= deadline {
+            break;
+        }
+        drop(old);
+        std::thread::sleep(Duration::from_millis(50));
     }
     let marmot = construct()?;
     *live = Some(Entry {

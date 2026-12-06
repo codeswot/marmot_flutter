@@ -80,6 +80,25 @@ void main() {
     await a.shutdownAndClose();
   });
 
+  test('open_waits_for_an_instance_closing_in_this_process', () async {
+    final a = await Marmot.newWithConfiguration(
+      rootPath: root.path,
+      relayUrls: const [],
+      options: options(),
+    );
+    // As when Android starts a new engine while the old one is still closing the root.
+    final b = Marmot.newWithConfiguration(
+      rootPath: root.path,
+      relayUrls: const [],
+      options: options(),
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    await a.shutdownAndClose();
+    final m = await b;
+    expect(await m.storageIsClosed(), isFalse);
+    await m.shutdownAndClose();
+  });
+
   test('live_owner_is_runtime_busy_for_another_constructor', () async {
     final a = await Marmot.newWithConfiguration(
       rootPath: root.path,

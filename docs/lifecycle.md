@@ -31,7 +31,8 @@ Future<void> reopen() async {
 
 - Every handle from the old instance is dead after the close, and reads on it fail.
 - Don't let a reopen start before the close has finished. `example/lib/main.dart` chains them.
-- Every `Marmot` constructor survives a Flutter hot restart: an instance left by the old isolate is shut down and replaced with your arguments. While its isolate is alive, another open of the same root fails with `RuntimeBusy`.
+- Every `Marmot` constructor survives a Flutter hot restart: an instance left by the old isolate is shut down and replaced with your arguments.
+- An open waits up to 10 seconds for another instance of the same root in this process to close, for example when Android starts a new engine while the old one is still closing it. An instance that stays open, or a root held by another process, fails the open with `RuntimeBusy`.
 - On desktop, keep the runtime open while the app runs and close it when the window closes (`onExitRequested`).
 
 ## Connectivity and backups
