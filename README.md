@@ -111,6 +111,8 @@ Future<void> main() async {
 
 [`example/`](example) is a complete two-account chat built on the same calls.
 
+> **Before release:** exclude the Marmot root from backups ([Storage and backups](docs/storage.md)), and give your app its own `keychainService` that never changes ([Configuration](docs/configuration.md#keychain-service)). A restored backup can't be read, and a renamed keychain service strands the secrets stored under the old name.
+
 ## Using the API
 
 - **Names**: upstream's names in lowerCamelCase, the spelling Kotlin and Swift use. Types keep upstream's names (`AccountSummaryFfi`, `MarmotKitError`, ...).
@@ -121,16 +123,6 @@ Future<void> main() async {
 - **Prepared screens first**: API-GUIDE.md marks the raw `subscribeChats`, `subscribeMessages`, `messages` and `chatList` calls "Lower-level". Use them for custom clients only.
 - **Errors**: failures are `MarmotKitError`, one sealed exception with a case per upstream variant.
 - **`inboxRelays` is required** on `login`, `loginExternalSigner` and the `createIdentity` calls. Pass `const []` for upstream's default: upstream's empty-list default doesn't carry over to Dart (`api/surface.txt` lists it under `defaults-not-carried`).
-
-## Before you ship
-
-- [ ] Exclude the Marmot root from iCloud, Time Machine and Android auto-backup. Required: [Storage and backups](docs/storage.md).
-- [ ] Give your app its own `keychainService`, and never change it after release: [Configuration](docs/configuration.md#keychain-service).
-- [ ] Pass the same deployment and `clientName` to every runtime you open, background ones included.
-- [ ] On iOS and Android, close the runtime when the app goes to the background: [App lifecycle](docs/lifecycle.md).
-- [ ] Ship the same version in every process that opens the root: [Push and background](docs/push-and-background.md).
-- [ ] Ask before turning on diagnostics, and check the Apple privacy manifest against your App Store answers: [Diagnostics](docs/diagnostics.md).
-- [ ] Show the native licences: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) lists the Rust crates in the binaries; add them with `LicenseRegistry.addLicense`.
 
 ## Guides
 
@@ -160,3 +152,5 @@ Future<void> main() async {
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) lists the licences of the Rust crates in the native binaries; if your app shows licences, add them with `LicenseRegistry.addLicense`.
