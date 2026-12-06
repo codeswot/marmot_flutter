@@ -1,5 +1,5 @@
-// Drives the example app's UI against a local relay: create two identities, list them, create a
-// group from one, accept the invitation in the other, and send a message back. Both accounts live
+// Drives the example app's UI against a local relay: create two identities, switch between them,
+// create a group from one, accept the invitation in the other, and send a message back. Both accounts live
 // in one Marmot instance. Run with `just e2e-app`. Image upload is not covered (needs a Blossom server).
 // Also: pausing closes the runtime and resuming opens a new one.
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +12,13 @@ import 'package:path_provider/path_provider.dart';
 import 'support.dart';
 
 const relay = String.fromEnvironment('MARMOT_RELAY');
+
+/// Phone width, so the chat list pushes the conversation on its own route.
+void phoneLayout(WidgetTester tester) {
+  tester.view.physicalSize = const Size(1080, 2340);
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+}
 
 Future<void> pumpUntil(
   WidgetTester tester,
@@ -40,6 +47,7 @@ void main() {
   testWidgets('create identities, group, accept, message through the UI', (
     tester,
   ) async {
+    phoneLayout(tester);
     if (relay.isEmpty || relay == defaultRelay) {
       fail(
         'run with --dart-define=MARMOT_RELAY=<local relay> (just e2e-app does)',
@@ -63,23 +71,43 @@ void main() {
           relay: relay,
           secretStore: store,
         ),
+        lastAccountFile: '${dir.path}/last_account',
       ),
     );
+    // The first identity from the welcome card, the second from the account sheet.
     await pumpUntil(
       tester,
-      'accounts page',
-      () => find.text('Accounts').evaluate().isNotEmpty,
+      'welcome',
+      () => find.text('Create identity').evaluate().isNotEmpty,
     );
-
-    for (var n = 1; n <= 2; n++) {
-      await tester.tap(find.text('Create identity'));
-      await pumpUntil(
-        tester,
-        'account $n listed',
-        () => find.byType(ListTile).evaluate().length == n,
-      );
+    await tester.tap(find.text('Create identity'));
+    await pumpUntil(
+      tester,
+      'chats of account 1',
+      () => find.byTooltip('Accounts').evaluate().isNotEmpty,
+    );
+    await tester.tap(find.byTooltip('Accounts'));
+    await pumpUntil(
+      tester,
+      'account sheet',
+      () => find.text('Create identity').evaluate().isNotEmpty,
+    );
+    await tester.pump(const Duration(milliseconds: 500)); // sheet sliding in
+    await tester.tap(find.text('Create identity'));
+    final accounts = <AccountSummaryFfi>[];
+    final created = Stopwatch()..start();
+    while (accounts.length < 2) {
+      if (created.elapsed > const Duration(seconds: 45)) {
+        fail('account 2 never created');
+      }
+      await tester.runAsync(() async {
+        accounts
+          ..clear()
+          ..addAll(await marmot.listAccounts());
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      });
+      await tester.pump();
     }
-    final accounts = await tester.runAsync(marmot.listAccounts) ?? [];
     expect(accounts.length, 2);
     final alice = accounts[0], bob = accounts[1];
     // Upstream publishes the key package in the background; inviting before NetworkReady fails.
@@ -96,9 +124,6 @@ void main() {
       }
     });
 
-    ListTile tileFor(AccountSummaryFfi a) => tester
-        .widgetList<ListTile>(find.byType(ListTile))
-        .firstWhere((t) => (t.subtitle as Text).data == a.accountIdHex);
     // During a route transition the outgoing page's Back button is still on screen; tap once
     // only one is left.
     Future<void> back() async {
@@ -110,14 +135,29 @@ void main() {
       await tester.tap(find.byTooltip('Back'));
     }
 
+    /// Switches to [a] from the account sheet.
     Future<void> openAccount(AccountSummaryFfi a) async {
-      await tester.tap(find.byWidget(tileFor(a)));
+      // A conversation still sliding out would hide the chats page's buttons.
       await pumpUntil(
         tester,
-        'chats page',
-        () => find.textContaining('Chats:').evaluate().isNotEmpty,
+        'chats page alone',
+        () =>
+            find.byTooltip('Back').evaluate().isEmpty &&
+            find.byTooltip('Accounts').evaluate().isNotEmpty,
       );
-      await tester.pump(const Duration(seconds: 1)); // route transition
+      await tester.tap(find.byTooltip('Accounts'));
+      await pumpUntil(
+        tester,
+        'account sheet',
+        () => find.byKey(ValueKey(a.accountIdHex)).evaluate().isNotEmpty,
+      );
+      await tester.pump(const Duration(milliseconds: 500)); // sheet sliding in
+      await tester.tap(find.byKey(ValueKey(a.accountIdHex)));
+      await pumpUntil(
+        tester,
+        'account sheet closed',
+        () => find.byType(BottomSheet).evaluate().isEmpty,
+      );
     }
 
     // Alice invites Bob.
@@ -134,10 +174,8 @@ void main() {
       'group in Alice chat list',
       () =>
           find.byType(AlertDialog).evaluate().isEmpty &&
-          find.byType(ListTile).evaluate().isNotEmpty,
+          find.text('New group').evaluate().isNotEmpty,
     );
-    await back();
-    await tester.pump(const Duration(milliseconds: 500));
 
     // Bob accepts.
     await openAccount(bob);
@@ -168,8 +206,6 @@ void main() {
     );
     await back();
     await tester.pump(const Duration(milliseconds: 500));
-    await back();
-    await tester.pump(const Duration(milliseconds: 500));
 
     // Alice receives it.
     await openAccount(alice);
@@ -181,7 +217,9 @@ void main() {
       () => find.text('hello from bob').evaluate().isNotEmpty,
     );
     // Alice reacts; the reaction chip appears through the window.
-    await tester.tap(find.byTooltip('React'));
+    await tester.longPress(find.text('hello from bob').last);
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.tap(find.text('React'));
     await pumpUntil(
       tester,
       'Alice reaction shown',
@@ -190,6 +228,7 @@ void main() {
   }, timeout: const Timeout(Duration(minutes: 4)));
 
   testWidgets('lifecycle_pause_closes_and_resume_reopens', (tester) async {
+    phoneLayout(tester);
     if (relay.isEmpty || relay == defaultRelay) {
       fail(
         'run with --dart-define=MARMOT_RELAY=<local relay> (just e2e-app does)',
@@ -221,24 +260,19 @@ void main() {
           opened.add(m);
           return m;
         },
+        lastAccountFile: '${dir.path}/last_account',
       ),
     );
     await pumpUntil(
       tester,
-      'accounts page',
-      () => find.text('Accounts').evaluate().isNotEmpty,
+      'welcome',
+      () => find.text('Create identity').evaluate().isNotEmpty,
     );
     await tester.tap(find.text('Create identity'));
     await pumpUntil(
       tester,
-      'account listed',
-      () => find.byType(ListTile).evaluate().length == 1,
-    );
-    await tester.tap(find.byType(ListTile));
-    await pumpUntil(
-      tester,
       'chats page',
-      () => find.textContaining('Chats:').evaluate().isNotEmpty,
+      () => find.byTooltip('New group').evaluate().isNotEmpty,
     );
 
     // Step through the states the platform reports; AppLifecycleListener asserts on skips.
@@ -263,11 +297,7 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 100));
       }
     });
-    await pumpUntil(
-      tester,
-      'loading while closed',
-      () => find.textContaining('Chats:').evaluate().isEmpty,
-    );
+    // No frames are drawn while paused, so the pages are rebuilt only after resume.
 
     lifecycle([
       AppLifecycleState.hidden,
@@ -279,7 +309,7 @@ void main() {
       'chats page on the new instance',
       () =>
           opened.length == 2 &&
-          find.textContaining('Chats:').evaluate().isNotEmpty,
+          find.byTooltip('New group').evaluate().isNotEmpty,
     );
     expect(await tester.runAsync(opened.last.storageIsClosed), isFalse);
   }, timeout: const Timeout(Duration(minutes: 2)));

@@ -15,6 +15,9 @@ dependencies:
   file_picker: ^13.4.1
   path_provider: ^2.1.6
   material_ui: ^1.12.0
+  mobile_scanner: ^7.5.0
+  qr_flutter: ^4.1.0
+  thumbhash: ^0.1.0+1
 
 dev_dependencies:
   flutter_test:

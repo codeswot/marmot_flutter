@@ -5,11 +5,15 @@ PODS:
   - FlutterMacOS (1.0.0)
   - marmot_flutter (1.0.0):
     - FlutterMacOS
+  - mobile_scanner (7.0.0):
+    - Flutter
+    - FlutterMacOS
 
 DEPENDENCIES:
   - file_picker_darwin (from `Flutter/ephemeral/.symlinks/plugins/file_picker_darwin/darwin`)
   - FlutterMacOS (from `Flutter/ephemeral`)
   - marmot_flutter (from `Flutter/ephemeral/.symlinks/plugins/marmot_flutter/macos`)
+  - mobile_scanner (from `Flutter/ephemeral/.symlinks/plugins/mobile_scanner/darwin`)
 
 EXTERNAL SOURCES:
   file_picker_darwin:
@@ -18,11 +22,14 @@ EXTERNAL SOURCES:
     :path: Flutter/ephemeral
   marmot_flutter:
     :path: Flutter/ephemeral/.symlinks/plugins/marmot_flutter/macos
+  mobile_scanner:
+    :path: Flutter/ephemeral/.symlinks/plugins/mobile_scanner/darwin
 
 SPEC CHECKSUMS:
   file_picker_darwin: 27e043831d68462d54f1c40e724b1f53c9d1e8be
   FlutterMacOS: c232990155153907050900a2e175c7773903ba4e
   marmot_flutter: e4fdd6ea3943e8f992991e8546ab48a76919c6d8
+  mobile_scanner: 77265f3dc8d580810e91849d4a0811a90467ed5e
 
 PODFILE CHECKSUM: 26ee6f5033708847cf1376fbc9a71d19413c5b16
 

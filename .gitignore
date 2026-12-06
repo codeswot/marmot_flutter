@@ -48,3 +48,6 @@ migrate_working_dir/
 
 # Local working notes, not part of the repo
 /docs/superpowers/
+
+# Local macOS signing for the example (see example/README.md)
+/example/macos/Runner/Configs/Signing.xcconfig

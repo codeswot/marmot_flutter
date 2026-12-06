@@ -6,6 +6,7 @@ import 'package:marmot_flutter/marmot_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'accounts_page.dart';
+import 'ui.dart';
 
 const defaultRelay = 'wss://relay.us.whitenoise.chat';
 const relayFromEnv = String.fromEnvironment(
@@ -33,6 +34,7 @@ Future<Marmot> openExampleMarmot({
   String relay = relayFromEnv,
   DartSecretStore? secretStore,
 }) async {
+  final whiteNoise = marmotDeploymentWhiteNoise();
   final marmot = await Marmot.newWithConfiguration(
     rootPath: root,
     relayUrls: [relay],
@@ -44,8 +46,16 @@ Future<Marmot> openExampleMarmot({
       clientName: 'marmot_flutter_example',
       devicePlatform: Platform.operatingSystem,
       secretStore: secretStore,
-      // One deployment whatever the relay: its keychainService must never change after install.
-      deployment: marmotDeploymentNeutral(),
+      // Neutral whatever the relay, since its keychainService must never change after install.
+      // On the public relay it borrows White Noise's Blossom servers, which are public, so new
+      // groups take images and profile pictures can be uploaded.
+      deployment: relay == defaultRelay
+          ? marmotDeploymentNeutral().copyWith(
+              newGroupMediaEndpoints: whiteNoise.newGroupMediaEndpoints,
+              groupImageEndpoint: whiteNoise.groupImageEndpoint,
+              profileImageEndpoint: whiteNoise.profileImageEndpoint,
+            )
+          : marmotDeploymentNeutral(),
     ),
   );
   await marmot.start();
@@ -73,6 +83,7 @@ Future<void> main() async {
     ExampleApp(
       open: () => openExampleMarmot(root: root),
       relay: relayFromEnv,
+      lastAccountFile: '$root.last_account',
     ),
   );
 }
@@ -104,11 +115,16 @@ class ExampleApp extends StatefulWidget {
     super.key,
     required this.open,
     required this.relay,
+    required this.lastAccountFile,
     bool? closeOnPause,
   }) : closeOnPause = closeOnPause ?? (Platform.isAndroid || Platform.isIOS);
 
   final Future<Marmot> Function() open;
   final String relay;
+
+  /// Where the app keeps the id of the account last shown. Upstream has no active account; that
+  /// is the host's to remember.
+  final String lastAccountFile;
 
   /// Close the runtime on pause and open a new one on resume, as upstream asks of mobile hosts.
   /// On by default on Android and iOS.
@@ -176,14 +192,26 @@ class _ExampleAppState extends State<ExampleApp> {
   Widget build(BuildContext context) => MarmotScope(
     marmot: _marmot,
     child: MaterialApp(
-      title: 'marmot_flutter example',
+      title: 'Marmot',
+      debugShowCheckedModeBanner: false,
+      theme: exampleTheme(Brightness.light),
+      darkTheme: exampleTheme(Brightness.dark),
       builder: (context, navigator) => _error == null
           ? navigator!
-          : Scaffold(body: Center(child: Text('open failed: $_error'))),
+          : Scaffold(
+              body: EmptyState(
+                icon: Icons.error_outline_rounded,
+                message: 'Could not open Marmot.\n$_error',
+              ),
+            ),
       home: Builder(
         builder: (context) => withMarmot(
           context,
-          (marmot) => AccountsPage(marmot: marmot, relay: widget.relay),
+          (marmot) => AccountsPage(
+            marmot: marmot,
+            relay: widget.relay,
+            lastAccountFile: widget.lastAccountFile,
+          ),
         ),
       ),
     ),
