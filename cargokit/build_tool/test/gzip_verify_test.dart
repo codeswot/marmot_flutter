@@ -1,4 +1,4 @@
-// marmot_flutter: tests for patch 8 (gzip precompiled assets; the signature
+// marmot_flutter: tests for gzip precompiled assets (the signature
 // covers the compressed bytes).
 import 'dart:io';
 import 'dart:math';

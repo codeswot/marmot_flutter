@@ -24,7 +24,7 @@ Never edit them by hand: `lib/src/rust/**`, `lib/src/generated/**`, `rust/src/ap
 
 ## Vendored cargokit
 
-`cargokit/` carries local patches. Each is marked `marmot_flutter:` in the code and listed in MAINTAINING.md "Vendored cargokit"; mark and list any new one the same way.
+`cargokit/` carries local changes. Each is marked `marmot_flutter:` in the code and listed in MAINTAINING.md "Vendored cargokit"; mark and list any new one the same way.
 
 ## Commits
 

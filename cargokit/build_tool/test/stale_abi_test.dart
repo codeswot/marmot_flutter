@@ -1,5 +1,5 @@
-// marmot_flutter: tests for patch 9 (a Gradle build leaves only the ABIs it
-// built in the output directory).
+// marmot_flutter: tests that a Gradle build leaves only the ABIs it
+// built in the output directory.
 import 'dart:io';
 
 import 'package:build_tool/src/build_gradle.dart';

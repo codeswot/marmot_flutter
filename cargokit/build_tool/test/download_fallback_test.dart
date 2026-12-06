@@ -1,4 +1,4 @@
-// marmot_flutter: tests for patches 7 and 8 on the download side: a failed
+// marmot_flutter: tests for the download side: a failed
 // download never fails the build, and only a verified file reaches the cache.
 import 'dart:io';
 import 'dart:typed_data';

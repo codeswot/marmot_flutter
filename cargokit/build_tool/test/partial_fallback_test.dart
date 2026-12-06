@@ -1,4 +1,4 @@
-// marmot_flutter: test for patch 7: when only some targets have a precompiled
+// marmot_flutter: when only some targets have a precompiled
 // binary, only the others build from source.
 import 'dart:io';
 import 'dart:typed_data';

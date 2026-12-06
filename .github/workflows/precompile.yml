@@ -125,7 +125,7 @@ jobs:
           fi
           case $TARGET in
             *-linux-*)
-              # cargokit splits the .so into a .debug asset and strips it (cargokit patch 4)
+              # cargokit splits the .so into a .debug asset and strips it (a local cargokit change, see MAINTAINING.md)
               rust=$(sed -n 's/^rust=//p' MARMOT_VERSION)
               OBJCOPY="$(rustc +"$rust" --print sysroot)/lib/rustlib/$(rustc +"$rust" -vV | sed -n 's/^host: //p')/bin/llvm-objcopy"
               # The split needs a build-id, which the Android link doesn't add by itself. cargokit appends its

@@ -1,4 +1,4 @@
-// marmot_flutter: tests for patch 4 (split debug info, then strip).
+// marmot_flutter: tests for splitting debug info, then stripping.
 // Needs OBJCOPY pointing at llvm-objcopy (rustup's llvm-tools has one), so
 // it skips without it.
 import 'dart:io';
