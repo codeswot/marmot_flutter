@@ -12,7 +12,7 @@ dependencies:
     sdk: flutter
   marmot_flutter:
     path: ../
-  file_picker: ^8.0.0
+  file_picker: ^13.4.1
   path_provider: ^2.1.6
   material_ui: ^1.12.0
 
