@@ -2986,7 +2986,7 @@ dependencies = [
 
 [[package]]
 name = "marmot_flutter"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "allo-isolate",
  "flutter_rust_bridge",

@@ -41,4 +41,4 @@ On headless CI, run under `dbus-run-session` with an unlocked `gnome-keyring-dae
 
 ## Windows
 
-Upstream builds no Windows bindings and plans none ([map-platforms.md](https://github.com/marmot-protocol/mdk/blob/v0.20.0/docs/marmot-architecture/review/map-platforms.md#L28), §1 and observation 3). On Windows, owner-only file permissions are a no-op and replacing an account file isn't atomic. Precompiled Windows binaries are still published. Keep the root under `%LOCALAPPDATA%` (see [Storage and backups](storage.md#windows)). Source builds need Strawberry Perl (see [Building from source](building-from-source.md)).
+Upstream builds no Windows bindings and plans none ([map-platforms.md](https://github.com/marmot-protocol/mdk/blob/v0.21.0/docs/marmot-architecture/review/map-platforms.md#L28), §1 and observation 3). On Windows, owner-only file permissions are a no-op and replacing an account file isn't atomic. Precompiled Windows binaries are still published. Keep the root under `%LOCALAPPDATA%` (see [Storage and backups](storage.md#windows)). Source builds need Strawberry Perl (see [Building from source](building-from-source.md)).
