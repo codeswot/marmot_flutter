@@ -18,7 +18,7 @@ allo-isolate = "0.1.27"
 # Subscription cancel signal (watch) and select! in generated receive methods; version from upstream's lock.
 tokio = { version = "1.52.1", features = ["macros", "sync"] }
 # Features follow upstream's MarmotKit release set; all stay inert until the app opts in at runtime (no endpoint is baked in).
-upstream = { package = "marmot-uniffi", git = "https://github.com/marmot-protocol/mdk", tag = "v0.20.0", features = ["otlp-export", "product-analytics-export", "app-performance-telemetry"] }
+upstream = { package = "marmot-uniffi", git = "https://github.com/marmot-protocol/mdk", tag = "v0.21.0", features = ["otlp-export", "product-analytics-export", "app-performance-telemetry"] }
 
 # Reads the Context that upstream's Keyring.initializeNdkContext stores (same 0.1.1 as in upstream's lock).
 [target.'cfg(target_os = "android")'.dependencies]
