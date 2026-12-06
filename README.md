@@ -33,6 +33,10 @@ The build downloads a signed, precompiled native library for your target. It com
 
 ## Quick start
 
+### 1. Open the runtime
+
+Call `RustLib.init()` once, then open a `Marmot` on a folder your app owns.
+
 ```dart
 import 'dart:io';
 
@@ -40,16 +44,15 @@ import 'package:flutter/widgets.dart';
 import 'package:marmot_flutter/marmot_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 
-Future<void> main() async {
+const relays = ['wss://relay.example.com'];
+
+Future<Marmot> openMarmot() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await RustLib.init(); // once, before any other call
+  await RustLib.init();
 
-  // Exclude from backups (docs/storage.md); on Windows use %LOCALAPPDATA%.
-  final root = '${(await getApplicationSupportDirectory()).path}/marmot';
-
-  const relays = ['wss://relay.example.com']; // your relays
+  final support = await getApplicationSupportDirectory();
   final marmot = await Marmot.newWithConfiguration(
-    rootPath: root,
+    rootPath: '${support.path}/marmot',
     relayUrls: relays,
     options: MarmotOptions(
       deployment: marmotDeploymentNeutral(),
@@ -58,55 +61,74 @@ Future<void> main() async {
     ),
   );
   await marmot.start();
-
-  final me = await marmot.login(
-    identity: nsec, // the user's nsec
-    defaultRelays: relays,
-    bootstrapRelays: relays,
-    inboxRelays: relays,
-  );
-
-  final created = await marmot.createGroup(
-    accountRef: me.accountIdHex,
-    name: 'Team',
-    memberRefs: [npub], // the people to invite
-  );
-  final groupIdHex = created.groupIdHex!; // null when no member was available
-  await marmot.sendText(
-    accountRef: me.accountIdHex,
-    groupIdHex: groupIdHex,
-    text: 'hello',
-  );
-
-  // Prepared screens, as upstream recommends: one snapshot, then updates.
-  final chats = await marmot.openChatListWindow(
-    accountRef: me.accountIdHex,
-    view: ChatListViewFfi.chats,
-  );
-  final firstChats = await chats.snapshot();
-  final chatUpdates = chats.watch().listen((snapshot) { /* ... */ });
-
-  final conversation = await marmot.openConversationWindow(
-    accountRef: me.accountIdHex,
-    groupIdHex: groupIdHex,
-    mode: ConversationOpenModeFfi.automatic,
-    timeoutMs: 5000,
-  );
-  final firstPage = await conversation.snapshot();
-  final pageUpdates = conversation.watch().listen((snapshot) { /* ... */ });
-
-  final eventsSub = await marmot.subscribeEvents();
-  final events = eventsSub.watch().listen((event) { /* ... */ });
-
-  // Done: cancel the listeners, dispose the handles, then close the runtime.
-  await chatUpdates.cancel();
-  await pageUpdates.cancel();
-  await events.cancel();
-  chats.dispose();
-  conversation.dispose();
-  eventsSub.dispose();
-  await marmot.shutdownAndClose();
+  return marmot;
 }
+```
+
+### 2. Log in
+
+```dart
+final me = await marmot.login(
+  identity: nsec,
+  defaultRelays: relays,
+  bootstrapRelays: relays,
+  inboxRelays: relays,
+);
+```
+
+### 3. Create a group and send a message
+
+```dart
+final group = await marmot.createGroup(
+  accountRef: me.accountIdHex,
+  name: 'Team',
+  memberRefs: [friendNpub],
+);
+final groupIdHex = group.groupIdHex!; // null when no member was available
+
+await marmot.sendText(
+  accountRef: me.accountIdHex,
+  groupIdHex: groupIdHex,
+  text: 'hello',
+);
+```
+
+### 4. Show the chats and messages
+
+The chat list and conversation windows give one snapshot, then a `Stream` of updates.
+
+```dart
+final chats = await marmot.openChatListWindow(
+  accountRef: me.accountIdHex,
+  view: ChatListViewFfi.chats,
+);
+final chatList = await chats.snapshot();
+final chatUpdates = chats.watch().listen((update) {
+  // rebuild the list
+});
+
+final conversation = await marmot.openConversationWindow(
+  accountRef: me.accountIdHex,
+  groupIdHex: groupIdHex,
+  mode: ConversationOpenModeFfi.automatic,
+  timeoutMs: 5000,
+);
+final messages = await conversation.snapshot();
+final messageUpdates = conversation.watch().listen((update) {
+  // rebuild the messages
+});
+```
+
+### 5. Clean up
+
+Cancel the listeners, dispose the windows, then close the runtime.
+
+```dart
+await chatUpdates.cancel();
+await messageUpdates.cancel();
+chats.dispose();
+conversation.dispose();
+await marmot.shutdownAndClose();
 ```
 
 [`example/`](example) is a complete two-account chat built on the same calls.
