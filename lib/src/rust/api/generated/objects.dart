@@ -1557,10 +1557,12 @@ abstract class Marmot implements RustOpaqueInterface {
     String? groupIdHex,
   });
 
-  /// Invite eligible accounts from `member_refs` and report each account's
-  /// resolution outcome. A nonempty request with no eligible account creates
-  /// no operation or Commit. Empty requests and native membership-edit
-  /// refusals remain errors.
+  /// Invite eligible accounts from `member_refs` atomically in a single Commit
+  /// and report each account's resolution outcome. A nonempty request with no
+  /// eligible account creates no operation or Commit. Empty requests, oversized
+  /// or mixed-limit invites, active-plan conflicts, and native membership-edit
+  /// refusals fail atomically; use [`Self::invite_members_with_plan`] for
+  /// durable size-driven batching and per-invitee execution failures.
   Future<InviteMembersResultFfi> inviteMembers({
     required String accountRef,
     required String groupIdHex,
@@ -1584,15 +1586,45 @@ abstract class Marmot implements RustOpaqueInterface {
     required List<String> initialAdminRefs,
   });
 
-  /// Invite `member_refs` and grant admin to `initial_admin_refs` in the
-  /// same invite commit. Each initial admin must be requested as an invitee;
-  /// only selected accounts receive the grant. Inspect ordered member outcomes
-  /// even when the optional operation is present.
+  /// Invite `member_refs` and grant admin to `initial_admin_refs` atomically
+  /// in one invite commit. Each initial admin must be requested as an invitee;
+  /// only selected accounts receive the grant. Use [`Self::invite_members_with_plan`]
+  /// for durable size-driven batching and per-invitee execution failures.
   Future<InviteMembersResultFfi> inviteMembersWithInitialAdmins({
     required String accountRef,
     required String groupIdHex,
     required List<String> memberRefs,
     required List<String> initialAdminRefs,
+  });
+
+  /// Invite `member_refs` (and promote `initial_admin_refs`), automatically
+  /// splitting into a durable SQLite-backed multi-batch invite plan when
+  /// relay limits, mixed target limits, or an already-active plan require it.
+  ///
+  /// Small invites whose single Commit and inline Welcomes fit relay limits
+  /// execute on the fast single-Commit path with `plan = None`. Larger,
+  /// mixed-limit, or queued invites return `plan = Some(...)` carrying the
+  /// durable `plan_id`, `held_reason`, and typed per-invitee statuses; poll
+  /// [`Self::invite_plan`] or [`Self::invite_plans`] to observe background
+  /// batch completion.
+  Future<InviteMembersWithPlanResultFfi> inviteMembersWithPlan({
+    required String accountRef,
+    required String groupIdHex,
+    required List<String> memberRefs,
+    required List<String> initialAdminRefs,
+  });
+
+  /// Read one durable batched invite plan by `plan_id`.
+  Future<AppInvitePlanFfi?> invitePlan({
+    required String accountRef,
+    required String planId,
+  });
+
+  /// List durable batched invite plans for `group_id_hex`, or all active
+  /// durable invite plans for the account when `group_id_hex` is `None`.
+  Future<List<AppInvitePlanFfi>> invitePlans({
+    required String accountRef,
+    String? groupIdHex,
   });
 
   /// Return whether `account_ref` currently follows `user_ref`, using the
@@ -2470,10 +2502,10 @@ abstract class Marmot implements RustOpaqueInterface {
   });
 
   /// Fetch one referenced event from relays when it is missing or stale,
-  /// then return its local state. An event-ID preview never refetches once
-  /// every relay answered the fetch that cached it; otherwise, and for
-  /// `naddr` previews, it refetches after 30 minutes. Calls within 30
-  /// seconds of a finished fetch for the same reference return local state.
+  /// then return its local state. An event-ID preview refetches after 30
+  /// minutes if relay coverage was incomplete or the preview predates
+  /// relay hint retention. `naddr` previews also refetch after 30 minutes.
+  /// Calls within 30 seconds of a finished fetch for the same reference return local state.
   /// A failed or empty fetch keeps prior content.
   Future<PublicEventPreviewFfi> resolvePublicEventPreview({
     required String accountRef,

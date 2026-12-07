@@ -19,7 +19,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
 part 'types.freezed.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`
 
 @freezed
 sealed class AccountAttachmentEntryFfi with _$AccountAttachmentEntryFfi {
@@ -471,6 +471,120 @@ sealed class AppGroupRecordFfi with _$AppGroupRecordFfi {
     String? viaWelcomeMessageIdHex,
   }) = _AppGroupRecordFfi;
 }
+
+@freezed
+sealed class AppInvitePlanBatchFfi with _$AppInvitePlanBatchFfi {
+  const factory AppInvitePlanBatchFfi({
+    required List<String> members,
+    required AppInviteTreeModeFfi treeMode,
+  }) = _AppInvitePlanBatchFfi;
+}
+
+@freezed
+sealed class AppInvitePlanFfi with _$AppInvitePlanFfi {
+  const factory AppInvitePlanFfi({
+    required String planId,
+    required String groupIdHex,
+    required AppInvitePlanSourceFfi source,
+    required AppInvitePlanStatusFfi status,
+    AppInvitePlanHoldReasonFfi? heldReason,
+    required int createdAtMs,
+    required int updatedAtMs,
+    required int nextAttemptAtMs,
+    required int retryAttempts,
+    required int directoryIncompleteAttempts,
+    required int nextBatchSeq,
+    AppInvitePlanInFlightFfi? inFlight,
+    required List<AppInvitePlanBatchFfi> pendingBatches,
+    String? terminalFailureKind,
+    required List<AppInvitePlanMemberFfi> members,
+  }) = _AppInvitePlanFfi;
+}
+
+enum AppInvitePlanHoldReasonFfi { groupCommitUndelivered, groupCatchingUp }
+
+@freezed
+sealed class AppInvitePlanInFlightFfi with _$AppInvitePlanInFlightFfi {
+  const factory AppInvitePlanInFlightFfi({
+    required int batchSeq,
+    required AppInvitePlanInFlightStateFfi state,
+    required AppInviteTreeModeFfi treeMode,
+    String? commitIdHex,
+    required List<String> members,
+    required List<String> initialAdmins,
+  }) = _AppInvitePlanInFlightFfi;
+}
+
+enum AppInvitePlanInFlightStateFfi { staging, publishing }
+
+@freezed
+sealed class AppInvitePlanMemberFailureFfi
+    with _$AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi._();
+
+  const factory AppInvitePlanMemberFailureFfi.missingKeyPackage() =
+      AppInvitePlanMemberFailureFfi_MissingKeyPackage;
+  const factory AppInvitePlanMemberFailureFfi.obsoleteKeyPackage() =
+      AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage;
+  const factory AppInvitePlanMemberFailureFfi.invalidKeyPackage() =
+      AppInvitePlanMemberFailureFfi_InvalidKeyPackage;
+  const factory AppInvitePlanMemberFailureFfi.incompatibleKeyPackage() =
+      AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage;
+  const factory AppInvitePlanMemberFailureFfi.missingInboxRoute() =
+      AppInvitePlanMemberFailureFfi_MissingInboxRoute;
+  const factory AppInvitePlanMemberFailureFfi.directoryLookupIncomplete() =
+      AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete;
+  const factory AppInvitePlanMemberFailureFfi.eventTooLarge({
+    required OversizedArtifactFfi artifact,
+    required EventSizeClassFfi sizeClass,
+  }) = AppInvitePlanMemberFailureFfi_EventTooLarge;
+  const factory AppInvitePlanMemberFailureFfi.notGroupAdmin() =
+      AppInvitePlanMemberFailureFfi_NotGroupAdmin;
+  const factory AppInvitePlanMemberFailureFfi.groupTerminal() =
+      AppInvitePlanMemberFailureFfi_GroupTerminal;
+  const factory AppInvitePlanMemberFailureFfi.groupUnavailable() =
+      AppInvitePlanMemberFailureFfi_GroupUnavailable;
+  const factory AppInvitePlanMemberFailureFfi.noUsableRelay() =
+      AppInvitePlanMemberFailureFfi_NoUsableRelay;
+  const factory AppInvitePlanMemberFailureFfi.stageFailed() =
+      AppInvitePlanMemberFailureFfi_StageFailed;
+}
+
+@freezed
+sealed class AppInvitePlanMemberFfi with _$AppInvitePlanMemberFfi {
+  const factory AppInvitePlanMemberFfi({
+    required int position,
+    required String accountIdHex,
+    required bool initialAdmin,
+    required AppInviteTreeModeFfi treeMode,
+    required AppInvitePlanMemberStatusFfi status,
+    required int updatedAtMs,
+  }) = _AppInvitePlanMemberFfi;
+}
+
+@freezed
+sealed class AppInvitePlanMemberStatusFfi with _$AppInvitePlanMemberStatusFfi {
+  const AppInvitePlanMemberStatusFfi._();
+
+  const factory AppInvitePlanMemberStatusFfi.pending() =
+      AppInvitePlanMemberStatusFfi_Pending;
+  const factory AppInvitePlanMemberStatusFfi.inFlight() =
+      AppInvitePlanMemberStatusFfi_InFlight;
+  const factory AppInvitePlanMemberStatusFfi.confirmed({
+    required String commitIdHex,
+  }) = AppInvitePlanMemberStatusFfi_Confirmed;
+  const factory AppInvitePlanMemberStatusFfi.alreadyMember() =
+      AppInvitePlanMemberStatusFfi_AlreadyMember;
+  const factory AppInvitePlanMemberStatusFfi.failed({
+    required AppInvitePlanMemberFailureFfi failure,
+  }) = AppInvitePlanMemberStatusFfi_Failed;
+}
+
+enum AppInvitePlanSourceFfi { invite }
+
+enum AppInvitePlanStatusFfi { active, completed, completedWithFailures, failed }
+
+enum AppInviteTreeModeFfi { inline }
 
 @freezed
 sealed class AppMessageRecordFfi with _$AppMessageRecordFfi {
@@ -3076,6 +3190,15 @@ sealed class InviteMembersResultFfi with _$InviteMembersResultFfi {
   }) = _InviteMembersResultFfi;
 }
 
+@freezed
+sealed class InviteMembersWithPlanResultFfi
+    with _$InviteMembersWithPlanResultFfi {
+  const factory InviteMembersWithPlanResultFfi({
+    required InviteMembersResultFfi invite,
+    AppInvitePlanFfi? plan,
+  }) = _InviteMembersWithPlanResultFfi;
+}
+
 /// How the Welcome's inbox relays answered, as counts, never names: `total`
 /// relays it is sent to and `accepted` that stored it; of the rest, by the
 /// latest attempt, `refused` answered and said no for any reason (including
@@ -5336,6 +5459,7 @@ sealed class PublicEventPreviewFfi with _$PublicEventPreviewFfi {
     required PublicEventPreviewStateFfi state,
     String? eventJson,
     int? fetchedAt,
+    @Default(null) String? shareReference,
   }) = _PublicEventPreviewFfi;
 }
 

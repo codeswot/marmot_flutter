@@ -5,7 +5,7 @@ The native library of marmot_flutter (`libmarmot_flutter.so`, `marmot_flutter.fr
 The crates of marmot-protocol/mdk are MIT, Copyright (c) 2024-2026 Internet Privacy Foundation; the full notice is in `LICENSE`.
 
 - MIT License: 449
-- Apache License 2.0: 27
+- Apache License 2.0: 28
 - ISC License: 23
 - Unicode License v3: 19
 - Creative Commons Zero v1.0 Universal: 11
@@ -1570,6 +1570,7 @@ Used by:
 - [core-models 0.0.7](https://github.com/cryspen/libcrux)
 - [hax-lib 0.3.7](https://github.com/hacspec/hax)
 - [libcrux-intrinsics 0.0.9](https://github.com/cryspen/libcrux)
+- [libcrux-ml-kem 0.0.11](https://github.com/cryspen/libcrux)
 - [libcrux-platform 0.0.4](https://github.com/cryspen/libcrux)
 - [libcrux-secrets 0.0.7](https://github.com/cryspen/libcrux)
 - [libcrux-sha3 0.0.11](https://github.com/cryspen/libcrux)
@@ -3561,8 +3562,8 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [libsqlite3-sys 0.38.1](https://github.com/rusqlite/rusqlite)
-- [rusqlite 0.40.1](https://github.com/rusqlite/rusqlite)
+- [libsqlite3-sys 0.39.1](https://github.com/rusqlite/rusqlite)
+- [rusqlite 0.41.1](https://github.com/rusqlite/rusqlite)
 
 ```text
 Copyright (c) 2014 The rusqlite developers
@@ -7330,7 +7331,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [ctutils 0.4.5](https://github.com/RustCrypto/utils)
+- [ctutils 0.4.8](https://github.com/RustCrypto/utils)
 
 ```text
 Copyright (c) 2025-2026 The RustCrypto Project Developers
@@ -8424,8 +8425,8 @@ SOFTWARE.
 
 Used by:
 
-- marmot-markdown-ast 0.21.0
-- marmot-markdown 0.21.0
+- marmot-markdown-ast 0.22.0
+- marmot-markdown 0.22.0
 
 ```text
 MIT License
@@ -8520,30 +8521,30 @@ SOFTWARE.
 
 Used by:
 
-- cgka-engine 0.21.0
-- cgka-traits 0.21.0
-- fs-private 0.21.0
-- marmot-account 0.21.0
-- marmot-app 0.21.0
-- marmot-forensics 0.21.0
-- marmot-observability 0.21.0
-- marmot-pairing 0.21.0
-- marmot-session 0.21.0
-- marmot-uniffi-macros 0.21.0
-- marmot-uniffi 0.21.0
-- media-store 0.21.0
-- nostr-directory 0.21.0
-- storage-sqlite 0.21.0
-- transport-nostr-adapter 0.21.0
-- transport-nostr-peeler 0.21.0
-- transport-nostr 0.21.0
+- cgka-engine 0.22.0
+- cgka-traits 0.22.0
+- fs-private 0.22.0
+- marmot-account 0.22.0
+- marmot-app 0.22.0
+- marmot-forensics 0.22.0
+- marmot-observability 0.22.0
+- marmot-pairing 0.22.0
+- marmot-session 0.22.0
+- marmot-uniffi-macros 0.22.0
+- marmot-uniffi 0.22.0
+- media-store 0.22.0
+- nostr-directory 0.22.0
+- storage-sqlite 0.22.0
+- transport-nostr-adapter 0.22.0
+- transport-nostr-peeler 0.22.0
+- transport-nostr 0.22.0
 - [openmls 0.9.0](https://github.com/openmls/openmls/)
 - [openmls_basic_credential 0.6.0](https://github.com/openmls/openmls/tree/main/basic_credential)
 - [openmls_memory_storage 0.6.0](https://github.com/openmls/openmls/tree/main/memory_storage)
 - [openmls_rust_crypto 0.6.0](https://github.com/openmls/openmls/tree/main/openmls_rust_crypto)
 - [openmls_serialization_helpers 0.1.0](https://github.com/openmls/openmls/tree/main/serialization_helpers)
 - [openmls_traits 0.6.0](https://github.com/openmls/openmls/tree/main/traits)
-- marmot_flutter 1.0.0
+- marmot_flutter 1.1.0
 - [cesu8 1.1.0](https://github.com/emk/cesu8-rs)
 - [chrono 0.4.45](https://github.com/chronotope/chrono)
 - [dart-sys 4.1.5](https://github.com/dart-sys/dart-sys)

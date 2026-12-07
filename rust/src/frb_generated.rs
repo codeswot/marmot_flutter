@@ -41,7 +41,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1453689989;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1946443811;
 
 // Section: executor
 
@@ -11703,6 +11703,197 @@ let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decod
  let output_ok = crate::api::generated::objects::Marmot::invite_members_with_initial_admins(&*api_that_guard, api_account_ref, api_group_id_hex, api_member_refs, api_initial_admin_refs).await?;   std::result::Result::Ok(output_ok)
                     })().await)
                 } })
+}
+fn wire__crate__api__generated__objects__Marmot_invite_members_with_plan_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "Marmot_invite_members_with_plan",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Marmot>,
+            >>::sse_decode(&mut deserializer);
+            let api_account_ref = <String>::sse_decode(&mut deserializer);
+            let api_group_id_hex = <String>::sse_decode(&mut deserializer);
+            let api_member_refs = <Vec<String>>::sse_decode(&mut deserializer);
+            let api_initial_admin_refs = <Vec<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::generated::types::MarmotKitError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok =
+                            crate::api::generated::objects::Marmot::invite_members_with_plan(
+                                &*api_that_guard,
+                                api_account_ref,
+                                api_group_id_hex,
+                                api_member_refs,
+                                api_initial_admin_refs,
+                            )
+                            .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__api__generated__objects__Marmot_invite_plan_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "Marmot_invite_plan",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Marmot>,
+            >>::sse_decode(&mut deserializer);
+            let api_account_ref = <String>::sse_decode(&mut deserializer);
+            let api_plan_id = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::generated::types::MarmotKitError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::api::generated::objects::Marmot::invite_plan(
+                            &*api_that_guard,
+                            api_account_ref,
+                            api_plan_id,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__api__generated__objects__Marmot_invite_plans_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "Marmot_invite_plans",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Marmot>,
+            >>::sse_decode(&mut deserializer);
+            let api_account_ref = <String>::sse_decode(&mut deserializer);
+            let api_group_id_hex = <Option<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::generated::types::MarmotKitError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::api::generated::objects::Marmot::invite_plans(
+                            &*api_that_guard,
+                            api_account_ref,
+                            api_group_id_hex,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
 }
 fn wire__crate__api__generated__objects__Marmot_is_following_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
@@ -28712,6 +28903,24 @@ const _: fn() = || {
         let _: u32 = AppGroupMemberRecordFfi.device_count;
     }
     {
+        let AppInvitePlanBatchFfi =
+            None::<crate::api::generated::types::AppInvitePlanBatchFfi>.unwrap();
+        let _: Vec<String> = AppInvitePlanBatchFfi.members;
+        let _: crate::api::generated::types::AppInviteTreeModeFfi = AppInvitePlanBatchFfi.tree_mode;
+    }
+    {
+        let AppInvitePlanInFlightFfi =
+            None::<crate::api::generated::types::AppInvitePlanInFlightFfi>.unwrap();
+        let _: u64 = AppInvitePlanInFlightFfi.batch_seq;
+        let _: crate::api::generated::types::AppInvitePlanInFlightStateFfi =
+            AppInvitePlanInFlightFfi.state;
+        let _: crate::api::generated::types::AppInviteTreeModeFfi =
+            AppInvitePlanInFlightFfi.tree_mode;
+        let _: Option<String> = AppInvitePlanInFlightFfi.commit_id_hex;
+        let _: Vec<String> = AppInvitePlanInFlightFfi.members;
+        let _: Vec<String> = AppInvitePlanInFlightFfi.initial_admins;
+    }
+    {
         let AppPerformanceOperationSnapshotFfi =
             None::<crate::api::generated::types::AppPerformanceOperationSnapshotFfi>.unwrap();
         let _: u64 = AppPerformanceOperationSnapshotFfi.attempts;
@@ -30422,6 +30631,7 @@ const _: fn() = || {
             PublicEventPreviewFfi.state;
         let _: Option<String> = PublicEventPreviewFfi.event_json;
         let _: Option<u64> = PublicEventPreviewFfi.fetched_at;
+        let _: Option<String> = PublicEventPreviewFfi.share_reference;
     }
     {
         let PushRegistrationFfi =
@@ -32569,6 +32779,262 @@ impl SseDecode for crate::api::generated::types::AppGroupRecordFfi {
             disbanded: var_disbanded,
             welcomer_account_id_hex: var_welcomerAccountIdHex,
             via_welcome_message_id_hex: var_viaWelcomeMessageIdHex,
+        };
+    }
+}
+
+impl SseDecode for crate::api::generated::types::AppInvitePlanBatchFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_members = <Vec<String>>::sse_decode(deserializer);
+        let mut var_treeMode =
+            <crate::api::generated::types::AppInviteTreeModeFfi>::sse_decode(deserializer);
+        return crate::api::generated::types::AppInvitePlanBatchFfi {
+            members: var_members,
+            tree_mode: var_treeMode,
+        };
+    }
+}
+
+impl SseDecode for crate::api::generated::types::AppInvitePlanFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_planId = <String>::sse_decode(deserializer);
+        let mut var_groupIdHex = <String>::sse_decode(deserializer);
+        let mut var_source =
+            <crate::api::generated::types::AppInvitePlanSourceFfi>::sse_decode(deserializer);
+        let mut var_status =
+            <crate::api::generated::types::AppInvitePlanStatusFfi>::sse_decode(deserializer);
+        let mut var_heldReason =
+            <Option<crate::api::generated::types::AppInvitePlanHoldReasonFfi>>::sse_decode(
+                deserializer,
+            );
+        let mut var_createdAtMs = <u64>::sse_decode(deserializer);
+        let mut var_updatedAtMs = <u64>::sse_decode(deserializer);
+        let mut var_nextAttemptAtMs = <u64>::sse_decode(deserializer);
+        let mut var_retryAttempts = <u32>::sse_decode(deserializer);
+        let mut var_directoryIncompleteAttempts = <u32>::sse_decode(deserializer);
+        let mut var_nextBatchSeq = <u64>::sse_decode(deserializer);
+        let mut var_inFlight =
+            <Option<crate::api::generated::types::AppInvitePlanInFlightFfi>>::sse_decode(
+                deserializer,
+            );
+        let mut var_pendingBatches =
+            <Vec<crate::api::generated::types::AppInvitePlanBatchFfi>>::sse_decode(deserializer);
+        let mut var_terminalFailureKind = <Option<String>>::sse_decode(deserializer);
+        let mut var_members =
+            <Vec<crate::api::generated::types::AppInvitePlanMemberFfi>>::sse_decode(deserializer);
+        return crate::api::generated::types::AppInvitePlanFfi {
+            plan_id: var_planId,
+            group_id_hex: var_groupIdHex,
+            source: var_source,
+            status: var_status,
+            held_reason: var_heldReason,
+            created_at_ms: var_createdAtMs,
+            updated_at_ms: var_updatedAtMs,
+            next_attempt_at_ms: var_nextAttemptAtMs,
+            retry_attempts: var_retryAttempts,
+            directory_incomplete_attempts: var_directoryIncompleteAttempts,
+            next_batch_seq: var_nextBatchSeq,
+            in_flight: var_inFlight,
+            pending_batches: var_pendingBatches,
+            terminal_failure_kind: var_terminalFailureKind,
+            members: var_members,
+        };
+    }
+}
+
+impl SseDecode for crate::api::generated::types::AppInvitePlanHoldReasonFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::generated::types::AppInvitePlanHoldReasonFfi::GroupCommitUndelivered,
+            1 => crate::api::generated::types::AppInvitePlanHoldReasonFfi::GroupCatchingUp,
+            _ => unreachable!("Invalid variant for AppInvitePlanHoldReasonFfi: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::generated::types::AppInvitePlanInFlightFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_batchSeq = <u64>::sse_decode(deserializer);
+        let mut var_state =
+            <crate::api::generated::types::AppInvitePlanInFlightStateFfi>::sse_decode(deserializer);
+        let mut var_treeMode =
+            <crate::api::generated::types::AppInviteTreeModeFfi>::sse_decode(deserializer);
+        let mut var_commitIdHex = <Option<String>>::sse_decode(deserializer);
+        let mut var_members = <Vec<String>>::sse_decode(deserializer);
+        let mut var_initialAdmins = <Vec<String>>::sse_decode(deserializer);
+        return crate::api::generated::types::AppInvitePlanInFlightFfi {
+            batch_seq: var_batchSeq,
+            state: var_state,
+            tree_mode: var_treeMode,
+            commit_id_hex: var_commitIdHex,
+            members: var_members,
+            initial_admins: var_initialAdmins,
+        };
+    }
+}
+
+impl SseDecode for crate::api::generated::types::AppInvitePlanInFlightStateFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::generated::types::AppInvitePlanInFlightStateFfi::Staging,
+            1 => crate::api::generated::types::AppInvitePlanInFlightStateFfi::Publishing,
+            _ => unreachable!(
+                "Invalid variant for AppInvitePlanInFlightStateFfi: {}",
+                inner
+            ),
+        };
+    }
+}
+
+impl SseDecode for crate::api::generated::types::AppInvitePlanMemberFailureFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut tag_ = <i32>::sse_decode(deserializer);
+        match tag_ {
+            0 => {
+                return crate::api::generated::types::AppInvitePlanMemberFailureFfi::MissingKeyPackage;
+            }
+            1 => {
+                return crate::api::generated::types::AppInvitePlanMemberFailureFfi::ObsoleteKeyPackage;
+            }
+            2 => {
+                return crate::api::generated::types::AppInvitePlanMemberFailureFfi::InvalidKeyPackage;
+            }
+            3 => {
+                return crate::api::generated::types::AppInvitePlanMemberFailureFfi::IncompatibleKeyPackage;
+            }
+            4 => {
+                return crate::api::generated::types::AppInvitePlanMemberFailureFfi::MissingInboxRoute;
+            }
+            5 => {
+                return crate::api::generated::types::AppInvitePlanMemberFailureFfi::DirectoryLookupIncomplete;
+            }
+            6 => {
+                let mut var_artifact =
+                    <crate::api::generated::types::OversizedArtifactFfi>::sse_decode(deserializer);
+                let mut var_sizeClass =
+                    <crate::api::generated::types::EventSizeClassFfi>::sse_decode(deserializer);
+                return crate::api::generated::types::AppInvitePlanMemberFailureFfi::EventTooLarge{artifact: var_artifact, size_class: var_sizeClass};
+            }
+            7 => {
+                return crate::api::generated::types::AppInvitePlanMemberFailureFfi::NotGroupAdmin;
+            }
+            8 => {
+                return crate::api::generated::types::AppInvitePlanMemberFailureFfi::GroupTerminal;
+            }
+            9 => {
+                return crate::api::generated::types::AppInvitePlanMemberFailureFfi::GroupUnavailable;
+            }
+            10 => {
+                return crate::api::generated::types::AppInvitePlanMemberFailureFfi::NoUsableRelay;
+            }
+            11 => {
+                return crate::api::generated::types::AppInvitePlanMemberFailureFfi::StageFailed;
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
+    }
+}
+
+impl SseDecode for crate::api::generated::types::AppInvitePlanMemberFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_position = <u32>::sse_decode(deserializer);
+        let mut var_accountIdHex = <String>::sse_decode(deserializer);
+        let mut var_initialAdmin = <bool>::sse_decode(deserializer);
+        let mut var_treeMode =
+            <crate::api::generated::types::AppInviteTreeModeFfi>::sse_decode(deserializer);
+        let mut var_status =
+            <crate::api::generated::types::AppInvitePlanMemberStatusFfi>::sse_decode(deserializer);
+        let mut var_updatedAtMs = <u64>::sse_decode(deserializer);
+        return crate::api::generated::types::AppInvitePlanMemberFfi {
+            position: var_position,
+            account_id_hex: var_accountIdHex,
+            initial_admin: var_initialAdmin,
+            tree_mode: var_treeMode,
+            status: var_status,
+            updated_at_ms: var_updatedAtMs,
+        };
+    }
+}
+
+impl SseDecode for crate::api::generated::types::AppInvitePlanMemberStatusFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut tag_ = <i32>::sse_decode(deserializer);
+        match tag_ {
+            0 => {
+                return crate::api::generated::types::AppInvitePlanMemberStatusFfi::Pending;
+            }
+            1 => {
+                return crate::api::generated::types::AppInvitePlanMemberStatusFfi::InFlight;
+            }
+            2 => {
+                let mut var_commitIdHex = <String>::sse_decode(deserializer);
+                return crate::api::generated::types::AppInvitePlanMemberStatusFfi::Confirmed {
+                    commit_id_hex: var_commitIdHex,
+                };
+            }
+            3 => {
+                return crate::api::generated::types::AppInvitePlanMemberStatusFfi::AlreadyMember;
+            }
+            4 => {
+                let mut var_failure =
+                    <crate::api::generated::types::AppInvitePlanMemberFailureFfi>::sse_decode(
+                        deserializer,
+                    );
+                return crate::api::generated::types::AppInvitePlanMemberStatusFfi::Failed {
+                    failure: var_failure,
+                };
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
+    }
+}
+
+impl SseDecode for crate::api::generated::types::AppInvitePlanSourceFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::generated::types::AppInvitePlanSourceFfi::Invite,
+            _ => unreachable!("Invalid variant for AppInvitePlanSourceFfi: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::generated::types::AppInvitePlanStatusFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::generated::types::AppInvitePlanStatusFfi::Active,
+            1 => crate::api::generated::types::AppInvitePlanStatusFfi::Completed,
+            2 => crate::api::generated::types::AppInvitePlanStatusFfi::CompletedWithFailures,
+            3 => crate::api::generated::types::AppInvitePlanStatusFfi::Failed,
+            _ => unreachable!("Invalid variant for AppInvitePlanStatusFfi: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::generated::types::AppInviteTreeModeFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::generated::types::AppInviteTreeModeFfi::Inline,
+            _ => unreachable!("Invalid variant for AppInviteTreeModeFfi: {}", inner),
         };
     }
 }
@@ -36876,6 +37342,20 @@ impl SseDecode for crate::api::generated::types::InviteMembersResultFfi {
     }
 }
 
+impl SseDecode for crate::api::generated::types::InviteMembersWithPlanResultFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_invite =
+            <crate::api::generated::types::InviteMembersResultFfi>::sse_decode(deserializer);
+        let mut var_plan =
+            <Option<crate::api::generated::types::AppInvitePlanFfi>>::sse_decode(deserializer);
+        return crate::api::generated::types::InviteMembersWithPlanResultFfi {
+            invite: var_invite,
+            plan: var_plan,
+        };
+    }
+}
+
 impl SseDecode for crate::api::generated::types::InviteRelayCountsFfi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -37210,6 +37690,46 @@ impl SseDecode for Vec<crate::api::generated::types::AppGroupRecordFfi> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<crate::api::generated::types::AppGroupRecordFfi>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::generated::types::AppInvitePlanBatchFfi> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(
+                <crate::api::generated::types::AppInvitePlanBatchFfi>::sse_decode(deserializer),
+            );
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::generated::types::AppInvitePlanFfi> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::generated::types::AppInvitePlanFfi>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::generated::types::AppInvitePlanMemberFfi> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(
+                <crate::api::generated::types::AppInvitePlanMemberFfi>::sse_decode(deserializer),
+            );
         }
         return ans_;
     }
@@ -41974,6 +42494,47 @@ impl SseDecode for Option<crate::api::generated::types::AppGroupRecordFfi> {
     }
 }
 
+impl SseDecode for Option<crate::api::generated::types::AppInvitePlanFfi> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::api::generated::types::AppInvitePlanFfi>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::generated::types::AppInvitePlanHoldReasonFfi> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::api::generated::types::AppInvitePlanHoldReasonFfi>::sse_decode(
+                    deserializer,
+                ),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::generated::types::AppInvitePlanInFlightFfi> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::api::generated::types::AppInvitePlanInFlightFfi>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<crate::api::generated::types::AttachmentAcquisitionModeFfi> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -43493,11 +44054,13 @@ impl SseDecode for crate::api::generated::types::PublicEventPreviewFfi {
             <crate::api::generated::types::PublicEventPreviewStateFfi>::sse_decode(deserializer);
         let mut var_eventJson = <Option<String>>::sse_decode(deserializer);
         let mut var_fetchedAt = <Option<u64>>::sse_decode(deserializer);
+        let mut var_shareReference = <Option<String>>::sse_decode(deserializer);
         return crate::api::generated::types::PublicEventPreviewFfi {
             reference: var_reference,
             state: var_state,
             event_json: var_eventJson,
             fetched_at: var_fetchedAt,
+            share_reference: var_shareReference,
         };
     }
 }
@@ -45486,287 +46049,290 @@ fn pde_ffi_dispatcher_primary_impl(
 205 => wire__crate__api__generated__objects__Marmot_invite_members_detailed_impl(port, ptr, rust_vec_len, data_len),
 206 => wire__crate__api__generated__objects__Marmot_invite_members_detailed_with_initial_admins_impl(port, ptr, rust_vec_len, data_len),
 207 => wire__crate__api__generated__objects__Marmot_invite_members_with_initial_admins_impl(port, ptr, rust_vec_len, data_len),
-208 => wire__crate__api__generated__objects__Marmot_is_following_impl(port, ptr, rust_vec_len, data_len),
-209 => wire__crate__api__generated__objects__Marmot_is_stopping_impl(port, ptr, rust_vec_len, data_len),
-210 => wire__crate__api__generated__objects__Marmot_is_user_blocked_impl(port, ptr, rust_vec_len, data_len),
-211 => wire__crate__api__generated__objects__Marmot_key_package_maintenance_status_impl(port, ptr, rust_vec_len, data_len),
-212 => wire__crate__api__generated__objects__Marmot_key_package_refresh_overdue_impl(port, ptr, rust_vec_len, data_len),
-213 => wire__crate__api__generated__objects__Marmot_largest_retained_attachments_impl(port, ptr, rust_vec_len, data_len),
-214 => wire__crate__api__generated__objects__Marmot_leave_group_impl(port, ptr, rust_vec_len, data_len),
-215 => wire__crate__api__generated__objects__Marmot_link_device_impl(port, ptr, rust_vec_len, data_len),
-216 => wire__crate__api__generated__objects__Marmot_linked_devices_impl(port, ptr, rust_vec_len, data_len),
-217 => wire__crate__api__generated__objects__Marmot_list_accounts_impl(port, ptr, rust_vec_len, data_len),
-218 => wire__crate__api__generated__objects__Marmot_list_media_impl(port, ptr, rust_vec_len, data_len),
-219 => wire__crate__api__generated__objects__Marmot_local_account_key_packages_impl(port, ptr, rust_vec_len, data_len),
-220 => wire__crate__api__generated__objects__Marmot_local_send_status_impl(port, ptr, rust_vec_len, data_len),
-221 => wire__crate__api__generated__objects__Marmot_login_impl(port, ptr, rust_vec_len, data_len),
-222 => wire__crate__api__generated__objects__Marmot_login_external_signer_impl(port, ptr, rust_vec_len, data_len),
-223 => wire__crate__api__generated__objects__Marmot_login_recovering_incomplete_setup_impl(port, ptr, rust_vec_len, data_len),
-224 => wire__crate__api__generated__objects__Marmot_mark_timeline_message_read_impl(port, ptr, rust_vec_len, data_len),
-225 => wire__crate__api__generated__objects__Marmot_message_draft_impl(port, ptr, rust_vec_len, data_len),
-226 => wire__crate__api__generated__objects__Marmot_message_draft_attachment_if_revision_impl(port, ptr, rust_vec_len, data_len),
-227 => wire__crate__api__generated__objects__Marmot_message_drafts_impl(port, ptr, rust_vec_len, data_len),
-228 => wire__crate__api__generated__objects__Marmot_message_edit_history_impl(port, ptr, rust_vec_len, data_len),
-229 => wire__crate__api__generated__objects__Marmot_message_reactions_impl(port, ptr, rust_vec_len, data_len),
-230 => wire__crate__api__generated__objects__Marmot_messages_impl(port, ptr, rust_vec_len, data_len),
-231 => wire__crate__api__generated__objects__Marmot_moderation_reporting_available_impl(port, ptr, rust_vec_len, data_len),
-232 => wire__crate__api__generated__objects__Marmot_nip46_login_impl(port, ptr, rust_vec_len, data_len),
-233 => wire__crate__api__generated__objects__Marmot_nip46_new_impl(port, ptr, rust_vec_len, data_len),
-234 => wire__crate__api__generated__objects__Marmot_nip46_register_impl(port, ptr, rust_vec_len, data_len),
-235 => wire__crate__api__generated__objects__Marmot_nip46_remove_impl(port, ptr, rust_vec_len, data_len),
-236 => wire__crate__api__generated__objects__Marmot_nip46_resume_impl(port, ptr, rust_vec_len, data_len),
-237 => wire__crate__api__generated__objects__Marmot_normalize_member_ref_impl(port, ptr, rust_vec_len, data_len),
-238 => wire__crate__api__generated__objects__Marmot_notification_settings_impl(port, ptr, rust_vec_len, data_len),
-239 => wire__crate__api__generated__objects__Marmot_notify_connectivity_restored_impl(port, ptr, rust_vec_len, data_len),
-240 => wire__crate__api__generated__objects__Marmot_npub_impl(port, ptr, rust_vec_len, data_len),
-241 => wire__crate__api__generated__objects__Marmot_onboarding_recovery_required_impl(port, ptr, rust_vec_len, data_len),
-242 => wire__crate__api__generated__objects__Marmot_onboarding_snapshot_impl(port, ptr, rust_vec_len, data_len),
-243 => wire__crate__api__generated__objects__Marmot_open_attachment_handoff_impl(port, ptr, rust_vec_len, data_len),
-244 => wire__crate__api__generated__objects__Marmot_open_chat_list_query_window_impl(port, ptr, rust_vec_len, data_len),
-245 => wire__crate__api__generated__objects__Marmot_open_chat_list_window_impl(port, ptr, rust_vec_len, data_len),
-246 => wire__crate__api__generated__objects__Marmot_open_conversation_window_impl(port, ptr, rust_vec_len, data_len),
-247 => wire__crate__api__generated__objects__Marmot_open_message_draft_attachment_handoff_impl(port, ptr, rust_vec_len, data_len),
-248 => wire__crate__api__generated__objects__Marmot_open_presented_chat_list_impl(port, ptr, rust_vec_len, data_len),
-249 => wire__crate__api__generated__objects__Marmot_parse_markdown_impl(port, ptr, rust_vec_len, data_len),
-250 => wire__crate__api__generated__objects__Marmot_pause_maintenance_impl(port, ptr, rust_vec_len, data_len),
-251 => wire__crate__api__generated__objects__Marmot_pending_welcome_deliveries_impl(port, ptr, rust_vec_len, data_len),
-252 => wire__crate__api__generated__objects__Marmot_periodic_maintenance_policy_impl(port, ptr, rust_vec_len, data_len),
-253 => wire__crate__api__generated__objects__Marmot_poll_votes_impl(port, ptr, rust_vec_len, data_len),
-254 => wire__crate__api__generated__objects__Marmot_post_audit_log_tracker_update_v5_impl(port, ptr, rust_vec_len, data_len),
-255 => wire__crate__api__generated__objects__Marmot_prepared_group_image_status_impl(port, ptr, rust_vec_len, data_len),
-256 => wire__crate__api__generated__objects__Marmot_prepared_group_images_impl(port, ptr, rust_vec_len, data_len),
-257 => wire__crate__api__generated__objects__Marmot_presented_chat_list_impl(port, ptr, rust_vec_len, data_len),
-258 => wire__crate__api__generated__objects__Marmot_presented_chat_list_row_impl(port, ptr, rust_vec_len, data_len),
-259 => wire__crate__api__generated__objects__Marmot_prewarm_group_member_key_packages_impl(port, ptr, rust_vec_len, data_len),
-260 => wire__crate__api__generated__objects__Marmot_promote_admin_impl(port, ptr, rust_vec_len, data_len),
-261 => wire__crate__api__generated__objects__Marmot_promote_admin_detailed_impl(port, ptr, rust_vec_len, data_len),
-262 => wire__crate__api__generated__objects__Marmot_propose_onboarding_follows_impl(port, ptr, rust_vec_len, data_len),
-263 => wire__crate__api__generated__objects__Marmot_propose_onboarding_profile_impl(port, ptr, rust_vec_len, data_len),
-264 => wire__crate__api__generated__objects__Marmot_propose_onboarding_recommended_relays_impl(port, ptr, rust_vec_len, data_len),
-265 => wire__crate__api__generated__objects__Marmot_propose_onboarding_relay_repair_impl(port, ptr, rust_vec_len, data_len),
-266 => wire__crate__api__generated__objects__Marmot_propose_onboarding_relays_impl(port, ptr, rust_vec_len, data_len),
-267 => wire__crate__api__generated__objects__Marmot_publish_new_key_package_impl(port, ptr, rust_vec_len, data_len),
-268 => wire__crate__api__generated__objects__Marmot_publish_relay_lists_impl(port, ptr, rust_vec_len, data_len),
-269 => wire__crate__api__generated__objects__Marmot_publish_user_profile_impl(port, ptr, rust_vec_len, data_len),
-270 => wire__crate__api__generated__objects__Marmot_publish_user_profile_using_account_relays_impl(port, ptr, rust_vec_len, data_len),
-271 => wire__crate__api__generated__objects__Marmot_push_registration_impl(port, ptr, rust_vec_len, data_len),
-272 => wire__crate__api__generated__objects__Marmot_quarantined_groups_impl(port, ptr, rust_vec_len, data_len),
-273 => wire__crate__api__generated__objects__Marmot_random_profile_pseudonym_impl(port, ptr, rust_vec_len, data_len),
-274 => wire__crate__api__generated__objects__Marmot_react_to_message_impl(port, ptr, rust_vec_len, data_len),
-275 => wire__crate__api__generated__objects__Marmot_react_with_media_impl(port, ptr, rust_vec_len, data_len),
-276 => wire__crate__api__generated__objects__Marmot_reaction_attachment_impl(port, ptr, rust_vec_len, data_len),
-277 => wire__crate__api__generated__objects__Marmot_read_attachment_asset_impl(port, ptr, rust_vec_len, data_len),
-278 => wire__crate__api__generated__objects__Marmot_read_avatar_assets_impl(port, ptr, rust_vec_len, data_len),
-279 => wire__crate__api__generated__objects__Marmot_read_installed_custom_emoji_impl(port, ptr, rust_vec_len, data_len),
-280 => wire__crate__api__generated__objects__Marmot_read_message_draft_attachment_impl(port, ptr, rust_vec_len, data_len),
-281 => wire__crate__api__generated__objects__Marmot_reconnect_relay_impl(port, ptr, rust_vec_len, data_len),
-282 => wire__crate__api__generated__objects__Marmot_record_host_performance_impl(port, ptr, rust_vec_len, data_len),
-283 => wire__crate__api__generated__objects__Marmot_record_host_timing_impl(port, ptr, rust_vec_len, data_len),
-284 => wire__crate__api__generated__objects__Marmot_record_product_event_impl(port, ptr, rust_vec_len, data_len),
-285 => wire__crate__api__generated__objects__Marmot_recover_onboarding_impl(port, ptr, rust_vec_len, data_len),
-286 => wire__crate__api__generated__objects__Marmot_refresh_account_key_packages_impl(port, ptr, rust_vec_len, data_len),
-287 => wire__crate__api__generated__objects__Marmot_refresh_follow_availability_impl(port, ptr, rust_vec_len, data_len),
-288 => wire__crate__api__generated__objects__Marmot_refresh_profile_impl(port, ptr, rust_vec_len, data_len),
-289 => wire__crate__api__generated__objects__Marmot_refresh_user_relay_lists_impl(port, ptr, rust_vec_len, data_len),
-290 => wire__crate__api__generated__objects__Marmot_register_external_signer_impl(port, ptr, rust_vec_len, data_len),
-291 => wire__crate__api__generated__objects__Marmot_relay_health_impl(port, ptr, rust_vec_len, data_len),
-292 => wire__crate__api__generated__objects__Marmot_relay_telemetry_settings_impl(port, ptr, rust_vec_len, data_len),
-293 => wire__crate__api__generated__objects__Marmot_release_attachment_handoff_impl(port, ptr, rust_vec_len, data_len),
-294 => wire__crate__api__generated__objects__Marmot_remove_account_impl(port, ptr, rust_vec_len, data_len),
-295 => wire__crate__api__generated__objects__Marmot_remove_attachments_older_than_impl(port, ptr, rust_vec_len, data_len),
-296 => wire__crate__api__generated__objects__Marmot_remove_chat_attachments_impl(port, ptr, rust_vec_len, data_len),
-297 => wire__crate__api__generated__objects__Marmot_remove_linked_device_impl(port, ptr, rust_vec_len, data_len),
-298 => wire__crate__api__generated__objects__Marmot_remove_members_impl(port, ptr, rust_vec_len, data_len),
-299 => wire__crate__api__generated__objects__Marmot_remove_members_detailed_impl(port, ptr, rust_vec_len, data_len),
-300 => wire__crate__api__generated__objects__Marmot_removed_device_leftover_chats_impl(port, ptr, rust_vec_len, data_len),
-301 => wire__crate__api__generated__objects__Marmot_rename_linked_device_impl(port, ptr, rust_vec_len, data_len),
-302 => wire__crate__api__generated__objects__Marmot_replace_encrypted_media_blob_endpoints_impl(port, ptr, rust_vec_len, data_len),
-303 => wire__crate__api__generated__objects__Marmot_reply_to_message_impl(port, ptr, rust_vec_len, data_len),
-304 => wire__crate__api__generated__objects__Marmot_reply_to_message_with_client_token_impl(port, ptr, rust_vec_len, data_len),
-305 => wire__crate__api__generated__objects__Marmot_report_dismissals_impl(port, ptr, rust_vec_len, data_len),
-306 => wire__crate__api__generated__objects__Marmot_report_message_impl(port, ptr, rust_vec_len, data_len),
-307 => wire__crate__api__generated__objects__Marmot_reported_message_impl(port, ptr, rust_vec_len, data_len),
-308 => wire__crate__api__generated__objects__Marmot_republish_key_package_impl(port, ptr, rust_vec_len, data_len),
-309 => wire__crate__api__generated__objects__Marmot_request_automatic_attachment_impl(port, ptr, rust_vec_len, data_len),
-310 => wire__crate__api__generated__objects__Marmot_request_avatar_assets_impl(port, ptr, rust_vec_len, data_len),
-311 => wire__crate__api__generated__objects__Marmot_request_explicit_attachment_impl(port, ptr, rust_vec_len, data_len),
-312 => wire__crate__api__generated__objects__Marmot_reset_device_group_for_repair_impl(port, ptr, rust_vec_len, data_len),
-313 => wire__crate__api__generated__objects__Marmot_reset_incomplete_account_setup_impl(port, ptr, rust_vec_len, data_len),
-314 => wire__crate__api__generated__objects__Marmot_resolve_public_event_preview_impl(port, ptr, rust_vec_len, data_len),
-315 => wire__crate__api__generated__objects__Marmot_resume_maintenance_impl(port, ptr, rust_vec_len, data_len),
-316 => wire__crate__api__generated__objects__Marmot_retired_relay_hosts_impl(port, ptr, rust_vec_len, data_len),
-317 => wire__crate__api__generated__objects__Marmot_retry_group_convergence_impl(port, ptr, rust_vec_len, data_len),
-318 => wire__crate__api__generated__objects__Marmot_retry_hydrate_quarantined_group_impl(port, ptr, rust_vec_len, data_len),
-319 => wire__crate__api__generated__objects__Marmot_retry_onboarding_step_impl(port, ptr, rust_vec_len, data_len),
-320 => wire__crate__api__generated__objects__Marmot_revalidate_chat_list_ids_impl(port, ptr, rust_vec_len, data_len),
-321 => wire__crate__api__generated__objects__Marmot_revalidate_chat_list_query_ids_impl(port, ptr, rust_vec_len, data_len),
-322 => wire__crate__api__generated__objects__Marmot_reveal_nsec_impl(port, ptr, rust_vec_len, data_len),
-323 => wire__crate__api__generated__objects__Marmot_rotate_key_package_impl(port, ptr, rust_vec_len, data_len),
-324 => wire__crate__api__generated__objects__Marmot_run_due_backup_pass_impl(port, ptr, rust_vec_len, data_len),
-325 => wire__crate__api__generated__objects__Marmot_run_due_maintenance_impl(port, ptr, rust_vec_len, data_len),
-326 => wire__crate__api__generated__objects__Marmot_run_onboarding_impl(port, ptr, rust_vec_len, data_len),
-327 => wire__crate__api__generated__objects__Marmot_save_message_draft_impl(port, ptr, rust_vec_len, data_len),
-328 => wire__crate__api__generated__objects__Marmot_save_message_draft_if_revision_impl(port, ptr, rust_vec_len, data_len),
-329 => wire__crate__api__generated__objects__Marmot_save_message_draft_inputs_if_revision_impl(port, ptr, rust_vec_len, data_len),
-330 => wire__crate__api__generated__objects__Marmot_schedule_group_self_update_impl(port, ptr, rust_vec_len, data_len),
-331 => wire__crate__api__generated__objects__Marmot_search_cached_users_impl(port, ptr, rust_vec_len, data_len),
-332 => wire__crate__api__generated__objects__Marmot_search_users_impl(port, ptr, rust_vec_len, data_len),
-333 => wire__crate__api__generated__objects__Marmot_secure_delete_expired_impl(port, ptr, rust_vec_len, data_len),
-334 => wire__crate__api__generated__objects__Marmot_selected_message_draft_impl(port, ptr, rust_vec_len, data_len),
-335 => wire__crate__api__generated__objects__Marmot_self_demote_admin_impl(port, ptr, rust_vec_len, data_len),
-336 => wire__crate__api__generated__objects__Marmot_self_demote_admin_detailed_impl(port, ptr, rust_vec_len, data_len),
-337 => wire__crate__api__generated__objects__Marmot_send_custom_event_impl(port, ptr, rust_vec_len, data_len),
-338 => wire__crate__api__generated__objects__Marmot_send_custom_event_with_client_token_impl(port, ptr, rust_vec_len, data_len),
-339 => wire__crate__api__generated__objects__Marmot_send_media_attachments_impl(port, ptr, rust_vec_len, data_len),
-340 => wire__crate__api__generated__objects__Marmot_send_media_reference_impl(port, ptr, rust_vec_len, data_len),
-341 => wire__crate__api__generated__objects__Marmot_send_message_draft_impl(port, ptr, rust_vec_len, data_len),
-342 => wire__crate__api__generated__objects__Marmot_send_message_draft_with_client_token_impl(port, ptr, rust_vec_len, data_len),
-343 => wire__crate__api__generated__objects__Marmot_send_prepared_media_with_client_token_impl(port, ptr, rust_vec_len, data_len),
-344 => wire__crate__api__generated__objects__Marmot_send_sticker_impl(port, ptr, rust_vec_len, data_len),
-345 => wire__crate__api__generated__objects__Marmot_send_tagged_media_impl(port, ptr, rust_vec_len, data_len),
-346 => wire__crate__api__generated__objects__Marmot_send_tagged_sticker_impl(port, ptr, rust_vec_len, data_len),
-347 => wire__crate__api__generated__objects__Marmot_send_tagged_text_impl(port, ptr, rust_vec_len, data_len),
-348 => wire__crate__api__generated__objects__Marmot_send_text_impl(port, ptr, rust_vec_len, data_len),
-349 => wire__crate__api__generated__objects__Marmot_send_text_with_client_token_impl(port, ptr, rust_vec_len, data_len),
-350 => wire__crate__api__generated__objects__Marmot_send_thread_message_impl(port, ptr, rust_vec_len, data_len),
-351 => wire__crate__api__generated__objects__Marmot_set_account_inbox_relays_impl(port, ptr, rust_vec_len, data_len),
-352 => wire__crate__api__generated__objects__Marmot_set_account_nip65_relays_impl(port, ptr, rust_vec_len, data_len),
-353 => wire__crate__api__generated__objects__Marmot_set_attachment_automatic_permission_impl(port, ptr, rust_vec_len, data_len),
-354 => wire__crate__api__generated__objects__Marmot_set_attachment_download_policy_impl(port, ptr, rust_vec_len, data_len),
-355 => wire__crate__api__generated__objects__Marmot_set_attachment_keep_media_impl(port, ptr, rust_vec_len, data_len),
-356 => wire__crate__api__generated__objects__Marmot_set_audit_log_retention_impl(port, ptr, rust_vec_len, data_len),
-357 => wire__crate__api__generated__objects__Marmot_set_audit_log_settings_impl(port, ptr, rust_vec_len, data_len),
-358 => wire__crate__api__generated__objects__Marmot_set_audit_log_source_impl(port, ptr, rust_vec_len, data_len),
-359 => wire__crate__api__generated__objects__Marmot_set_audit_otlp_config_v5_impl(port, ptr, rust_vec_len, data_len),
-360 => wire__crate__api__generated__objects__Marmot_set_backup_background_conditions_impl(port, ptr, rust_vec_len, data_len),
-361 => wire__crate__api__generated__objects__Marmot_set_chat_manually_unread_impl(port, ptr, rust_vec_len, data_len),
-362 => wire__crate__api__generated__objects__Marmot_set_chat_muted_impl(port, ptr, rust_vec_len, data_len),
-363 => wire__crate__api__generated__objects__Marmot_set_chat_pinned_impl(port, ptr, rust_vec_len, data_len),
-364 => wire__crate__api__generated__objects__Marmot_set_group_archived_impl(port, ptr, rust_vec_len, data_len),
-365 => wire__crate__api__generated__objects__Marmot_set_local_notifications_enabled_impl(port, ptr, rust_vec_len, data_len),
-366 => wire__crate__api__generated__objects__Marmot_set_native_push_enabled_impl(port, ptr, rust_vec_len, data_len),
-367 => wire__crate__api__generated__objects__Marmot_set_onboarding_discovery_relays_impl(port, ptr, rust_vec_len, data_len),
-368 => wire__crate__api__generated__objects__Marmot_set_periodic_maintenance_policy_impl(port, ptr, rust_vec_len, data_len),
-369 => wire__crate__api__generated__objects__Marmot_set_pinned_chat_order_impl(port, ptr, rust_vec_len, data_len),
-370 => wire__crate__api__generated__objects__Marmot_set_product_analytics_activity_impl(port, ptr, rust_vec_len, data_len),
-371 => wire__crate__api__generated__objects__Marmot_set_product_analytics_runtime_config_impl(port, ptr, rust_vec_len, data_len),
-372 => wire__crate__api__generated__objects__Marmot_set_relay_telemetry_runtime_config_impl(port, ptr, rust_vec_len, data_len),
-373 => wire__crate__api__generated__objects__Marmot_set_relay_telemetry_settings_impl(port, ptr, rust_vec_len, data_len),
-374 => wire__crate__api__generated__objects__Marmot_set_runtime_backup_background_conditions_impl(port, ptr, rust_vec_len, data_len),
-375 => wire__crate__api__generated__objects__Marmot_set_startup_diagnostics_enabled_impl(port, ptr, rust_vec_len, data_len),
-376 => wire__crate__api__generated__objects__Marmot_set_usage_diagnostics_consent_impl(port, ptr, rust_vec_len, data_len),
-377 => wire__crate__api__generated__objects__Marmot_shutdown_impl(port, ptr, rust_vec_len, data_len),
-378 => wire__crate__api__generated__objects__Marmot_shutdown_and_close_impl(port, ptr, rust_vec_len, data_len),
-379 => wire__crate__api__generated__objects__Marmot_sign_in_account_impl(port, ptr, rust_vec_len, data_len),
-380 => wire__crate__api__generated__objects__Marmot_sign_out_impl(port, ptr, rust_vec_len, data_len),
-381 => wire__crate__api__generated__objects__Marmot_sign_out_and_wipe_impl(port, ptr, rust_vec_len, data_len),
-382 => wire__crate__api__generated__objects__Marmot_stage_message_draft_attachment_file_impl(port, ptr, rust_vec_len, data_len),
-383 => wire__crate__api__generated__objects__Marmot_stage_prepared_group_image_impl(port, ptr, rust_vec_len, data_len),
-384 => wire__crate__api__generated__objects__Marmot_start_impl(port, ptr, rust_vec_len, data_len),
-385 => wire__crate__api__generated__objects__Marmot_start_device_link_impl(port, ptr, rust_vec_len, data_len),
-386 => wire__crate__api__generated__objects__Marmot_start_direct_conversation_impl(port, ptr, rust_vec_len, data_len),
-387 => wire__crate__api__generated__objects__Marmot_start_direct_conversation_with_options_impl(port, ptr, rust_vec_len, data_len),
-388 => wire__crate__api__generated__objects__Marmot_start_fresh_impl(port, ptr, rust_vec_len, data_len),
-389 => wire__crate__api__generated__objects__Marmot_started_fresh_impl(port, ptr, rust_vec_len, data_len),
-390 => wire__crate__api__generated__objects__Marmot_startup_diagnostics_snapshot_impl(port, ptr, rust_vec_len, data_len),
-391 => wire__crate__api__generated__objects__Marmot_sticker_pack_impl(port, ptr, rust_vec_len, data_len),
-392 => wire__crate__api__generated__objects__Marmot_sticker_pack_share_link_impl(port, ptr, rust_vec_len, data_len),
-393 => wire__crate__api__generated__objects__Marmot_sticker_packs_impl(port, ptr, rust_vec_len, data_len),
-394 => wire__crate__api__generated__objects__Marmot_storage_is_closed_impl(port, ptr, rust_vec_len, data_len),
-395 => wire__crate__api__generated__objects__Marmot_submit_moderation_report_impl(port, ptr, rust_vec_len, data_len),
-396 => wire__crate__api__generated__objects__Marmot_submit_tagged_reply_impl(port, ptr, rust_vec_len, data_len),
-397 => wire__crate__api__generated__objects__Marmot_submit_tagged_sticker_impl(port, ptr, rust_vec_len, data_len),
-398 => wire__crate__api__generated__objects__Marmot_submit_tagged_text_impl(port, ptr, rust_vec_len, data_len),
-399 => wire__crate__api__generated__objects__Marmot_submit_thread_message_impl(port, ptr, rust_vec_len, data_len),
-400 => wire__crate__api__generated__objects__Marmot_subscribe_account_attention_impl(port, ptr, rust_vec_len, data_len),
-401 => wire__crate__api__generated__objects__Marmot_subscribe_attachment_transfers_impl(port, ptr, rust_vec_len, data_len),
-402 => wire__crate__api__generated__objects__Marmot_subscribe_blocked_users_impl(port, ptr, rust_vec_len, data_len),
-403 => wire__crate__api__generated__objects__Marmot_subscribe_chat_list_impl(port, ptr, rust_vec_len, data_len),
-404 => wire__crate__api__generated__objects__Marmot_subscribe_chats_impl(port, ptr, rust_vec_len, data_len),
-405 => wire__crate__api__generated__objects__Marmot_subscribe_events_impl(port, ptr, rust_vec_len, data_len),
-406 => wire__crate__api__generated__objects__Marmot_subscribe_group_state_impl(port, ptr, rust_vec_len, data_len),
-407 => wire__crate__api__generated__objects__Marmot_subscribe_messages_impl(port, ptr, rust_vec_len, data_len),
-408 => wire__crate__api__generated__objects__Marmot_subscribe_notifications_impl(port, ptr, rust_vec_len, data_len),
-409 => wire__crate__api__generated__objects__Marmot_subscribe_onboarding_impl(port, ptr, rust_vec_len, data_len),
-410 => wire__crate__api__generated__objects__Marmot_subscribe_relay_liveness_impl(port, ptr, rust_vec_len, data_len),
-411 => wire__crate__api__generated__objects__Marmot_subscribe_timeline_messages_impl(port, ptr, rust_vec_len, data_len),
-412 => wire__crate__api__generated__objects__Marmot_sweep_expired_retention_impl(port, ptr, rust_vec_len, data_len),
-413 => wire__crate__api__generated__objects__Marmot_sync_emoji_sets_impl(port, ptr, rust_vec_len, data_len),
-414 => wire__crate__api__generated__objects__Marmot_sync_sticker_packs_impl(port, ptr, rust_vec_len, data_len),
-415 => wire__crate__api__generated__objects__Marmot_telemetry_install_id_impl(port, ptr, rust_vec_len, data_len),
-416 => wire__crate__api__generated__objects__Marmot_timeline_messages_impl(port, ptr, rust_vec_len, data_len),
-417 => wire__crate__api__generated__objects__Marmot_turn_off_backups_impl(port, ptr, rust_vec_len, data_len),
-418 => wire__crate__api__generated__objects__Marmot_unblock_user_impl(port, ptr, rust_vec_len, data_len),
-419 => wire__crate__api__generated__objects__Marmot_unfollow_user_impl(port, ptr, rust_vec_len, data_len),
-420 => wire__crate__api__generated__objects__Marmot_uninstall_emoji_set_impl(port, ptr, rust_vec_len, data_len),
-421 => wire__crate__api__generated__objects__Marmot_uninstall_sticker_pack_impl(port, ptr, rust_vec_len, data_len),
-422 => wire__crate__api__generated__objects__Marmot_unreact_from_message_impl(port, ptr, rust_vec_len, data_len),
-423 => wire__crate__api__generated__objects__Marmot_unreact_from_message_matching_impl(port, ptr, rust_vec_len, data_len),
-424 => wire__crate__api__generated__objects__Marmot_unrecognized_sign_ins_impl(port, ptr, rust_vec_len, data_len),
-425 => wire__crate__api__generated__objects__Marmot_update_app_component_impl(port, ptr, rust_vec_len, data_len),
-426 => wire__crate__api__generated__objects__Marmot_update_group_avatar_url_impl(port, ptr, rust_vec_len, data_len),
-427 => wire__crate__api__generated__objects__Marmot_update_group_image_impl(port, ptr, rust_vec_len, data_len),
-428 => wire__crate__api__generated__objects__Marmot_update_group_profile_impl(port, ptr, rust_vec_len, data_len),
-429 => wire__crate__api__generated__objects__Marmot_update_linked_device_settings_impl(port, ptr, rust_vec_len, data_len),
-430 => wire__crate__api__generated__objects__Marmot_update_message_retention_impl(port, ptr, rust_vec_len, data_len),
-431 => wire__crate__api__generated__objects__Marmot_upload_media_impl(port, ptr, rust_vec_len, data_len),
-432 => wire__crate__api__generated__objects__Marmot_upload_media_files_impl(port, ptr, rust_vec_len, data_len),
-433 => wire__crate__api__generated__objects__Marmot_upload_media_files_with_client_token_impl(port, ptr, rust_vec_len, data_len),
-434 => wire__crate__api__generated__objects__Marmot_upload_media_with_client_token_impl(port, ptr, rust_vec_len, data_len),
-435 => wire__crate__api__generated__objects__Marmot_upload_message_draft_attachments_impl(port, ptr, rust_vec_len, data_len),
-436 => wire__crate__api__generated__objects__Marmot_upload_prepared_group_image_impl(port, ptr, rust_vec_len, data_len),
-437 => wire__crate__api__generated__objects__Marmot_upload_profile_image_impl(port, ptr, rust_vec_len, data_len),
-438 => wire__crate__api__generated__objects__Marmot_upsert_push_registration_impl(port, ptr, rust_vec_len, data_len),
-439 => wire__crate__api__generated__objects__Marmot_usage_diagnostics_settings_impl(port, ptr, rust_vec_len, data_len),
-440 => wire__crate__api__generated__objects__Marmot_usage_diagnostics_status_impl(port, ptr, rust_vec_len, data_len),
-441 => wire__crate__api__generated__objects__Marmot_user_emoji_list_impl(port, ptr, rust_vec_len, data_len),
-442 => wire__crate__api__generated__objects__Marmot_user_profile_impl(port, ptr, rust_vec_len, data_len),
-443 => wire__crate__api__generated__objects__Marmot_user_profile_website_impl(port, ptr, rust_vec_len, data_len),
-444 => wire__crate__api__generated__objects__Marmot_user_relay_lists_impl(port, ptr, rust_vec_len, data_len),
-445 => wire__crate__api__generated__objects__Marmot_watch_backup_restore_impl(port, ptr, rust_vec_len, data_len),
-446 => wire__crate__api__generated__objects__Marmot_withdraw_poll_vote_impl(port, ptr, rust_vec_len, data_len),
-447 => wire__crate__api__generated__objects__MediaFileTransferControlFfi_cancel_impl(port, ptr, rust_vec_len, data_len),
-448 => wire__crate__api__generated__objects__MediaFileTransferControlFfi_is_cancelled_impl(port, ptr, rust_vec_len, data_len),
-450 => wire__crate__api__generated__objects__MediaFileTransferControlFfi_processed_bytes_impl(port, ptr, rust_vec_len, data_len),
-451 => wire__crate__api__generated__objects__MessageDraftRevisionFfi_includes_chat_list_version_impl(port, ptr, rust_vec_len, data_len),
-453 => wire__crate__api__generated__objects__MessagesSubscription_next_impl(port, ptr, rust_vec_len, data_len),
-454 => wire__crate__api__generated__objects__MessagesSubscription_snapshot_impl(port, ptr, rust_vec_len, data_len),
-455 => wire__crate__api__generated__objects__Nip46SessionFfi_approve_permissions_impl(port, ptr, rust_vec_len, data_len),
-456 => wire__crate__api__generated__objects__Nip46SessionFfi_cancel_impl(port, ptr, rust_vec_len, data_len),
-457 => wire__crate__api__generated__objects__Nip46SessionFfi_cancel_request_impl(port, ptr, rust_vec_len, data_len),
-458 => wire__crate__api__generated__objects__Nip46SessionFfi_complete_auth_impl(port, ptr, rust_vec_len, data_len),
-459 => wire__crate__api__generated__objects__Nip46SessionFfi_connect_impl(port, ptr, rust_vec_len, data_len),
-460 => wire__crate__api__generated__objects__Nip46SessionFfi_disconnect_impl(port, ptr, rust_vec_len, data_len),
-461 => wire__crate__api__generated__objects__Nip46SessionFfi_export_impl(port, ptr, rust_vec_len, data_len),
-462 => wire__crate__api__generated__objects__Nip46SessionFfi_logout_impl(port, ptr, rust_vec_len, data_len),
-463 => wire__crate__api__generated__objects__Nip46SessionFfi_pairing_offer_impl(port, ptr, rust_vec_len, data_len),
-464 => wire__crate__api__generated__objects__Nip46SessionFfi_permissions_impl(port, ptr, rust_vec_len, data_len),
-465 => wire__crate__api__generated__objects__Nip46SessionFfi_ping_impl(port, ptr, rust_vec_len, data_len),
-466 => wire__crate__api__generated__objects__Nip46SessionFfi_review_permissions_impl(port, ptr, rust_vec_len, data_len),
-467 => wire__crate__api__generated__objects__Nip46SessionFfi_state_json_impl(port, ptr, rust_vec_len, data_len),
-468 => wire__crate__api__generated__objects__Nip46SessionFfi_status_impl(port, ptr, rust_vec_len, data_len),
-469 => wire__crate__api__generated__objects__Nip46SessionFfi_uri_impl(port, ptr, rust_vec_len, data_len),
-471 => wire__crate__api__generated__objects__NotificationsSubscription_next_impl(port, ptr, rust_vec_len, data_len),
-473 => wire__crate__api__generated__objects__OnboardingSubscription_next_impl(port, ptr, rust_vec_len, data_len),
-474 => wire__crate__api__generated__objects__OnboardingSubscription_snapshot_impl(port, ptr, rust_vec_len, data_len),
-476 => wire__crate__api__generated__objects__PresentedChatListSubscription_next_impl(port, ptr, rust_vec_len, data_len),
-477 => wire__crate__api__generated__objects__PresentedChatListSubscription_snapshot_impl(port, ptr, rust_vec_len, data_len),
-479 => wire__crate__api__generated__objects__RelayLivenessSubscription_next_impl(port, ptr, rust_vec_len, data_len),
-480 => wire__crate__api__generated__objects__RelayLivenessSubscription_snapshot_impl(port, ptr, rust_vec_len, data_len),
-482 => wire__crate__api__generated__objects__TimelineMessagesSubscription_next_impl(port, ptr, rust_vec_len, data_len),
-483 => wire__crate__api__generated__objects__TimelineMessagesSubscription_next_update_impl(port, ptr, rust_vec_len, data_len),
-484 => wire__crate__api__generated__objects__TimelineMessagesSubscription_paginate_backwards_impl(port, ptr, rust_vec_len, data_len),
-485 => wire__crate__api__generated__objects__TimelineMessagesSubscription_paginate_forwards_impl(port, ptr, rust_vec_len, data_len),
-486 => wire__crate__api__generated__objects__TimelineMessagesSubscription_snapshot_impl(port, ptr, rust_vec_len, data_len),
-488 => wire__crate__api__generated__objects__UserSearchSubscription_next_update_impl(port, ptr, rust_vec_len, data_len),
-492 => wire__crate__api__init_app_impl(port, ptr, rust_vec_len, data_len),
-495 => wire__crate__api__generated__constructors__marmot_new_impl(port, ptr, rust_vec_len, data_len),
-496 => wire__crate__api__generated__constructors__marmot_new_with_client_name_impl(port, ptr, rust_vec_len, data_len),
-497 => wire__crate__api__generated__constructors__marmot_new_with_configuration_impl(port, ptr, rust_vec_len, data_len),
-498 => wire__crate__api__generated__constructors__marmot_new_with_cursor_persistence_impl(port, ptr, rust_vec_len, data_len),
-499 => wire__crate__api__generated__constructors__marmot_new_with_experimental_device_groups_impl(port, ptr, rust_vec_len, data_len),
-500 => wire__crate__api__generated__constructors__marmot_new_with_options_impl(port, ptr, rust_vec_len, data_len),
-501 => wire__crate__api__generated__constructors__marmot_new_with_secret_store_impl(port, ptr, rust_vec_len, data_len),
+208 => wire__crate__api__generated__objects__Marmot_invite_members_with_plan_impl(port, ptr, rust_vec_len, data_len),
+209 => wire__crate__api__generated__objects__Marmot_invite_plan_impl(port, ptr, rust_vec_len, data_len),
+210 => wire__crate__api__generated__objects__Marmot_invite_plans_impl(port, ptr, rust_vec_len, data_len),
+211 => wire__crate__api__generated__objects__Marmot_is_following_impl(port, ptr, rust_vec_len, data_len),
+212 => wire__crate__api__generated__objects__Marmot_is_stopping_impl(port, ptr, rust_vec_len, data_len),
+213 => wire__crate__api__generated__objects__Marmot_is_user_blocked_impl(port, ptr, rust_vec_len, data_len),
+214 => wire__crate__api__generated__objects__Marmot_key_package_maintenance_status_impl(port, ptr, rust_vec_len, data_len),
+215 => wire__crate__api__generated__objects__Marmot_key_package_refresh_overdue_impl(port, ptr, rust_vec_len, data_len),
+216 => wire__crate__api__generated__objects__Marmot_largest_retained_attachments_impl(port, ptr, rust_vec_len, data_len),
+217 => wire__crate__api__generated__objects__Marmot_leave_group_impl(port, ptr, rust_vec_len, data_len),
+218 => wire__crate__api__generated__objects__Marmot_link_device_impl(port, ptr, rust_vec_len, data_len),
+219 => wire__crate__api__generated__objects__Marmot_linked_devices_impl(port, ptr, rust_vec_len, data_len),
+220 => wire__crate__api__generated__objects__Marmot_list_accounts_impl(port, ptr, rust_vec_len, data_len),
+221 => wire__crate__api__generated__objects__Marmot_list_media_impl(port, ptr, rust_vec_len, data_len),
+222 => wire__crate__api__generated__objects__Marmot_local_account_key_packages_impl(port, ptr, rust_vec_len, data_len),
+223 => wire__crate__api__generated__objects__Marmot_local_send_status_impl(port, ptr, rust_vec_len, data_len),
+224 => wire__crate__api__generated__objects__Marmot_login_impl(port, ptr, rust_vec_len, data_len),
+225 => wire__crate__api__generated__objects__Marmot_login_external_signer_impl(port, ptr, rust_vec_len, data_len),
+226 => wire__crate__api__generated__objects__Marmot_login_recovering_incomplete_setup_impl(port, ptr, rust_vec_len, data_len),
+227 => wire__crate__api__generated__objects__Marmot_mark_timeline_message_read_impl(port, ptr, rust_vec_len, data_len),
+228 => wire__crate__api__generated__objects__Marmot_message_draft_impl(port, ptr, rust_vec_len, data_len),
+229 => wire__crate__api__generated__objects__Marmot_message_draft_attachment_if_revision_impl(port, ptr, rust_vec_len, data_len),
+230 => wire__crate__api__generated__objects__Marmot_message_drafts_impl(port, ptr, rust_vec_len, data_len),
+231 => wire__crate__api__generated__objects__Marmot_message_edit_history_impl(port, ptr, rust_vec_len, data_len),
+232 => wire__crate__api__generated__objects__Marmot_message_reactions_impl(port, ptr, rust_vec_len, data_len),
+233 => wire__crate__api__generated__objects__Marmot_messages_impl(port, ptr, rust_vec_len, data_len),
+234 => wire__crate__api__generated__objects__Marmot_moderation_reporting_available_impl(port, ptr, rust_vec_len, data_len),
+235 => wire__crate__api__generated__objects__Marmot_nip46_login_impl(port, ptr, rust_vec_len, data_len),
+236 => wire__crate__api__generated__objects__Marmot_nip46_new_impl(port, ptr, rust_vec_len, data_len),
+237 => wire__crate__api__generated__objects__Marmot_nip46_register_impl(port, ptr, rust_vec_len, data_len),
+238 => wire__crate__api__generated__objects__Marmot_nip46_remove_impl(port, ptr, rust_vec_len, data_len),
+239 => wire__crate__api__generated__objects__Marmot_nip46_resume_impl(port, ptr, rust_vec_len, data_len),
+240 => wire__crate__api__generated__objects__Marmot_normalize_member_ref_impl(port, ptr, rust_vec_len, data_len),
+241 => wire__crate__api__generated__objects__Marmot_notification_settings_impl(port, ptr, rust_vec_len, data_len),
+242 => wire__crate__api__generated__objects__Marmot_notify_connectivity_restored_impl(port, ptr, rust_vec_len, data_len),
+243 => wire__crate__api__generated__objects__Marmot_npub_impl(port, ptr, rust_vec_len, data_len),
+244 => wire__crate__api__generated__objects__Marmot_onboarding_recovery_required_impl(port, ptr, rust_vec_len, data_len),
+245 => wire__crate__api__generated__objects__Marmot_onboarding_snapshot_impl(port, ptr, rust_vec_len, data_len),
+246 => wire__crate__api__generated__objects__Marmot_open_attachment_handoff_impl(port, ptr, rust_vec_len, data_len),
+247 => wire__crate__api__generated__objects__Marmot_open_chat_list_query_window_impl(port, ptr, rust_vec_len, data_len),
+248 => wire__crate__api__generated__objects__Marmot_open_chat_list_window_impl(port, ptr, rust_vec_len, data_len),
+249 => wire__crate__api__generated__objects__Marmot_open_conversation_window_impl(port, ptr, rust_vec_len, data_len),
+250 => wire__crate__api__generated__objects__Marmot_open_message_draft_attachment_handoff_impl(port, ptr, rust_vec_len, data_len),
+251 => wire__crate__api__generated__objects__Marmot_open_presented_chat_list_impl(port, ptr, rust_vec_len, data_len),
+252 => wire__crate__api__generated__objects__Marmot_parse_markdown_impl(port, ptr, rust_vec_len, data_len),
+253 => wire__crate__api__generated__objects__Marmot_pause_maintenance_impl(port, ptr, rust_vec_len, data_len),
+254 => wire__crate__api__generated__objects__Marmot_pending_welcome_deliveries_impl(port, ptr, rust_vec_len, data_len),
+255 => wire__crate__api__generated__objects__Marmot_periodic_maintenance_policy_impl(port, ptr, rust_vec_len, data_len),
+256 => wire__crate__api__generated__objects__Marmot_poll_votes_impl(port, ptr, rust_vec_len, data_len),
+257 => wire__crate__api__generated__objects__Marmot_post_audit_log_tracker_update_v5_impl(port, ptr, rust_vec_len, data_len),
+258 => wire__crate__api__generated__objects__Marmot_prepared_group_image_status_impl(port, ptr, rust_vec_len, data_len),
+259 => wire__crate__api__generated__objects__Marmot_prepared_group_images_impl(port, ptr, rust_vec_len, data_len),
+260 => wire__crate__api__generated__objects__Marmot_presented_chat_list_impl(port, ptr, rust_vec_len, data_len),
+261 => wire__crate__api__generated__objects__Marmot_presented_chat_list_row_impl(port, ptr, rust_vec_len, data_len),
+262 => wire__crate__api__generated__objects__Marmot_prewarm_group_member_key_packages_impl(port, ptr, rust_vec_len, data_len),
+263 => wire__crate__api__generated__objects__Marmot_promote_admin_impl(port, ptr, rust_vec_len, data_len),
+264 => wire__crate__api__generated__objects__Marmot_promote_admin_detailed_impl(port, ptr, rust_vec_len, data_len),
+265 => wire__crate__api__generated__objects__Marmot_propose_onboarding_follows_impl(port, ptr, rust_vec_len, data_len),
+266 => wire__crate__api__generated__objects__Marmot_propose_onboarding_profile_impl(port, ptr, rust_vec_len, data_len),
+267 => wire__crate__api__generated__objects__Marmot_propose_onboarding_recommended_relays_impl(port, ptr, rust_vec_len, data_len),
+268 => wire__crate__api__generated__objects__Marmot_propose_onboarding_relay_repair_impl(port, ptr, rust_vec_len, data_len),
+269 => wire__crate__api__generated__objects__Marmot_propose_onboarding_relays_impl(port, ptr, rust_vec_len, data_len),
+270 => wire__crate__api__generated__objects__Marmot_publish_new_key_package_impl(port, ptr, rust_vec_len, data_len),
+271 => wire__crate__api__generated__objects__Marmot_publish_relay_lists_impl(port, ptr, rust_vec_len, data_len),
+272 => wire__crate__api__generated__objects__Marmot_publish_user_profile_impl(port, ptr, rust_vec_len, data_len),
+273 => wire__crate__api__generated__objects__Marmot_publish_user_profile_using_account_relays_impl(port, ptr, rust_vec_len, data_len),
+274 => wire__crate__api__generated__objects__Marmot_push_registration_impl(port, ptr, rust_vec_len, data_len),
+275 => wire__crate__api__generated__objects__Marmot_quarantined_groups_impl(port, ptr, rust_vec_len, data_len),
+276 => wire__crate__api__generated__objects__Marmot_random_profile_pseudonym_impl(port, ptr, rust_vec_len, data_len),
+277 => wire__crate__api__generated__objects__Marmot_react_to_message_impl(port, ptr, rust_vec_len, data_len),
+278 => wire__crate__api__generated__objects__Marmot_react_with_media_impl(port, ptr, rust_vec_len, data_len),
+279 => wire__crate__api__generated__objects__Marmot_reaction_attachment_impl(port, ptr, rust_vec_len, data_len),
+280 => wire__crate__api__generated__objects__Marmot_read_attachment_asset_impl(port, ptr, rust_vec_len, data_len),
+281 => wire__crate__api__generated__objects__Marmot_read_avatar_assets_impl(port, ptr, rust_vec_len, data_len),
+282 => wire__crate__api__generated__objects__Marmot_read_installed_custom_emoji_impl(port, ptr, rust_vec_len, data_len),
+283 => wire__crate__api__generated__objects__Marmot_read_message_draft_attachment_impl(port, ptr, rust_vec_len, data_len),
+284 => wire__crate__api__generated__objects__Marmot_reconnect_relay_impl(port, ptr, rust_vec_len, data_len),
+285 => wire__crate__api__generated__objects__Marmot_record_host_performance_impl(port, ptr, rust_vec_len, data_len),
+286 => wire__crate__api__generated__objects__Marmot_record_host_timing_impl(port, ptr, rust_vec_len, data_len),
+287 => wire__crate__api__generated__objects__Marmot_record_product_event_impl(port, ptr, rust_vec_len, data_len),
+288 => wire__crate__api__generated__objects__Marmot_recover_onboarding_impl(port, ptr, rust_vec_len, data_len),
+289 => wire__crate__api__generated__objects__Marmot_refresh_account_key_packages_impl(port, ptr, rust_vec_len, data_len),
+290 => wire__crate__api__generated__objects__Marmot_refresh_follow_availability_impl(port, ptr, rust_vec_len, data_len),
+291 => wire__crate__api__generated__objects__Marmot_refresh_profile_impl(port, ptr, rust_vec_len, data_len),
+292 => wire__crate__api__generated__objects__Marmot_refresh_user_relay_lists_impl(port, ptr, rust_vec_len, data_len),
+293 => wire__crate__api__generated__objects__Marmot_register_external_signer_impl(port, ptr, rust_vec_len, data_len),
+294 => wire__crate__api__generated__objects__Marmot_relay_health_impl(port, ptr, rust_vec_len, data_len),
+295 => wire__crate__api__generated__objects__Marmot_relay_telemetry_settings_impl(port, ptr, rust_vec_len, data_len),
+296 => wire__crate__api__generated__objects__Marmot_release_attachment_handoff_impl(port, ptr, rust_vec_len, data_len),
+297 => wire__crate__api__generated__objects__Marmot_remove_account_impl(port, ptr, rust_vec_len, data_len),
+298 => wire__crate__api__generated__objects__Marmot_remove_attachments_older_than_impl(port, ptr, rust_vec_len, data_len),
+299 => wire__crate__api__generated__objects__Marmot_remove_chat_attachments_impl(port, ptr, rust_vec_len, data_len),
+300 => wire__crate__api__generated__objects__Marmot_remove_linked_device_impl(port, ptr, rust_vec_len, data_len),
+301 => wire__crate__api__generated__objects__Marmot_remove_members_impl(port, ptr, rust_vec_len, data_len),
+302 => wire__crate__api__generated__objects__Marmot_remove_members_detailed_impl(port, ptr, rust_vec_len, data_len),
+303 => wire__crate__api__generated__objects__Marmot_removed_device_leftover_chats_impl(port, ptr, rust_vec_len, data_len),
+304 => wire__crate__api__generated__objects__Marmot_rename_linked_device_impl(port, ptr, rust_vec_len, data_len),
+305 => wire__crate__api__generated__objects__Marmot_replace_encrypted_media_blob_endpoints_impl(port, ptr, rust_vec_len, data_len),
+306 => wire__crate__api__generated__objects__Marmot_reply_to_message_impl(port, ptr, rust_vec_len, data_len),
+307 => wire__crate__api__generated__objects__Marmot_reply_to_message_with_client_token_impl(port, ptr, rust_vec_len, data_len),
+308 => wire__crate__api__generated__objects__Marmot_report_dismissals_impl(port, ptr, rust_vec_len, data_len),
+309 => wire__crate__api__generated__objects__Marmot_report_message_impl(port, ptr, rust_vec_len, data_len),
+310 => wire__crate__api__generated__objects__Marmot_reported_message_impl(port, ptr, rust_vec_len, data_len),
+311 => wire__crate__api__generated__objects__Marmot_republish_key_package_impl(port, ptr, rust_vec_len, data_len),
+312 => wire__crate__api__generated__objects__Marmot_request_automatic_attachment_impl(port, ptr, rust_vec_len, data_len),
+313 => wire__crate__api__generated__objects__Marmot_request_avatar_assets_impl(port, ptr, rust_vec_len, data_len),
+314 => wire__crate__api__generated__objects__Marmot_request_explicit_attachment_impl(port, ptr, rust_vec_len, data_len),
+315 => wire__crate__api__generated__objects__Marmot_reset_device_group_for_repair_impl(port, ptr, rust_vec_len, data_len),
+316 => wire__crate__api__generated__objects__Marmot_reset_incomplete_account_setup_impl(port, ptr, rust_vec_len, data_len),
+317 => wire__crate__api__generated__objects__Marmot_resolve_public_event_preview_impl(port, ptr, rust_vec_len, data_len),
+318 => wire__crate__api__generated__objects__Marmot_resume_maintenance_impl(port, ptr, rust_vec_len, data_len),
+319 => wire__crate__api__generated__objects__Marmot_retired_relay_hosts_impl(port, ptr, rust_vec_len, data_len),
+320 => wire__crate__api__generated__objects__Marmot_retry_group_convergence_impl(port, ptr, rust_vec_len, data_len),
+321 => wire__crate__api__generated__objects__Marmot_retry_hydrate_quarantined_group_impl(port, ptr, rust_vec_len, data_len),
+322 => wire__crate__api__generated__objects__Marmot_retry_onboarding_step_impl(port, ptr, rust_vec_len, data_len),
+323 => wire__crate__api__generated__objects__Marmot_revalidate_chat_list_ids_impl(port, ptr, rust_vec_len, data_len),
+324 => wire__crate__api__generated__objects__Marmot_revalidate_chat_list_query_ids_impl(port, ptr, rust_vec_len, data_len),
+325 => wire__crate__api__generated__objects__Marmot_reveal_nsec_impl(port, ptr, rust_vec_len, data_len),
+326 => wire__crate__api__generated__objects__Marmot_rotate_key_package_impl(port, ptr, rust_vec_len, data_len),
+327 => wire__crate__api__generated__objects__Marmot_run_due_backup_pass_impl(port, ptr, rust_vec_len, data_len),
+328 => wire__crate__api__generated__objects__Marmot_run_due_maintenance_impl(port, ptr, rust_vec_len, data_len),
+329 => wire__crate__api__generated__objects__Marmot_run_onboarding_impl(port, ptr, rust_vec_len, data_len),
+330 => wire__crate__api__generated__objects__Marmot_save_message_draft_impl(port, ptr, rust_vec_len, data_len),
+331 => wire__crate__api__generated__objects__Marmot_save_message_draft_if_revision_impl(port, ptr, rust_vec_len, data_len),
+332 => wire__crate__api__generated__objects__Marmot_save_message_draft_inputs_if_revision_impl(port, ptr, rust_vec_len, data_len),
+333 => wire__crate__api__generated__objects__Marmot_schedule_group_self_update_impl(port, ptr, rust_vec_len, data_len),
+334 => wire__crate__api__generated__objects__Marmot_search_cached_users_impl(port, ptr, rust_vec_len, data_len),
+335 => wire__crate__api__generated__objects__Marmot_search_users_impl(port, ptr, rust_vec_len, data_len),
+336 => wire__crate__api__generated__objects__Marmot_secure_delete_expired_impl(port, ptr, rust_vec_len, data_len),
+337 => wire__crate__api__generated__objects__Marmot_selected_message_draft_impl(port, ptr, rust_vec_len, data_len),
+338 => wire__crate__api__generated__objects__Marmot_self_demote_admin_impl(port, ptr, rust_vec_len, data_len),
+339 => wire__crate__api__generated__objects__Marmot_self_demote_admin_detailed_impl(port, ptr, rust_vec_len, data_len),
+340 => wire__crate__api__generated__objects__Marmot_send_custom_event_impl(port, ptr, rust_vec_len, data_len),
+341 => wire__crate__api__generated__objects__Marmot_send_custom_event_with_client_token_impl(port, ptr, rust_vec_len, data_len),
+342 => wire__crate__api__generated__objects__Marmot_send_media_attachments_impl(port, ptr, rust_vec_len, data_len),
+343 => wire__crate__api__generated__objects__Marmot_send_media_reference_impl(port, ptr, rust_vec_len, data_len),
+344 => wire__crate__api__generated__objects__Marmot_send_message_draft_impl(port, ptr, rust_vec_len, data_len),
+345 => wire__crate__api__generated__objects__Marmot_send_message_draft_with_client_token_impl(port, ptr, rust_vec_len, data_len),
+346 => wire__crate__api__generated__objects__Marmot_send_prepared_media_with_client_token_impl(port, ptr, rust_vec_len, data_len),
+347 => wire__crate__api__generated__objects__Marmot_send_sticker_impl(port, ptr, rust_vec_len, data_len),
+348 => wire__crate__api__generated__objects__Marmot_send_tagged_media_impl(port, ptr, rust_vec_len, data_len),
+349 => wire__crate__api__generated__objects__Marmot_send_tagged_sticker_impl(port, ptr, rust_vec_len, data_len),
+350 => wire__crate__api__generated__objects__Marmot_send_tagged_text_impl(port, ptr, rust_vec_len, data_len),
+351 => wire__crate__api__generated__objects__Marmot_send_text_impl(port, ptr, rust_vec_len, data_len),
+352 => wire__crate__api__generated__objects__Marmot_send_text_with_client_token_impl(port, ptr, rust_vec_len, data_len),
+353 => wire__crate__api__generated__objects__Marmot_send_thread_message_impl(port, ptr, rust_vec_len, data_len),
+354 => wire__crate__api__generated__objects__Marmot_set_account_inbox_relays_impl(port, ptr, rust_vec_len, data_len),
+355 => wire__crate__api__generated__objects__Marmot_set_account_nip65_relays_impl(port, ptr, rust_vec_len, data_len),
+356 => wire__crate__api__generated__objects__Marmot_set_attachment_automatic_permission_impl(port, ptr, rust_vec_len, data_len),
+357 => wire__crate__api__generated__objects__Marmot_set_attachment_download_policy_impl(port, ptr, rust_vec_len, data_len),
+358 => wire__crate__api__generated__objects__Marmot_set_attachment_keep_media_impl(port, ptr, rust_vec_len, data_len),
+359 => wire__crate__api__generated__objects__Marmot_set_audit_log_retention_impl(port, ptr, rust_vec_len, data_len),
+360 => wire__crate__api__generated__objects__Marmot_set_audit_log_settings_impl(port, ptr, rust_vec_len, data_len),
+361 => wire__crate__api__generated__objects__Marmot_set_audit_log_source_impl(port, ptr, rust_vec_len, data_len),
+362 => wire__crate__api__generated__objects__Marmot_set_audit_otlp_config_v5_impl(port, ptr, rust_vec_len, data_len),
+363 => wire__crate__api__generated__objects__Marmot_set_backup_background_conditions_impl(port, ptr, rust_vec_len, data_len),
+364 => wire__crate__api__generated__objects__Marmot_set_chat_manually_unread_impl(port, ptr, rust_vec_len, data_len),
+365 => wire__crate__api__generated__objects__Marmot_set_chat_muted_impl(port, ptr, rust_vec_len, data_len),
+366 => wire__crate__api__generated__objects__Marmot_set_chat_pinned_impl(port, ptr, rust_vec_len, data_len),
+367 => wire__crate__api__generated__objects__Marmot_set_group_archived_impl(port, ptr, rust_vec_len, data_len),
+368 => wire__crate__api__generated__objects__Marmot_set_local_notifications_enabled_impl(port, ptr, rust_vec_len, data_len),
+369 => wire__crate__api__generated__objects__Marmot_set_native_push_enabled_impl(port, ptr, rust_vec_len, data_len),
+370 => wire__crate__api__generated__objects__Marmot_set_onboarding_discovery_relays_impl(port, ptr, rust_vec_len, data_len),
+371 => wire__crate__api__generated__objects__Marmot_set_periodic_maintenance_policy_impl(port, ptr, rust_vec_len, data_len),
+372 => wire__crate__api__generated__objects__Marmot_set_pinned_chat_order_impl(port, ptr, rust_vec_len, data_len),
+373 => wire__crate__api__generated__objects__Marmot_set_product_analytics_activity_impl(port, ptr, rust_vec_len, data_len),
+374 => wire__crate__api__generated__objects__Marmot_set_product_analytics_runtime_config_impl(port, ptr, rust_vec_len, data_len),
+375 => wire__crate__api__generated__objects__Marmot_set_relay_telemetry_runtime_config_impl(port, ptr, rust_vec_len, data_len),
+376 => wire__crate__api__generated__objects__Marmot_set_relay_telemetry_settings_impl(port, ptr, rust_vec_len, data_len),
+377 => wire__crate__api__generated__objects__Marmot_set_runtime_backup_background_conditions_impl(port, ptr, rust_vec_len, data_len),
+378 => wire__crate__api__generated__objects__Marmot_set_startup_diagnostics_enabled_impl(port, ptr, rust_vec_len, data_len),
+379 => wire__crate__api__generated__objects__Marmot_set_usage_diagnostics_consent_impl(port, ptr, rust_vec_len, data_len),
+380 => wire__crate__api__generated__objects__Marmot_shutdown_impl(port, ptr, rust_vec_len, data_len),
+381 => wire__crate__api__generated__objects__Marmot_shutdown_and_close_impl(port, ptr, rust_vec_len, data_len),
+382 => wire__crate__api__generated__objects__Marmot_sign_in_account_impl(port, ptr, rust_vec_len, data_len),
+383 => wire__crate__api__generated__objects__Marmot_sign_out_impl(port, ptr, rust_vec_len, data_len),
+384 => wire__crate__api__generated__objects__Marmot_sign_out_and_wipe_impl(port, ptr, rust_vec_len, data_len),
+385 => wire__crate__api__generated__objects__Marmot_stage_message_draft_attachment_file_impl(port, ptr, rust_vec_len, data_len),
+386 => wire__crate__api__generated__objects__Marmot_stage_prepared_group_image_impl(port, ptr, rust_vec_len, data_len),
+387 => wire__crate__api__generated__objects__Marmot_start_impl(port, ptr, rust_vec_len, data_len),
+388 => wire__crate__api__generated__objects__Marmot_start_device_link_impl(port, ptr, rust_vec_len, data_len),
+389 => wire__crate__api__generated__objects__Marmot_start_direct_conversation_impl(port, ptr, rust_vec_len, data_len),
+390 => wire__crate__api__generated__objects__Marmot_start_direct_conversation_with_options_impl(port, ptr, rust_vec_len, data_len),
+391 => wire__crate__api__generated__objects__Marmot_start_fresh_impl(port, ptr, rust_vec_len, data_len),
+392 => wire__crate__api__generated__objects__Marmot_started_fresh_impl(port, ptr, rust_vec_len, data_len),
+393 => wire__crate__api__generated__objects__Marmot_startup_diagnostics_snapshot_impl(port, ptr, rust_vec_len, data_len),
+394 => wire__crate__api__generated__objects__Marmot_sticker_pack_impl(port, ptr, rust_vec_len, data_len),
+395 => wire__crate__api__generated__objects__Marmot_sticker_pack_share_link_impl(port, ptr, rust_vec_len, data_len),
+396 => wire__crate__api__generated__objects__Marmot_sticker_packs_impl(port, ptr, rust_vec_len, data_len),
+397 => wire__crate__api__generated__objects__Marmot_storage_is_closed_impl(port, ptr, rust_vec_len, data_len),
+398 => wire__crate__api__generated__objects__Marmot_submit_moderation_report_impl(port, ptr, rust_vec_len, data_len),
+399 => wire__crate__api__generated__objects__Marmot_submit_tagged_reply_impl(port, ptr, rust_vec_len, data_len),
+400 => wire__crate__api__generated__objects__Marmot_submit_tagged_sticker_impl(port, ptr, rust_vec_len, data_len),
+401 => wire__crate__api__generated__objects__Marmot_submit_tagged_text_impl(port, ptr, rust_vec_len, data_len),
+402 => wire__crate__api__generated__objects__Marmot_submit_thread_message_impl(port, ptr, rust_vec_len, data_len),
+403 => wire__crate__api__generated__objects__Marmot_subscribe_account_attention_impl(port, ptr, rust_vec_len, data_len),
+404 => wire__crate__api__generated__objects__Marmot_subscribe_attachment_transfers_impl(port, ptr, rust_vec_len, data_len),
+405 => wire__crate__api__generated__objects__Marmot_subscribe_blocked_users_impl(port, ptr, rust_vec_len, data_len),
+406 => wire__crate__api__generated__objects__Marmot_subscribe_chat_list_impl(port, ptr, rust_vec_len, data_len),
+407 => wire__crate__api__generated__objects__Marmot_subscribe_chats_impl(port, ptr, rust_vec_len, data_len),
+408 => wire__crate__api__generated__objects__Marmot_subscribe_events_impl(port, ptr, rust_vec_len, data_len),
+409 => wire__crate__api__generated__objects__Marmot_subscribe_group_state_impl(port, ptr, rust_vec_len, data_len),
+410 => wire__crate__api__generated__objects__Marmot_subscribe_messages_impl(port, ptr, rust_vec_len, data_len),
+411 => wire__crate__api__generated__objects__Marmot_subscribe_notifications_impl(port, ptr, rust_vec_len, data_len),
+412 => wire__crate__api__generated__objects__Marmot_subscribe_onboarding_impl(port, ptr, rust_vec_len, data_len),
+413 => wire__crate__api__generated__objects__Marmot_subscribe_relay_liveness_impl(port, ptr, rust_vec_len, data_len),
+414 => wire__crate__api__generated__objects__Marmot_subscribe_timeline_messages_impl(port, ptr, rust_vec_len, data_len),
+415 => wire__crate__api__generated__objects__Marmot_sweep_expired_retention_impl(port, ptr, rust_vec_len, data_len),
+416 => wire__crate__api__generated__objects__Marmot_sync_emoji_sets_impl(port, ptr, rust_vec_len, data_len),
+417 => wire__crate__api__generated__objects__Marmot_sync_sticker_packs_impl(port, ptr, rust_vec_len, data_len),
+418 => wire__crate__api__generated__objects__Marmot_telemetry_install_id_impl(port, ptr, rust_vec_len, data_len),
+419 => wire__crate__api__generated__objects__Marmot_timeline_messages_impl(port, ptr, rust_vec_len, data_len),
+420 => wire__crate__api__generated__objects__Marmot_turn_off_backups_impl(port, ptr, rust_vec_len, data_len),
+421 => wire__crate__api__generated__objects__Marmot_unblock_user_impl(port, ptr, rust_vec_len, data_len),
+422 => wire__crate__api__generated__objects__Marmot_unfollow_user_impl(port, ptr, rust_vec_len, data_len),
+423 => wire__crate__api__generated__objects__Marmot_uninstall_emoji_set_impl(port, ptr, rust_vec_len, data_len),
+424 => wire__crate__api__generated__objects__Marmot_uninstall_sticker_pack_impl(port, ptr, rust_vec_len, data_len),
+425 => wire__crate__api__generated__objects__Marmot_unreact_from_message_impl(port, ptr, rust_vec_len, data_len),
+426 => wire__crate__api__generated__objects__Marmot_unreact_from_message_matching_impl(port, ptr, rust_vec_len, data_len),
+427 => wire__crate__api__generated__objects__Marmot_unrecognized_sign_ins_impl(port, ptr, rust_vec_len, data_len),
+428 => wire__crate__api__generated__objects__Marmot_update_app_component_impl(port, ptr, rust_vec_len, data_len),
+429 => wire__crate__api__generated__objects__Marmot_update_group_avatar_url_impl(port, ptr, rust_vec_len, data_len),
+430 => wire__crate__api__generated__objects__Marmot_update_group_image_impl(port, ptr, rust_vec_len, data_len),
+431 => wire__crate__api__generated__objects__Marmot_update_group_profile_impl(port, ptr, rust_vec_len, data_len),
+432 => wire__crate__api__generated__objects__Marmot_update_linked_device_settings_impl(port, ptr, rust_vec_len, data_len),
+433 => wire__crate__api__generated__objects__Marmot_update_message_retention_impl(port, ptr, rust_vec_len, data_len),
+434 => wire__crate__api__generated__objects__Marmot_upload_media_impl(port, ptr, rust_vec_len, data_len),
+435 => wire__crate__api__generated__objects__Marmot_upload_media_files_impl(port, ptr, rust_vec_len, data_len),
+436 => wire__crate__api__generated__objects__Marmot_upload_media_files_with_client_token_impl(port, ptr, rust_vec_len, data_len),
+437 => wire__crate__api__generated__objects__Marmot_upload_media_with_client_token_impl(port, ptr, rust_vec_len, data_len),
+438 => wire__crate__api__generated__objects__Marmot_upload_message_draft_attachments_impl(port, ptr, rust_vec_len, data_len),
+439 => wire__crate__api__generated__objects__Marmot_upload_prepared_group_image_impl(port, ptr, rust_vec_len, data_len),
+440 => wire__crate__api__generated__objects__Marmot_upload_profile_image_impl(port, ptr, rust_vec_len, data_len),
+441 => wire__crate__api__generated__objects__Marmot_upsert_push_registration_impl(port, ptr, rust_vec_len, data_len),
+442 => wire__crate__api__generated__objects__Marmot_usage_diagnostics_settings_impl(port, ptr, rust_vec_len, data_len),
+443 => wire__crate__api__generated__objects__Marmot_usage_diagnostics_status_impl(port, ptr, rust_vec_len, data_len),
+444 => wire__crate__api__generated__objects__Marmot_user_emoji_list_impl(port, ptr, rust_vec_len, data_len),
+445 => wire__crate__api__generated__objects__Marmot_user_profile_impl(port, ptr, rust_vec_len, data_len),
+446 => wire__crate__api__generated__objects__Marmot_user_profile_website_impl(port, ptr, rust_vec_len, data_len),
+447 => wire__crate__api__generated__objects__Marmot_user_relay_lists_impl(port, ptr, rust_vec_len, data_len),
+448 => wire__crate__api__generated__objects__Marmot_watch_backup_restore_impl(port, ptr, rust_vec_len, data_len),
+449 => wire__crate__api__generated__objects__Marmot_withdraw_poll_vote_impl(port, ptr, rust_vec_len, data_len),
+450 => wire__crate__api__generated__objects__MediaFileTransferControlFfi_cancel_impl(port, ptr, rust_vec_len, data_len),
+451 => wire__crate__api__generated__objects__MediaFileTransferControlFfi_is_cancelled_impl(port, ptr, rust_vec_len, data_len),
+453 => wire__crate__api__generated__objects__MediaFileTransferControlFfi_processed_bytes_impl(port, ptr, rust_vec_len, data_len),
+454 => wire__crate__api__generated__objects__MessageDraftRevisionFfi_includes_chat_list_version_impl(port, ptr, rust_vec_len, data_len),
+456 => wire__crate__api__generated__objects__MessagesSubscription_next_impl(port, ptr, rust_vec_len, data_len),
+457 => wire__crate__api__generated__objects__MessagesSubscription_snapshot_impl(port, ptr, rust_vec_len, data_len),
+458 => wire__crate__api__generated__objects__Nip46SessionFfi_approve_permissions_impl(port, ptr, rust_vec_len, data_len),
+459 => wire__crate__api__generated__objects__Nip46SessionFfi_cancel_impl(port, ptr, rust_vec_len, data_len),
+460 => wire__crate__api__generated__objects__Nip46SessionFfi_cancel_request_impl(port, ptr, rust_vec_len, data_len),
+461 => wire__crate__api__generated__objects__Nip46SessionFfi_complete_auth_impl(port, ptr, rust_vec_len, data_len),
+462 => wire__crate__api__generated__objects__Nip46SessionFfi_connect_impl(port, ptr, rust_vec_len, data_len),
+463 => wire__crate__api__generated__objects__Nip46SessionFfi_disconnect_impl(port, ptr, rust_vec_len, data_len),
+464 => wire__crate__api__generated__objects__Nip46SessionFfi_export_impl(port, ptr, rust_vec_len, data_len),
+465 => wire__crate__api__generated__objects__Nip46SessionFfi_logout_impl(port, ptr, rust_vec_len, data_len),
+466 => wire__crate__api__generated__objects__Nip46SessionFfi_pairing_offer_impl(port, ptr, rust_vec_len, data_len),
+467 => wire__crate__api__generated__objects__Nip46SessionFfi_permissions_impl(port, ptr, rust_vec_len, data_len),
+468 => wire__crate__api__generated__objects__Nip46SessionFfi_ping_impl(port, ptr, rust_vec_len, data_len),
+469 => wire__crate__api__generated__objects__Nip46SessionFfi_review_permissions_impl(port, ptr, rust_vec_len, data_len),
+470 => wire__crate__api__generated__objects__Nip46SessionFfi_state_json_impl(port, ptr, rust_vec_len, data_len),
+471 => wire__crate__api__generated__objects__Nip46SessionFfi_status_impl(port, ptr, rust_vec_len, data_len),
+472 => wire__crate__api__generated__objects__Nip46SessionFfi_uri_impl(port, ptr, rust_vec_len, data_len),
+474 => wire__crate__api__generated__objects__NotificationsSubscription_next_impl(port, ptr, rust_vec_len, data_len),
+476 => wire__crate__api__generated__objects__OnboardingSubscription_next_impl(port, ptr, rust_vec_len, data_len),
+477 => wire__crate__api__generated__objects__OnboardingSubscription_snapshot_impl(port, ptr, rust_vec_len, data_len),
+479 => wire__crate__api__generated__objects__PresentedChatListSubscription_next_impl(port, ptr, rust_vec_len, data_len),
+480 => wire__crate__api__generated__objects__PresentedChatListSubscription_snapshot_impl(port, ptr, rust_vec_len, data_len),
+482 => wire__crate__api__generated__objects__RelayLivenessSubscription_next_impl(port, ptr, rust_vec_len, data_len),
+483 => wire__crate__api__generated__objects__RelayLivenessSubscription_snapshot_impl(port, ptr, rust_vec_len, data_len),
+485 => wire__crate__api__generated__objects__TimelineMessagesSubscription_next_impl(port, ptr, rust_vec_len, data_len),
+486 => wire__crate__api__generated__objects__TimelineMessagesSubscription_next_update_impl(port, ptr, rust_vec_len, data_len),
+487 => wire__crate__api__generated__objects__TimelineMessagesSubscription_paginate_backwards_impl(port, ptr, rust_vec_len, data_len),
+488 => wire__crate__api__generated__objects__TimelineMessagesSubscription_paginate_forwards_impl(port, ptr, rust_vec_len, data_len),
+489 => wire__crate__api__generated__objects__TimelineMessagesSubscription_snapshot_impl(port, ptr, rust_vec_len, data_len),
+491 => wire__crate__api__generated__objects__UserSearchSubscription_next_update_impl(port, ptr, rust_vec_len, data_len),
+495 => wire__crate__api__init_app_impl(port, ptr, rust_vec_len, data_len),
+498 => wire__crate__api__generated__constructors__marmot_new_impl(port, ptr, rust_vec_len, data_len),
+499 => wire__crate__api__generated__constructors__marmot_new_with_client_name_impl(port, ptr, rust_vec_len, data_len),
+500 => wire__crate__api__generated__constructors__marmot_new_with_configuration_impl(port, ptr, rust_vec_len, data_len),
+501 => wire__crate__api__generated__constructors__marmot_new_with_cursor_persistence_impl(port, ptr, rust_vec_len, data_len),
+502 => wire__crate__api__generated__constructors__marmot_new_with_experimental_device_groups_impl(port, ptr, rust_vec_len, data_len),
+503 => wire__crate__api__generated__constructors__marmot_new_with_options_impl(port, ptr, rust_vec_len, data_len),
+504 => wire__crate__api__generated__constructors__marmot_new_with_secret_store_impl(port, ptr, rust_vec_len, data_len),
                         _ => unreachable!(),
                     }
 }
@@ -45834,74 +46400,74 @@ fn pde_ffi_dispatcher_sync_impl(
             rust_vec_len,
             data_len,
         ),
-        449 => wire__crate__api__generated__objects__MediaFileTransferControlFfi_new_impl(
+        452 => wire__crate__api__generated__objects__MediaFileTransferControlFfi_new_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        452 => wire__crate__api__generated__objects__MessagesSubscription_cancel_impl(
+        455 => wire__crate__api__generated__objects__MessagesSubscription_cancel_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        470 => wire__crate__api__generated__objects__NotificationsSubscription_cancel_impl(
+        473 => wire__crate__api__generated__objects__NotificationsSubscription_cancel_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        472 => wire__crate__api__generated__objects__OnboardingSubscription_cancel_impl(
+        475 => wire__crate__api__generated__objects__OnboardingSubscription_cancel_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        475 => wire__crate__api__generated__objects__PresentedChatListSubscription_cancel_impl(
+        478 => wire__crate__api__generated__objects__PresentedChatListSubscription_cancel_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        478 => wire__crate__api__generated__objects__RelayLivenessSubscription_cancel_impl(
+        481 => wire__crate__api__generated__objects__RelayLivenessSubscription_cancel_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        481 => wire__crate__api__generated__objects__TimelineMessagesSubscription_cancel_impl(
+        484 => wire__crate__api__generated__objects__TimelineMessagesSubscription_cancel_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        487 => wire__crate__api__generated__objects__UserSearchSubscription_cancel_impl(
+        490 => wire__crate__api__generated__objects__UserSearchSubscription_cancel_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        489 => wire__crate__api__android__android_context_ready_impl(ptr, rust_vec_len, data_len),
-        490 => wire__crate__api__callbacks__dart_external_account_signer_new_impl(
+        492 => wire__crate__api__android__android_context_ready_impl(ptr, rust_vec_len, data_len),
+        493 => wire__crate__api__callbacks__dart_external_account_signer_new_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        491 => wire__crate__api__callbacks__dart_secret_store_new_impl(ptr, rust_vec_len, data_len),
-        493 => wire__crate__api__generated__functions__marmot_deployment_neutral_impl(
+        494 => wire__crate__api__callbacks__dart_secret_store_new_impl(ptr, rust_vec_len, data_len),
+        496 => wire__crate__api__generated__functions__marmot_deployment_neutral_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        494 => wire__crate__api__generated__functions__marmot_deployment_white_noise_impl(
+        497 => wire__crate__api__generated__functions__marmot_deployment_white_noise_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        502 => wire__crate__api__generated__functions__max_file_media_ciphertext_bytes_impl(
+        505 => wire__crate__api__generated__functions__max_file_media_ciphertext_bytes_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        503 => wire__crate__api__generated__functions__parse_media_imeta_tag_impl(
+        506 => wire__crate__api__generated__functions__parse_media_imeta_tag_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        504 => wire__crate__api__generated__functions__verify_public_nostr_event_json_impl(
+        507 => wire__crate__api__generated__functions__verify_public_nostr_event_json_impl(
             ptr,
             rust_vec_len,
             data_len,
@@ -47461,6 +48027,325 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::generated::types::AppGroupRec
 {
     fn into_into_dart(self) -> crate::api::generated::types::AppGroupRecordFfi {
         self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart
+    for FrbWrapper<crate::api::generated::types::AppInvitePlanBatchFfi>
+{
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.members.into_into_dart().into_dart(),
+            self.0.tree_mode.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<crate::api::generated::types::AppInvitePlanBatchFfi>
+{
+}
+impl
+    flutter_rust_bridge::IntoIntoDart<
+        FrbWrapper<crate::api::generated::types::AppInvitePlanBatchFfi>,
+    > for crate::api::generated::types::AppInvitePlanBatchFfi
+{
+    fn into_into_dart(self) -> FrbWrapper<crate::api::generated::types::AppInvitePlanBatchFfi> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::generated::types::AppInvitePlanFfi {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.plan_id.into_into_dart().into_dart(),
+            self.group_id_hex.into_into_dart().into_dart(),
+            self.source.into_into_dart().into_dart(),
+            self.status.into_into_dart().into_dart(),
+            self.held_reason.into_into_dart().into_dart(),
+            self.created_at_ms.into_into_dart().into_dart(),
+            self.updated_at_ms.into_into_dart().into_dart(),
+            self.next_attempt_at_ms.into_into_dart().into_dart(),
+            self.retry_attempts.into_into_dart().into_dart(),
+            self.directory_incomplete_attempts
+                .into_into_dart()
+                .into_dart(),
+            self.next_batch_seq.into_into_dart().into_dart(),
+            self.in_flight.into_into_dart().into_dart(),
+            self.pending_batches.into_into_dart().into_dart(),
+            self.terminal_failure_kind.into_into_dart().into_dart(),
+            self.members.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::generated::types::AppInvitePlanFfi
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::generated::types::AppInvitePlanFfi>
+    for crate::api::generated::types::AppInvitePlanFfi
+{
+    fn into_into_dart(self) -> crate::api::generated::types::AppInvitePlanFfi {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart
+    for FrbWrapper<crate::api::generated::types::AppInvitePlanHoldReasonFfi>
+{
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self.0 {
+            crate::api::generated::types::AppInvitePlanHoldReasonFfi::GroupCommitUndelivered => {
+                0.into_dart()
+            }
+            crate::api::generated::types::AppInvitePlanHoldReasonFfi::GroupCatchingUp => {
+                1.into_dart()
+            }
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<crate::api::generated::types::AppInvitePlanHoldReasonFfi>
+{
+}
+impl
+    flutter_rust_bridge::IntoIntoDart<
+        FrbWrapper<crate::api::generated::types::AppInvitePlanHoldReasonFfi>,
+    > for crate::api::generated::types::AppInvitePlanHoldReasonFfi
+{
+    fn into_into_dart(
+        self,
+    ) -> FrbWrapper<crate::api::generated::types::AppInvitePlanHoldReasonFfi> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart
+    for FrbWrapper<crate::api::generated::types::AppInvitePlanInFlightFfi>
+{
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.batch_seq.into_into_dart().into_dart(),
+            self.0.state.into_into_dart().into_dart(),
+            self.0.tree_mode.into_into_dart().into_dart(),
+            self.0.commit_id_hex.into_into_dart().into_dart(),
+            self.0.members.into_into_dart().into_dart(),
+            self.0.initial_admins.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<crate::api::generated::types::AppInvitePlanInFlightFfi>
+{
+}
+impl
+    flutter_rust_bridge::IntoIntoDart<
+        FrbWrapper<crate::api::generated::types::AppInvitePlanInFlightFfi>,
+    > for crate::api::generated::types::AppInvitePlanInFlightFfi
+{
+    fn into_into_dart(self) -> FrbWrapper<crate::api::generated::types::AppInvitePlanInFlightFfi> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart
+    for FrbWrapper<crate::api::generated::types::AppInvitePlanInFlightStateFfi>
+{
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self.0 {
+            crate::api::generated::types::AppInvitePlanInFlightStateFfi::Staging => 0.into_dart(),
+            crate::api::generated::types::AppInvitePlanInFlightStateFfi::Publishing => {
+                1.into_dart()
+            }
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<crate::api::generated::types::AppInvitePlanInFlightStateFfi>
+{
+}
+impl
+    flutter_rust_bridge::IntoIntoDart<
+        FrbWrapper<crate::api::generated::types::AppInvitePlanInFlightStateFfi>,
+    > for crate::api::generated::types::AppInvitePlanInFlightStateFfi
+{
+    fn into_into_dart(
+        self,
+    ) -> FrbWrapper<crate::api::generated::types::AppInvitePlanInFlightStateFfi> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::generated::types::AppInvitePlanMemberFailureFfi {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {crate::api::generated::types::AppInvitePlanMemberFailureFfi::MissingKeyPackage => { [0.into_dart()].into_dart() }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::ObsoleteKeyPackage => { [1.into_dart()].into_dart() }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::InvalidKeyPackage => { [2.into_dart()].into_dart() }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::IncompatibleKeyPackage => { [3.into_dart()].into_dart() }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::MissingInboxRoute => { [4.into_dart()].into_dart() }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::DirectoryLookupIncomplete => { [5.into_dart()].into_dart() }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::EventTooLarge{artifact,size_class} => { [6.into_dart(),
+artifact.into_into_dart().into_dart(),
+size_class.into_into_dart().into_dart()].into_dart() }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::NotGroupAdmin => { [7.into_dart()].into_dart() }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::GroupTerminal => { [8.into_dart()].into_dart() }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::GroupUnavailable => { [9.into_dart()].into_dart() }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::NoUsableRelay => { [10.into_dart()].into_dart() }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::StageFailed => { [11.into_dart()].into_dart() }
+ _ => { unimplemented!(""); }}
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::generated::types::AppInvitePlanMemberFailureFfi
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::generated::types::AppInvitePlanMemberFailureFfi>
+    for crate::api::generated::types::AppInvitePlanMemberFailureFfi
+{
+    fn into_into_dart(self) -> crate::api::generated::types::AppInvitePlanMemberFailureFfi {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::generated::types::AppInvitePlanMemberFfi {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.position.into_into_dart().into_dart(),
+            self.account_id_hex.into_into_dart().into_dart(),
+            self.initial_admin.into_into_dart().into_dart(),
+            self.tree_mode.into_into_dart().into_dart(),
+            self.status.into_into_dart().into_dart(),
+            self.updated_at_ms.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::generated::types::AppInvitePlanMemberFfi
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::generated::types::AppInvitePlanMemberFfi>
+    for crate::api::generated::types::AppInvitePlanMemberFfi
+{
+    fn into_into_dart(self) -> crate::api::generated::types::AppInvitePlanMemberFfi {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::generated::types::AppInvitePlanMemberStatusFfi {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            crate::api::generated::types::AppInvitePlanMemberStatusFfi::Pending => {
+                [0.into_dart()].into_dart()
+            }
+            crate::api::generated::types::AppInvitePlanMemberStatusFfi::InFlight => {
+                [1.into_dart()].into_dart()
+            }
+            crate::api::generated::types::AppInvitePlanMemberStatusFfi::Confirmed {
+                commit_id_hex,
+            } => [2.into_dart(), commit_id_hex.into_into_dart().into_dart()].into_dart(),
+            crate::api::generated::types::AppInvitePlanMemberStatusFfi::AlreadyMember => {
+                [3.into_dart()].into_dart()
+            }
+            crate::api::generated::types::AppInvitePlanMemberStatusFfi::Failed { failure } => {
+                [4.into_dart(), failure.into_into_dart().into_dart()].into_dart()
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::generated::types::AppInvitePlanMemberStatusFfi
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::generated::types::AppInvitePlanMemberStatusFfi>
+    for crate::api::generated::types::AppInvitePlanMemberStatusFfi
+{
+    fn into_into_dart(self) -> crate::api::generated::types::AppInvitePlanMemberStatusFfi {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart
+    for FrbWrapper<crate::api::generated::types::AppInvitePlanSourceFfi>
+{
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self.0 {
+            crate::api::generated::types::AppInvitePlanSourceFfi::Invite => 0.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<crate::api::generated::types::AppInvitePlanSourceFfi>
+{
+}
+impl
+    flutter_rust_bridge::IntoIntoDart<
+        FrbWrapper<crate::api::generated::types::AppInvitePlanSourceFfi>,
+    > for crate::api::generated::types::AppInvitePlanSourceFfi
+{
+    fn into_into_dart(self) -> FrbWrapper<crate::api::generated::types::AppInvitePlanSourceFfi> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart
+    for FrbWrapper<crate::api::generated::types::AppInvitePlanStatusFfi>
+{
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self.0 {
+            crate::api::generated::types::AppInvitePlanStatusFfi::Active => 0.into_dart(),
+            crate::api::generated::types::AppInvitePlanStatusFfi::Completed => 1.into_dart(),
+            crate::api::generated::types::AppInvitePlanStatusFfi::CompletedWithFailures => {
+                2.into_dart()
+            }
+            crate::api::generated::types::AppInvitePlanStatusFfi::Failed => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<crate::api::generated::types::AppInvitePlanStatusFfi>
+{
+}
+impl
+    flutter_rust_bridge::IntoIntoDart<
+        FrbWrapper<crate::api::generated::types::AppInvitePlanStatusFfi>,
+    > for crate::api::generated::types::AppInvitePlanStatusFfi
+{
+    fn into_into_dart(self) -> FrbWrapper<crate::api::generated::types::AppInvitePlanStatusFfi> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart
+    for FrbWrapper<crate::api::generated::types::AppInviteTreeModeFfi>
+{
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self.0 {
+            crate::api::generated::types::AppInviteTreeModeFfi::Inline => 0.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<crate::api::generated::types::AppInviteTreeModeFfi>
+{
+}
+impl
+    flutter_rust_bridge::IntoIntoDart<
+        FrbWrapper<crate::api::generated::types::AppInviteTreeModeFfi>,
+    > for crate::api::generated::types::AppInviteTreeModeFfi
+{
+    fn into_into_dart(self) -> FrbWrapper<crate::api::generated::types::AppInviteTreeModeFfi> {
+        self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
@@ -53312,6 +54197,29 @@ impl
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart
+    for crate::api::generated::types::InviteMembersWithPlanResultFfi
+{
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.invite.into_into_dart().into_dart(),
+            self.plan.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::generated::types::InviteMembersWithPlanResultFfi
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::generated::types::InviteMembersWithPlanResultFfi>
+    for crate::api::generated::types::InviteMembersWithPlanResultFfi
+{
+    fn into_into_dart(self) -> crate::api::generated::types::InviteMembersWithPlanResultFfi {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart
     for FrbWrapper<crate::api::generated::types::InviteRelayCountsFfi>
 {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
@@ -57703,6 +58611,7 @@ impl flutter_rust_bridge::IntoDart
             self.0.state.into_into_dart().into_dart(),
             self.0.event_json.into_into_dart().into_dart(),
             self.0.fetched_at.into_into_dart().into_dart(),
+            self.0.share_reference.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -61476,6 +62385,211 @@ impl SseEncode for crate::api::generated::types::AppGroupRecordFfi {
     }
 }
 
+impl SseEncode for crate::api::generated::types::AppInvitePlanBatchFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<String>>::sse_encode(self.members, serializer);
+        <crate::api::generated::types::AppInviteTreeModeFfi>::sse_encode(
+            self.tree_mode,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::generated::types::AppInvitePlanFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.plan_id, serializer);
+        <String>::sse_encode(self.group_id_hex, serializer);
+        <crate::api::generated::types::AppInvitePlanSourceFfi>::sse_encode(self.source, serializer);
+        <crate::api::generated::types::AppInvitePlanStatusFfi>::sse_encode(self.status, serializer);
+        <Option<crate::api::generated::types::AppInvitePlanHoldReasonFfi>>::sse_encode(
+            self.held_reason,
+            serializer,
+        );
+        <u64>::sse_encode(self.created_at_ms, serializer);
+        <u64>::sse_encode(self.updated_at_ms, serializer);
+        <u64>::sse_encode(self.next_attempt_at_ms, serializer);
+        <u32>::sse_encode(self.retry_attempts, serializer);
+        <u32>::sse_encode(self.directory_incomplete_attempts, serializer);
+        <u64>::sse_encode(self.next_batch_seq, serializer);
+        <Option<crate::api::generated::types::AppInvitePlanInFlightFfi>>::sse_encode(
+            self.in_flight,
+            serializer,
+        );
+        <Vec<crate::api::generated::types::AppInvitePlanBatchFfi>>::sse_encode(
+            self.pending_batches,
+            serializer,
+        );
+        <Option<String>>::sse_encode(self.terminal_failure_kind, serializer);
+        <Vec<crate::api::generated::types::AppInvitePlanMemberFfi>>::sse_encode(
+            self.members,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::generated::types::AppInvitePlanHoldReasonFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(match self {crate::api::generated::types::AppInvitePlanHoldReasonFfi::GroupCommitUndelivered => { 0 }
+crate::api::generated::types::AppInvitePlanHoldReasonFfi::GroupCatchingUp => { 1 }
+ _ => { unimplemented!(""); }}, serializer);
+    }
+}
+
+impl SseEncode for crate::api::generated::types::AppInvitePlanInFlightFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u64>::sse_encode(self.batch_seq, serializer);
+        <crate::api::generated::types::AppInvitePlanInFlightStateFfi>::sse_encode(
+            self.state, serializer,
+        );
+        <crate::api::generated::types::AppInviteTreeModeFfi>::sse_encode(
+            self.tree_mode,
+            serializer,
+        );
+        <Option<String>>::sse_encode(self.commit_id_hex, serializer);
+        <Vec<String>>::sse_encode(self.members, serializer);
+        <Vec<String>>::sse_encode(self.initial_admins, serializer);
+    }
+}
+
+impl SseEncode for crate::api::generated::types::AppInvitePlanInFlightStateFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::generated::types::AppInvitePlanInFlightStateFfi::Staging => 0,
+                crate::api::generated::types::AppInvitePlanInFlightStateFfi::Publishing => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::generated::types::AppInvitePlanMemberFailureFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        match self {crate::api::generated::types::AppInvitePlanMemberFailureFfi::MissingKeyPackage => { <i32>::sse_encode(0, serializer);  }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::ObsoleteKeyPackage => { <i32>::sse_encode(1, serializer);  }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::InvalidKeyPackage => { <i32>::sse_encode(2, serializer);  }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::IncompatibleKeyPackage => { <i32>::sse_encode(3, serializer);  }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::MissingInboxRoute => { <i32>::sse_encode(4, serializer);  }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::DirectoryLookupIncomplete => { <i32>::sse_encode(5, serializer);  }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::EventTooLarge{artifact,size_class} => { <i32>::sse_encode(6, serializer); <crate::api::generated::types::OversizedArtifactFfi>::sse_encode(artifact, serializer);
+<crate::api::generated::types::EventSizeClassFfi>::sse_encode(size_class, serializer);
+ }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::NotGroupAdmin => { <i32>::sse_encode(7, serializer);  }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::GroupTerminal => { <i32>::sse_encode(8, serializer);  }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::GroupUnavailable => { <i32>::sse_encode(9, serializer);  }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::NoUsableRelay => { <i32>::sse_encode(10, serializer);  }
+crate::api::generated::types::AppInvitePlanMemberFailureFfi::StageFailed => { <i32>::sse_encode(11, serializer);  }
+ _ => { unimplemented!(""); }}
+    }
+}
+
+impl SseEncode for crate::api::generated::types::AppInvitePlanMemberFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u32>::sse_encode(self.position, serializer);
+        <String>::sse_encode(self.account_id_hex, serializer);
+        <bool>::sse_encode(self.initial_admin, serializer);
+        <crate::api::generated::types::AppInviteTreeModeFfi>::sse_encode(
+            self.tree_mode,
+            serializer,
+        );
+        <crate::api::generated::types::AppInvitePlanMemberStatusFfi>::sse_encode(
+            self.status,
+            serializer,
+        );
+        <u64>::sse_encode(self.updated_at_ms, serializer);
+    }
+}
+
+impl SseEncode for crate::api::generated::types::AppInvitePlanMemberStatusFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        match self {
+            crate::api::generated::types::AppInvitePlanMemberStatusFfi::Pending => {
+                <i32>::sse_encode(0, serializer);
+            }
+            crate::api::generated::types::AppInvitePlanMemberStatusFfi::InFlight => {
+                <i32>::sse_encode(1, serializer);
+            }
+            crate::api::generated::types::AppInvitePlanMemberStatusFfi::Confirmed {
+                commit_id_hex,
+            } => {
+                <i32>::sse_encode(2, serializer);
+                <String>::sse_encode(commit_id_hex, serializer);
+            }
+            crate::api::generated::types::AppInvitePlanMemberStatusFfi::AlreadyMember => {
+                <i32>::sse_encode(3, serializer);
+            }
+            crate::api::generated::types::AppInvitePlanMemberStatusFfi::Failed { failure } => {
+                <i32>::sse_encode(4, serializer);
+                <crate::api::generated::types::AppInvitePlanMemberFailureFfi>::sse_encode(
+                    failure, serializer,
+                );
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
+    }
+}
+
+impl SseEncode for crate::api::generated::types::AppInvitePlanSourceFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::generated::types::AppInvitePlanSourceFfi::Invite => 0,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::generated::types::AppInvitePlanStatusFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::generated::types::AppInvitePlanStatusFfi::Active => 0,
+                crate::api::generated::types::AppInvitePlanStatusFfi::Completed => 1,
+                crate::api::generated::types::AppInvitePlanStatusFfi::CompletedWithFailures => 2,
+                crate::api::generated::types::AppInvitePlanStatusFfi::Failed => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::generated::types::AppInviteTreeModeFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::generated::types::AppInviteTreeModeFfi::Inline => 0,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for crate::api::generated::types::AppMessageRecordFfi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -64968,6 +66082,14 @@ impl SseEncode for crate::api::generated::types::InviteMembersResultFfi {
     }
 }
 
+impl SseEncode for crate::api::generated::types::InviteMembersWithPlanResultFfi {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::generated::types::InviteMembersResultFfi>::sse_encode(self.invite, serializer);
+        <Option<crate::api::generated::types::AppInvitePlanFfi>>::sse_encode(self.plan, serializer);
+    }
+}
+
 impl SseEncode for crate::api::generated::types::InviteRelayCountsFfi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -65211,6 +66333,36 @@ impl SseEncode for Vec<crate::api::generated::types::AppGroupRecordFfi> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::generated::types::AppGroupRecordFfi>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::generated::types::AppInvitePlanBatchFfi> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::generated::types::AppInvitePlanBatchFfi>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::generated::types::AppInvitePlanFfi> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::generated::types::AppInvitePlanFfi>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::generated::types::AppInvitePlanMemberFfi> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::generated::types::AppInvitePlanMemberFfi>::sse_encode(item, serializer);
         }
     }
 }
@@ -68798,6 +69950,38 @@ impl SseEncode for Option<crate::api::generated::types::AppGroupRecordFfi> {
     }
 }
 
+impl SseEncode for Option<crate::api::generated::types::AppInvitePlanFfi> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::generated::types::AppInvitePlanFfi>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::generated::types::AppInvitePlanHoldReasonFfi> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::generated::types::AppInvitePlanHoldReasonFfi>::sse_encode(
+                value, serializer,
+            );
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::generated::types::AppInvitePlanInFlightFfi> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::generated::types::AppInvitePlanInFlightFfi>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<crate::api::generated::types::AttachmentAcquisitionModeFfi> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -70052,6 +71236,7 @@ impl SseEncode for crate::api::generated::types::PublicEventPreviewFfi {
         );
         <Option<String>>::sse_encode(self.event_json, serializer);
         <Option<u64>>::sse_encode(self.fetched_at, serializer);
+        <Option<String>>::sse_encode(self.share_reference, serializer);
     }
 }
 

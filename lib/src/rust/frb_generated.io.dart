@@ -884,6 +884,49 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AppGroupRecordFfi dco_decode_app_group_record_ffi(dynamic raw);
 
   @protected
+  AppInvitePlanBatchFfi dco_decode_app_invite_plan_batch_ffi(dynamic raw);
+
+  @protected
+  AppInvitePlanFfi dco_decode_app_invite_plan_ffi(dynamic raw);
+
+  @protected
+  AppInvitePlanHoldReasonFfi dco_decode_app_invite_plan_hold_reason_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AppInvitePlanInFlightFfi dco_decode_app_invite_plan_in_flight_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AppInvitePlanInFlightStateFfi dco_decode_app_invite_plan_in_flight_state_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AppInvitePlanMemberFailureFfi dco_decode_app_invite_plan_member_failure_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AppInvitePlanMemberFfi dco_decode_app_invite_plan_member_ffi(dynamic raw);
+
+  @protected
+  AppInvitePlanMemberStatusFfi dco_decode_app_invite_plan_member_status_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AppInvitePlanSourceFfi dco_decode_app_invite_plan_source_ffi(dynamic raw);
+
+  @protected
+  AppInvitePlanStatusFfi dco_decode_app_invite_plan_status_ffi(dynamic raw);
+
+  @protected
+  AppInviteTreeModeFfi dco_decode_app_invite_tree_mode_ffi(dynamic raw);
+
+  @protected
   AppMessageRecordFfi dco_decode_app_message_record_ffi(dynamic raw);
 
   @protected
@@ -1151,6 +1194,22 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   AppGroupRecordFfi dco_decode_box_autoadd_app_group_record_ffi(dynamic raw);
+
+  @protected
+  AppInvitePlanFfi dco_decode_box_autoadd_app_invite_plan_ffi(dynamic raw);
+
+  @protected
+  AppInvitePlanHoldReasonFfi
+  dco_decode_box_autoadd_app_invite_plan_hold_reason_ffi(dynamic raw);
+
+  @protected
+  AppInvitePlanInFlightFfi dco_decode_box_autoadd_app_invite_plan_in_flight_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  AppInvitePlanMemberFailureFfi
+  dco_decode_box_autoadd_app_invite_plan_member_failure_ffi(dynamic raw);
 
   @protected
   AttachmentAcquisitionModeFfi
@@ -2130,6 +2189,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   InviteMembersResultFfi dco_decode_invite_members_result_ffi(dynamic raw);
 
   @protected
+  InviteMembersWithPlanResultFfi dco_decode_invite_members_with_plan_result_ffi(
+    dynamic raw,
+  );
+
+  @protected
   InviteRelayCountsFfi dco_decode_invite_relay_counts_ffi(dynamic raw);
 
   @protected
@@ -2209,6 +2273,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<AppGroupRecordFfi> dco_decode_list_app_group_record_ffi(dynamic raw);
+
+  @protected
+  List<AppInvitePlanBatchFfi> dco_decode_list_app_invite_plan_batch_ffi(
+    dynamic raw,
+  );
+
+  @protected
+  List<AppInvitePlanFfi> dco_decode_list_app_invite_plan_ffi(dynamic raw);
+
+  @protected
+  List<AppInvitePlanMemberFfi> dco_decode_list_app_invite_plan_member_ffi(
+    dynamic raw,
+  );
 
   @protected
   List<AppMessageRecordFfi> dco_decode_list_app_message_record_ffi(dynamic raw);
@@ -3127,6 +3204,17 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AppGroupRecordFfi? dco_decode_opt_box_autoadd_app_group_record_ffi(
     dynamic raw,
   );
+
+  @protected
+  AppInvitePlanFfi? dco_decode_opt_box_autoadd_app_invite_plan_ffi(dynamic raw);
+
+  @protected
+  AppInvitePlanHoldReasonFfi?
+  dco_decode_opt_box_autoadd_app_invite_plan_hold_reason_ffi(dynamic raw);
+
+  @protected
+  AppInvitePlanInFlightFfi?
+  dco_decode_opt_box_autoadd_app_invite_plan_in_flight_ffi(dynamic raw);
 
   @protected
   AttachmentAcquisitionModeFfi?
@@ -4634,6 +4722,59 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  AppInvitePlanBatchFfi sse_decode_app_invite_plan_batch_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppInvitePlanFfi sse_decode_app_invite_plan_ffi(SseDeserializer deserializer);
+
+  @protected
+  AppInvitePlanHoldReasonFfi sse_decode_app_invite_plan_hold_reason_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppInvitePlanInFlightFfi sse_decode_app_invite_plan_in_flight_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppInvitePlanInFlightStateFfi sse_decode_app_invite_plan_in_flight_state_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppInvitePlanMemberFailureFfi sse_decode_app_invite_plan_member_failure_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppInvitePlanMemberFfi sse_decode_app_invite_plan_member_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppInvitePlanMemberStatusFfi sse_decode_app_invite_plan_member_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppInvitePlanSourceFfi sse_decode_app_invite_plan_source_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppInvitePlanStatusFfi sse_decode_app_invite_plan_status_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppInviteTreeModeFfi sse_decode_app_invite_tree_mode_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   AppMessageRecordFfi sse_decode_app_message_record_ffi(
     SseDeserializer deserializer,
   );
@@ -4963,6 +5104,28 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   AppGroupRecordFfi sse_decode_box_autoadd_app_group_record_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppInvitePlanFfi sse_decode_box_autoadd_app_invite_plan_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppInvitePlanHoldReasonFfi
+  sse_decode_box_autoadd_app_invite_plan_hold_reason_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppInvitePlanInFlightFfi sse_decode_box_autoadd_app_invite_plan_in_flight_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppInvitePlanMemberFailureFfi
+  sse_decode_box_autoadd_app_invite_plan_member_failure_ffi(
     SseDeserializer deserializer,
   );
 
@@ -6206,6 +6369,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  InviteMembersWithPlanResultFfi sse_decode_invite_members_with_plan_result_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   InviteRelayCountsFfi sse_decode_invite_relay_counts_ffi(
     SseDeserializer deserializer,
   );
@@ -6301,6 +6469,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<AppGroupRecordFfi> sse_decode_list_app_group_record_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AppInvitePlanBatchFfi> sse_decode_list_app_invite_plan_batch_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AppInvitePlanFfi> sse_decode_list_app_invite_plan_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AppInvitePlanMemberFfi> sse_decode_list_app_invite_plan_member_ffi(
     SseDeserializer deserializer,
   );
 
@@ -7405,6 +7588,23 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   AppGroupRecordFfi? sse_decode_opt_box_autoadd_app_group_record_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppInvitePlanFfi? sse_decode_opt_box_autoadd_app_invite_plan_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppInvitePlanHoldReasonFfi?
+  sse_decode_opt_box_autoadd_app_invite_plan_hold_reason_ffi(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  AppInvitePlanInFlightFfi?
+  sse_decode_opt_box_autoadd_app_invite_plan_in_flight_ffi(
     SseDeserializer deserializer,
   );
 
@@ -9275,6 +9475,72 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_app_invite_plan_batch_ffi(
+    AppInvitePlanBatchFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_invite_plan_ffi(
+    AppInvitePlanFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_invite_plan_hold_reason_ffi(
+    AppInvitePlanHoldReasonFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_invite_plan_in_flight_ffi(
+    AppInvitePlanInFlightFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_invite_plan_in_flight_state_ffi(
+    AppInvitePlanInFlightStateFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_invite_plan_member_failure_ffi(
+    AppInvitePlanMemberFailureFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_invite_plan_member_ffi(
+    AppInvitePlanMemberFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_invite_plan_member_status_ffi(
+    AppInvitePlanMemberStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_invite_plan_source_ffi(
+    AppInvitePlanSourceFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_invite_plan_status_ffi(
+    AppInvitePlanStatusFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_invite_tree_mode_ffi(
+    AppInviteTreeModeFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_app_message_record_ffi(
     AppMessageRecordFfi self,
     SseSerializer serializer,
@@ -9675,6 +9941,30 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_app_group_record_ffi(
     AppGroupRecordFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_app_invite_plan_ffi(
+    AppInvitePlanFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_app_invite_plan_hold_reason_ffi(
+    AppInvitePlanHoldReasonFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_app_invite_plan_in_flight_ffi(
+    AppInvitePlanInFlightFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_app_invite_plan_member_failure_ffi(
+    AppInvitePlanMemberFailureFfi self,
     SseSerializer serializer,
   );
 
@@ -11152,6 +11442,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_invite_members_with_plan_result_ffi(
+    InviteMembersWithPlanResultFfi self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_invite_relay_counts_ffi(
     InviteRelayCountsFfi self,
     SseSerializer serializer,
@@ -11268,6 +11564,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_app_group_record_ffi(
     List<AppGroupRecordFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_app_invite_plan_batch_ffi(
+    List<AppInvitePlanBatchFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_app_invite_plan_ffi(
+    List<AppInvitePlanFfi> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_app_invite_plan_member_ffi(
+    List<AppInvitePlanMemberFfi> self,
     SseSerializer serializer,
   );
 
@@ -12638,6 +12952,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_app_group_record_ffi(
     AppGroupRecordFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_app_invite_plan_ffi(
+    AppInvitePlanFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_app_invite_plan_hold_reason_ffi(
+    AppInvitePlanHoldReasonFfi? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_app_invite_plan_in_flight_ffi(
+    AppInvitePlanInFlightFfi? self,
     SseSerializer serializer,
   );
 

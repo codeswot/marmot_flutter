@@ -7381,6 +7381,2212 @@ $DisbandRequestFfiCopyWith<$Res>? get disbandRequest {
 }
 
 /// @nodoc
+mixin _$AppInvitePlanBatchFfi {
+
+ List<String> get members; AppInviteTreeModeFfi get treeMode;
+/// Create a copy of AppInvitePlanBatchFfi
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AppInvitePlanBatchFfiCopyWith<AppInvitePlanBatchFfi> get copyWith => _$AppInvitePlanBatchFfiCopyWithImpl<AppInvitePlanBatchFfi>(this as AppInvitePlanBatchFfi, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanBatchFfi&&const DeepCollectionEquality().equals(other.members, members)&&(identical(other.treeMode, treeMode) || other.treeMode == treeMode));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(members),treeMode);
+
+@override
+String toString() {
+  return 'AppInvitePlanBatchFfi(members: $members, treeMode: $treeMode)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AppInvitePlanBatchFfiCopyWith<$Res>  {
+  factory $AppInvitePlanBatchFfiCopyWith(AppInvitePlanBatchFfi value, $Res Function(AppInvitePlanBatchFfi) _then) = _$AppInvitePlanBatchFfiCopyWithImpl;
+@useResult
+$Res call({
+ List<String> members, AppInviteTreeModeFfi treeMode
+});
+
+
+
+
+}
+/// @nodoc
+class _$AppInvitePlanBatchFfiCopyWithImpl<$Res>
+    implements $AppInvitePlanBatchFfiCopyWith<$Res> {
+  _$AppInvitePlanBatchFfiCopyWithImpl(this._self, this._then);
+
+  final AppInvitePlanBatchFfi _self;
+  final $Res Function(AppInvitePlanBatchFfi) _then;
+
+/// Create a copy of AppInvitePlanBatchFfi
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? members = null,Object? treeMode = null,}) {
+  return _then(_self.copyWith(
+members: null == members ? _self.members : members // ignore: cast_nullable_to_non_nullable
+as List<String>,treeMode: null == treeMode ? _self.treeMode : treeMode // ignore: cast_nullable_to_non_nullable
+as AppInviteTreeModeFfi,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [AppInvitePlanBatchFfi].
+extension AppInvitePlanBatchFfiPatterns on AppInvitePlanBatchFfi {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AppInvitePlanBatchFfi value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanBatchFfi() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AppInvitePlanBatchFfi value)  $default,){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanBatchFfi():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AppInvitePlanBatchFfi value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanBatchFfi() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<String> members,  AppInviteTreeModeFfi treeMode)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AppInvitePlanBatchFfi() when $default != null:
+return $default(_that.members,_that.treeMode);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<String> members,  AppInviteTreeModeFfi treeMode)  $default,) {final _that = this;
+switch (_that) {
+case _AppInvitePlanBatchFfi():
+return $default(_that.members,_that.treeMode);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<String> members,  AppInviteTreeModeFfi treeMode)?  $default,) {final _that = this;
+switch (_that) {
+case _AppInvitePlanBatchFfi() when $default != null:
+return $default(_that.members,_that.treeMode);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _AppInvitePlanBatchFfi implements AppInvitePlanBatchFfi {
+  const _AppInvitePlanBatchFfi({required final  List<String> members, required this.treeMode}): _members = members;
+  
+
+ final  List<String> _members;
+@override List<String> get members {
+  if (_members is EqualUnmodifiableListView) return _members;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_members);
+}
+
+@override final  AppInviteTreeModeFfi treeMode;
+
+/// Create a copy of AppInvitePlanBatchFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AppInvitePlanBatchFfiCopyWith<_AppInvitePlanBatchFfi> get copyWith => __$AppInvitePlanBatchFfiCopyWithImpl<_AppInvitePlanBatchFfi>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppInvitePlanBatchFfi&&const DeepCollectionEquality().equals(other._members, _members)&&(identical(other.treeMode, treeMode) || other.treeMode == treeMode));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_members),treeMode);
+
+@override
+String toString() {
+  return 'AppInvitePlanBatchFfi(members: $members, treeMode: $treeMode)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AppInvitePlanBatchFfiCopyWith<$Res> implements $AppInvitePlanBatchFfiCopyWith<$Res> {
+  factory _$AppInvitePlanBatchFfiCopyWith(_AppInvitePlanBatchFfi value, $Res Function(_AppInvitePlanBatchFfi) _then) = __$AppInvitePlanBatchFfiCopyWithImpl;
+@override @useResult
+$Res call({
+ List<String> members, AppInviteTreeModeFfi treeMode
+});
+
+
+
+
+}
+/// @nodoc
+class __$AppInvitePlanBatchFfiCopyWithImpl<$Res>
+    implements _$AppInvitePlanBatchFfiCopyWith<$Res> {
+  __$AppInvitePlanBatchFfiCopyWithImpl(this._self, this._then);
+
+  final _AppInvitePlanBatchFfi _self;
+  final $Res Function(_AppInvitePlanBatchFfi) _then;
+
+/// Create a copy of AppInvitePlanBatchFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? members = null,Object? treeMode = null,}) {
+  return _then(_AppInvitePlanBatchFfi(
+members: null == members ? _self._members : members // ignore: cast_nullable_to_non_nullable
+as List<String>,treeMode: null == treeMode ? _self.treeMode : treeMode // ignore: cast_nullable_to_non_nullable
+as AppInviteTreeModeFfi,
+  ));
+}
+
+
+}
+
+/// @nodoc
+mixin _$AppInvitePlanFfi {
+
+ String get planId; String get groupIdHex; AppInvitePlanSourceFfi get source; AppInvitePlanStatusFfi get status; AppInvitePlanHoldReasonFfi? get heldReason; int get createdAtMs; int get updatedAtMs; int get nextAttemptAtMs; int get retryAttempts; int get directoryIncompleteAttempts; int get nextBatchSeq; AppInvitePlanInFlightFfi? get inFlight; List<AppInvitePlanBatchFfi> get pendingBatches; String? get terminalFailureKind; List<AppInvitePlanMemberFfi> get members;
+/// Create a copy of AppInvitePlanFfi
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AppInvitePlanFfiCopyWith<AppInvitePlanFfi> get copyWith => _$AppInvitePlanFfiCopyWithImpl<AppInvitePlanFfi>(this as AppInvitePlanFfi, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanFfi&&(identical(other.planId, planId) || other.planId == planId)&&(identical(other.groupIdHex, groupIdHex) || other.groupIdHex == groupIdHex)&&(identical(other.source, source) || other.source == source)&&(identical(other.status, status) || other.status == status)&&(identical(other.heldReason, heldReason) || other.heldReason == heldReason)&&(identical(other.createdAtMs, createdAtMs) || other.createdAtMs == createdAtMs)&&(identical(other.updatedAtMs, updatedAtMs) || other.updatedAtMs == updatedAtMs)&&(identical(other.nextAttemptAtMs, nextAttemptAtMs) || other.nextAttemptAtMs == nextAttemptAtMs)&&(identical(other.retryAttempts, retryAttempts) || other.retryAttempts == retryAttempts)&&(identical(other.directoryIncompleteAttempts, directoryIncompleteAttempts) || other.directoryIncompleteAttempts == directoryIncompleteAttempts)&&(identical(other.nextBatchSeq, nextBatchSeq) || other.nextBatchSeq == nextBatchSeq)&&(identical(other.inFlight, inFlight) || other.inFlight == inFlight)&&const DeepCollectionEquality().equals(other.pendingBatches, pendingBatches)&&(identical(other.terminalFailureKind, terminalFailureKind) || other.terminalFailureKind == terminalFailureKind)&&const DeepCollectionEquality().equals(other.members, members));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,planId,groupIdHex,source,status,heldReason,createdAtMs,updatedAtMs,nextAttemptAtMs,retryAttempts,directoryIncompleteAttempts,nextBatchSeq,inFlight,const DeepCollectionEquality().hash(pendingBatches),terminalFailureKind,const DeepCollectionEquality().hash(members));
+
+@override
+String toString() {
+  return 'AppInvitePlanFfi(planId: $planId, groupIdHex: $groupIdHex, source: $source, status: $status, heldReason: $heldReason, createdAtMs: $createdAtMs, updatedAtMs: $updatedAtMs, nextAttemptAtMs: $nextAttemptAtMs, retryAttempts: $retryAttempts, directoryIncompleteAttempts: $directoryIncompleteAttempts, nextBatchSeq: $nextBatchSeq, inFlight: $inFlight, pendingBatches: $pendingBatches, terminalFailureKind: $terminalFailureKind, members: $members)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AppInvitePlanFfiCopyWith<$Res>  {
+  factory $AppInvitePlanFfiCopyWith(AppInvitePlanFfi value, $Res Function(AppInvitePlanFfi) _then) = _$AppInvitePlanFfiCopyWithImpl;
+@useResult
+$Res call({
+ String planId, String groupIdHex, AppInvitePlanSourceFfi source, AppInvitePlanStatusFfi status, AppInvitePlanHoldReasonFfi? heldReason, int createdAtMs, int updatedAtMs, int nextAttemptAtMs, int retryAttempts, int directoryIncompleteAttempts, int nextBatchSeq, AppInvitePlanInFlightFfi? inFlight, List<AppInvitePlanBatchFfi> pendingBatches, String? terminalFailureKind, List<AppInvitePlanMemberFfi> members
+});
+
+
+$AppInvitePlanInFlightFfiCopyWith<$Res>? get inFlight;
+
+}
+/// @nodoc
+class _$AppInvitePlanFfiCopyWithImpl<$Res>
+    implements $AppInvitePlanFfiCopyWith<$Res> {
+  _$AppInvitePlanFfiCopyWithImpl(this._self, this._then);
+
+  final AppInvitePlanFfi _self;
+  final $Res Function(AppInvitePlanFfi) _then;
+
+/// Create a copy of AppInvitePlanFfi
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? planId = null,Object? groupIdHex = null,Object? source = null,Object? status = null,Object? heldReason = freezed,Object? createdAtMs = null,Object? updatedAtMs = null,Object? nextAttemptAtMs = null,Object? retryAttempts = null,Object? directoryIncompleteAttempts = null,Object? nextBatchSeq = null,Object? inFlight = freezed,Object? pendingBatches = null,Object? terminalFailureKind = freezed,Object? members = null,}) {
+  return _then(_self.copyWith(
+planId: null == planId ? _self.planId : planId // ignore: cast_nullable_to_non_nullable
+as String,groupIdHex: null == groupIdHex ? _self.groupIdHex : groupIdHex // ignore: cast_nullable_to_non_nullable
+as String,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanSourceFfi,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanStatusFfi,heldReason: freezed == heldReason ? _self.heldReason : heldReason // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanHoldReasonFfi?,createdAtMs: null == createdAtMs ? _self.createdAtMs : createdAtMs // ignore: cast_nullable_to_non_nullable
+as int,updatedAtMs: null == updatedAtMs ? _self.updatedAtMs : updatedAtMs // ignore: cast_nullable_to_non_nullable
+as int,nextAttemptAtMs: null == nextAttemptAtMs ? _self.nextAttemptAtMs : nextAttemptAtMs // ignore: cast_nullable_to_non_nullable
+as int,retryAttempts: null == retryAttempts ? _self.retryAttempts : retryAttempts // ignore: cast_nullable_to_non_nullable
+as int,directoryIncompleteAttempts: null == directoryIncompleteAttempts ? _self.directoryIncompleteAttempts : directoryIncompleteAttempts // ignore: cast_nullable_to_non_nullable
+as int,nextBatchSeq: null == nextBatchSeq ? _self.nextBatchSeq : nextBatchSeq // ignore: cast_nullable_to_non_nullable
+as int,inFlight: freezed == inFlight ? _self.inFlight : inFlight // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanInFlightFfi?,pendingBatches: null == pendingBatches ? _self.pendingBatches : pendingBatches // ignore: cast_nullable_to_non_nullable
+as List<AppInvitePlanBatchFfi>,terminalFailureKind: freezed == terminalFailureKind ? _self.terminalFailureKind : terminalFailureKind // ignore: cast_nullable_to_non_nullable
+as String?,members: null == members ? _self.members : members // ignore: cast_nullable_to_non_nullable
+as List<AppInvitePlanMemberFfi>,
+  ));
+}
+/// Create a copy of AppInvitePlanFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppInvitePlanInFlightFfiCopyWith<$Res>? get inFlight {
+    if (_self.inFlight == null) {
+    return null;
+  }
+
+  return $AppInvitePlanInFlightFfiCopyWith<$Res>(_self.inFlight!, (value) {
+    return _then(_self.copyWith(inFlight: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [AppInvitePlanFfi].
+extension AppInvitePlanFfiPatterns on AppInvitePlanFfi {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AppInvitePlanFfi value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanFfi() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AppInvitePlanFfi value)  $default,){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanFfi():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AppInvitePlanFfi value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanFfi() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String planId,  String groupIdHex,  AppInvitePlanSourceFfi source,  AppInvitePlanStatusFfi status,  AppInvitePlanHoldReasonFfi? heldReason,  int createdAtMs,  int updatedAtMs,  int nextAttemptAtMs,  int retryAttempts,  int directoryIncompleteAttempts,  int nextBatchSeq,  AppInvitePlanInFlightFfi? inFlight,  List<AppInvitePlanBatchFfi> pendingBatches,  String? terminalFailureKind,  List<AppInvitePlanMemberFfi> members)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AppInvitePlanFfi() when $default != null:
+return $default(_that.planId,_that.groupIdHex,_that.source,_that.status,_that.heldReason,_that.createdAtMs,_that.updatedAtMs,_that.nextAttemptAtMs,_that.retryAttempts,_that.directoryIncompleteAttempts,_that.nextBatchSeq,_that.inFlight,_that.pendingBatches,_that.terminalFailureKind,_that.members);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String planId,  String groupIdHex,  AppInvitePlanSourceFfi source,  AppInvitePlanStatusFfi status,  AppInvitePlanHoldReasonFfi? heldReason,  int createdAtMs,  int updatedAtMs,  int nextAttemptAtMs,  int retryAttempts,  int directoryIncompleteAttempts,  int nextBatchSeq,  AppInvitePlanInFlightFfi? inFlight,  List<AppInvitePlanBatchFfi> pendingBatches,  String? terminalFailureKind,  List<AppInvitePlanMemberFfi> members)  $default,) {final _that = this;
+switch (_that) {
+case _AppInvitePlanFfi():
+return $default(_that.planId,_that.groupIdHex,_that.source,_that.status,_that.heldReason,_that.createdAtMs,_that.updatedAtMs,_that.nextAttemptAtMs,_that.retryAttempts,_that.directoryIncompleteAttempts,_that.nextBatchSeq,_that.inFlight,_that.pendingBatches,_that.terminalFailureKind,_that.members);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String planId,  String groupIdHex,  AppInvitePlanSourceFfi source,  AppInvitePlanStatusFfi status,  AppInvitePlanHoldReasonFfi? heldReason,  int createdAtMs,  int updatedAtMs,  int nextAttemptAtMs,  int retryAttempts,  int directoryIncompleteAttempts,  int nextBatchSeq,  AppInvitePlanInFlightFfi? inFlight,  List<AppInvitePlanBatchFfi> pendingBatches,  String? terminalFailureKind,  List<AppInvitePlanMemberFfi> members)?  $default,) {final _that = this;
+switch (_that) {
+case _AppInvitePlanFfi() when $default != null:
+return $default(_that.planId,_that.groupIdHex,_that.source,_that.status,_that.heldReason,_that.createdAtMs,_that.updatedAtMs,_that.nextAttemptAtMs,_that.retryAttempts,_that.directoryIncompleteAttempts,_that.nextBatchSeq,_that.inFlight,_that.pendingBatches,_that.terminalFailureKind,_that.members);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _AppInvitePlanFfi implements AppInvitePlanFfi {
+  const _AppInvitePlanFfi({required this.planId, required this.groupIdHex, required this.source, required this.status, this.heldReason, required this.createdAtMs, required this.updatedAtMs, required this.nextAttemptAtMs, required this.retryAttempts, required this.directoryIncompleteAttempts, required this.nextBatchSeq, this.inFlight, required final  List<AppInvitePlanBatchFfi> pendingBatches, this.terminalFailureKind, required final  List<AppInvitePlanMemberFfi> members}): _pendingBatches = pendingBatches,_members = members;
+  
+
+@override final  String planId;
+@override final  String groupIdHex;
+@override final  AppInvitePlanSourceFfi source;
+@override final  AppInvitePlanStatusFfi status;
+@override final  AppInvitePlanHoldReasonFfi? heldReason;
+@override final  int createdAtMs;
+@override final  int updatedAtMs;
+@override final  int nextAttemptAtMs;
+@override final  int retryAttempts;
+@override final  int directoryIncompleteAttempts;
+@override final  int nextBatchSeq;
+@override final  AppInvitePlanInFlightFfi? inFlight;
+ final  List<AppInvitePlanBatchFfi> _pendingBatches;
+@override List<AppInvitePlanBatchFfi> get pendingBatches {
+  if (_pendingBatches is EqualUnmodifiableListView) return _pendingBatches;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_pendingBatches);
+}
+
+@override final  String? terminalFailureKind;
+ final  List<AppInvitePlanMemberFfi> _members;
+@override List<AppInvitePlanMemberFfi> get members {
+  if (_members is EqualUnmodifiableListView) return _members;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_members);
+}
+
+
+/// Create a copy of AppInvitePlanFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AppInvitePlanFfiCopyWith<_AppInvitePlanFfi> get copyWith => __$AppInvitePlanFfiCopyWithImpl<_AppInvitePlanFfi>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppInvitePlanFfi&&(identical(other.planId, planId) || other.planId == planId)&&(identical(other.groupIdHex, groupIdHex) || other.groupIdHex == groupIdHex)&&(identical(other.source, source) || other.source == source)&&(identical(other.status, status) || other.status == status)&&(identical(other.heldReason, heldReason) || other.heldReason == heldReason)&&(identical(other.createdAtMs, createdAtMs) || other.createdAtMs == createdAtMs)&&(identical(other.updatedAtMs, updatedAtMs) || other.updatedAtMs == updatedAtMs)&&(identical(other.nextAttemptAtMs, nextAttemptAtMs) || other.nextAttemptAtMs == nextAttemptAtMs)&&(identical(other.retryAttempts, retryAttempts) || other.retryAttempts == retryAttempts)&&(identical(other.directoryIncompleteAttempts, directoryIncompleteAttempts) || other.directoryIncompleteAttempts == directoryIncompleteAttempts)&&(identical(other.nextBatchSeq, nextBatchSeq) || other.nextBatchSeq == nextBatchSeq)&&(identical(other.inFlight, inFlight) || other.inFlight == inFlight)&&const DeepCollectionEquality().equals(other._pendingBatches, _pendingBatches)&&(identical(other.terminalFailureKind, terminalFailureKind) || other.terminalFailureKind == terminalFailureKind)&&const DeepCollectionEquality().equals(other._members, _members));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,planId,groupIdHex,source,status,heldReason,createdAtMs,updatedAtMs,nextAttemptAtMs,retryAttempts,directoryIncompleteAttempts,nextBatchSeq,inFlight,const DeepCollectionEquality().hash(_pendingBatches),terminalFailureKind,const DeepCollectionEquality().hash(_members));
+
+@override
+String toString() {
+  return 'AppInvitePlanFfi(planId: $planId, groupIdHex: $groupIdHex, source: $source, status: $status, heldReason: $heldReason, createdAtMs: $createdAtMs, updatedAtMs: $updatedAtMs, nextAttemptAtMs: $nextAttemptAtMs, retryAttempts: $retryAttempts, directoryIncompleteAttempts: $directoryIncompleteAttempts, nextBatchSeq: $nextBatchSeq, inFlight: $inFlight, pendingBatches: $pendingBatches, terminalFailureKind: $terminalFailureKind, members: $members)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AppInvitePlanFfiCopyWith<$Res> implements $AppInvitePlanFfiCopyWith<$Res> {
+  factory _$AppInvitePlanFfiCopyWith(_AppInvitePlanFfi value, $Res Function(_AppInvitePlanFfi) _then) = __$AppInvitePlanFfiCopyWithImpl;
+@override @useResult
+$Res call({
+ String planId, String groupIdHex, AppInvitePlanSourceFfi source, AppInvitePlanStatusFfi status, AppInvitePlanHoldReasonFfi? heldReason, int createdAtMs, int updatedAtMs, int nextAttemptAtMs, int retryAttempts, int directoryIncompleteAttempts, int nextBatchSeq, AppInvitePlanInFlightFfi? inFlight, List<AppInvitePlanBatchFfi> pendingBatches, String? terminalFailureKind, List<AppInvitePlanMemberFfi> members
+});
+
+
+@override $AppInvitePlanInFlightFfiCopyWith<$Res>? get inFlight;
+
+}
+/// @nodoc
+class __$AppInvitePlanFfiCopyWithImpl<$Res>
+    implements _$AppInvitePlanFfiCopyWith<$Res> {
+  __$AppInvitePlanFfiCopyWithImpl(this._self, this._then);
+
+  final _AppInvitePlanFfi _self;
+  final $Res Function(_AppInvitePlanFfi) _then;
+
+/// Create a copy of AppInvitePlanFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? planId = null,Object? groupIdHex = null,Object? source = null,Object? status = null,Object? heldReason = freezed,Object? createdAtMs = null,Object? updatedAtMs = null,Object? nextAttemptAtMs = null,Object? retryAttempts = null,Object? directoryIncompleteAttempts = null,Object? nextBatchSeq = null,Object? inFlight = freezed,Object? pendingBatches = null,Object? terminalFailureKind = freezed,Object? members = null,}) {
+  return _then(_AppInvitePlanFfi(
+planId: null == planId ? _self.planId : planId // ignore: cast_nullable_to_non_nullable
+as String,groupIdHex: null == groupIdHex ? _self.groupIdHex : groupIdHex // ignore: cast_nullable_to_non_nullable
+as String,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanSourceFfi,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanStatusFfi,heldReason: freezed == heldReason ? _self.heldReason : heldReason // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanHoldReasonFfi?,createdAtMs: null == createdAtMs ? _self.createdAtMs : createdAtMs // ignore: cast_nullable_to_non_nullable
+as int,updatedAtMs: null == updatedAtMs ? _self.updatedAtMs : updatedAtMs // ignore: cast_nullable_to_non_nullable
+as int,nextAttemptAtMs: null == nextAttemptAtMs ? _self.nextAttemptAtMs : nextAttemptAtMs // ignore: cast_nullable_to_non_nullable
+as int,retryAttempts: null == retryAttempts ? _self.retryAttempts : retryAttempts // ignore: cast_nullable_to_non_nullable
+as int,directoryIncompleteAttempts: null == directoryIncompleteAttempts ? _self.directoryIncompleteAttempts : directoryIncompleteAttempts // ignore: cast_nullable_to_non_nullable
+as int,nextBatchSeq: null == nextBatchSeq ? _self.nextBatchSeq : nextBatchSeq // ignore: cast_nullable_to_non_nullable
+as int,inFlight: freezed == inFlight ? _self.inFlight : inFlight // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanInFlightFfi?,pendingBatches: null == pendingBatches ? _self._pendingBatches : pendingBatches // ignore: cast_nullable_to_non_nullable
+as List<AppInvitePlanBatchFfi>,terminalFailureKind: freezed == terminalFailureKind ? _self.terminalFailureKind : terminalFailureKind // ignore: cast_nullable_to_non_nullable
+as String?,members: null == members ? _self._members : members // ignore: cast_nullable_to_non_nullable
+as List<AppInvitePlanMemberFfi>,
+  ));
+}
+
+/// Create a copy of AppInvitePlanFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppInvitePlanInFlightFfiCopyWith<$Res>? get inFlight {
+    if (_self.inFlight == null) {
+    return null;
+  }
+
+  return $AppInvitePlanInFlightFfiCopyWith<$Res>(_self.inFlight!, (value) {
+    return _then(_self.copyWith(inFlight: value));
+  });
+}
+}
+
+/// @nodoc
+mixin _$AppInvitePlanInFlightFfi {
+
+ int get batchSeq; AppInvitePlanInFlightStateFfi get state; AppInviteTreeModeFfi get treeMode; String? get commitIdHex; List<String> get members; List<String> get initialAdmins;
+/// Create a copy of AppInvitePlanInFlightFfi
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AppInvitePlanInFlightFfiCopyWith<AppInvitePlanInFlightFfi> get copyWith => _$AppInvitePlanInFlightFfiCopyWithImpl<AppInvitePlanInFlightFfi>(this as AppInvitePlanInFlightFfi, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanInFlightFfi&&(identical(other.batchSeq, batchSeq) || other.batchSeq == batchSeq)&&(identical(other.state, state) || other.state == state)&&(identical(other.treeMode, treeMode) || other.treeMode == treeMode)&&(identical(other.commitIdHex, commitIdHex) || other.commitIdHex == commitIdHex)&&const DeepCollectionEquality().equals(other.members, members)&&const DeepCollectionEquality().equals(other.initialAdmins, initialAdmins));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,batchSeq,state,treeMode,commitIdHex,const DeepCollectionEquality().hash(members),const DeepCollectionEquality().hash(initialAdmins));
+
+@override
+String toString() {
+  return 'AppInvitePlanInFlightFfi(batchSeq: $batchSeq, state: $state, treeMode: $treeMode, commitIdHex: $commitIdHex, members: $members, initialAdmins: $initialAdmins)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AppInvitePlanInFlightFfiCopyWith<$Res>  {
+  factory $AppInvitePlanInFlightFfiCopyWith(AppInvitePlanInFlightFfi value, $Res Function(AppInvitePlanInFlightFfi) _then) = _$AppInvitePlanInFlightFfiCopyWithImpl;
+@useResult
+$Res call({
+ int batchSeq, AppInvitePlanInFlightStateFfi state, AppInviteTreeModeFfi treeMode, String? commitIdHex, List<String> members, List<String> initialAdmins
+});
+
+
+
+
+}
+/// @nodoc
+class _$AppInvitePlanInFlightFfiCopyWithImpl<$Res>
+    implements $AppInvitePlanInFlightFfiCopyWith<$Res> {
+  _$AppInvitePlanInFlightFfiCopyWithImpl(this._self, this._then);
+
+  final AppInvitePlanInFlightFfi _self;
+  final $Res Function(AppInvitePlanInFlightFfi) _then;
+
+/// Create a copy of AppInvitePlanInFlightFfi
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? batchSeq = null,Object? state = null,Object? treeMode = null,Object? commitIdHex = freezed,Object? members = null,Object? initialAdmins = null,}) {
+  return _then(_self.copyWith(
+batchSeq: null == batchSeq ? _self.batchSeq : batchSeq // ignore: cast_nullable_to_non_nullable
+as int,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanInFlightStateFfi,treeMode: null == treeMode ? _self.treeMode : treeMode // ignore: cast_nullable_to_non_nullable
+as AppInviteTreeModeFfi,commitIdHex: freezed == commitIdHex ? _self.commitIdHex : commitIdHex // ignore: cast_nullable_to_non_nullable
+as String?,members: null == members ? _self.members : members // ignore: cast_nullable_to_non_nullable
+as List<String>,initialAdmins: null == initialAdmins ? _self.initialAdmins : initialAdmins // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [AppInvitePlanInFlightFfi].
+extension AppInvitePlanInFlightFfiPatterns on AppInvitePlanInFlightFfi {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AppInvitePlanInFlightFfi value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanInFlightFfi() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AppInvitePlanInFlightFfi value)  $default,){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanInFlightFfi():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AppInvitePlanInFlightFfi value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanInFlightFfi() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int batchSeq,  AppInvitePlanInFlightStateFfi state,  AppInviteTreeModeFfi treeMode,  String? commitIdHex,  List<String> members,  List<String> initialAdmins)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AppInvitePlanInFlightFfi() when $default != null:
+return $default(_that.batchSeq,_that.state,_that.treeMode,_that.commitIdHex,_that.members,_that.initialAdmins);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int batchSeq,  AppInvitePlanInFlightStateFfi state,  AppInviteTreeModeFfi treeMode,  String? commitIdHex,  List<String> members,  List<String> initialAdmins)  $default,) {final _that = this;
+switch (_that) {
+case _AppInvitePlanInFlightFfi():
+return $default(_that.batchSeq,_that.state,_that.treeMode,_that.commitIdHex,_that.members,_that.initialAdmins);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int batchSeq,  AppInvitePlanInFlightStateFfi state,  AppInviteTreeModeFfi treeMode,  String? commitIdHex,  List<String> members,  List<String> initialAdmins)?  $default,) {final _that = this;
+switch (_that) {
+case _AppInvitePlanInFlightFfi() when $default != null:
+return $default(_that.batchSeq,_that.state,_that.treeMode,_that.commitIdHex,_that.members,_that.initialAdmins);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _AppInvitePlanInFlightFfi implements AppInvitePlanInFlightFfi {
+  const _AppInvitePlanInFlightFfi({required this.batchSeq, required this.state, required this.treeMode, this.commitIdHex, required final  List<String> members, required final  List<String> initialAdmins}): _members = members,_initialAdmins = initialAdmins;
+  
+
+@override final  int batchSeq;
+@override final  AppInvitePlanInFlightStateFfi state;
+@override final  AppInviteTreeModeFfi treeMode;
+@override final  String? commitIdHex;
+ final  List<String> _members;
+@override List<String> get members {
+  if (_members is EqualUnmodifiableListView) return _members;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_members);
+}
+
+ final  List<String> _initialAdmins;
+@override List<String> get initialAdmins {
+  if (_initialAdmins is EqualUnmodifiableListView) return _initialAdmins;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_initialAdmins);
+}
+
+
+/// Create a copy of AppInvitePlanInFlightFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AppInvitePlanInFlightFfiCopyWith<_AppInvitePlanInFlightFfi> get copyWith => __$AppInvitePlanInFlightFfiCopyWithImpl<_AppInvitePlanInFlightFfi>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppInvitePlanInFlightFfi&&(identical(other.batchSeq, batchSeq) || other.batchSeq == batchSeq)&&(identical(other.state, state) || other.state == state)&&(identical(other.treeMode, treeMode) || other.treeMode == treeMode)&&(identical(other.commitIdHex, commitIdHex) || other.commitIdHex == commitIdHex)&&const DeepCollectionEquality().equals(other._members, _members)&&const DeepCollectionEquality().equals(other._initialAdmins, _initialAdmins));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,batchSeq,state,treeMode,commitIdHex,const DeepCollectionEquality().hash(_members),const DeepCollectionEquality().hash(_initialAdmins));
+
+@override
+String toString() {
+  return 'AppInvitePlanInFlightFfi(batchSeq: $batchSeq, state: $state, treeMode: $treeMode, commitIdHex: $commitIdHex, members: $members, initialAdmins: $initialAdmins)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AppInvitePlanInFlightFfiCopyWith<$Res> implements $AppInvitePlanInFlightFfiCopyWith<$Res> {
+  factory _$AppInvitePlanInFlightFfiCopyWith(_AppInvitePlanInFlightFfi value, $Res Function(_AppInvitePlanInFlightFfi) _then) = __$AppInvitePlanInFlightFfiCopyWithImpl;
+@override @useResult
+$Res call({
+ int batchSeq, AppInvitePlanInFlightStateFfi state, AppInviteTreeModeFfi treeMode, String? commitIdHex, List<String> members, List<String> initialAdmins
+});
+
+
+
+
+}
+/// @nodoc
+class __$AppInvitePlanInFlightFfiCopyWithImpl<$Res>
+    implements _$AppInvitePlanInFlightFfiCopyWith<$Res> {
+  __$AppInvitePlanInFlightFfiCopyWithImpl(this._self, this._then);
+
+  final _AppInvitePlanInFlightFfi _self;
+  final $Res Function(_AppInvitePlanInFlightFfi) _then;
+
+/// Create a copy of AppInvitePlanInFlightFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? batchSeq = null,Object? state = null,Object? treeMode = null,Object? commitIdHex = freezed,Object? members = null,Object? initialAdmins = null,}) {
+  return _then(_AppInvitePlanInFlightFfi(
+batchSeq: null == batchSeq ? _self.batchSeq : batchSeq // ignore: cast_nullable_to_non_nullable
+as int,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanInFlightStateFfi,treeMode: null == treeMode ? _self.treeMode : treeMode // ignore: cast_nullable_to_non_nullable
+as AppInviteTreeModeFfi,commitIdHex: freezed == commitIdHex ? _self.commitIdHex : commitIdHex // ignore: cast_nullable_to_non_nullable
+as String?,members: null == members ? _self._members : members // ignore: cast_nullable_to_non_nullable
+as List<String>,initialAdmins: null == initialAdmins ? _self._initialAdmins : initialAdmins // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+mixin _$AppInvitePlanMemberFailureFfi {
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi()';
+}
+
+
+}
+
+/// @nodoc
+class $AppInvitePlanMemberFailureFfiCopyWith<$Res>  {
+$AppInvitePlanMemberFailureFfiCopyWith(AppInvitePlanMemberFailureFfi _, $Res Function(AppInvitePlanMemberFailureFfi) __);
+}
+
+
+/// Adds pattern-matching-related methods to [AppInvitePlanMemberFailureFfi].
+extension AppInvitePlanMemberFailureFfiPatterns on AppInvitePlanMemberFailureFfi {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( AppInvitePlanMemberFailureFfi_MissingKeyPackage value)?  missingKeyPackage,TResult Function( AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage value)?  obsoleteKeyPackage,TResult Function( AppInvitePlanMemberFailureFfi_InvalidKeyPackage value)?  invalidKeyPackage,TResult Function( AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage value)?  incompatibleKeyPackage,TResult Function( AppInvitePlanMemberFailureFfi_MissingInboxRoute value)?  missingInboxRoute,TResult Function( AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete value)?  directoryLookupIncomplete,TResult Function( AppInvitePlanMemberFailureFfi_EventTooLarge value)?  eventTooLarge,TResult Function( AppInvitePlanMemberFailureFfi_NotGroupAdmin value)?  notGroupAdmin,TResult Function( AppInvitePlanMemberFailureFfi_GroupTerminal value)?  groupTerminal,TResult Function( AppInvitePlanMemberFailureFfi_GroupUnavailable value)?  groupUnavailable,TResult Function( AppInvitePlanMemberFailureFfi_NoUsableRelay value)?  noUsableRelay,TResult Function( AppInvitePlanMemberFailureFfi_StageFailed value)?  stageFailed,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case AppInvitePlanMemberFailureFfi_MissingKeyPackage() when missingKeyPackage != null:
+return missingKeyPackage(_that);case AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage() when obsoleteKeyPackage != null:
+return obsoleteKeyPackage(_that);case AppInvitePlanMemberFailureFfi_InvalidKeyPackage() when invalidKeyPackage != null:
+return invalidKeyPackage(_that);case AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage() when incompatibleKeyPackage != null:
+return incompatibleKeyPackage(_that);case AppInvitePlanMemberFailureFfi_MissingInboxRoute() when missingInboxRoute != null:
+return missingInboxRoute(_that);case AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete() when directoryLookupIncomplete != null:
+return directoryLookupIncomplete(_that);case AppInvitePlanMemberFailureFfi_EventTooLarge() when eventTooLarge != null:
+return eventTooLarge(_that);case AppInvitePlanMemberFailureFfi_NotGroupAdmin() when notGroupAdmin != null:
+return notGroupAdmin(_that);case AppInvitePlanMemberFailureFfi_GroupTerminal() when groupTerminal != null:
+return groupTerminal(_that);case AppInvitePlanMemberFailureFfi_GroupUnavailable() when groupUnavailable != null:
+return groupUnavailable(_that);case AppInvitePlanMemberFailureFfi_NoUsableRelay() when noUsableRelay != null:
+return noUsableRelay(_that);case AppInvitePlanMemberFailureFfi_StageFailed() when stageFailed != null:
+return stageFailed(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( AppInvitePlanMemberFailureFfi_MissingKeyPackage value)  missingKeyPackage,required TResult Function( AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage value)  obsoleteKeyPackage,required TResult Function( AppInvitePlanMemberFailureFfi_InvalidKeyPackage value)  invalidKeyPackage,required TResult Function( AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage value)  incompatibleKeyPackage,required TResult Function( AppInvitePlanMemberFailureFfi_MissingInboxRoute value)  missingInboxRoute,required TResult Function( AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete value)  directoryLookupIncomplete,required TResult Function( AppInvitePlanMemberFailureFfi_EventTooLarge value)  eventTooLarge,required TResult Function( AppInvitePlanMemberFailureFfi_NotGroupAdmin value)  notGroupAdmin,required TResult Function( AppInvitePlanMemberFailureFfi_GroupTerminal value)  groupTerminal,required TResult Function( AppInvitePlanMemberFailureFfi_GroupUnavailable value)  groupUnavailable,required TResult Function( AppInvitePlanMemberFailureFfi_NoUsableRelay value)  noUsableRelay,required TResult Function( AppInvitePlanMemberFailureFfi_StageFailed value)  stageFailed,}){
+final _that = this;
+switch (_that) {
+case AppInvitePlanMemberFailureFfi_MissingKeyPackage():
+return missingKeyPackage(_that);case AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage():
+return obsoleteKeyPackage(_that);case AppInvitePlanMemberFailureFfi_InvalidKeyPackage():
+return invalidKeyPackage(_that);case AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage():
+return incompatibleKeyPackage(_that);case AppInvitePlanMemberFailureFfi_MissingInboxRoute():
+return missingInboxRoute(_that);case AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete():
+return directoryLookupIncomplete(_that);case AppInvitePlanMemberFailureFfi_EventTooLarge():
+return eventTooLarge(_that);case AppInvitePlanMemberFailureFfi_NotGroupAdmin():
+return notGroupAdmin(_that);case AppInvitePlanMemberFailureFfi_GroupTerminal():
+return groupTerminal(_that);case AppInvitePlanMemberFailureFfi_GroupUnavailable():
+return groupUnavailable(_that);case AppInvitePlanMemberFailureFfi_NoUsableRelay():
+return noUsableRelay(_that);case AppInvitePlanMemberFailureFfi_StageFailed():
+return stageFailed(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( AppInvitePlanMemberFailureFfi_MissingKeyPackage value)?  missingKeyPackage,TResult? Function( AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage value)?  obsoleteKeyPackage,TResult? Function( AppInvitePlanMemberFailureFfi_InvalidKeyPackage value)?  invalidKeyPackage,TResult? Function( AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage value)?  incompatibleKeyPackage,TResult? Function( AppInvitePlanMemberFailureFfi_MissingInboxRoute value)?  missingInboxRoute,TResult? Function( AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete value)?  directoryLookupIncomplete,TResult? Function( AppInvitePlanMemberFailureFfi_EventTooLarge value)?  eventTooLarge,TResult? Function( AppInvitePlanMemberFailureFfi_NotGroupAdmin value)?  notGroupAdmin,TResult? Function( AppInvitePlanMemberFailureFfi_GroupTerminal value)?  groupTerminal,TResult? Function( AppInvitePlanMemberFailureFfi_GroupUnavailable value)?  groupUnavailable,TResult? Function( AppInvitePlanMemberFailureFfi_NoUsableRelay value)?  noUsableRelay,TResult? Function( AppInvitePlanMemberFailureFfi_StageFailed value)?  stageFailed,}){
+final _that = this;
+switch (_that) {
+case AppInvitePlanMemberFailureFfi_MissingKeyPackage() when missingKeyPackage != null:
+return missingKeyPackage(_that);case AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage() when obsoleteKeyPackage != null:
+return obsoleteKeyPackage(_that);case AppInvitePlanMemberFailureFfi_InvalidKeyPackage() when invalidKeyPackage != null:
+return invalidKeyPackage(_that);case AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage() when incompatibleKeyPackage != null:
+return incompatibleKeyPackage(_that);case AppInvitePlanMemberFailureFfi_MissingInboxRoute() when missingInboxRoute != null:
+return missingInboxRoute(_that);case AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete() when directoryLookupIncomplete != null:
+return directoryLookupIncomplete(_that);case AppInvitePlanMemberFailureFfi_EventTooLarge() when eventTooLarge != null:
+return eventTooLarge(_that);case AppInvitePlanMemberFailureFfi_NotGroupAdmin() when notGroupAdmin != null:
+return notGroupAdmin(_that);case AppInvitePlanMemberFailureFfi_GroupTerminal() when groupTerminal != null:
+return groupTerminal(_that);case AppInvitePlanMemberFailureFfi_GroupUnavailable() when groupUnavailable != null:
+return groupUnavailable(_that);case AppInvitePlanMemberFailureFfi_NoUsableRelay() when noUsableRelay != null:
+return noUsableRelay(_that);case AppInvitePlanMemberFailureFfi_StageFailed() when stageFailed != null:
+return stageFailed(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  missingKeyPackage,TResult Function()?  obsoleteKeyPackage,TResult Function()?  invalidKeyPackage,TResult Function()?  incompatibleKeyPackage,TResult Function()?  missingInboxRoute,TResult Function()?  directoryLookupIncomplete,TResult Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)?  eventTooLarge,TResult Function()?  notGroupAdmin,TResult Function()?  groupTerminal,TResult Function()?  groupUnavailable,TResult Function()?  noUsableRelay,TResult Function()?  stageFailed,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case AppInvitePlanMemberFailureFfi_MissingKeyPackage() when missingKeyPackage != null:
+return missingKeyPackage();case AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage() when obsoleteKeyPackage != null:
+return obsoleteKeyPackage();case AppInvitePlanMemberFailureFfi_InvalidKeyPackage() when invalidKeyPackage != null:
+return invalidKeyPackage();case AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage() when incompatibleKeyPackage != null:
+return incompatibleKeyPackage();case AppInvitePlanMemberFailureFfi_MissingInboxRoute() when missingInboxRoute != null:
+return missingInboxRoute();case AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete() when directoryLookupIncomplete != null:
+return directoryLookupIncomplete();case AppInvitePlanMemberFailureFfi_EventTooLarge() when eventTooLarge != null:
+return eventTooLarge(_that.artifact,_that.sizeClass);case AppInvitePlanMemberFailureFfi_NotGroupAdmin() when notGroupAdmin != null:
+return notGroupAdmin();case AppInvitePlanMemberFailureFfi_GroupTerminal() when groupTerminal != null:
+return groupTerminal();case AppInvitePlanMemberFailureFfi_GroupUnavailable() when groupUnavailable != null:
+return groupUnavailable();case AppInvitePlanMemberFailureFfi_NoUsableRelay() when noUsableRelay != null:
+return noUsableRelay();case AppInvitePlanMemberFailureFfi_StageFailed() when stageFailed != null:
+return stageFailed();case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  missingKeyPackage,required TResult Function()  obsoleteKeyPackage,required TResult Function()  invalidKeyPackage,required TResult Function()  incompatibleKeyPackage,required TResult Function()  missingInboxRoute,required TResult Function()  directoryLookupIncomplete,required TResult Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)  eventTooLarge,required TResult Function()  notGroupAdmin,required TResult Function()  groupTerminal,required TResult Function()  groupUnavailable,required TResult Function()  noUsableRelay,required TResult Function()  stageFailed,}) {final _that = this;
+switch (_that) {
+case AppInvitePlanMemberFailureFfi_MissingKeyPackage():
+return missingKeyPackage();case AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage():
+return obsoleteKeyPackage();case AppInvitePlanMemberFailureFfi_InvalidKeyPackage():
+return invalidKeyPackage();case AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage():
+return incompatibleKeyPackage();case AppInvitePlanMemberFailureFfi_MissingInboxRoute():
+return missingInboxRoute();case AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete():
+return directoryLookupIncomplete();case AppInvitePlanMemberFailureFfi_EventTooLarge():
+return eventTooLarge(_that.artifact,_that.sizeClass);case AppInvitePlanMemberFailureFfi_NotGroupAdmin():
+return notGroupAdmin();case AppInvitePlanMemberFailureFfi_GroupTerminal():
+return groupTerminal();case AppInvitePlanMemberFailureFfi_GroupUnavailable():
+return groupUnavailable();case AppInvitePlanMemberFailureFfi_NoUsableRelay():
+return noUsableRelay();case AppInvitePlanMemberFailureFfi_StageFailed():
+return stageFailed();}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  missingKeyPackage,TResult? Function()?  obsoleteKeyPackage,TResult? Function()?  invalidKeyPackage,TResult? Function()?  incompatibleKeyPackage,TResult? Function()?  missingInboxRoute,TResult? Function()?  directoryLookupIncomplete,TResult? Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)?  eventTooLarge,TResult? Function()?  notGroupAdmin,TResult? Function()?  groupTerminal,TResult? Function()?  groupUnavailable,TResult? Function()?  noUsableRelay,TResult? Function()?  stageFailed,}) {final _that = this;
+switch (_that) {
+case AppInvitePlanMemberFailureFfi_MissingKeyPackage() when missingKeyPackage != null:
+return missingKeyPackage();case AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage() when obsoleteKeyPackage != null:
+return obsoleteKeyPackage();case AppInvitePlanMemberFailureFfi_InvalidKeyPackage() when invalidKeyPackage != null:
+return invalidKeyPackage();case AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage() when incompatibleKeyPackage != null:
+return incompatibleKeyPackage();case AppInvitePlanMemberFailureFfi_MissingInboxRoute() when missingInboxRoute != null:
+return missingInboxRoute();case AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete() when directoryLookupIncomplete != null:
+return directoryLookupIncomplete();case AppInvitePlanMemberFailureFfi_EventTooLarge() when eventTooLarge != null:
+return eventTooLarge(_that.artifact,_that.sizeClass);case AppInvitePlanMemberFailureFfi_NotGroupAdmin() when notGroupAdmin != null:
+return notGroupAdmin();case AppInvitePlanMemberFailureFfi_GroupTerminal() when groupTerminal != null:
+return groupTerminal();case AppInvitePlanMemberFailureFfi_GroupUnavailable() when groupUnavailable != null:
+return groupUnavailable();case AppInvitePlanMemberFailureFfi_NoUsableRelay() when noUsableRelay != null:
+return noUsableRelay();case AppInvitePlanMemberFailureFfi_StageFailed() when stageFailed != null:
+return stageFailed();case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_MissingKeyPackage extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_MissingKeyPackage(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_MissingKeyPackage);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.missingKeyPackage()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.obsoleteKeyPackage()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_InvalidKeyPackage extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_InvalidKeyPackage(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_InvalidKeyPackage);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.invalidKeyPackage()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.incompatibleKeyPackage()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_MissingInboxRoute extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_MissingInboxRoute(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_MissingInboxRoute);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.missingInboxRoute()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.directoryLookupIncomplete()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_EventTooLarge extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_EventTooLarge({required this.artifact, required this.sizeClass}): super._();
+  
+
+ final  OversizedArtifactFfi artifact;
+ final  EventSizeClassFfi sizeClass;
+
+/// Create a copy of AppInvitePlanMemberFailureFfi
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AppInvitePlanMemberFailureFfi_EventTooLargeCopyWith<AppInvitePlanMemberFailureFfi_EventTooLarge> get copyWith => _$AppInvitePlanMemberFailureFfi_EventTooLargeCopyWithImpl<AppInvitePlanMemberFailureFfi_EventTooLarge>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_EventTooLarge&&(identical(other.artifact, artifact) || other.artifact == artifact)&&(identical(other.sizeClass, sizeClass) || other.sizeClass == sizeClass));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,artifact,sizeClass);
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.eventTooLarge(artifact: $artifact, sizeClass: $sizeClass)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AppInvitePlanMemberFailureFfi_EventTooLargeCopyWith<$Res> implements $AppInvitePlanMemberFailureFfiCopyWith<$Res> {
+  factory $AppInvitePlanMemberFailureFfi_EventTooLargeCopyWith(AppInvitePlanMemberFailureFfi_EventTooLarge value, $Res Function(AppInvitePlanMemberFailureFfi_EventTooLarge) _then) = _$AppInvitePlanMemberFailureFfi_EventTooLargeCopyWithImpl;
+@useResult
+$Res call({
+ OversizedArtifactFfi artifact, EventSizeClassFfi sizeClass
+});
+
+
+
+
+}
+/// @nodoc
+class _$AppInvitePlanMemberFailureFfi_EventTooLargeCopyWithImpl<$Res>
+    implements $AppInvitePlanMemberFailureFfi_EventTooLargeCopyWith<$Res> {
+  _$AppInvitePlanMemberFailureFfi_EventTooLargeCopyWithImpl(this._self, this._then);
+
+  final AppInvitePlanMemberFailureFfi_EventTooLarge _self;
+  final $Res Function(AppInvitePlanMemberFailureFfi_EventTooLarge) _then;
+
+/// Create a copy of AppInvitePlanMemberFailureFfi
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? artifact = null,Object? sizeClass = null,}) {
+  return _then(AppInvitePlanMemberFailureFfi_EventTooLarge(
+artifact: null == artifact ? _self.artifact : artifact // ignore: cast_nullable_to_non_nullable
+as OversizedArtifactFfi,sizeClass: null == sizeClass ? _self.sizeClass : sizeClass // ignore: cast_nullable_to_non_nullable
+as EventSizeClassFfi,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_NotGroupAdmin extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_NotGroupAdmin(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_NotGroupAdmin);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.notGroupAdmin()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_GroupTerminal extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_GroupTerminal(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_GroupTerminal);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.groupTerminal()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_GroupUnavailable extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_GroupUnavailable(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_GroupUnavailable);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.groupUnavailable()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_NoUsableRelay extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_NoUsableRelay(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_NoUsableRelay);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.noUsableRelay()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_StageFailed extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_StageFailed(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_StageFailed);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.stageFailed()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+mixin _$AppInvitePlanMemberFfi {
+
+ int get position; String get accountIdHex; bool get initialAdmin; AppInviteTreeModeFfi get treeMode; AppInvitePlanMemberStatusFfi get status; int get updatedAtMs;
+/// Create a copy of AppInvitePlanMemberFfi
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AppInvitePlanMemberFfiCopyWith<AppInvitePlanMemberFfi> get copyWith => _$AppInvitePlanMemberFfiCopyWithImpl<AppInvitePlanMemberFfi>(this as AppInvitePlanMemberFfi, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFfi&&(identical(other.position, position) || other.position == position)&&(identical(other.accountIdHex, accountIdHex) || other.accountIdHex == accountIdHex)&&(identical(other.initialAdmin, initialAdmin) || other.initialAdmin == initialAdmin)&&(identical(other.treeMode, treeMode) || other.treeMode == treeMode)&&(identical(other.status, status) || other.status == status)&&(identical(other.updatedAtMs, updatedAtMs) || other.updatedAtMs == updatedAtMs));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,position,accountIdHex,initialAdmin,treeMode,status,updatedAtMs);
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFfi(position: $position, accountIdHex: $accountIdHex, initialAdmin: $initialAdmin, treeMode: $treeMode, status: $status, updatedAtMs: $updatedAtMs)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AppInvitePlanMemberFfiCopyWith<$Res>  {
+  factory $AppInvitePlanMemberFfiCopyWith(AppInvitePlanMemberFfi value, $Res Function(AppInvitePlanMemberFfi) _then) = _$AppInvitePlanMemberFfiCopyWithImpl;
+@useResult
+$Res call({
+ int position, String accountIdHex, bool initialAdmin, AppInviteTreeModeFfi treeMode, AppInvitePlanMemberStatusFfi status, int updatedAtMs
+});
+
+
+$AppInvitePlanMemberStatusFfiCopyWith<$Res> get status;
+
+}
+/// @nodoc
+class _$AppInvitePlanMemberFfiCopyWithImpl<$Res>
+    implements $AppInvitePlanMemberFfiCopyWith<$Res> {
+  _$AppInvitePlanMemberFfiCopyWithImpl(this._self, this._then);
+
+  final AppInvitePlanMemberFfi _self;
+  final $Res Function(AppInvitePlanMemberFfi) _then;
+
+/// Create a copy of AppInvitePlanMemberFfi
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? position = null,Object? accountIdHex = null,Object? initialAdmin = null,Object? treeMode = null,Object? status = null,Object? updatedAtMs = null,}) {
+  return _then(_self.copyWith(
+position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
+as int,accountIdHex: null == accountIdHex ? _self.accountIdHex : accountIdHex // ignore: cast_nullable_to_non_nullable
+as String,initialAdmin: null == initialAdmin ? _self.initialAdmin : initialAdmin // ignore: cast_nullable_to_non_nullable
+as bool,treeMode: null == treeMode ? _self.treeMode : treeMode // ignore: cast_nullable_to_non_nullable
+as AppInviteTreeModeFfi,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanMemberStatusFfi,updatedAtMs: null == updatedAtMs ? _self.updatedAtMs : updatedAtMs // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+/// Create a copy of AppInvitePlanMemberFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppInvitePlanMemberStatusFfiCopyWith<$Res> get status {
+  
+  return $AppInvitePlanMemberStatusFfiCopyWith<$Res>(_self.status, (value) {
+    return _then(_self.copyWith(status: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [AppInvitePlanMemberFfi].
+extension AppInvitePlanMemberFfiPatterns on AppInvitePlanMemberFfi {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AppInvitePlanMemberFfi value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanMemberFfi() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AppInvitePlanMemberFfi value)  $default,){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanMemberFfi():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AppInvitePlanMemberFfi value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanMemberFfi() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int position,  String accountIdHex,  bool initialAdmin,  AppInviteTreeModeFfi treeMode,  AppInvitePlanMemberStatusFfi status,  int updatedAtMs)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AppInvitePlanMemberFfi() when $default != null:
+return $default(_that.position,_that.accountIdHex,_that.initialAdmin,_that.treeMode,_that.status,_that.updatedAtMs);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int position,  String accountIdHex,  bool initialAdmin,  AppInviteTreeModeFfi treeMode,  AppInvitePlanMemberStatusFfi status,  int updatedAtMs)  $default,) {final _that = this;
+switch (_that) {
+case _AppInvitePlanMemberFfi():
+return $default(_that.position,_that.accountIdHex,_that.initialAdmin,_that.treeMode,_that.status,_that.updatedAtMs);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int position,  String accountIdHex,  bool initialAdmin,  AppInviteTreeModeFfi treeMode,  AppInvitePlanMemberStatusFfi status,  int updatedAtMs)?  $default,) {final _that = this;
+switch (_that) {
+case _AppInvitePlanMemberFfi() when $default != null:
+return $default(_that.position,_that.accountIdHex,_that.initialAdmin,_that.treeMode,_that.status,_that.updatedAtMs);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _AppInvitePlanMemberFfi implements AppInvitePlanMemberFfi {
+  const _AppInvitePlanMemberFfi({required this.position, required this.accountIdHex, required this.initialAdmin, required this.treeMode, required this.status, required this.updatedAtMs});
+  
+
+@override final  int position;
+@override final  String accountIdHex;
+@override final  bool initialAdmin;
+@override final  AppInviteTreeModeFfi treeMode;
+@override final  AppInvitePlanMemberStatusFfi status;
+@override final  int updatedAtMs;
+
+/// Create a copy of AppInvitePlanMemberFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AppInvitePlanMemberFfiCopyWith<_AppInvitePlanMemberFfi> get copyWith => __$AppInvitePlanMemberFfiCopyWithImpl<_AppInvitePlanMemberFfi>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppInvitePlanMemberFfi&&(identical(other.position, position) || other.position == position)&&(identical(other.accountIdHex, accountIdHex) || other.accountIdHex == accountIdHex)&&(identical(other.initialAdmin, initialAdmin) || other.initialAdmin == initialAdmin)&&(identical(other.treeMode, treeMode) || other.treeMode == treeMode)&&(identical(other.status, status) || other.status == status)&&(identical(other.updatedAtMs, updatedAtMs) || other.updatedAtMs == updatedAtMs));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,position,accountIdHex,initialAdmin,treeMode,status,updatedAtMs);
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFfi(position: $position, accountIdHex: $accountIdHex, initialAdmin: $initialAdmin, treeMode: $treeMode, status: $status, updatedAtMs: $updatedAtMs)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AppInvitePlanMemberFfiCopyWith<$Res> implements $AppInvitePlanMemberFfiCopyWith<$Res> {
+  factory _$AppInvitePlanMemberFfiCopyWith(_AppInvitePlanMemberFfi value, $Res Function(_AppInvitePlanMemberFfi) _then) = __$AppInvitePlanMemberFfiCopyWithImpl;
+@override @useResult
+$Res call({
+ int position, String accountIdHex, bool initialAdmin, AppInviteTreeModeFfi treeMode, AppInvitePlanMemberStatusFfi status, int updatedAtMs
+});
+
+
+@override $AppInvitePlanMemberStatusFfiCopyWith<$Res> get status;
+
+}
+/// @nodoc
+class __$AppInvitePlanMemberFfiCopyWithImpl<$Res>
+    implements _$AppInvitePlanMemberFfiCopyWith<$Res> {
+  __$AppInvitePlanMemberFfiCopyWithImpl(this._self, this._then);
+
+  final _AppInvitePlanMemberFfi _self;
+  final $Res Function(_AppInvitePlanMemberFfi) _then;
+
+/// Create a copy of AppInvitePlanMemberFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? position = null,Object? accountIdHex = null,Object? initialAdmin = null,Object? treeMode = null,Object? status = null,Object? updatedAtMs = null,}) {
+  return _then(_AppInvitePlanMemberFfi(
+position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
+as int,accountIdHex: null == accountIdHex ? _self.accountIdHex : accountIdHex // ignore: cast_nullable_to_non_nullable
+as String,initialAdmin: null == initialAdmin ? _self.initialAdmin : initialAdmin // ignore: cast_nullable_to_non_nullable
+as bool,treeMode: null == treeMode ? _self.treeMode : treeMode // ignore: cast_nullable_to_non_nullable
+as AppInviteTreeModeFfi,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanMemberStatusFfi,updatedAtMs: null == updatedAtMs ? _self.updatedAtMs : updatedAtMs // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+/// Create a copy of AppInvitePlanMemberFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppInvitePlanMemberStatusFfiCopyWith<$Res> get status {
+  
+  return $AppInvitePlanMemberStatusFfiCopyWith<$Res>(_self.status, (value) {
+    return _then(_self.copyWith(status: value));
+  });
+}
+}
+
+/// @nodoc
+mixin _$AppInvitePlanMemberStatusFfi {
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberStatusFfi);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberStatusFfi()';
+}
+
+
+}
+
+/// @nodoc
+class $AppInvitePlanMemberStatusFfiCopyWith<$Res>  {
+$AppInvitePlanMemberStatusFfiCopyWith(AppInvitePlanMemberStatusFfi _, $Res Function(AppInvitePlanMemberStatusFfi) __);
+}
+
+
+/// Adds pattern-matching-related methods to [AppInvitePlanMemberStatusFfi].
+extension AppInvitePlanMemberStatusFfiPatterns on AppInvitePlanMemberStatusFfi {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( AppInvitePlanMemberStatusFfi_Pending value)?  pending,TResult Function( AppInvitePlanMemberStatusFfi_InFlight value)?  inFlight,TResult Function( AppInvitePlanMemberStatusFfi_Confirmed value)?  confirmed,TResult Function( AppInvitePlanMemberStatusFfi_AlreadyMember value)?  alreadyMember,TResult Function( AppInvitePlanMemberStatusFfi_Failed value)?  failed,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case AppInvitePlanMemberStatusFfi_Pending() when pending != null:
+return pending(_that);case AppInvitePlanMemberStatusFfi_InFlight() when inFlight != null:
+return inFlight(_that);case AppInvitePlanMemberStatusFfi_Confirmed() when confirmed != null:
+return confirmed(_that);case AppInvitePlanMemberStatusFfi_AlreadyMember() when alreadyMember != null:
+return alreadyMember(_that);case AppInvitePlanMemberStatusFfi_Failed() when failed != null:
+return failed(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( AppInvitePlanMemberStatusFfi_Pending value)  pending,required TResult Function( AppInvitePlanMemberStatusFfi_InFlight value)  inFlight,required TResult Function( AppInvitePlanMemberStatusFfi_Confirmed value)  confirmed,required TResult Function( AppInvitePlanMemberStatusFfi_AlreadyMember value)  alreadyMember,required TResult Function( AppInvitePlanMemberStatusFfi_Failed value)  failed,}){
+final _that = this;
+switch (_that) {
+case AppInvitePlanMemberStatusFfi_Pending():
+return pending(_that);case AppInvitePlanMemberStatusFfi_InFlight():
+return inFlight(_that);case AppInvitePlanMemberStatusFfi_Confirmed():
+return confirmed(_that);case AppInvitePlanMemberStatusFfi_AlreadyMember():
+return alreadyMember(_that);case AppInvitePlanMemberStatusFfi_Failed():
+return failed(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( AppInvitePlanMemberStatusFfi_Pending value)?  pending,TResult? Function( AppInvitePlanMemberStatusFfi_InFlight value)?  inFlight,TResult? Function( AppInvitePlanMemberStatusFfi_Confirmed value)?  confirmed,TResult? Function( AppInvitePlanMemberStatusFfi_AlreadyMember value)?  alreadyMember,TResult? Function( AppInvitePlanMemberStatusFfi_Failed value)?  failed,}){
+final _that = this;
+switch (_that) {
+case AppInvitePlanMemberStatusFfi_Pending() when pending != null:
+return pending(_that);case AppInvitePlanMemberStatusFfi_InFlight() when inFlight != null:
+return inFlight(_that);case AppInvitePlanMemberStatusFfi_Confirmed() when confirmed != null:
+return confirmed(_that);case AppInvitePlanMemberStatusFfi_AlreadyMember() when alreadyMember != null:
+return alreadyMember(_that);case AppInvitePlanMemberStatusFfi_Failed() when failed != null:
+return failed(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  pending,TResult Function()?  inFlight,TResult Function( String commitIdHex)?  confirmed,TResult Function()?  alreadyMember,TResult Function( AppInvitePlanMemberFailureFfi failure)?  failed,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case AppInvitePlanMemberStatusFfi_Pending() when pending != null:
+return pending();case AppInvitePlanMemberStatusFfi_InFlight() when inFlight != null:
+return inFlight();case AppInvitePlanMemberStatusFfi_Confirmed() when confirmed != null:
+return confirmed(_that.commitIdHex);case AppInvitePlanMemberStatusFfi_AlreadyMember() when alreadyMember != null:
+return alreadyMember();case AppInvitePlanMemberStatusFfi_Failed() when failed != null:
+return failed(_that.failure);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  pending,required TResult Function()  inFlight,required TResult Function( String commitIdHex)  confirmed,required TResult Function()  alreadyMember,required TResult Function( AppInvitePlanMemberFailureFfi failure)  failed,}) {final _that = this;
+switch (_that) {
+case AppInvitePlanMemberStatusFfi_Pending():
+return pending();case AppInvitePlanMemberStatusFfi_InFlight():
+return inFlight();case AppInvitePlanMemberStatusFfi_Confirmed():
+return confirmed(_that.commitIdHex);case AppInvitePlanMemberStatusFfi_AlreadyMember():
+return alreadyMember();case AppInvitePlanMemberStatusFfi_Failed():
+return failed(_that.failure);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  pending,TResult? Function()?  inFlight,TResult? Function( String commitIdHex)?  confirmed,TResult? Function()?  alreadyMember,TResult? Function( AppInvitePlanMemberFailureFfi failure)?  failed,}) {final _that = this;
+switch (_that) {
+case AppInvitePlanMemberStatusFfi_Pending() when pending != null:
+return pending();case AppInvitePlanMemberStatusFfi_InFlight() when inFlight != null:
+return inFlight();case AppInvitePlanMemberStatusFfi_Confirmed() when confirmed != null:
+return confirmed(_that.commitIdHex);case AppInvitePlanMemberStatusFfi_AlreadyMember() when alreadyMember != null:
+return alreadyMember();case AppInvitePlanMemberStatusFfi_Failed() when failed != null:
+return failed(_that.failure);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class AppInvitePlanMemberStatusFfi_Pending extends AppInvitePlanMemberStatusFfi {
+  const AppInvitePlanMemberStatusFfi_Pending(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberStatusFfi_Pending);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberStatusFfi.pending()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberStatusFfi_InFlight extends AppInvitePlanMemberStatusFfi {
+  const AppInvitePlanMemberStatusFfi_InFlight(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberStatusFfi_InFlight);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberStatusFfi.inFlight()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberStatusFfi_Confirmed extends AppInvitePlanMemberStatusFfi {
+  const AppInvitePlanMemberStatusFfi_Confirmed({required this.commitIdHex}): super._();
+  
+
+ final  String commitIdHex;
+
+/// Create a copy of AppInvitePlanMemberStatusFfi
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AppInvitePlanMemberStatusFfi_ConfirmedCopyWith<AppInvitePlanMemberStatusFfi_Confirmed> get copyWith => _$AppInvitePlanMemberStatusFfi_ConfirmedCopyWithImpl<AppInvitePlanMemberStatusFfi_Confirmed>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberStatusFfi_Confirmed&&(identical(other.commitIdHex, commitIdHex) || other.commitIdHex == commitIdHex));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,commitIdHex);
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberStatusFfi.confirmed(commitIdHex: $commitIdHex)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AppInvitePlanMemberStatusFfi_ConfirmedCopyWith<$Res> implements $AppInvitePlanMemberStatusFfiCopyWith<$Res> {
+  factory $AppInvitePlanMemberStatusFfi_ConfirmedCopyWith(AppInvitePlanMemberStatusFfi_Confirmed value, $Res Function(AppInvitePlanMemberStatusFfi_Confirmed) _then) = _$AppInvitePlanMemberStatusFfi_ConfirmedCopyWithImpl;
+@useResult
+$Res call({
+ String commitIdHex
+});
+
+
+
+
+}
+/// @nodoc
+class _$AppInvitePlanMemberStatusFfi_ConfirmedCopyWithImpl<$Res>
+    implements $AppInvitePlanMemberStatusFfi_ConfirmedCopyWith<$Res> {
+  _$AppInvitePlanMemberStatusFfi_ConfirmedCopyWithImpl(this._self, this._then);
+
+  final AppInvitePlanMemberStatusFfi_Confirmed _self;
+  final $Res Function(AppInvitePlanMemberStatusFfi_Confirmed) _then;
+
+/// Create a copy of AppInvitePlanMemberStatusFfi
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? commitIdHex = null,}) {
+  return _then(AppInvitePlanMemberStatusFfi_Confirmed(
+commitIdHex: null == commitIdHex ? _self.commitIdHex : commitIdHex // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class AppInvitePlanMemberStatusFfi_AlreadyMember extends AppInvitePlanMemberStatusFfi {
+  const AppInvitePlanMemberStatusFfi_AlreadyMember(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberStatusFfi_AlreadyMember);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberStatusFfi.alreadyMember()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberStatusFfi_Failed extends AppInvitePlanMemberStatusFfi {
+  const AppInvitePlanMemberStatusFfi_Failed({required this.failure}): super._();
+  
+
+ final  AppInvitePlanMemberFailureFfi failure;
+
+/// Create a copy of AppInvitePlanMemberStatusFfi
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AppInvitePlanMemberStatusFfi_FailedCopyWith<AppInvitePlanMemberStatusFfi_Failed> get copyWith => _$AppInvitePlanMemberStatusFfi_FailedCopyWithImpl<AppInvitePlanMemberStatusFfi_Failed>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberStatusFfi_Failed&&(identical(other.failure, failure) || other.failure == failure));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,failure);
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberStatusFfi.failed(failure: $failure)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AppInvitePlanMemberStatusFfi_FailedCopyWith<$Res> implements $AppInvitePlanMemberStatusFfiCopyWith<$Res> {
+  factory $AppInvitePlanMemberStatusFfi_FailedCopyWith(AppInvitePlanMemberStatusFfi_Failed value, $Res Function(AppInvitePlanMemberStatusFfi_Failed) _then) = _$AppInvitePlanMemberStatusFfi_FailedCopyWithImpl;
+@useResult
+$Res call({
+ AppInvitePlanMemberFailureFfi failure
+});
+
+
+$AppInvitePlanMemberFailureFfiCopyWith<$Res> get failure;
+
+}
+/// @nodoc
+class _$AppInvitePlanMemberStatusFfi_FailedCopyWithImpl<$Res>
+    implements $AppInvitePlanMemberStatusFfi_FailedCopyWith<$Res> {
+  _$AppInvitePlanMemberStatusFfi_FailedCopyWithImpl(this._self, this._then);
+
+  final AppInvitePlanMemberStatusFfi_Failed _self;
+  final $Res Function(AppInvitePlanMemberStatusFfi_Failed) _then;
+
+/// Create a copy of AppInvitePlanMemberStatusFfi
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? failure = null,}) {
+  return _then(AppInvitePlanMemberStatusFfi_Failed(
+failure: null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanMemberFailureFfi,
+  ));
+}
+
+/// Create a copy of AppInvitePlanMemberStatusFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppInvitePlanMemberFailureFfiCopyWith<$Res> get failure {
+  
+  return $AppInvitePlanMemberFailureFfiCopyWith<$Res>(_self.failure, (value) {
+    return _then(_self.copyWith(failure: value));
+  });
+}
+}
+
+/// @nodoc
 mixin _$AppMessageRecordFfi {
 
  String get messageIdHex; String get direction; String get groupIdHex; String get sender; String get plaintext; MarkdownDocumentFfi get contentTokens; int get kind; List<MessageTagFfi> get tags; StickerRefFfi? get sticker; int? get sourceEpoch; int? get retentionSeconds; int? get retentionExpiresAt; int get recordedAt; int get receivedAt; bool get invalidated;
@@ -48767,6 +50973,302 @@ $SendSummaryFfiCopyWith<$Res>? get summary {
 }
 
 /// @nodoc
+mixin _$InviteMembersWithPlanResultFfi {
+
+ InviteMembersResultFfi get invite; AppInvitePlanFfi? get plan;
+/// Create a copy of InviteMembersWithPlanResultFfi
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$InviteMembersWithPlanResultFfiCopyWith<InviteMembersWithPlanResultFfi> get copyWith => _$InviteMembersWithPlanResultFfiCopyWithImpl<InviteMembersWithPlanResultFfi>(this as InviteMembersWithPlanResultFfi, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InviteMembersWithPlanResultFfi&&(identical(other.invite, invite) || other.invite == invite)&&(identical(other.plan, plan) || other.plan == plan));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,invite,plan);
+
+@override
+String toString() {
+  return 'InviteMembersWithPlanResultFfi(invite: $invite, plan: $plan)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $InviteMembersWithPlanResultFfiCopyWith<$Res>  {
+  factory $InviteMembersWithPlanResultFfiCopyWith(InviteMembersWithPlanResultFfi value, $Res Function(InviteMembersWithPlanResultFfi) _then) = _$InviteMembersWithPlanResultFfiCopyWithImpl;
+@useResult
+$Res call({
+ InviteMembersResultFfi invite, AppInvitePlanFfi? plan
+});
+
+
+$InviteMembersResultFfiCopyWith<$Res> get invite;$AppInvitePlanFfiCopyWith<$Res>? get plan;
+
+}
+/// @nodoc
+class _$InviteMembersWithPlanResultFfiCopyWithImpl<$Res>
+    implements $InviteMembersWithPlanResultFfiCopyWith<$Res> {
+  _$InviteMembersWithPlanResultFfiCopyWithImpl(this._self, this._then);
+
+  final InviteMembersWithPlanResultFfi _self;
+  final $Res Function(InviteMembersWithPlanResultFfi) _then;
+
+/// Create a copy of InviteMembersWithPlanResultFfi
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? invite = null,Object? plan = freezed,}) {
+  return _then(_self.copyWith(
+invite: null == invite ? _self.invite : invite // ignore: cast_nullable_to_non_nullable
+as InviteMembersResultFfi,plan: freezed == plan ? _self.plan : plan // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanFfi?,
+  ));
+}
+/// Create a copy of InviteMembersWithPlanResultFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$InviteMembersResultFfiCopyWith<$Res> get invite {
+  
+  return $InviteMembersResultFfiCopyWith<$Res>(_self.invite, (value) {
+    return _then(_self.copyWith(invite: value));
+  });
+}/// Create a copy of InviteMembersWithPlanResultFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppInvitePlanFfiCopyWith<$Res>? get plan {
+    if (_self.plan == null) {
+    return null;
+  }
+
+  return $AppInvitePlanFfiCopyWith<$Res>(_self.plan!, (value) {
+    return _then(_self.copyWith(plan: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [InviteMembersWithPlanResultFfi].
+extension InviteMembersWithPlanResultFfiPatterns on InviteMembersWithPlanResultFfi {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _InviteMembersWithPlanResultFfi value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _InviteMembersWithPlanResultFfi() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _InviteMembersWithPlanResultFfi value)  $default,){
+final _that = this;
+switch (_that) {
+case _InviteMembersWithPlanResultFfi():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _InviteMembersWithPlanResultFfi value)?  $default,){
+final _that = this;
+switch (_that) {
+case _InviteMembersWithPlanResultFfi() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( InviteMembersResultFfi invite,  AppInvitePlanFfi? plan)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _InviteMembersWithPlanResultFfi() when $default != null:
+return $default(_that.invite,_that.plan);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( InviteMembersResultFfi invite,  AppInvitePlanFfi? plan)  $default,) {final _that = this;
+switch (_that) {
+case _InviteMembersWithPlanResultFfi():
+return $default(_that.invite,_that.plan);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( InviteMembersResultFfi invite,  AppInvitePlanFfi? plan)?  $default,) {final _that = this;
+switch (_that) {
+case _InviteMembersWithPlanResultFfi() when $default != null:
+return $default(_that.invite,_that.plan);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _InviteMembersWithPlanResultFfi implements InviteMembersWithPlanResultFfi {
+  const _InviteMembersWithPlanResultFfi({required this.invite, this.plan});
+  
+
+@override final  InviteMembersResultFfi invite;
+@override final  AppInvitePlanFfi? plan;
+
+/// Create a copy of InviteMembersWithPlanResultFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$InviteMembersWithPlanResultFfiCopyWith<_InviteMembersWithPlanResultFfi> get copyWith => __$InviteMembersWithPlanResultFfiCopyWithImpl<_InviteMembersWithPlanResultFfi>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InviteMembersWithPlanResultFfi&&(identical(other.invite, invite) || other.invite == invite)&&(identical(other.plan, plan) || other.plan == plan));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,invite,plan);
+
+@override
+String toString() {
+  return 'InviteMembersWithPlanResultFfi(invite: $invite, plan: $plan)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$InviteMembersWithPlanResultFfiCopyWith<$Res> implements $InviteMembersWithPlanResultFfiCopyWith<$Res> {
+  factory _$InviteMembersWithPlanResultFfiCopyWith(_InviteMembersWithPlanResultFfi value, $Res Function(_InviteMembersWithPlanResultFfi) _then) = __$InviteMembersWithPlanResultFfiCopyWithImpl;
+@override @useResult
+$Res call({
+ InviteMembersResultFfi invite, AppInvitePlanFfi? plan
+});
+
+
+@override $InviteMembersResultFfiCopyWith<$Res> get invite;@override $AppInvitePlanFfiCopyWith<$Res>? get plan;
+
+}
+/// @nodoc
+class __$InviteMembersWithPlanResultFfiCopyWithImpl<$Res>
+    implements _$InviteMembersWithPlanResultFfiCopyWith<$Res> {
+  __$InviteMembersWithPlanResultFfiCopyWithImpl(this._self, this._then);
+
+  final _InviteMembersWithPlanResultFfi _self;
+  final $Res Function(_InviteMembersWithPlanResultFfi) _then;
+
+/// Create a copy of InviteMembersWithPlanResultFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? invite = null,Object? plan = freezed,}) {
+  return _then(_InviteMembersWithPlanResultFfi(
+invite: null == invite ? _self.invite : invite // ignore: cast_nullable_to_non_nullable
+as InviteMembersResultFfi,plan: freezed == plan ? _self.plan : plan // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanFfi?,
+  ));
+}
+
+/// Create a copy of InviteMembersWithPlanResultFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$InviteMembersResultFfiCopyWith<$Res> get invite {
+  
+  return $InviteMembersResultFfiCopyWith<$Res>(_self.invite, (value) {
+    return _then(_self.copyWith(invite: value));
+  });
+}/// Create a copy of InviteMembersWithPlanResultFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppInvitePlanFfiCopyWith<$Res>? get plan {
+    if (_self.plan == null) {
+    return null;
+  }
+
+  return $AppInvitePlanFfiCopyWith<$Res>(_self.plan!, (value) {
+    return _then(_self.copyWith(plan: value));
+  });
+}
+}
+
+/// @nodoc
 mixin _$InviteRelayCountsFfi {
 
  int get total; int get accepted; int get refused; int get unreachable; int get untried;
@@ -82450,7 +84952,7 @@ as List<String>,
 /// @nodoc
 mixin _$PublicEventPreviewFfi {
 
- String get reference; PublicEventPreviewStateFfi get state; String? get eventJson; int? get fetchedAt;
+ String get reference; PublicEventPreviewStateFfi get state; String? get eventJson; int? get fetchedAt; String? get shareReference;
 /// Create a copy of PublicEventPreviewFfi
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -82461,16 +84963,16 @@ $PublicEventPreviewFfiCopyWith<PublicEventPreviewFfi> get copyWith => _$PublicEv
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PublicEventPreviewFfi&&(identical(other.reference, reference) || other.reference == reference)&&(identical(other.state, state) || other.state == state)&&(identical(other.eventJson, eventJson) || other.eventJson == eventJson)&&(identical(other.fetchedAt, fetchedAt) || other.fetchedAt == fetchedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PublicEventPreviewFfi&&(identical(other.reference, reference) || other.reference == reference)&&(identical(other.state, state) || other.state == state)&&(identical(other.eventJson, eventJson) || other.eventJson == eventJson)&&(identical(other.fetchedAt, fetchedAt) || other.fetchedAt == fetchedAt)&&(identical(other.shareReference, shareReference) || other.shareReference == shareReference));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,reference,state,eventJson,fetchedAt);
+int get hashCode => Object.hash(runtimeType,reference,state,eventJson,fetchedAt,shareReference);
 
 @override
 String toString() {
-  return 'PublicEventPreviewFfi(reference: $reference, state: $state, eventJson: $eventJson, fetchedAt: $fetchedAt)';
+  return 'PublicEventPreviewFfi(reference: $reference, state: $state, eventJson: $eventJson, fetchedAt: $fetchedAt, shareReference: $shareReference)';
 }
 
 
@@ -82481,7 +84983,7 @@ abstract mixin class $PublicEventPreviewFfiCopyWith<$Res>  {
   factory $PublicEventPreviewFfiCopyWith(PublicEventPreviewFfi value, $Res Function(PublicEventPreviewFfi) _then) = _$PublicEventPreviewFfiCopyWithImpl;
 @useResult
 $Res call({
- String reference, PublicEventPreviewStateFfi state, String? eventJson, int? fetchedAt
+ String reference, PublicEventPreviewStateFfi state, String? eventJson, int? fetchedAt, String? shareReference
 });
 
 
@@ -82498,13 +85000,14 @@ class _$PublicEventPreviewFfiCopyWithImpl<$Res>
 
 /// Create a copy of PublicEventPreviewFfi
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? reference = null,Object? state = null,Object? eventJson = freezed,Object? fetchedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? reference = null,Object? state = null,Object? eventJson = freezed,Object? fetchedAt = freezed,Object? shareReference = freezed,}) {
   return _then(_self.copyWith(
 reference: null == reference ? _self.reference : reference // ignore: cast_nullable_to_non_nullable
 as String,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
 as PublicEventPreviewStateFfi,eventJson: freezed == eventJson ? _self.eventJson : eventJson // ignore: cast_nullable_to_non_nullable
 as String?,fetchedAt: freezed == fetchedAt ? _self.fetchedAt : fetchedAt // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,shareReference: freezed == shareReference ? _self.shareReference : shareReference // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -82586,10 +85089,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String reference,  PublicEventPreviewStateFfi state,  String? eventJson,  int? fetchedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String reference,  PublicEventPreviewStateFfi state,  String? eventJson,  int? fetchedAt,  String? shareReference)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PublicEventPreviewFfi() when $default != null:
-return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt);case _:
+return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt,_that.shareReference);case _:
   return orElse();
 
 }
@@ -82607,10 +85110,10 @@ return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt);cas
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String reference,  PublicEventPreviewStateFfi state,  String? eventJson,  int? fetchedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String reference,  PublicEventPreviewStateFfi state,  String? eventJson,  int? fetchedAt,  String? shareReference)  $default,) {final _that = this;
 switch (_that) {
 case _PublicEventPreviewFfi():
-return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt);}
+return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt,_that.shareReference);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -82624,10 +85127,10 @@ return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String reference,  PublicEventPreviewStateFfi state,  String? eventJson,  int? fetchedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String reference,  PublicEventPreviewStateFfi state,  String? eventJson,  int? fetchedAt,  String? shareReference)?  $default,) {final _that = this;
 switch (_that) {
 case _PublicEventPreviewFfi() when $default != null:
-return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt);case _:
+return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt,_that.shareReference);case _:
   return null;
 
 }
@@ -82639,13 +85142,14 @@ return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt);cas
 
 
 class _PublicEventPreviewFfi implements PublicEventPreviewFfi {
-  const _PublicEventPreviewFfi({required this.reference, required this.state, this.eventJson, this.fetchedAt});
+  const _PublicEventPreviewFfi({required this.reference, required this.state, this.eventJson, this.fetchedAt, this.shareReference = null});
   
 
 @override final  String reference;
 @override final  PublicEventPreviewStateFfi state;
 @override final  String? eventJson;
 @override final  int? fetchedAt;
+@override@JsonKey() final  String? shareReference;
 
 /// Create a copy of PublicEventPreviewFfi
 /// with the given fields replaced by the non-null parameter values.
@@ -82657,16 +85161,16 @@ _$PublicEventPreviewFfiCopyWith<_PublicEventPreviewFfi> get copyWith => __$Publi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PublicEventPreviewFfi&&(identical(other.reference, reference) || other.reference == reference)&&(identical(other.state, state) || other.state == state)&&(identical(other.eventJson, eventJson) || other.eventJson == eventJson)&&(identical(other.fetchedAt, fetchedAt) || other.fetchedAt == fetchedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PublicEventPreviewFfi&&(identical(other.reference, reference) || other.reference == reference)&&(identical(other.state, state) || other.state == state)&&(identical(other.eventJson, eventJson) || other.eventJson == eventJson)&&(identical(other.fetchedAt, fetchedAt) || other.fetchedAt == fetchedAt)&&(identical(other.shareReference, shareReference) || other.shareReference == shareReference));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,reference,state,eventJson,fetchedAt);
+int get hashCode => Object.hash(runtimeType,reference,state,eventJson,fetchedAt,shareReference);
 
 @override
 String toString() {
-  return 'PublicEventPreviewFfi(reference: $reference, state: $state, eventJson: $eventJson, fetchedAt: $fetchedAt)';
+  return 'PublicEventPreviewFfi(reference: $reference, state: $state, eventJson: $eventJson, fetchedAt: $fetchedAt, shareReference: $shareReference)';
 }
 
 
@@ -82677,7 +85181,7 @@ abstract mixin class _$PublicEventPreviewFfiCopyWith<$Res> implements $PublicEve
   factory _$PublicEventPreviewFfiCopyWith(_PublicEventPreviewFfi value, $Res Function(_PublicEventPreviewFfi) _then) = __$PublicEventPreviewFfiCopyWithImpl;
 @override @useResult
 $Res call({
- String reference, PublicEventPreviewStateFfi state, String? eventJson, int? fetchedAt
+ String reference, PublicEventPreviewStateFfi state, String? eventJson, int? fetchedAt, String? shareReference
 });
 
 
@@ -82694,13 +85198,14 @@ class __$PublicEventPreviewFfiCopyWithImpl<$Res>
 
 /// Create a copy of PublicEventPreviewFfi
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? reference = null,Object? state = null,Object? eventJson = freezed,Object? fetchedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? reference = null,Object? state = null,Object? eventJson = freezed,Object? fetchedAt = freezed,Object? shareReference = freezed,}) {
   return _then(_PublicEventPreviewFfi(
 reference: null == reference ? _self.reference : reference // ignore: cast_nullable_to_non_nullable
 as String,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
 as PublicEventPreviewStateFfi,eventJson: freezed == eventJson ? _self.eventJson : eventJson // ignore: cast_nullable_to_non_nullable
 as String?,fetchedAt: freezed == fetchedAt ? _self.fetchedAt : fetchedAt // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,shareReference: freezed == shareReference ? _self.shareReference : shareReference // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

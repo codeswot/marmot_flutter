@@ -1,5 +1,5 @@
-tag=v0.21.0
-commit=abf100f10bcea1a1766210cfd85b2af559478682
+tag=v0.22.0
+commit=6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b
 odin=dev-2026-10
 odin-commit=84bc3fc2100b0f7880a3af37f71bccdcda41c6f9
 rust=1.97.1
