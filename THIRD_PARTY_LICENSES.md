@@ -4,8 +4,8 @@ The native library of marmot_flutter (`libmarmot_flutter.so`, `marmot_flutter.fr
 
 The crates of marmot-protocol/mdk are MIT, Copyright (c) 2024-2026 Internet Privacy Foundation; the full notice is in `LICENSE`.
 
-- MIT License: 449
-- Apache License 2.0: 27
+- MIT License: 457
+- Apache License 2.0: 28
 - ISC License: 23
 - Unicode License v3: 19
 - Creative Commons Zero v1.0 Universal: 11
@@ -1570,6 +1570,7 @@ Used by:
 - [core-models 0.0.7](https://github.com/cryspen/libcrux)
 - [hax-lib 0.3.7](https://github.com/hacspec/hax)
 - [libcrux-intrinsics 0.0.9](https://github.com/cryspen/libcrux)
+- [libcrux-ml-kem 0.0.11](https://github.com/cryspen/libcrux)
 - [libcrux-platform 0.0.4](https://github.com/cryspen/libcrux)
 - [libcrux-secrets 0.0.7](https://github.com/cryspen/libcrux)
 - [libcrux-sha3 0.0.11](https://github.com/cryspen/libcrux)
@@ -3561,8 +3562,8 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [libsqlite3-sys 0.38.1](https://github.com/rusqlite/rusqlite)
-- [rusqlite 0.40.1](https://github.com/rusqlite/rusqlite)
+- [libsqlite3-sys 0.39.1](https://github.com/rusqlite/rusqlite)
+- [rusqlite 0.41.1](https://github.com/rusqlite/rusqlite)
 
 ```text
 Copyright (c) 2014 The rusqlite developers
@@ -5817,6 +5818,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
+- [keccak 0.2.2](https://github.com/RustCrypto/sponges)
 - [zeroize 1.9.0](https://github.com/RustCrypto/utils)
 
 ```text
@@ -6776,6 +6778,45 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
+- [sha3 0.12.0](https://github.com/RustCrypto/hashes)
+
+```text
+Copyright (c) 2020-2026 The RustCrypto Project Developers
+Copyright (c) 2016-2023 Artyom Pavlov, Marek Kotewicz
+Copyright (c) 2014 Sébastien Martini
+Copyright (c) 2009-2013 Mozilla Foundation
+Copyright (c) 2006-2009 Graydon Hoare
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+```
+
+## MIT License
+
+Used by:
+
 - [crypto-common 0.1.7](https://github.com/RustCrypto/traits)
 
 ```text
@@ -6847,6 +6888,7 @@ DEALINGS IN THE SOFTWARE.
 Used by:
 
 - [crypto-common 0.2.2](https://github.com/RustCrypto/traits)
+- [kem 0.3.0](https://github.com/RustCrypto/traits)
 
 ```text
 Copyright (c) 2021-2026 RustCrypto Developers
@@ -7295,6 +7337,37 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
+- [ml-kem 0.3.4](https://github.com/RustCrypto/KEMs)
+- [module-lattice 0.2.4](https://github.com/RustCrypto/KEMs)
+- [x-wing 0.1.1](https://github.com/RustCrypto/KEMs/tree/master/x-wing)
+
+```text
+Copyright (c) 2024-2026 RustCrypto Developers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+## MIT License
+
+Used by:
+
 - [secret-service 5.1.0](https://github.com/hwchen/secret-service-rs.git)
 
 ```text
@@ -7330,7 +7403,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [ctutils 0.4.5](https://github.com/RustCrypto/utils)
+- [ctutils 0.4.8](https://github.com/RustCrypto/utils)
 
 ```text
 Copyright (c) 2025-2026 The RustCrypto Project Developers
@@ -7370,6 +7443,42 @@ Used by:
 ```text
 Copyright (c) 2026 RustCrypto Developers
 Copyright (c) 2018-2025 `group` crate developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+```
+
+## MIT License
+
+Used by:
+
+- [shake 0.1.0](https://github.com/RustCrypto/XOFs)
+- [sponge-cursor 0.1.0](https://github.com/RustCrypto/utils)
+
+```text
+Copyright (c) 2026 The RustCrypto Project Developers
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -8424,8 +8533,8 @@ SOFTWARE.
 
 Used by:
 
-- marmot-markdown-ast 0.21.0
-- marmot-markdown 0.21.0
+- marmot-markdown-ast 0.23.0
+- marmot-markdown 0.23.0
 
 ```text
 MIT License
@@ -8520,30 +8629,30 @@ SOFTWARE.
 
 Used by:
 
-- cgka-engine 0.21.0
-- cgka-traits 0.21.0
-- fs-private 0.21.0
-- marmot-account 0.21.0
-- marmot-app 0.21.0
-- marmot-forensics 0.21.0
-- marmot-observability 0.21.0
-- marmot-pairing 0.21.0
-- marmot-session 0.21.0
-- marmot-uniffi-macros 0.21.0
-- marmot-uniffi 0.21.0
-- media-store 0.21.0
-- nostr-directory 0.21.0
-- storage-sqlite 0.21.0
-- transport-nostr-adapter 0.21.0
-- transport-nostr-peeler 0.21.0
-- transport-nostr 0.21.0
-- [openmls 0.9.0](https://github.com/openmls/openmls/)
-- [openmls_basic_credential 0.6.0](https://github.com/openmls/openmls/tree/main/basic_credential)
-- [openmls_memory_storage 0.6.0](https://github.com/openmls/openmls/tree/main/memory_storage)
-- [openmls_rust_crypto 0.6.0](https://github.com/openmls/openmls/tree/main/openmls_rust_crypto)
-- [openmls_serialization_helpers 0.1.0](https://github.com/openmls/openmls/tree/main/serialization_helpers)
-- [openmls_traits 0.6.0](https://github.com/openmls/openmls/tree/main/traits)
-- marmot_flutter 1.0.0
+- cgka-engine 0.23.0
+- cgka-traits 0.23.0
+- fs-private 0.23.0
+- marmot-account 0.23.0
+- marmot-app 0.23.0
+- marmot-forensics 0.23.0
+- marmot-observability 0.23.0
+- marmot-pairing 0.23.0
+- marmot-session 0.23.0
+- marmot-uniffi-macros 0.23.0
+- marmot-uniffi 0.23.0
+- media-store 0.23.0
+- nostr-directory 0.23.0
+- storage-sqlite 0.23.0
+- transport-nostr-adapter 0.23.0
+- transport-nostr-peeler 0.23.0
+- transport-nostr 0.23.0
+- [openmls 0.10.0-rc.1](https://github.com/openmls/openmls/)
+- [openmls_basic_credential 0.7.0-rc.1](https://github.com/openmls/openmls/tree/main/basic_credential)
+- [openmls_memory_storage 0.7.0-rc.1](https://github.com/openmls/openmls/tree/main/memory_storage)
+- [openmls_rust_crypto 0.7.0-rc.1](https://github.com/openmls/openmls/tree/main/openmls_rust_crypto)
+- [openmls_serialization_helpers 0.1.1-rc.1](https://github.com/openmls/openmls/tree/main/serialization_helpers)
+- [openmls_traits 0.7.0-rc.1](https://github.com/openmls/openmls/tree/main/traits)
+- marmot_flutter 1.1.0
 - [cesu8 1.1.0](https://github.com/emk/cesu8-rs)
 - [chrono 0.4.45](https://github.com/chronotope/chrono)
 - [dart-sys 4.1.5](https://github.com/dart-sys/dart-sys)
@@ -8896,7 +9005,7 @@ Used by:
 - [serde_bytes 0.11.19](https://github.com/serde-rs/bytes)
 - [serde_core 1.0.228](https://github.com/serde-rs/serde)
 - [serde_derive 1.0.228](https://github.com/serde-rs/serde)
-- [serde_json 1.0.149](https://github.com/serde-rs/json)
+- [serde_json 1.0.157](https://github.com/serde-rs/json)
 - [serde_repr 0.1.20](https://github.com/dtolnay/serde-repr)
 - [syn 2.0.117](https://github.com/dtolnay/syn)
 - [syn 3.0.6](https://github.com/dtolnay/syn)

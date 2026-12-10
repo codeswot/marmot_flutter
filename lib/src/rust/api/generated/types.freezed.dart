@@ -5868,6 +5868,287 @@ as String,
 }
 
 /// @nodoc
+mixin _$AppExpiredInvitationFfi {
+
+ String get custodyId; String get groupIdHex; String get inviteeAccountIdHex; String get keyPackageEventIdHex; String? get commitIdHex; int get targetEpoch; int get leafIndex; bool get isOwnDevice; int get releasedAt; int get availableUntil; int get observedAt;
+/// Create a copy of AppExpiredInvitationFfi
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AppExpiredInvitationFfiCopyWith<AppExpiredInvitationFfi> get copyWith => _$AppExpiredInvitationFfiCopyWithImpl<AppExpiredInvitationFfi>(this as AppExpiredInvitationFfi, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppExpiredInvitationFfi&&(identical(other.custodyId, custodyId) || other.custodyId == custodyId)&&(identical(other.groupIdHex, groupIdHex) || other.groupIdHex == groupIdHex)&&(identical(other.inviteeAccountIdHex, inviteeAccountIdHex) || other.inviteeAccountIdHex == inviteeAccountIdHex)&&(identical(other.keyPackageEventIdHex, keyPackageEventIdHex) || other.keyPackageEventIdHex == keyPackageEventIdHex)&&(identical(other.commitIdHex, commitIdHex) || other.commitIdHex == commitIdHex)&&(identical(other.targetEpoch, targetEpoch) || other.targetEpoch == targetEpoch)&&(identical(other.leafIndex, leafIndex) || other.leafIndex == leafIndex)&&(identical(other.isOwnDevice, isOwnDevice) || other.isOwnDevice == isOwnDevice)&&(identical(other.releasedAt, releasedAt) || other.releasedAt == releasedAt)&&(identical(other.availableUntil, availableUntil) || other.availableUntil == availableUntil)&&(identical(other.observedAt, observedAt) || other.observedAt == observedAt));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,custodyId,groupIdHex,inviteeAccountIdHex,keyPackageEventIdHex,commitIdHex,targetEpoch,leafIndex,isOwnDevice,releasedAt,availableUntil,observedAt);
+
+@override
+String toString() {
+  return 'AppExpiredInvitationFfi(custodyId: $custodyId, groupIdHex: $groupIdHex, inviteeAccountIdHex: $inviteeAccountIdHex, keyPackageEventIdHex: $keyPackageEventIdHex, commitIdHex: $commitIdHex, targetEpoch: $targetEpoch, leafIndex: $leafIndex, isOwnDevice: $isOwnDevice, releasedAt: $releasedAt, availableUntil: $availableUntil, observedAt: $observedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AppExpiredInvitationFfiCopyWith<$Res>  {
+  factory $AppExpiredInvitationFfiCopyWith(AppExpiredInvitationFfi value, $Res Function(AppExpiredInvitationFfi) _then) = _$AppExpiredInvitationFfiCopyWithImpl;
+@useResult
+$Res call({
+ String custodyId, String groupIdHex, String inviteeAccountIdHex, String keyPackageEventIdHex, String? commitIdHex, int targetEpoch, int leafIndex, bool isOwnDevice, int releasedAt, int availableUntil, int observedAt
+});
+
+
+
+
+}
+/// @nodoc
+class _$AppExpiredInvitationFfiCopyWithImpl<$Res>
+    implements $AppExpiredInvitationFfiCopyWith<$Res> {
+  _$AppExpiredInvitationFfiCopyWithImpl(this._self, this._then);
+
+  final AppExpiredInvitationFfi _self;
+  final $Res Function(AppExpiredInvitationFfi) _then;
+
+/// Create a copy of AppExpiredInvitationFfi
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? custodyId = null,Object? groupIdHex = null,Object? inviteeAccountIdHex = null,Object? keyPackageEventIdHex = null,Object? commitIdHex = freezed,Object? targetEpoch = null,Object? leafIndex = null,Object? isOwnDevice = null,Object? releasedAt = null,Object? availableUntil = null,Object? observedAt = null,}) {
+  return _then(_self.copyWith(
+custodyId: null == custodyId ? _self.custodyId : custodyId // ignore: cast_nullable_to_non_nullable
+as String,groupIdHex: null == groupIdHex ? _self.groupIdHex : groupIdHex // ignore: cast_nullable_to_non_nullable
+as String,inviteeAccountIdHex: null == inviteeAccountIdHex ? _self.inviteeAccountIdHex : inviteeAccountIdHex // ignore: cast_nullable_to_non_nullable
+as String,keyPackageEventIdHex: null == keyPackageEventIdHex ? _self.keyPackageEventIdHex : keyPackageEventIdHex // ignore: cast_nullable_to_non_nullable
+as String,commitIdHex: freezed == commitIdHex ? _self.commitIdHex : commitIdHex // ignore: cast_nullable_to_non_nullable
+as String?,targetEpoch: null == targetEpoch ? _self.targetEpoch : targetEpoch // ignore: cast_nullable_to_non_nullable
+as int,leafIndex: null == leafIndex ? _self.leafIndex : leafIndex // ignore: cast_nullable_to_non_nullable
+as int,isOwnDevice: null == isOwnDevice ? _self.isOwnDevice : isOwnDevice // ignore: cast_nullable_to_non_nullable
+as bool,releasedAt: null == releasedAt ? _self.releasedAt : releasedAt // ignore: cast_nullable_to_non_nullable
+as int,availableUntil: null == availableUntil ? _self.availableUntil : availableUntil // ignore: cast_nullable_to_non_nullable
+as int,observedAt: null == observedAt ? _self.observedAt : observedAt // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [AppExpiredInvitationFfi].
+extension AppExpiredInvitationFfiPatterns on AppExpiredInvitationFfi {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AppExpiredInvitationFfi value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AppExpiredInvitationFfi() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AppExpiredInvitationFfi value)  $default,){
+final _that = this;
+switch (_that) {
+case _AppExpiredInvitationFfi():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AppExpiredInvitationFfi value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AppExpiredInvitationFfi() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String custodyId,  String groupIdHex,  String inviteeAccountIdHex,  String keyPackageEventIdHex,  String? commitIdHex,  int targetEpoch,  int leafIndex,  bool isOwnDevice,  int releasedAt,  int availableUntil,  int observedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AppExpiredInvitationFfi() when $default != null:
+return $default(_that.custodyId,_that.groupIdHex,_that.inviteeAccountIdHex,_that.keyPackageEventIdHex,_that.commitIdHex,_that.targetEpoch,_that.leafIndex,_that.isOwnDevice,_that.releasedAt,_that.availableUntil,_that.observedAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String custodyId,  String groupIdHex,  String inviteeAccountIdHex,  String keyPackageEventIdHex,  String? commitIdHex,  int targetEpoch,  int leafIndex,  bool isOwnDevice,  int releasedAt,  int availableUntil,  int observedAt)  $default,) {final _that = this;
+switch (_that) {
+case _AppExpiredInvitationFfi():
+return $default(_that.custodyId,_that.groupIdHex,_that.inviteeAccountIdHex,_that.keyPackageEventIdHex,_that.commitIdHex,_that.targetEpoch,_that.leafIndex,_that.isOwnDevice,_that.releasedAt,_that.availableUntil,_that.observedAt);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String custodyId,  String groupIdHex,  String inviteeAccountIdHex,  String keyPackageEventIdHex,  String? commitIdHex,  int targetEpoch,  int leafIndex,  bool isOwnDevice,  int releasedAt,  int availableUntil,  int observedAt)?  $default,) {final _that = this;
+switch (_that) {
+case _AppExpiredInvitationFfi() when $default != null:
+return $default(_that.custodyId,_that.groupIdHex,_that.inviteeAccountIdHex,_that.keyPackageEventIdHex,_that.commitIdHex,_that.targetEpoch,_that.leafIndex,_that.isOwnDevice,_that.releasedAt,_that.availableUntil,_that.observedAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _AppExpiredInvitationFfi implements AppExpiredInvitationFfi {
+  const _AppExpiredInvitationFfi({required this.custodyId, required this.groupIdHex, required this.inviteeAccountIdHex, required this.keyPackageEventIdHex, this.commitIdHex, required this.targetEpoch, required this.leafIndex, required this.isOwnDevice, required this.releasedAt, required this.availableUntil, required this.observedAt});
+  
+
+@override final  String custodyId;
+@override final  String groupIdHex;
+@override final  String inviteeAccountIdHex;
+@override final  String keyPackageEventIdHex;
+@override final  String? commitIdHex;
+@override final  int targetEpoch;
+@override final  int leafIndex;
+@override final  bool isOwnDevice;
+@override final  int releasedAt;
+@override final  int availableUntil;
+@override final  int observedAt;
+
+/// Create a copy of AppExpiredInvitationFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AppExpiredInvitationFfiCopyWith<_AppExpiredInvitationFfi> get copyWith => __$AppExpiredInvitationFfiCopyWithImpl<_AppExpiredInvitationFfi>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppExpiredInvitationFfi&&(identical(other.custodyId, custodyId) || other.custodyId == custodyId)&&(identical(other.groupIdHex, groupIdHex) || other.groupIdHex == groupIdHex)&&(identical(other.inviteeAccountIdHex, inviteeAccountIdHex) || other.inviteeAccountIdHex == inviteeAccountIdHex)&&(identical(other.keyPackageEventIdHex, keyPackageEventIdHex) || other.keyPackageEventIdHex == keyPackageEventIdHex)&&(identical(other.commitIdHex, commitIdHex) || other.commitIdHex == commitIdHex)&&(identical(other.targetEpoch, targetEpoch) || other.targetEpoch == targetEpoch)&&(identical(other.leafIndex, leafIndex) || other.leafIndex == leafIndex)&&(identical(other.isOwnDevice, isOwnDevice) || other.isOwnDevice == isOwnDevice)&&(identical(other.releasedAt, releasedAt) || other.releasedAt == releasedAt)&&(identical(other.availableUntil, availableUntil) || other.availableUntil == availableUntil)&&(identical(other.observedAt, observedAt) || other.observedAt == observedAt));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,custodyId,groupIdHex,inviteeAccountIdHex,keyPackageEventIdHex,commitIdHex,targetEpoch,leafIndex,isOwnDevice,releasedAt,availableUntil,observedAt);
+
+@override
+String toString() {
+  return 'AppExpiredInvitationFfi(custodyId: $custodyId, groupIdHex: $groupIdHex, inviteeAccountIdHex: $inviteeAccountIdHex, keyPackageEventIdHex: $keyPackageEventIdHex, commitIdHex: $commitIdHex, targetEpoch: $targetEpoch, leafIndex: $leafIndex, isOwnDevice: $isOwnDevice, releasedAt: $releasedAt, availableUntil: $availableUntil, observedAt: $observedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AppExpiredInvitationFfiCopyWith<$Res> implements $AppExpiredInvitationFfiCopyWith<$Res> {
+  factory _$AppExpiredInvitationFfiCopyWith(_AppExpiredInvitationFfi value, $Res Function(_AppExpiredInvitationFfi) _then) = __$AppExpiredInvitationFfiCopyWithImpl;
+@override @useResult
+$Res call({
+ String custodyId, String groupIdHex, String inviteeAccountIdHex, String keyPackageEventIdHex, String? commitIdHex, int targetEpoch, int leafIndex, bool isOwnDevice, int releasedAt, int availableUntil, int observedAt
+});
+
+
+
+
+}
+/// @nodoc
+class __$AppExpiredInvitationFfiCopyWithImpl<$Res>
+    implements _$AppExpiredInvitationFfiCopyWith<$Res> {
+  __$AppExpiredInvitationFfiCopyWithImpl(this._self, this._then);
+
+  final _AppExpiredInvitationFfi _self;
+  final $Res Function(_AppExpiredInvitationFfi) _then;
+
+/// Create a copy of AppExpiredInvitationFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? custodyId = null,Object? groupIdHex = null,Object? inviteeAccountIdHex = null,Object? keyPackageEventIdHex = null,Object? commitIdHex = freezed,Object? targetEpoch = null,Object? leafIndex = null,Object? isOwnDevice = null,Object? releasedAt = null,Object? availableUntil = null,Object? observedAt = null,}) {
+  return _then(_AppExpiredInvitationFfi(
+custodyId: null == custodyId ? _self.custodyId : custodyId // ignore: cast_nullable_to_non_nullable
+as String,groupIdHex: null == groupIdHex ? _self.groupIdHex : groupIdHex // ignore: cast_nullable_to_non_nullable
+as String,inviteeAccountIdHex: null == inviteeAccountIdHex ? _self.inviteeAccountIdHex : inviteeAccountIdHex // ignore: cast_nullable_to_non_nullable
+as String,keyPackageEventIdHex: null == keyPackageEventIdHex ? _self.keyPackageEventIdHex : keyPackageEventIdHex // ignore: cast_nullable_to_non_nullable
+as String,commitIdHex: freezed == commitIdHex ? _self.commitIdHex : commitIdHex // ignore: cast_nullable_to_non_nullable
+as String?,targetEpoch: null == targetEpoch ? _self.targetEpoch : targetEpoch // ignore: cast_nullable_to_non_nullable
+as int,leafIndex: null == leafIndex ? _self.leafIndex : leafIndex // ignore: cast_nullable_to_non_nullable
+as int,isOwnDevice: null == isOwnDevice ? _self.isOwnDevice : isOwnDevice // ignore: cast_nullable_to_non_nullable
+as bool,releasedAt: null == releasedAt ? _self.releasedAt : releasedAt // ignore: cast_nullable_to_non_nullable
+as int,availableUntil: null == availableUntil ? _self.availableUntil : availableUntil // ignore: cast_nullable_to_non_nullable
+as int,observedAt: null == observedAt ? _self.observedAt : observedAt // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
 mixin _$AppGroupEncryptedMediaComponentFfi {
 
  int get componentId; String get component; bool get required; EncryptedMediaVersionFfi? get version; String get mediaFormat; List<String> get allowedLocatorKinds; List<AppBlobEndpointFfi> get defaultBlobEndpoints;
@@ -7376,6 +7657,2288 @@ $DisbandRequestFfiCopyWith<$Res>? get disbandRequest {
 
   return $DisbandRequestFfiCopyWith<$Res>(_self.disbandRequest!, (value) {
     return _then(_self.copyWith(disbandRequest: value));
+  });
+}
+}
+
+/// @nodoc
+mixin _$AppInvitePlanBatchFfi {
+
+ List<String> get members; AppInviteTreeModeFfi get treeMode;
+/// Create a copy of AppInvitePlanBatchFfi
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AppInvitePlanBatchFfiCopyWith<AppInvitePlanBatchFfi> get copyWith => _$AppInvitePlanBatchFfiCopyWithImpl<AppInvitePlanBatchFfi>(this as AppInvitePlanBatchFfi, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanBatchFfi&&const DeepCollectionEquality().equals(other.members, members)&&(identical(other.treeMode, treeMode) || other.treeMode == treeMode));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(members),treeMode);
+
+@override
+String toString() {
+  return 'AppInvitePlanBatchFfi(members: $members, treeMode: $treeMode)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AppInvitePlanBatchFfiCopyWith<$Res>  {
+  factory $AppInvitePlanBatchFfiCopyWith(AppInvitePlanBatchFfi value, $Res Function(AppInvitePlanBatchFfi) _then) = _$AppInvitePlanBatchFfiCopyWithImpl;
+@useResult
+$Res call({
+ List<String> members, AppInviteTreeModeFfi treeMode
+});
+
+
+
+
+}
+/// @nodoc
+class _$AppInvitePlanBatchFfiCopyWithImpl<$Res>
+    implements $AppInvitePlanBatchFfiCopyWith<$Res> {
+  _$AppInvitePlanBatchFfiCopyWithImpl(this._self, this._then);
+
+  final AppInvitePlanBatchFfi _self;
+  final $Res Function(AppInvitePlanBatchFfi) _then;
+
+/// Create a copy of AppInvitePlanBatchFfi
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? members = null,Object? treeMode = null,}) {
+  return _then(_self.copyWith(
+members: null == members ? _self.members : members // ignore: cast_nullable_to_non_nullable
+as List<String>,treeMode: null == treeMode ? _self.treeMode : treeMode // ignore: cast_nullable_to_non_nullable
+as AppInviteTreeModeFfi,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [AppInvitePlanBatchFfi].
+extension AppInvitePlanBatchFfiPatterns on AppInvitePlanBatchFfi {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AppInvitePlanBatchFfi value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanBatchFfi() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AppInvitePlanBatchFfi value)  $default,){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanBatchFfi():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AppInvitePlanBatchFfi value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanBatchFfi() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<String> members,  AppInviteTreeModeFfi treeMode)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AppInvitePlanBatchFfi() when $default != null:
+return $default(_that.members,_that.treeMode);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<String> members,  AppInviteTreeModeFfi treeMode)  $default,) {final _that = this;
+switch (_that) {
+case _AppInvitePlanBatchFfi():
+return $default(_that.members,_that.treeMode);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<String> members,  AppInviteTreeModeFfi treeMode)?  $default,) {final _that = this;
+switch (_that) {
+case _AppInvitePlanBatchFfi() when $default != null:
+return $default(_that.members,_that.treeMode);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _AppInvitePlanBatchFfi implements AppInvitePlanBatchFfi {
+  const _AppInvitePlanBatchFfi({required final  List<String> members, required this.treeMode}): _members = members;
+  
+
+ final  List<String> _members;
+@override List<String> get members {
+  if (_members is EqualUnmodifiableListView) return _members;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_members);
+}
+
+@override final  AppInviteTreeModeFfi treeMode;
+
+/// Create a copy of AppInvitePlanBatchFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AppInvitePlanBatchFfiCopyWith<_AppInvitePlanBatchFfi> get copyWith => __$AppInvitePlanBatchFfiCopyWithImpl<_AppInvitePlanBatchFfi>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppInvitePlanBatchFfi&&const DeepCollectionEquality().equals(other._members, _members)&&(identical(other.treeMode, treeMode) || other.treeMode == treeMode));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_members),treeMode);
+
+@override
+String toString() {
+  return 'AppInvitePlanBatchFfi(members: $members, treeMode: $treeMode)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AppInvitePlanBatchFfiCopyWith<$Res> implements $AppInvitePlanBatchFfiCopyWith<$Res> {
+  factory _$AppInvitePlanBatchFfiCopyWith(_AppInvitePlanBatchFfi value, $Res Function(_AppInvitePlanBatchFfi) _then) = __$AppInvitePlanBatchFfiCopyWithImpl;
+@override @useResult
+$Res call({
+ List<String> members, AppInviteTreeModeFfi treeMode
+});
+
+
+
+
+}
+/// @nodoc
+class __$AppInvitePlanBatchFfiCopyWithImpl<$Res>
+    implements _$AppInvitePlanBatchFfiCopyWith<$Res> {
+  __$AppInvitePlanBatchFfiCopyWithImpl(this._self, this._then);
+
+  final _AppInvitePlanBatchFfi _self;
+  final $Res Function(_AppInvitePlanBatchFfi) _then;
+
+/// Create a copy of AppInvitePlanBatchFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? members = null,Object? treeMode = null,}) {
+  return _then(_AppInvitePlanBatchFfi(
+members: null == members ? _self._members : members // ignore: cast_nullable_to_non_nullable
+as List<String>,treeMode: null == treeMode ? _self.treeMode : treeMode // ignore: cast_nullable_to_non_nullable
+as AppInviteTreeModeFfi,
+  ));
+}
+
+
+}
+
+/// @nodoc
+mixin _$AppInvitePlanFfi {
+
+ String get planId; String get groupIdHex; AppInvitePlanSourceFfi get source; AppInvitePlanStatusFfi get status; AppInvitePlanHoldReasonFfi? get heldReason; int get createdAtMs; int get updatedAtMs; int get nextAttemptAtMs; int get retryAttempts; int get directoryIncompleteAttempts; int get nextBatchSeq; AppInvitePlanInFlightFfi? get inFlight; List<AppInvitePlanBatchFfi> get pendingBatches; String? get terminalFailureKind; List<AppInvitePlanMemberFfi> get members;
+/// Create a copy of AppInvitePlanFfi
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AppInvitePlanFfiCopyWith<AppInvitePlanFfi> get copyWith => _$AppInvitePlanFfiCopyWithImpl<AppInvitePlanFfi>(this as AppInvitePlanFfi, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanFfi&&(identical(other.planId, planId) || other.planId == planId)&&(identical(other.groupIdHex, groupIdHex) || other.groupIdHex == groupIdHex)&&(identical(other.source, source) || other.source == source)&&(identical(other.status, status) || other.status == status)&&(identical(other.heldReason, heldReason) || other.heldReason == heldReason)&&(identical(other.createdAtMs, createdAtMs) || other.createdAtMs == createdAtMs)&&(identical(other.updatedAtMs, updatedAtMs) || other.updatedAtMs == updatedAtMs)&&(identical(other.nextAttemptAtMs, nextAttemptAtMs) || other.nextAttemptAtMs == nextAttemptAtMs)&&(identical(other.retryAttempts, retryAttempts) || other.retryAttempts == retryAttempts)&&(identical(other.directoryIncompleteAttempts, directoryIncompleteAttempts) || other.directoryIncompleteAttempts == directoryIncompleteAttempts)&&(identical(other.nextBatchSeq, nextBatchSeq) || other.nextBatchSeq == nextBatchSeq)&&(identical(other.inFlight, inFlight) || other.inFlight == inFlight)&&const DeepCollectionEquality().equals(other.pendingBatches, pendingBatches)&&(identical(other.terminalFailureKind, terminalFailureKind) || other.terminalFailureKind == terminalFailureKind)&&const DeepCollectionEquality().equals(other.members, members));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,planId,groupIdHex,source,status,heldReason,createdAtMs,updatedAtMs,nextAttemptAtMs,retryAttempts,directoryIncompleteAttempts,nextBatchSeq,inFlight,const DeepCollectionEquality().hash(pendingBatches),terminalFailureKind,const DeepCollectionEquality().hash(members));
+
+@override
+String toString() {
+  return 'AppInvitePlanFfi(planId: $planId, groupIdHex: $groupIdHex, source: $source, status: $status, heldReason: $heldReason, createdAtMs: $createdAtMs, updatedAtMs: $updatedAtMs, nextAttemptAtMs: $nextAttemptAtMs, retryAttempts: $retryAttempts, directoryIncompleteAttempts: $directoryIncompleteAttempts, nextBatchSeq: $nextBatchSeq, inFlight: $inFlight, pendingBatches: $pendingBatches, terminalFailureKind: $terminalFailureKind, members: $members)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AppInvitePlanFfiCopyWith<$Res>  {
+  factory $AppInvitePlanFfiCopyWith(AppInvitePlanFfi value, $Res Function(AppInvitePlanFfi) _then) = _$AppInvitePlanFfiCopyWithImpl;
+@useResult
+$Res call({
+ String planId, String groupIdHex, AppInvitePlanSourceFfi source, AppInvitePlanStatusFfi status, AppInvitePlanHoldReasonFfi? heldReason, int createdAtMs, int updatedAtMs, int nextAttemptAtMs, int retryAttempts, int directoryIncompleteAttempts, int nextBatchSeq, AppInvitePlanInFlightFfi? inFlight, List<AppInvitePlanBatchFfi> pendingBatches, String? terminalFailureKind, List<AppInvitePlanMemberFfi> members
+});
+
+
+$AppInvitePlanInFlightFfiCopyWith<$Res>? get inFlight;
+
+}
+/// @nodoc
+class _$AppInvitePlanFfiCopyWithImpl<$Res>
+    implements $AppInvitePlanFfiCopyWith<$Res> {
+  _$AppInvitePlanFfiCopyWithImpl(this._self, this._then);
+
+  final AppInvitePlanFfi _self;
+  final $Res Function(AppInvitePlanFfi) _then;
+
+/// Create a copy of AppInvitePlanFfi
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? planId = null,Object? groupIdHex = null,Object? source = null,Object? status = null,Object? heldReason = freezed,Object? createdAtMs = null,Object? updatedAtMs = null,Object? nextAttemptAtMs = null,Object? retryAttempts = null,Object? directoryIncompleteAttempts = null,Object? nextBatchSeq = null,Object? inFlight = freezed,Object? pendingBatches = null,Object? terminalFailureKind = freezed,Object? members = null,}) {
+  return _then(_self.copyWith(
+planId: null == planId ? _self.planId : planId // ignore: cast_nullable_to_non_nullable
+as String,groupIdHex: null == groupIdHex ? _self.groupIdHex : groupIdHex // ignore: cast_nullable_to_non_nullable
+as String,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanSourceFfi,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanStatusFfi,heldReason: freezed == heldReason ? _self.heldReason : heldReason // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanHoldReasonFfi?,createdAtMs: null == createdAtMs ? _self.createdAtMs : createdAtMs // ignore: cast_nullable_to_non_nullable
+as int,updatedAtMs: null == updatedAtMs ? _self.updatedAtMs : updatedAtMs // ignore: cast_nullable_to_non_nullable
+as int,nextAttemptAtMs: null == nextAttemptAtMs ? _self.nextAttemptAtMs : nextAttemptAtMs // ignore: cast_nullable_to_non_nullable
+as int,retryAttempts: null == retryAttempts ? _self.retryAttempts : retryAttempts // ignore: cast_nullable_to_non_nullable
+as int,directoryIncompleteAttempts: null == directoryIncompleteAttempts ? _self.directoryIncompleteAttempts : directoryIncompleteAttempts // ignore: cast_nullable_to_non_nullable
+as int,nextBatchSeq: null == nextBatchSeq ? _self.nextBatchSeq : nextBatchSeq // ignore: cast_nullable_to_non_nullable
+as int,inFlight: freezed == inFlight ? _self.inFlight : inFlight // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanInFlightFfi?,pendingBatches: null == pendingBatches ? _self.pendingBatches : pendingBatches // ignore: cast_nullable_to_non_nullable
+as List<AppInvitePlanBatchFfi>,terminalFailureKind: freezed == terminalFailureKind ? _self.terminalFailureKind : terminalFailureKind // ignore: cast_nullable_to_non_nullable
+as String?,members: null == members ? _self.members : members // ignore: cast_nullable_to_non_nullable
+as List<AppInvitePlanMemberFfi>,
+  ));
+}
+/// Create a copy of AppInvitePlanFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppInvitePlanInFlightFfiCopyWith<$Res>? get inFlight {
+    if (_self.inFlight == null) {
+    return null;
+  }
+
+  return $AppInvitePlanInFlightFfiCopyWith<$Res>(_self.inFlight!, (value) {
+    return _then(_self.copyWith(inFlight: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [AppInvitePlanFfi].
+extension AppInvitePlanFfiPatterns on AppInvitePlanFfi {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AppInvitePlanFfi value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanFfi() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AppInvitePlanFfi value)  $default,){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanFfi():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AppInvitePlanFfi value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanFfi() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String planId,  String groupIdHex,  AppInvitePlanSourceFfi source,  AppInvitePlanStatusFfi status,  AppInvitePlanHoldReasonFfi? heldReason,  int createdAtMs,  int updatedAtMs,  int nextAttemptAtMs,  int retryAttempts,  int directoryIncompleteAttempts,  int nextBatchSeq,  AppInvitePlanInFlightFfi? inFlight,  List<AppInvitePlanBatchFfi> pendingBatches,  String? terminalFailureKind,  List<AppInvitePlanMemberFfi> members)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AppInvitePlanFfi() when $default != null:
+return $default(_that.planId,_that.groupIdHex,_that.source,_that.status,_that.heldReason,_that.createdAtMs,_that.updatedAtMs,_that.nextAttemptAtMs,_that.retryAttempts,_that.directoryIncompleteAttempts,_that.nextBatchSeq,_that.inFlight,_that.pendingBatches,_that.terminalFailureKind,_that.members);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String planId,  String groupIdHex,  AppInvitePlanSourceFfi source,  AppInvitePlanStatusFfi status,  AppInvitePlanHoldReasonFfi? heldReason,  int createdAtMs,  int updatedAtMs,  int nextAttemptAtMs,  int retryAttempts,  int directoryIncompleteAttempts,  int nextBatchSeq,  AppInvitePlanInFlightFfi? inFlight,  List<AppInvitePlanBatchFfi> pendingBatches,  String? terminalFailureKind,  List<AppInvitePlanMemberFfi> members)  $default,) {final _that = this;
+switch (_that) {
+case _AppInvitePlanFfi():
+return $default(_that.planId,_that.groupIdHex,_that.source,_that.status,_that.heldReason,_that.createdAtMs,_that.updatedAtMs,_that.nextAttemptAtMs,_that.retryAttempts,_that.directoryIncompleteAttempts,_that.nextBatchSeq,_that.inFlight,_that.pendingBatches,_that.terminalFailureKind,_that.members);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String planId,  String groupIdHex,  AppInvitePlanSourceFfi source,  AppInvitePlanStatusFfi status,  AppInvitePlanHoldReasonFfi? heldReason,  int createdAtMs,  int updatedAtMs,  int nextAttemptAtMs,  int retryAttempts,  int directoryIncompleteAttempts,  int nextBatchSeq,  AppInvitePlanInFlightFfi? inFlight,  List<AppInvitePlanBatchFfi> pendingBatches,  String? terminalFailureKind,  List<AppInvitePlanMemberFfi> members)?  $default,) {final _that = this;
+switch (_that) {
+case _AppInvitePlanFfi() when $default != null:
+return $default(_that.planId,_that.groupIdHex,_that.source,_that.status,_that.heldReason,_that.createdAtMs,_that.updatedAtMs,_that.nextAttemptAtMs,_that.retryAttempts,_that.directoryIncompleteAttempts,_that.nextBatchSeq,_that.inFlight,_that.pendingBatches,_that.terminalFailureKind,_that.members);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _AppInvitePlanFfi implements AppInvitePlanFfi {
+  const _AppInvitePlanFfi({required this.planId, required this.groupIdHex, required this.source, required this.status, this.heldReason, required this.createdAtMs, required this.updatedAtMs, required this.nextAttemptAtMs, required this.retryAttempts, required this.directoryIncompleteAttempts, required this.nextBatchSeq, this.inFlight, required final  List<AppInvitePlanBatchFfi> pendingBatches, this.terminalFailureKind, required final  List<AppInvitePlanMemberFfi> members}): _pendingBatches = pendingBatches,_members = members;
+  
+
+@override final  String planId;
+@override final  String groupIdHex;
+@override final  AppInvitePlanSourceFfi source;
+@override final  AppInvitePlanStatusFfi status;
+@override final  AppInvitePlanHoldReasonFfi? heldReason;
+@override final  int createdAtMs;
+@override final  int updatedAtMs;
+@override final  int nextAttemptAtMs;
+@override final  int retryAttempts;
+@override final  int directoryIncompleteAttempts;
+@override final  int nextBatchSeq;
+@override final  AppInvitePlanInFlightFfi? inFlight;
+ final  List<AppInvitePlanBatchFfi> _pendingBatches;
+@override List<AppInvitePlanBatchFfi> get pendingBatches {
+  if (_pendingBatches is EqualUnmodifiableListView) return _pendingBatches;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_pendingBatches);
+}
+
+@override final  String? terminalFailureKind;
+ final  List<AppInvitePlanMemberFfi> _members;
+@override List<AppInvitePlanMemberFfi> get members {
+  if (_members is EqualUnmodifiableListView) return _members;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_members);
+}
+
+
+/// Create a copy of AppInvitePlanFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AppInvitePlanFfiCopyWith<_AppInvitePlanFfi> get copyWith => __$AppInvitePlanFfiCopyWithImpl<_AppInvitePlanFfi>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppInvitePlanFfi&&(identical(other.planId, planId) || other.planId == planId)&&(identical(other.groupIdHex, groupIdHex) || other.groupIdHex == groupIdHex)&&(identical(other.source, source) || other.source == source)&&(identical(other.status, status) || other.status == status)&&(identical(other.heldReason, heldReason) || other.heldReason == heldReason)&&(identical(other.createdAtMs, createdAtMs) || other.createdAtMs == createdAtMs)&&(identical(other.updatedAtMs, updatedAtMs) || other.updatedAtMs == updatedAtMs)&&(identical(other.nextAttemptAtMs, nextAttemptAtMs) || other.nextAttemptAtMs == nextAttemptAtMs)&&(identical(other.retryAttempts, retryAttempts) || other.retryAttempts == retryAttempts)&&(identical(other.directoryIncompleteAttempts, directoryIncompleteAttempts) || other.directoryIncompleteAttempts == directoryIncompleteAttempts)&&(identical(other.nextBatchSeq, nextBatchSeq) || other.nextBatchSeq == nextBatchSeq)&&(identical(other.inFlight, inFlight) || other.inFlight == inFlight)&&const DeepCollectionEquality().equals(other._pendingBatches, _pendingBatches)&&(identical(other.terminalFailureKind, terminalFailureKind) || other.terminalFailureKind == terminalFailureKind)&&const DeepCollectionEquality().equals(other._members, _members));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,planId,groupIdHex,source,status,heldReason,createdAtMs,updatedAtMs,nextAttemptAtMs,retryAttempts,directoryIncompleteAttempts,nextBatchSeq,inFlight,const DeepCollectionEquality().hash(_pendingBatches),terminalFailureKind,const DeepCollectionEquality().hash(_members));
+
+@override
+String toString() {
+  return 'AppInvitePlanFfi(planId: $planId, groupIdHex: $groupIdHex, source: $source, status: $status, heldReason: $heldReason, createdAtMs: $createdAtMs, updatedAtMs: $updatedAtMs, nextAttemptAtMs: $nextAttemptAtMs, retryAttempts: $retryAttempts, directoryIncompleteAttempts: $directoryIncompleteAttempts, nextBatchSeq: $nextBatchSeq, inFlight: $inFlight, pendingBatches: $pendingBatches, terminalFailureKind: $terminalFailureKind, members: $members)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AppInvitePlanFfiCopyWith<$Res> implements $AppInvitePlanFfiCopyWith<$Res> {
+  factory _$AppInvitePlanFfiCopyWith(_AppInvitePlanFfi value, $Res Function(_AppInvitePlanFfi) _then) = __$AppInvitePlanFfiCopyWithImpl;
+@override @useResult
+$Res call({
+ String planId, String groupIdHex, AppInvitePlanSourceFfi source, AppInvitePlanStatusFfi status, AppInvitePlanHoldReasonFfi? heldReason, int createdAtMs, int updatedAtMs, int nextAttemptAtMs, int retryAttempts, int directoryIncompleteAttempts, int nextBatchSeq, AppInvitePlanInFlightFfi? inFlight, List<AppInvitePlanBatchFfi> pendingBatches, String? terminalFailureKind, List<AppInvitePlanMemberFfi> members
+});
+
+
+@override $AppInvitePlanInFlightFfiCopyWith<$Res>? get inFlight;
+
+}
+/// @nodoc
+class __$AppInvitePlanFfiCopyWithImpl<$Res>
+    implements _$AppInvitePlanFfiCopyWith<$Res> {
+  __$AppInvitePlanFfiCopyWithImpl(this._self, this._then);
+
+  final _AppInvitePlanFfi _self;
+  final $Res Function(_AppInvitePlanFfi) _then;
+
+/// Create a copy of AppInvitePlanFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? planId = null,Object? groupIdHex = null,Object? source = null,Object? status = null,Object? heldReason = freezed,Object? createdAtMs = null,Object? updatedAtMs = null,Object? nextAttemptAtMs = null,Object? retryAttempts = null,Object? directoryIncompleteAttempts = null,Object? nextBatchSeq = null,Object? inFlight = freezed,Object? pendingBatches = null,Object? terminalFailureKind = freezed,Object? members = null,}) {
+  return _then(_AppInvitePlanFfi(
+planId: null == planId ? _self.planId : planId // ignore: cast_nullable_to_non_nullable
+as String,groupIdHex: null == groupIdHex ? _self.groupIdHex : groupIdHex // ignore: cast_nullable_to_non_nullable
+as String,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanSourceFfi,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanStatusFfi,heldReason: freezed == heldReason ? _self.heldReason : heldReason // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanHoldReasonFfi?,createdAtMs: null == createdAtMs ? _self.createdAtMs : createdAtMs // ignore: cast_nullable_to_non_nullable
+as int,updatedAtMs: null == updatedAtMs ? _self.updatedAtMs : updatedAtMs // ignore: cast_nullable_to_non_nullable
+as int,nextAttemptAtMs: null == nextAttemptAtMs ? _self.nextAttemptAtMs : nextAttemptAtMs // ignore: cast_nullable_to_non_nullable
+as int,retryAttempts: null == retryAttempts ? _self.retryAttempts : retryAttempts // ignore: cast_nullable_to_non_nullable
+as int,directoryIncompleteAttempts: null == directoryIncompleteAttempts ? _self.directoryIncompleteAttempts : directoryIncompleteAttempts // ignore: cast_nullable_to_non_nullable
+as int,nextBatchSeq: null == nextBatchSeq ? _self.nextBatchSeq : nextBatchSeq // ignore: cast_nullable_to_non_nullable
+as int,inFlight: freezed == inFlight ? _self.inFlight : inFlight // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanInFlightFfi?,pendingBatches: null == pendingBatches ? _self._pendingBatches : pendingBatches // ignore: cast_nullable_to_non_nullable
+as List<AppInvitePlanBatchFfi>,terminalFailureKind: freezed == terminalFailureKind ? _self.terminalFailureKind : terminalFailureKind // ignore: cast_nullable_to_non_nullable
+as String?,members: null == members ? _self._members : members // ignore: cast_nullable_to_non_nullable
+as List<AppInvitePlanMemberFfi>,
+  ));
+}
+
+/// Create a copy of AppInvitePlanFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppInvitePlanInFlightFfiCopyWith<$Res>? get inFlight {
+    if (_self.inFlight == null) {
+    return null;
+  }
+
+  return $AppInvitePlanInFlightFfiCopyWith<$Res>(_self.inFlight!, (value) {
+    return _then(_self.copyWith(inFlight: value));
+  });
+}
+}
+
+/// @nodoc
+mixin _$AppInvitePlanInFlightFfi {
+
+ int get batchSeq; AppInvitePlanInFlightStateFfi get state; AppInviteTreeModeFfi get treeMode; String? get commitIdHex; List<String> get members; List<String> get initialAdmins;
+/// Create a copy of AppInvitePlanInFlightFfi
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AppInvitePlanInFlightFfiCopyWith<AppInvitePlanInFlightFfi> get copyWith => _$AppInvitePlanInFlightFfiCopyWithImpl<AppInvitePlanInFlightFfi>(this as AppInvitePlanInFlightFfi, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanInFlightFfi&&(identical(other.batchSeq, batchSeq) || other.batchSeq == batchSeq)&&(identical(other.state, state) || other.state == state)&&(identical(other.treeMode, treeMode) || other.treeMode == treeMode)&&(identical(other.commitIdHex, commitIdHex) || other.commitIdHex == commitIdHex)&&const DeepCollectionEquality().equals(other.members, members)&&const DeepCollectionEquality().equals(other.initialAdmins, initialAdmins));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,batchSeq,state,treeMode,commitIdHex,const DeepCollectionEquality().hash(members),const DeepCollectionEquality().hash(initialAdmins));
+
+@override
+String toString() {
+  return 'AppInvitePlanInFlightFfi(batchSeq: $batchSeq, state: $state, treeMode: $treeMode, commitIdHex: $commitIdHex, members: $members, initialAdmins: $initialAdmins)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AppInvitePlanInFlightFfiCopyWith<$Res>  {
+  factory $AppInvitePlanInFlightFfiCopyWith(AppInvitePlanInFlightFfi value, $Res Function(AppInvitePlanInFlightFfi) _then) = _$AppInvitePlanInFlightFfiCopyWithImpl;
+@useResult
+$Res call({
+ int batchSeq, AppInvitePlanInFlightStateFfi state, AppInviteTreeModeFfi treeMode, String? commitIdHex, List<String> members, List<String> initialAdmins
+});
+
+
+
+
+}
+/// @nodoc
+class _$AppInvitePlanInFlightFfiCopyWithImpl<$Res>
+    implements $AppInvitePlanInFlightFfiCopyWith<$Res> {
+  _$AppInvitePlanInFlightFfiCopyWithImpl(this._self, this._then);
+
+  final AppInvitePlanInFlightFfi _self;
+  final $Res Function(AppInvitePlanInFlightFfi) _then;
+
+/// Create a copy of AppInvitePlanInFlightFfi
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? batchSeq = null,Object? state = null,Object? treeMode = null,Object? commitIdHex = freezed,Object? members = null,Object? initialAdmins = null,}) {
+  return _then(_self.copyWith(
+batchSeq: null == batchSeq ? _self.batchSeq : batchSeq // ignore: cast_nullable_to_non_nullable
+as int,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanInFlightStateFfi,treeMode: null == treeMode ? _self.treeMode : treeMode // ignore: cast_nullable_to_non_nullable
+as AppInviteTreeModeFfi,commitIdHex: freezed == commitIdHex ? _self.commitIdHex : commitIdHex // ignore: cast_nullable_to_non_nullable
+as String?,members: null == members ? _self.members : members // ignore: cast_nullable_to_non_nullable
+as List<String>,initialAdmins: null == initialAdmins ? _self.initialAdmins : initialAdmins // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [AppInvitePlanInFlightFfi].
+extension AppInvitePlanInFlightFfiPatterns on AppInvitePlanInFlightFfi {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AppInvitePlanInFlightFfi value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanInFlightFfi() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AppInvitePlanInFlightFfi value)  $default,){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanInFlightFfi():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AppInvitePlanInFlightFfi value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanInFlightFfi() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int batchSeq,  AppInvitePlanInFlightStateFfi state,  AppInviteTreeModeFfi treeMode,  String? commitIdHex,  List<String> members,  List<String> initialAdmins)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AppInvitePlanInFlightFfi() when $default != null:
+return $default(_that.batchSeq,_that.state,_that.treeMode,_that.commitIdHex,_that.members,_that.initialAdmins);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int batchSeq,  AppInvitePlanInFlightStateFfi state,  AppInviteTreeModeFfi treeMode,  String? commitIdHex,  List<String> members,  List<String> initialAdmins)  $default,) {final _that = this;
+switch (_that) {
+case _AppInvitePlanInFlightFfi():
+return $default(_that.batchSeq,_that.state,_that.treeMode,_that.commitIdHex,_that.members,_that.initialAdmins);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int batchSeq,  AppInvitePlanInFlightStateFfi state,  AppInviteTreeModeFfi treeMode,  String? commitIdHex,  List<String> members,  List<String> initialAdmins)?  $default,) {final _that = this;
+switch (_that) {
+case _AppInvitePlanInFlightFfi() when $default != null:
+return $default(_that.batchSeq,_that.state,_that.treeMode,_that.commitIdHex,_that.members,_that.initialAdmins);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _AppInvitePlanInFlightFfi implements AppInvitePlanInFlightFfi {
+  const _AppInvitePlanInFlightFfi({required this.batchSeq, required this.state, required this.treeMode, this.commitIdHex, required final  List<String> members, required final  List<String> initialAdmins}): _members = members,_initialAdmins = initialAdmins;
+  
+
+@override final  int batchSeq;
+@override final  AppInvitePlanInFlightStateFfi state;
+@override final  AppInviteTreeModeFfi treeMode;
+@override final  String? commitIdHex;
+ final  List<String> _members;
+@override List<String> get members {
+  if (_members is EqualUnmodifiableListView) return _members;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_members);
+}
+
+ final  List<String> _initialAdmins;
+@override List<String> get initialAdmins {
+  if (_initialAdmins is EqualUnmodifiableListView) return _initialAdmins;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_initialAdmins);
+}
+
+
+/// Create a copy of AppInvitePlanInFlightFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AppInvitePlanInFlightFfiCopyWith<_AppInvitePlanInFlightFfi> get copyWith => __$AppInvitePlanInFlightFfiCopyWithImpl<_AppInvitePlanInFlightFfi>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppInvitePlanInFlightFfi&&(identical(other.batchSeq, batchSeq) || other.batchSeq == batchSeq)&&(identical(other.state, state) || other.state == state)&&(identical(other.treeMode, treeMode) || other.treeMode == treeMode)&&(identical(other.commitIdHex, commitIdHex) || other.commitIdHex == commitIdHex)&&const DeepCollectionEquality().equals(other._members, _members)&&const DeepCollectionEquality().equals(other._initialAdmins, _initialAdmins));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,batchSeq,state,treeMode,commitIdHex,const DeepCollectionEquality().hash(_members),const DeepCollectionEquality().hash(_initialAdmins));
+
+@override
+String toString() {
+  return 'AppInvitePlanInFlightFfi(batchSeq: $batchSeq, state: $state, treeMode: $treeMode, commitIdHex: $commitIdHex, members: $members, initialAdmins: $initialAdmins)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AppInvitePlanInFlightFfiCopyWith<$Res> implements $AppInvitePlanInFlightFfiCopyWith<$Res> {
+  factory _$AppInvitePlanInFlightFfiCopyWith(_AppInvitePlanInFlightFfi value, $Res Function(_AppInvitePlanInFlightFfi) _then) = __$AppInvitePlanInFlightFfiCopyWithImpl;
+@override @useResult
+$Res call({
+ int batchSeq, AppInvitePlanInFlightStateFfi state, AppInviteTreeModeFfi treeMode, String? commitIdHex, List<String> members, List<String> initialAdmins
+});
+
+
+
+
+}
+/// @nodoc
+class __$AppInvitePlanInFlightFfiCopyWithImpl<$Res>
+    implements _$AppInvitePlanInFlightFfiCopyWith<$Res> {
+  __$AppInvitePlanInFlightFfiCopyWithImpl(this._self, this._then);
+
+  final _AppInvitePlanInFlightFfi _self;
+  final $Res Function(_AppInvitePlanInFlightFfi) _then;
+
+/// Create a copy of AppInvitePlanInFlightFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? batchSeq = null,Object? state = null,Object? treeMode = null,Object? commitIdHex = freezed,Object? members = null,Object? initialAdmins = null,}) {
+  return _then(_AppInvitePlanInFlightFfi(
+batchSeq: null == batchSeq ? _self.batchSeq : batchSeq // ignore: cast_nullable_to_non_nullable
+as int,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanInFlightStateFfi,treeMode: null == treeMode ? _self.treeMode : treeMode // ignore: cast_nullable_to_non_nullable
+as AppInviteTreeModeFfi,commitIdHex: freezed == commitIdHex ? _self.commitIdHex : commitIdHex // ignore: cast_nullable_to_non_nullable
+as String?,members: null == members ? _self._members : members // ignore: cast_nullable_to_non_nullable
+as List<String>,initialAdmins: null == initialAdmins ? _self._initialAdmins : initialAdmins // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+mixin _$AppInvitePlanMemberFailureFfi {
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi()';
+}
+
+
+}
+
+/// @nodoc
+class $AppInvitePlanMemberFailureFfiCopyWith<$Res>  {
+$AppInvitePlanMemberFailureFfiCopyWith(AppInvitePlanMemberFailureFfi _, $Res Function(AppInvitePlanMemberFailureFfi) __);
+}
+
+
+/// Adds pattern-matching-related methods to [AppInvitePlanMemberFailureFfi].
+extension AppInvitePlanMemberFailureFfiPatterns on AppInvitePlanMemberFailureFfi {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( AppInvitePlanMemberFailureFfi_MissingKeyPackage value)?  missingKeyPackage,TResult Function( AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage value)?  obsoleteKeyPackage,TResult Function( AppInvitePlanMemberFailureFfi_InvalidKeyPackage value)?  invalidKeyPackage,TResult Function( AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage value)?  incompatibleKeyPackage,TResult Function( AppInvitePlanMemberFailureFfi_MissingInboxRoute value)?  missingInboxRoute,TResult Function( AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete value)?  directoryLookupIncomplete,TResult Function( AppInvitePlanMemberFailureFfi_EventTooLarge value)?  eventTooLarge,TResult Function( AppInvitePlanMemberFailureFfi_NotGroupAdmin value)?  notGroupAdmin,TResult Function( AppInvitePlanMemberFailureFfi_GroupTerminal value)?  groupTerminal,TResult Function( AppInvitePlanMemberFailureFfi_GroupUnavailable value)?  groupUnavailable,TResult Function( AppInvitePlanMemberFailureFfi_NoUsableRelay value)?  noUsableRelay,TResult Function( AppInvitePlanMemberFailureFfi_MissingRequiredCapabilities value)?  missingRequiredCapabilities,TResult Function( AppInvitePlanMemberFailureFfi_BlobUploadFailed value)?  blobUploadFailed,TResult Function( AppInvitePlanMemberFailureFfi_StageFailed value)?  stageFailed,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case AppInvitePlanMemberFailureFfi_MissingKeyPackage() when missingKeyPackage != null:
+return missingKeyPackage(_that);case AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage() when obsoleteKeyPackage != null:
+return obsoleteKeyPackage(_that);case AppInvitePlanMemberFailureFfi_InvalidKeyPackage() when invalidKeyPackage != null:
+return invalidKeyPackage(_that);case AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage() when incompatibleKeyPackage != null:
+return incompatibleKeyPackage(_that);case AppInvitePlanMemberFailureFfi_MissingInboxRoute() when missingInboxRoute != null:
+return missingInboxRoute(_that);case AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete() when directoryLookupIncomplete != null:
+return directoryLookupIncomplete(_that);case AppInvitePlanMemberFailureFfi_EventTooLarge() when eventTooLarge != null:
+return eventTooLarge(_that);case AppInvitePlanMemberFailureFfi_NotGroupAdmin() when notGroupAdmin != null:
+return notGroupAdmin(_that);case AppInvitePlanMemberFailureFfi_GroupTerminal() when groupTerminal != null:
+return groupTerminal(_that);case AppInvitePlanMemberFailureFfi_GroupUnavailable() when groupUnavailable != null:
+return groupUnavailable(_that);case AppInvitePlanMemberFailureFfi_NoUsableRelay() when noUsableRelay != null:
+return noUsableRelay(_that);case AppInvitePlanMemberFailureFfi_MissingRequiredCapabilities() when missingRequiredCapabilities != null:
+return missingRequiredCapabilities(_that);case AppInvitePlanMemberFailureFfi_BlobUploadFailed() when blobUploadFailed != null:
+return blobUploadFailed(_that);case AppInvitePlanMemberFailureFfi_StageFailed() when stageFailed != null:
+return stageFailed(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( AppInvitePlanMemberFailureFfi_MissingKeyPackage value)  missingKeyPackage,required TResult Function( AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage value)  obsoleteKeyPackage,required TResult Function( AppInvitePlanMemberFailureFfi_InvalidKeyPackage value)  invalidKeyPackage,required TResult Function( AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage value)  incompatibleKeyPackage,required TResult Function( AppInvitePlanMemberFailureFfi_MissingInboxRoute value)  missingInboxRoute,required TResult Function( AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete value)  directoryLookupIncomplete,required TResult Function( AppInvitePlanMemberFailureFfi_EventTooLarge value)  eventTooLarge,required TResult Function( AppInvitePlanMemberFailureFfi_NotGroupAdmin value)  notGroupAdmin,required TResult Function( AppInvitePlanMemberFailureFfi_GroupTerminal value)  groupTerminal,required TResult Function( AppInvitePlanMemberFailureFfi_GroupUnavailable value)  groupUnavailable,required TResult Function( AppInvitePlanMemberFailureFfi_NoUsableRelay value)  noUsableRelay,required TResult Function( AppInvitePlanMemberFailureFfi_MissingRequiredCapabilities value)  missingRequiredCapabilities,required TResult Function( AppInvitePlanMemberFailureFfi_BlobUploadFailed value)  blobUploadFailed,required TResult Function( AppInvitePlanMemberFailureFfi_StageFailed value)  stageFailed,}){
+final _that = this;
+switch (_that) {
+case AppInvitePlanMemberFailureFfi_MissingKeyPackage():
+return missingKeyPackage(_that);case AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage():
+return obsoleteKeyPackage(_that);case AppInvitePlanMemberFailureFfi_InvalidKeyPackage():
+return invalidKeyPackage(_that);case AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage():
+return incompatibleKeyPackage(_that);case AppInvitePlanMemberFailureFfi_MissingInboxRoute():
+return missingInboxRoute(_that);case AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete():
+return directoryLookupIncomplete(_that);case AppInvitePlanMemberFailureFfi_EventTooLarge():
+return eventTooLarge(_that);case AppInvitePlanMemberFailureFfi_NotGroupAdmin():
+return notGroupAdmin(_that);case AppInvitePlanMemberFailureFfi_GroupTerminal():
+return groupTerminal(_that);case AppInvitePlanMemberFailureFfi_GroupUnavailable():
+return groupUnavailable(_that);case AppInvitePlanMemberFailureFfi_NoUsableRelay():
+return noUsableRelay(_that);case AppInvitePlanMemberFailureFfi_MissingRequiredCapabilities():
+return missingRequiredCapabilities(_that);case AppInvitePlanMemberFailureFfi_BlobUploadFailed():
+return blobUploadFailed(_that);case AppInvitePlanMemberFailureFfi_StageFailed():
+return stageFailed(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( AppInvitePlanMemberFailureFfi_MissingKeyPackage value)?  missingKeyPackage,TResult? Function( AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage value)?  obsoleteKeyPackage,TResult? Function( AppInvitePlanMemberFailureFfi_InvalidKeyPackage value)?  invalidKeyPackage,TResult? Function( AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage value)?  incompatibleKeyPackage,TResult? Function( AppInvitePlanMemberFailureFfi_MissingInboxRoute value)?  missingInboxRoute,TResult? Function( AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete value)?  directoryLookupIncomplete,TResult? Function( AppInvitePlanMemberFailureFfi_EventTooLarge value)?  eventTooLarge,TResult? Function( AppInvitePlanMemberFailureFfi_NotGroupAdmin value)?  notGroupAdmin,TResult? Function( AppInvitePlanMemberFailureFfi_GroupTerminal value)?  groupTerminal,TResult? Function( AppInvitePlanMemberFailureFfi_GroupUnavailable value)?  groupUnavailable,TResult? Function( AppInvitePlanMemberFailureFfi_NoUsableRelay value)?  noUsableRelay,TResult? Function( AppInvitePlanMemberFailureFfi_MissingRequiredCapabilities value)?  missingRequiredCapabilities,TResult? Function( AppInvitePlanMemberFailureFfi_BlobUploadFailed value)?  blobUploadFailed,TResult? Function( AppInvitePlanMemberFailureFfi_StageFailed value)?  stageFailed,}){
+final _that = this;
+switch (_that) {
+case AppInvitePlanMemberFailureFfi_MissingKeyPackage() when missingKeyPackage != null:
+return missingKeyPackage(_that);case AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage() when obsoleteKeyPackage != null:
+return obsoleteKeyPackage(_that);case AppInvitePlanMemberFailureFfi_InvalidKeyPackage() when invalidKeyPackage != null:
+return invalidKeyPackage(_that);case AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage() when incompatibleKeyPackage != null:
+return incompatibleKeyPackage(_that);case AppInvitePlanMemberFailureFfi_MissingInboxRoute() when missingInboxRoute != null:
+return missingInboxRoute(_that);case AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete() when directoryLookupIncomplete != null:
+return directoryLookupIncomplete(_that);case AppInvitePlanMemberFailureFfi_EventTooLarge() when eventTooLarge != null:
+return eventTooLarge(_that);case AppInvitePlanMemberFailureFfi_NotGroupAdmin() when notGroupAdmin != null:
+return notGroupAdmin(_that);case AppInvitePlanMemberFailureFfi_GroupTerminal() when groupTerminal != null:
+return groupTerminal(_that);case AppInvitePlanMemberFailureFfi_GroupUnavailable() when groupUnavailable != null:
+return groupUnavailable(_that);case AppInvitePlanMemberFailureFfi_NoUsableRelay() when noUsableRelay != null:
+return noUsableRelay(_that);case AppInvitePlanMemberFailureFfi_MissingRequiredCapabilities() when missingRequiredCapabilities != null:
+return missingRequiredCapabilities(_that);case AppInvitePlanMemberFailureFfi_BlobUploadFailed() when blobUploadFailed != null:
+return blobUploadFailed(_that);case AppInvitePlanMemberFailureFfi_StageFailed() when stageFailed != null:
+return stageFailed(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  missingKeyPackage,TResult Function()?  obsoleteKeyPackage,TResult Function()?  invalidKeyPackage,TResult Function()?  incompatibleKeyPackage,TResult Function()?  missingInboxRoute,TResult Function()?  directoryLookupIncomplete,TResult Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)?  eventTooLarge,TResult Function()?  notGroupAdmin,TResult Function()?  groupTerminal,TResult Function()?  groupUnavailable,TResult Function()?  noUsableRelay,TResult Function()?  missingRequiredCapabilities,TResult Function()?  blobUploadFailed,TResult Function()?  stageFailed,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case AppInvitePlanMemberFailureFfi_MissingKeyPackage() when missingKeyPackage != null:
+return missingKeyPackage();case AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage() when obsoleteKeyPackage != null:
+return obsoleteKeyPackage();case AppInvitePlanMemberFailureFfi_InvalidKeyPackage() when invalidKeyPackage != null:
+return invalidKeyPackage();case AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage() when incompatibleKeyPackage != null:
+return incompatibleKeyPackage();case AppInvitePlanMemberFailureFfi_MissingInboxRoute() when missingInboxRoute != null:
+return missingInboxRoute();case AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete() when directoryLookupIncomplete != null:
+return directoryLookupIncomplete();case AppInvitePlanMemberFailureFfi_EventTooLarge() when eventTooLarge != null:
+return eventTooLarge(_that.artifact,_that.sizeClass);case AppInvitePlanMemberFailureFfi_NotGroupAdmin() when notGroupAdmin != null:
+return notGroupAdmin();case AppInvitePlanMemberFailureFfi_GroupTerminal() when groupTerminal != null:
+return groupTerminal();case AppInvitePlanMemberFailureFfi_GroupUnavailable() when groupUnavailable != null:
+return groupUnavailable();case AppInvitePlanMemberFailureFfi_NoUsableRelay() when noUsableRelay != null:
+return noUsableRelay();case AppInvitePlanMemberFailureFfi_MissingRequiredCapabilities() when missingRequiredCapabilities != null:
+return missingRequiredCapabilities();case AppInvitePlanMemberFailureFfi_BlobUploadFailed() when blobUploadFailed != null:
+return blobUploadFailed();case AppInvitePlanMemberFailureFfi_StageFailed() when stageFailed != null:
+return stageFailed();case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  missingKeyPackage,required TResult Function()  obsoleteKeyPackage,required TResult Function()  invalidKeyPackage,required TResult Function()  incompatibleKeyPackage,required TResult Function()  missingInboxRoute,required TResult Function()  directoryLookupIncomplete,required TResult Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)  eventTooLarge,required TResult Function()  notGroupAdmin,required TResult Function()  groupTerminal,required TResult Function()  groupUnavailable,required TResult Function()  noUsableRelay,required TResult Function()  missingRequiredCapabilities,required TResult Function()  blobUploadFailed,required TResult Function()  stageFailed,}) {final _that = this;
+switch (_that) {
+case AppInvitePlanMemberFailureFfi_MissingKeyPackage():
+return missingKeyPackage();case AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage():
+return obsoleteKeyPackage();case AppInvitePlanMemberFailureFfi_InvalidKeyPackage():
+return invalidKeyPackage();case AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage():
+return incompatibleKeyPackage();case AppInvitePlanMemberFailureFfi_MissingInboxRoute():
+return missingInboxRoute();case AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete():
+return directoryLookupIncomplete();case AppInvitePlanMemberFailureFfi_EventTooLarge():
+return eventTooLarge(_that.artifact,_that.sizeClass);case AppInvitePlanMemberFailureFfi_NotGroupAdmin():
+return notGroupAdmin();case AppInvitePlanMemberFailureFfi_GroupTerminal():
+return groupTerminal();case AppInvitePlanMemberFailureFfi_GroupUnavailable():
+return groupUnavailable();case AppInvitePlanMemberFailureFfi_NoUsableRelay():
+return noUsableRelay();case AppInvitePlanMemberFailureFfi_MissingRequiredCapabilities():
+return missingRequiredCapabilities();case AppInvitePlanMemberFailureFfi_BlobUploadFailed():
+return blobUploadFailed();case AppInvitePlanMemberFailureFfi_StageFailed():
+return stageFailed();}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  missingKeyPackage,TResult? Function()?  obsoleteKeyPackage,TResult? Function()?  invalidKeyPackage,TResult? Function()?  incompatibleKeyPackage,TResult? Function()?  missingInboxRoute,TResult? Function()?  directoryLookupIncomplete,TResult? Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)?  eventTooLarge,TResult? Function()?  notGroupAdmin,TResult? Function()?  groupTerminal,TResult? Function()?  groupUnavailable,TResult? Function()?  noUsableRelay,TResult? Function()?  missingRequiredCapabilities,TResult? Function()?  blobUploadFailed,TResult? Function()?  stageFailed,}) {final _that = this;
+switch (_that) {
+case AppInvitePlanMemberFailureFfi_MissingKeyPackage() when missingKeyPackage != null:
+return missingKeyPackage();case AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage() when obsoleteKeyPackage != null:
+return obsoleteKeyPackage();case AppInvitePlanMemberFailureFfi_InvalidKeyPackage() when invalidKeyPackage != null:
+return invalidKeyPackage();case AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage() when incompatibleKeyPackage != null:
+return incompatibleKeyPackage();case AppInvitePlanMemberFailureFfi_MissingInboxRoute() when missingInboxRoute != null:
+return missingInboxRoute();case AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete() when directoryLookupIncomplete != null:
+return directoryLookupIncomplete();case AppInvitePlanMemberFailureFfi_EventTooLarge() when eventTooLarge != null:
+return eventTooLarge(_that.artifact,_that.sizeClass);case AppInvitePlanMemberFailureFfi_NotGroupAdmin() when notGroupAdmin != null:
+return notGroupAdmin();case AppInvitePlanMemberFailureFfi_GroupTerminal() when groupTerminal != null:
+return groupTerminal();case AppInvitePlanMemberFailureFfi_GroupUnavailable() when groupUnavailable != null:
+return groupUnavailable();case AppInvitePlanMemberFailureFfi_NoUsableRelay() when noUsableRelay != null:
+return noUsableRelay();case AppInvitePlanMemberFailureFfi_MissingRequiredCapabilities() when missingRequiredCapabilities != null:
+return missingRequiredCapabilities();case AppInvitePlanMemberFailureFfi_BlobUploadFailed() when blobUploadFailed != null:
+return blobUploadFailed();case AppInvitePlanMemberFailureFfi_StageFailed() when stageFailed != null:
+return stageFailed();case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_MissingKeyPackage extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_MissingKeyPackage(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_MissingKeyPackage);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.missingKeyPackage()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.obsoleteKeyPackage()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_InvalidKeyPackage extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_InvalidKeyPackage(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_InvalidKeyPackage);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.invalidKeyPackage()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.incompatibleKeyPackage()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_MissingInboxRoute extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_MissingInboxRoute(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_MissingInboxRoute);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.missingInboxRoute()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.directoryLookupIncomplete()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_EventTooLarge extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_EventTooLarge({required this.artifact, required this.sizeClass}): super._();
+  
+
+ final  OversizedArtifactFfi artifact;
+ final  EventSizeClassFfi sizeClass;
+
+/// Create a copy of AppInvitePlanMemberFailureFfi
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AppInvitePlanMemberFailureFfi_EventTooLargeCopyWith<AppInvitePlanMemberFailureFfi_EventTooLarge> get copyWith => _$AppInvitePlanMemberFailureFfi_EventTooLargeCopyWithImpl<AppInvitePlanMemberFailureFfi_EventTooLarge>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_EventTooLarge&&(identical(other.artifact, artifact) || other.artifact == artifact)&&(identical(other.sizeClass, sizeClass) || other.sizeClass == sizeClass));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,artifact,sizeClass);
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.eventTooLarge(artifact: $artifact, sizeClass: $sizeClass)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AppInvitePlanMemberFailureFfi_EventTooLargeCopyWith<$Res> implements $AppInvitePlanMemberFailureFfiCopyWith<$Res> {
+  factory $AppInvitePlanMemberFailureFfi_EventTooLargeCopyWith(AppInvitePlanMemberFailureFfi_EventTooLarge value, $Res Function(AppInvitePlanMemberFailureFfi_EventTooLarge) _then) = _$AppInvitePlanMemberFailureFfi_EventTooLargeCopyWithImpl;
+@useResult
+$Res call({
+ OversizedArtifactFfi artifact, EventSizeClassFfi sizeClass
+});
+
+
+
+
+}
+/// @nodoc
+class _$AppInvitePlanMemberFailureFfi_EventTooLargeCopyWithImpl<$Res>
+    implements $AppInvitePlanMemberFailureFfi_EventTooLargeCopyWith<$Res> {
+  _$AppInvitePlanMemberFailureFfi_EventTooLargeCopyWithImpl(this._self, this._then);
+
+  final AppInvitePlanMemberFailureFfi_EventTooLarge _self;
+  final $Res Function(AppInvitePlanMemberFailureFfi_EventTooLarge) _then;
+
+/// Create a copy of AppInvitePlanMemberFailureFfi
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? artifact = null,Object? sizeClass = null,}) {
+  return _then(AppInvitePlanMemberFailureFfi_EventTooLarge(
+artifact: null == artifact ? _self.artifact : artifact // ignore: cast_nullable_to_non_nullable
+as OversizedArtifactFfi,sizeClass: null == sizeClass ? _self.sizeClass : sizeClass // ignore: cast_nullable_to_non_nullable
+as EventSizeClassFfi,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_NotGroupAdmin extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_NotGroupAdmin(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_NotGroupAdmin);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.notGroupAdmin()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_GroupTerminal extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_GroupTerminal(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_GroupTerminal);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.groupTerminal()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_GroupUnavailable extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_GroupUnavailable(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_GroupUnavailable);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.groupUnavailable()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_NoUsableRelay extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_NoUsableRelay(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_NoUsableRelay);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.noUsableRelay()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_MissingRequiredCapabilities extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_MissingRequiredCapabilities(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_MissingRequiredCapabilities);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.missingRequiredCapabilities()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_BlobUploadFailed extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_BlobUploadFailed(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_BlobUploadFailed);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.blobUploadFailed()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberFailureFfi_StageFailed extends AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi_StageFailed(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFailureFfi_StageFailed);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFailureFfi.stageFailed()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+mixin _$AppInvitePlanMemberFfi {
+
+ int get position; String get accountIdHex; bool get initialAdmin; AppInviteTreeModeFfi get treeMode; AppInvitePlanMemberStatusFfi get status; int get updatedAtMs;
+/// Create a copy of AppInvitePlanMemberFfi
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AppInvitePlanMemberFfiCopyWith<AppInvitePlanMemberFfi> get copyWith => _$AppInvitePlanMemberFfiCopyWithImpl<AppInvitePlanMemberFfi>(this as AppInvitePlanMemberFfi, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberFfi&&(identical(other.position, position) || other.position == position)&&(identical(other.accountIdHex, accountIdHex) || other.accountIdHex == accountIdHex)&&(identical(other.initialAdmin, initialAdmin) || other.initialAdmin == initialAdmin)&&(identical(other.treeMode, treeMode) || other.treeMode == treeMode)&&(identical(other.status, status) || other.status == status)&&(identical(other.updatedAtMs, updatedAtMs) || other.updatedAtMs == updatedAtMs));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,position,accountIdHex,initialAdmin,treeMode,status,updatedAtMs);
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFfi(position: $position, accountIdHex: $accountIdHex, initialAdmin: $initialAdmin, treeMode: $treeMode, status: $status, updatedAtMs: $updatedAtMs)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AppInvitePlanMemberFfiCopyWith<$Res>  {
+  factory $AppInvitePlanMemberFfiCopyWith(AppInvitePlanMemberFfi value, $Res Function(AppInvitePlanMemberFfi) _then) = _$AppInvitePlanMemberFfiCopyWithImpl;
+@useResult
+$Res call({
+ int position, String accountIdHex, bool initialAdmin, AppInviteTreeModeFfi treeMode, AppInvitePlanMemberStatusFfi status, int updatedAtMs
+});
+
+
+$AppInvitePlanMemberStatusFfiCopyWith<$Res> get status;
+
+}
+/// @nodoc
+class _$AppInvitePlanMemberFfiCopyWithImpl<$Res>
+    implements $AppInvitePlanMemberFfiCopyWith<$Res> {
+  _$AppInvitePlanMemberFfiCopyWithImpl(this._self, this._then);
+
+  final AppInvitePlanMemberFfi _self;
+  final $Res Function(AppInvitePlanMemberFfi) _then;
+
+/// Create a copy of AppInvitePlanMemberFfi
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? position = null,Object? accountIdHex = null,Object? initialAdmin = null,Object? treeMode = null,Object? status = null,Object? updatedAtMs = null,}) {
+  return _then(_self.copyWith(
+position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
+as int,accountIdHex: null == accountIdHex ? _self.accountIdHex : accountIdHex // ignore: cast_nullable_to_non_nullable
+as String,initialAdmin: null == initialAdmin ? _self.initialAdmin : initialAdmin // ignore: cast_nullable_to_non_nullable
+as bool,treeMode: null == treeMode ? _self.treeMode : treeMode // ignore: cast_nullable_to_non_nullable
+as AppInviteTreeModeFfi,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanMemberStatusFfi,updatedAtMs: null == updatedAtMs ? _self.updatedAtMs : updatedAtMs // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+/// Create a copy of AppInvitePlanMemberFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppInvitePlanMemberStatusFfiCopyWith<$Res> get status {
+  
+  return $AppInvitePlanMemberStatusFfiCopyWith<$Res>(_self.status, (value) {
+    return _then(_self.copyWith(status: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [AppInvitePlanMemberFfi].
+extension AppInvitePlanMemberFfiPatterns on AppInvitePlanMemberFfi {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AppInvitePlanMemberFfi value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanMemberFfi() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AppInvitePlanMemberFfi value)  $default,){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanMemberFfi():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AppInvitePlanMemberFfi value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AppInvitePlanMemberFfi() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int position,  String accountIdHex,  bool initialAdmin,  AppInviteTreeModeFfi treeMode,  AppInvitePlanMemberStatusFfi status,  int updatedAtMs)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AppInvitePlanMemberFfi() when $default != null:
+return $default(_that.position,_that.accountIdHex,_that.initialAdmin,_that.treeMode,_that.status,_that.updatedAtMs);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int position,  String accountIdHex,  bool initialAdmin,  AppInviteTreeModeFfi treeMode,  AppInvitePlanMemberStatusFfi status,  int updatedAtMs)  $default,) {final _that = this;
+switch (_that) {
+case _AppInvitePlanMemberFfi():
+return $default(_that.position,_that.accountIdHex,_that.initialAdmin,_that.treeMode,_that.status,_that.updatedAtMs);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int position,  String accountIdHex,  bool initialAdmin,  AppInviteTreeModeFfi treeMode,  AppInvitePlanMemberStatusFfi status,  int updatedAtMs)?  $default,) {final _that = this;
+switch (_that) {
+case _AppInvitePlanMemberFfi() when $default != null:
+return $default(_that.position,_that.accountIdHex,_that.initialAdmin,_that.treeMode,_that.status,_that.updatedAtMs);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _AppInvitePlanMemberFfi implements AppInvitePlanMemberFfi {
+  const _AppInvitePlanMemberFfi({required this.position, required this.accountIdHex, required this.initialAdmin, required this.treeMode, required this.status, required this.updatedAtMs});
+  
+
+@override final  int position;
+@override final  String accountIdHex;
+@override final  bool initialAdmin;
+@override final  AppInviteTreeModeFfi treeMode;
+@override final  AppInvitePlanMemberStatusFfi status;
+@override final  int updatedAtMs;
+
+/// Create a copy of AppInvitePlanMemberFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AppInvitePlanMemberFfiCopyWith<_AppInvitePlanMemberFfi> get copyWith => __$AppInvitePlanMemberFfiCopyWithImpl<_AppInvitePlanMemberFfi>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppInvitePlanMemberFfi&&(identical(other.position, position) || other.position == position)&&(identical(other.accountIdHex, accountIdHex) || other.accountIdHex == accountIdHex)&&(identical(other.initialAdmin, initialAdmin) || other.initialAdmin == initialAdmin)&&(identical(other.treeMode, treeMode) || other.treeMode == treeMode)&&(identical(other.status, status) || other.status == status)&&(identical(other.updatedAtMs, updatedAtMs) || other.updatedAtMs == updatedAtMs));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,position,accountIdHex,initialAdmin,treeMode,status,updatedAtMs);
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberFfi(position: $position, accountIdHex: $accountIdHex, initialAdmin: $initialAdmin, treeMode: $treeMode, status: $status, updatedAtMs: $updatedAtMs)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AppInvitePlanMemberFfiCopyWith<$Res> implements $AppInvitePlanMemberFfiCopyWith<$Res> {
+  factory _$AppInvitePlanMemberFfiCopyWith(_AppInvitePlanMemberFfi value, $Res Function(_AppInvitePlanMemberFfi) _then) = __$AppInvitePlanMemberFfiCopyWithImpl;
+@override @useResult
+$Res call({
+ int position, String accountIdHex, bool initialAdmin, AppInviteTreeModeFfi treeMode, AppInvitePlanMemberStatusFfi status, int updatedAtMs
+});
+
+
+@override $AppInvitePlanMemberStatusFfiCopyWith<$Res> get status;
+
+}
+/// @nodoc
+class __$AppInvitePlanMemberFfiCopyWithImpl<$Res>
+    implements _$AppInvitePlanMemberFfiCopyWith<$Res> {
+  __$AppInvitePlanMemberFfiCopyWithImpl(this._self, this._then);
+
+  final _AppInvitePlanMemberFfi _self;
+  final $Res Function(_AppInvitePlanMemberFfi) _then;
+
+/// Create a copy of AppInvitePlanMemberFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? position = null,Object? accountIdHex = null,Object? initialAdmin = null,Object? treeMode = null,Object? status = null,Object? updatedAtMs = null,}) {
+  return _then(_AppInvitePlanMemberFfi(
+position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
+as int,accountIdHex: null == accountIdHex ? _self.accountIdHex : accountIdHex // ignore: cast_nullable_to_non_nullable
+as String,initialAdmin: null == initialAdmin ? _self.initialAdmin : initialAdmin // ignore: cast_nullable_to_non_nullable
+as bool,treeMode: null == treeMode ? _self.treeMode : treeMode // ignore: cast_nullable_to_non_nullable
+as AppInviteTreeModeFfi,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanMemberStatusFfi,updatedAtMs: null == updatedAtMs ? _self.updatedAtMs : updatedAtMs // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+/// Create a copy of AppInvitePlanMemberFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppInvitePlanMemberStatusFfiCopyWith<$Res> get status {
+  
+  return $AppInvitePlanMemberStatusFfiCopyWith<$Res>(_self.status, (value) {
+    return _then(_self.copyWith(status: value));
+  });
+}
+}
+
+/// @nodoc
+mixin _$AppInvitePlanMemberStatusFfi {
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberStatusFfi);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberStatusFfi()';
+}
+
+
+}
+
+/// @nodoc
+class $AppInvitePlanMemberStatusFfiCopyWith<$Res>  {
+$AppInvitePlanMemberStatusFfiCopyWith(AppInvitePlanMemberStatusFfi _, $Res Function(AppInvitePlanMemberStatusFfi) __);
+}
+
+
+/// Adds pattern-matching-related methods to [AppInvitePlanMemberStatusFfi].
+extension AppInvitePlanMemberStatusFfiPatterns on AppInvitePlanMemberStatusFfi {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( AppInvitePlanMemberStatusFfi_Pending value)?  pending,TResult Function( AppInvitePlanMemberStatusFfi_InFlight value)?  inFlight,TResult Function( AppInvitePlanMemberStatusFfi_Confirmed value)?  confirmed,TResult Function( AppInvitePlanMemberStatusFfi_AlreadyMember value)?  alreadyMember,TResult Function( AppInvitePlanMemberStatusFfi_Failed value)?  failed,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case AppInvitePlanMemberStatusFfi_Pending() when pending != null:
+return pending(_that);case AppInvitePlanMemberStatusFfi_InFlight() when inFlight != null:
+return inFlight(_that);case AppInvitePlanMemberStatusFfi_Confirmed() when confirmed != null:
+return confirmed(_that);case AppInvitePlanMemberStatusFfi_AlreadyMember() when alreadyMember != null:
+return alreadyMember(_that);case AppInvitePlanMemberStatusFfi_Failed() when failed != null:
+return failed(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( AppInvitePlanMemberStatusFfi_Pending value)  pending,required TResult Function( AppInvitePlanMemberStatusFfi_InFlight value)  inFlight,required TResult Function( AppInvitePlanMemberStatusFfi_Confirmed value)  confirmed,required TResult Function( AppInvitePlanMemberStatusFfi_AlreadyMember value)  alreadyMember,required TResult Function( AppInvitePlanMemberStatusFfi_Failed value)  failed,}){
+final _that = this;
+switch (_that) {
+case AppInvitePlanMemberStatusFfi_Pending():
+return pending(_that);case AppInvitePlanMemberStatusFfi_InFlight():
+return inFlight(_that);case AppInvitePlanMemberStatusFfi_Confirmed():
+return confirmed(_that);case AppInvitePlanMemberStatusFfi_AlreadyMember():
+return alreadyMember(_that);case AppInvitePlanMemberStatusFfi_Failed():
+return failed(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( AppInvitePlanMemberStatusFfi_Pending value)?  pending,TResult? Function( AppInvitePlanMemberStatusFfi_InFlight value)?  inFlight,TResult? Function( AppInvitePlanMemberStatusFfi_Confirmed value)?  confirmed,TResult? Function( AppInvitePlanMemberStatusFfi_AlreadyMember value)?  alreadyMember,TResult? Function( AppInvitePlanMemberStatusFfi_Failed value)?  failed,}){
+final _that = this;
+switch (_that) {
+case AppInvitePlanMemberStatusFfi_Pending() when pending != null:
+return pending(_that);case AppInvitePlanMemberStatusFfi_InFlight() when inFlight != null:
+return inFlight(_that);case AppInvitePlanMemberStatusFfi_Confirmed() when confirmed != null:
+return confirmed(_that);case AppInvitePlanMemberStatusFfi_AlreadyMember() when alreadyMember != null:
+return alreadyMember(_that);case AppInvitePlanMemberStatusFfi_Failed() when failed != null:
+return failed(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  pending,TResult Function()?  inFlight,TResult Function( String commitIdHex)?  confirmed,TResult Function()?  alreadyMember,TResult Function( AppInvitePlanMemberFailureFfi failure)?  failed,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case AppInvitePlanMemberStatusFfi_Pending() when pending != null:
+return pending();case AppInvitePlanMemberStatusFfi_InFlight() when inFlight != null:
+return inFlight();case AppInvitePlanMemberStatusFfi_Confirmed() when confirmed != null:
+return confirmed(_that.commitIdHex);case AppInvitePlanMemberStatusFfi_AlreadyMember() when alreadyMember != null:
+return alreadyMember();case AppInvitePlanMemberStatusFfi_Failed() when failed != null:
+return failed(_that.failure);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  pending,required TResult Function()  inFlight,required TResult Function( String commitIdHex)  confirmed,required TResult Function()  alreadyMember,required TResult Function( AppInvitePlanMemberFailureFfi failure)  failed,}) {final _that = this;
+switch (_that) {
+case AppInvitePlanMemberStatusFfi_Pending():
+return pending();case AppInvitePlanMemberStatusFfi_InFlight():
+return inFlight();case AppInvitePlanMemberStatusFfi_Confirmed():
+return confirmed(_that.commitIdHex);case AppInvitePlanMemberStatusFfi_AlreadyMember():
+return alreadyMember();case AppInvitePlanMemberStatusFfi_Failed():
+return failed(_that.failure);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  pending,TResult? Function()?  inFlight,TResult? Function( String commitIdHex)?  confirmed,TResult? Function()?  alreadyMember,TResult? Function( AppInvitePlanMemberFailureFfi failure)?  failed,}) {final _that = this;
+switch (_that) {
+case AppInvitePlanMemberStatusFfi_Pending() when pending != null:
+return pending();case AppInvitePlanMemberStatusFfi_InFlight() when inFlight != null:
+return inFlight();case AppInvitePlanMemberStatusFfi_Confirmed() when confirmed != null:
+return confirmed(_that.commitIdHex);case AppInvitePlanMemberStatusFfi_AlreadyMember() when alreadyMember != null:
+return alreadyMember();case AppInvitePlanMemberStatusFfi_Failed() when failed != null:
+return failed(_that.failure);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class AppInvitePlanMemberStatusFfi_Pending extends AppInvitePlanMemberStatusFfi {
+  const AppInvitePlanMemberStatusFfi_Pending(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberStatusFfi_Pending);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberStatusFfi.pending()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberStatusFfi_InFlight extends AppInvitePlanMemberStatusFfi {
+  const AppInvitePlanMemberStatusFfi_InFlight(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberStatusFfi_InFlight);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberStatusFfi.inFlight()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberStatusFfi_Confirmed extends AppInvitePlanMemberStatusFfi {
+  const AppInvitePlanMemberStatusFfi_Confirmed({required this.commitIdHex}): super._();
+  
+
+ final  String commitIdHex;
+
+/// Create a copy of AppInvitePlanMemberStatusFfi
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AppInvitePlanMemberStatusFfi_ConfirmedCopyWith<AppInvitePlanMemberStatusFfi_Confirmed> get copyWith => _$AppInvitePlanMemberStatusFfi_ConfirmedCopyWithImpl<AppInvitePlanMemberStatusFfi_Confirmed>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberStatusFfi_Confirmed&&(identical(other.commitIdHex, commitIdHex) || other.commitIdHex == commitIdHex));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,commitIdHex);
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberStatusFfi.confirmed(commitIdHex: $commitIdHex)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AppInvitePlanMemberStatusFfi_ConfirmedCopyWith<$Res> implements $AppInvitePlanMemberStatusFfiCopyWith<$Res> {
+  factory $AppInvitePlanMemberStatusFfi_ConfirmedCopyWith(AppInvitePlanMemberStatusFfi_Confirmed value, $Res Function(AppInvitePlanMemberStatusFfi_Confirmed) _then) = _$AppInvitePlanMemberStatusFfi_ConfirmedCopyWithImpl;
+@useResult
+$Res call({
+ String commitIdHex
+});
+
+
+
+
+}
+/// @nodoc
+class _$AppInvitePlanMemberStatusFfi_ConfirmedCopyWithImpl<$Res>
+    implements $AppInvitePlanMemberStatusFfi_ConfirmedCopyWith<$Res> {
+  _$AppInvitePlanMemberStatusFfi_ConfirmedCopyWithImpl(this._self, this._then);
+
+  final AppInvitePlanMemberStatusFfi_Confirmed _self;
+  final $Res Function(AppInvitePlanMemberStatusFfi_Confirmed) _then;
+
+/// Create a copy of AppInvitePlanMemberStatusFfi
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? commitIdHex = null,}) {
+  return _then(AppInvitePlanMemberStatusFfi_Confirmed(
+commitIdHex: null == commitIdHex ? _self.commitIdHex : commitIdHex // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class AppInvitePlanMemberStatusFfi_AlreadyMember extends AppInvitePlanMemberStatusFfi {
+  const AppInvitePlanMemberStatusFfi_AlreadyMember(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberStatusFfi_AlreadyMember);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberStatusFfi.alreadyMember()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class AppInvitePlanMemberStatusFfi_Failed extends AppInvitePlanMemberStatusFfi {
+  const AppInvitePlanMemberStatusFfi_Failed({required this.failure}): super._();
+  
+
+ final  AppInvitePlanMemberFailureFfi failure;
+
+/// Create a copy of AppInvitePlanMemberStatusFfi
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AppInvitePlanMemberStatusFfi_FailedCopyWith<AppInvitePlanMemberStatusFfi_Failed> get copyWith => _$AppInvitePlanMemberStatusFfi_FailedCopyWithImpl<AppInvitePlanMemberStatusFfi_Failed>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInvitePlanMemberStatusFfi_Failed&&(identical(other.failure, failure) || other.failure == failure));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,failure);
+
+@override
+String toString() {
+  return 'AppInvitePlanMemberStatusFfi.failed(failure: $failure)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AppInvitePlanMemberStatusFfi_FailedCopyWith<$Res> implements $AppInvitePlanMemberStatusFfiCopyWith<$Res> {
+  factory $AppInvitePlanMemberStatusFfi_FailedCopyWith(AppInvitePlanMemberStatusFfi_Failed value, $Res Function(AppInvitePlanMemberStatusFfi_Failed) _then) = _$AppInvitePlanMemberStatusFfi_FailedCopyWithImpl;
+@useResult
+$Res call({
+ AppInvitePlanMemberFailureFfi failure
+});
+
+
+$AppInvitePlanMemberFailureFfiCopyWith<$Res> get failure;
+
+}
+/// @nodoc
+class _$AppInvitePlanMemberStatusFfi_FailedCopyWithImpl<$Res>
+    implements $AppInvitePlanMemberStatusFfi_FailedCopyWith<$Res> {
+  _$AppInvitePlanMemberStatusFfi_FailedCopyWithImpl(this._self, this._then);
+
+  final AppInvitePlanMemberStatusFfi_Failed _self;
+  final $Res Function(AppInvitePlanMemberStatusFfi_Failed) _then;
+
+/// Create a copy of AppInvitePlanMemberStatusFfi
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? failure = null,}) {
+  return _then(AppInvitePlanMemberStatusFfi_Failed(
+failure: null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanMemberFailureFfi,
+  ));
+}
+
+/// Create a copy of AppInvitePlanMemberStatusFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppInvitePlanMemberFailureFfiCopyWith<$Res> get failure {
+  
+  return $AppInvitePlanMemberFailureFfiCopyWith<$Res>(_self.failure, (value) {
+    return _then(_self.copyWith(failure: value));
   });
 }
 }
@@ -48767,6 +51330,302 @@ $SendSummaryFfiCopyWith<$Res>? get summary {
 }
 
 /// @nodoc
+mixin _$InviteMembersWithPlanResultFfi {
+
+ InviteMembersResultFfi get invite; AppInvitePlanFfi? get plan;
+/// Create a copy of InviteMembersWithPlanResultFfi
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$InviteMembersWithPlanResultFfiCopyWith<InviteMembersWithPlanResultFfi> get copyWith => _$InviteMembersWithPlanResultFfiCopyWithImpl<InviteMembersWithPlanResultFfi>(this as InviteMembersWithPlanResultFfi, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InviteMembersWithPlanResultFfi&&(identical(other.invite, invite) || other.invite == invite)&&(identical(other.plan, plan) || other.plan == plan));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,invite,plan);
+
+@override
+String toString() {
+  return 'InviteMembersWithPlanResultFfi(invite: $invite, plan: $plan)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $InviteMembersWithPlanResultFfiCopyWith<$Res>  {
+  factory $InviteMembersWithPlanResultFfiCopyWith(InviteMembersWithPlanResultFfi value, $Res Function(InviteMembersWithPlanResultFfi) _then) = _$InviteMembersWithPlanResultFfiCopyWithImpl;
+@useResult
+$Res call({
+ InviteMembersResultFfi invite, AppInvitePlanFfi? plan
+});
+
+
+$InviteMembersResultFfiCopyWith<$Res> get invite;$AppInvitePlanFfiCopyWith<$Res>? get plan;
+
+}
+/// @nodoc
+class _$InviteMembersWithPlanResultFfiCopyWithImpl<$Res>
+    implements $InviteMembersWithPlanResultFfiCopyWith<$Res> {
+  _$InviteMembersWithPlanResultFfiCopyWithImpl(this._self, this._then);
+
+  final InviteMembersWithPlanResultFfi _self;
+  final $Res Function(InviteMembersWithPlanResultFfi) _then;
+
+/// Create a copy of InviteMembersWithPlanResultFfi
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? invite = null,Object? plan = freezed,}) {
+  return _then(_self.copyWith(
+invite: null == invite ? _self.invite : invite // ignore: cast_nullable_to_non_nullable
+as InviteMembersResultFfi,plan: freezed == plan ? _self.plan : plan // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanFfi?,
+  ));
+}
+/// Create a copy of InviteMembersWithPlanResultFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$InviteMembersResultFfiCopyWith<$Res> get invite {
+  
+  return $InviteMembersResultFfiCopyWith<$Res>(_self.invite, (value) {
+    return _then(_self.copyWith(invite: value));
+  });
+}/// Create a copy of InviteMembersWithPlanResultFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppInvitePlanFfiCopyWith<$Res>? get plan {
+    if (_self.plan == null) {
+    return null;
+  }
+
+  return $AppInvitePlanFfiCopyWith<$Res>(_self.plan!, (value) {
+    return _then(_self.copyWith(plan: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [InviteMembersWithPlanResultFfi].
+extension InviteMembersWithPlanResultFfiPatterns on InviteMembersWithPlanResultFfi {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _InviteMembersWithPlanResultFfi value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _InviteMembersWithPlanResultFfi() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _InviteMembersWithPlanResultFfi value)  $default,){
+final _that = this;
+switch (_that) {
+case _InviteMembersWithPlanResultFfi():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _InviteMembersWithPlanResultFfi value)?  $default,){
+final _that = this;
+switch (_that) {
+case _InviteMembersWithPlanResultFfi() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( InviteMembersResultFfi invite,  AppInvitePlanFfi? plan)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _InviteMembersWithPlanResultFfi() when $default != null:
+return $default(_that.invite,_that.plan);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( InviteMembersResultFfi invite,  AppInvitePlanFfi? plan)  $default,) {final _that = this;
+switch (_that) {
+case _InviteMembersWithPlanResultFfi():
+return $default(_that.invite,_that.plan);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( InviteMembersResultFfi invite,  AppInvitePlanFfi? plan)?  $default,) {final _that = this;
+switch (_that) {
+case _InviteMembersWithPlanResultFfi() when $default != null:
+return $default(_that.invite,_that.plan);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _InviteMembersWithPlanResultFfi implements InviteMembersWithPlanResultFfi {
+  const _InviteMembersWithPlanResultFfi({required this.invite, this.plan});
+  
+
+@override final  InviteMembersResultFfi invite;
+@override final  AppInvitePlanFfi? plan;
+
+/// Create a copy of InviteMembersWithPlanResultFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$InviteMembersWithPlanResultFfiCopyWith<_InviteMembersWithPlanResultFfi> get copyWith => __$InviteMembersWithPlanResultFfiCopyWithImpl<_InviteMembersWithPlanResultFfi>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InviteMembersWithPlanResultFfi&&(identical(other.invite, invite) || other.invite == invite)&&(identical(other.plan, plan) || other.plan == plan));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,invite,plan);
+
+@override
+String toString() {
+  return 'InviteMembersWithPlanResultFfi(invite: $invite, plan: $plan)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$InviteMembersWithPlanResultFfiCopyWith<$Res> implements $InviteMembersWithPlanResultFfiCopyWith<$Res> {
+  factory _$InviteMembersWithPlanResultFfiCopyWith(_InviteMembersWithPlanResultFfi value, $Res Function(_InviteMembersWithPlanResultFfi) _then) = __$InviteMembersWithPlanResultFfiCopyWithImpl;
+@override @useResult
+$Res call({
+ InviteMembersResultFfi invite, AppInvitePlanFfi? plan
+});
+
+
+@override $InviteMembersResultFfiCopyWith<$Res> get invite;@override $AppInvitePlanFfiCopyWith<$Res>? get plan;
+
+}
+/// @nodoc
+class __$InviteMembersWithPlanResultFfiCopyWithImpl<$Res>
+    implements _$InviteMembersWithPlanResultFfiCopyWith<$Res> {
+  __$InviteMembersWithPlanResultFfiCopyWithImpl(this._self, this._then);
+
+  final _InviteMembersWithPlanResultFfi _self;
+  final $Res Function(_InviteMembersWithPlanResultFfi) _then;
+
+/// Create a copy of InviteMembersWithPlanResultFfi
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? invite = null,Object? plan = freezed,}) {
+  return _then(_InviteMembersWithPlanResultFfi(
+invite: null == invite ? _self.invite : invite // ignore: cast_nullable_to_non_nullable
+as InviteMembersResultFfi,plan: freezed == plan ? _self.plan : plan // ignore: cast_nullable_to_non_nullable
+as AppInvitePlanFfi?,
+  ));
+}
+
+/// Create a copy of InviteMembersWithPlanResultFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$InviteMembersResultFfiCopyWith<$Res> get invite {
+  
+  return $InviteMembersResultFfiCopyWith<$Res>(_self.invite, (value) {
+    return _then(_self.copyWith(invite: value));
+  });
+}/// Create a copy of InviteMembersWithPlanResultFfi
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppInvitePlanFfiCopyWith<$Res>? get plan {
+    if (_self.plan == null) {
+    return null;
+  }
+
+  return $AppInvitePlanFfiCopyWith<$Res>(_self.plan!, (value) {
+    return _then(_self.copyWith(plan: value));
+  });
+}
+}
+
+/// @nodoc
 mixin _$InviteRelayCountsFfi {
 
  int get total; int get accepted; int get refused; int get unreachable; int get untried;
@@ -57063,7 +59922,7 @@ extension MarmotKitErrorPatterns on MarmotKitError {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( MarmotKitError_UserBlocked value)?  userBlocked,TResult Function( MarmotKitError_BlockListUnavailable value)?  blockListUnavailable,TResult Function( MarmotKitError_BlockPublicationUncertain value)?  blockPublicationUncertain,TResult Function( MarmotKitError_ModerationReportingNotConfigured value)?  moderationReportingNotConfigured,TResult Function( MarmotKitError_InvalidModerationReportConfig value)?  invalidModerationReportConfig,TResult Function( MarmotKitError_InvalidReportedPublicKey value)?  invalidReportedPublicKey,TResult Function( MarmotKitError_CannotReportSelf value)?  cannotReportSelf,TResult Function( MarmotKitError_ModerationReportRateLimited value)?  moderationReportRateLimited,TResult Function( MarmotKitError_InvalidEditTarget value)?  invalidEditTarget,TResult Function( MarmotKitError_ConsentRequired value)?  consentRequired,TResult Function( MarmotKitError_InvalidProductAnalyticsConfiguration value)?  invalidProductAnalyticsConfiguration,TResult Function( MarmotKitError_InvalidProductObservation value)?  invalidProductObservation,TResult Function( MarmotKitError_DuplicateIdentity value)?  duplicateIdentity,TResult Function( MarmotKitError_UnknownAccount value)?  unknownAccount,TResult Function( MarmotKitError_UnknownGroup value)?  unknownGroup,TResult Function( MarmotKitError_GroupInviteNotPending value)?  groupInviteNotPending,TResult Function( MarmotKitError_CreatedGroupProjectionUnavailable value)?  createdGroupProjectionUnavailable,TResult Function( MarmotKitError_CreatedGroupMemberReportUnavailable value)?  createdGroupMemberReportUnavailable,TResult Function( MarmotKitError_InvalidGroupMembershipPage value)?  invalidGroupMembershipPage,TResult Function( MarmotKitError_InvalidCachedIdentityPage value)?  invalidCachedIdentityPage,TResult Function( MarmotKitError_InvalidPublicEventReferences value)?  invalidPublicEventReferences,TResult Function( MarmotKitError_GroupHydrationPending value)?  groupHydrationPending,TResult Function( MarmotKitError_DirectConversationIndexNotReady value)?  directConversationIndexNotReady,TResult Function( MarmotKitError_ChatPresentationNotReady value)?  chatPresentationNotReady,TResult Function( MarmotKitError_InvalidChatPin value)?  invalidChatPin,TResult Function( MarmotKitError_InvalidMessageDraft value)?  invalidMessageDraft,TResult Function( MarmotKitError_InvalidMediaReference value)?  invalidMediaReference,TResult Function( MarmotKitError_MediaReferenceStaleEpoch value)?  mediaReferenceStaleEpoch,TResult Function( MarmotKitError_MediaReferenceEpochUnsettled value)?  mediaReferenceEpochUnsettled,TResult Function( MarmotKitError_MediaAttachmentRejected value)?  mediaAttachmentRejected,TResult Function( MarmotKitError_MediaUnfetchable value)?  mediaUnfetchable,TResult Function( MarmotKitError_MediaDownloadFailed value)?  mediaDownloadFailed,TResult Function( MarmotKitError_InvalidHex value)?  invalidHex,TResult Function( MarmotKitError_InvalidIdentity value)?  invalidIdentity,TResult Function( MarmotKitError_InvalidKeyPackageEvent value)?  invalidKeyPackageEvent,TResult Function( MarmotKitError_MissingKeyPackage value)?  missingKeyPackage,TResult Function( MarmotKitError_MissingMemberInboxRoute value)?  missingMemberInboxRoute,TResult Function( MarmotKitError_DirectoryLookupIncomplete value)?  directoryLookupIncomplete,TResult Function( MarmotKitError_Publish value)?  publish,TResult Function( MarmotKitError_EventTooLarge value)?  eventTooLarge,TResult Function( MarmotKitError_NoUsableRelay value)?  noUsableRelay,TResult Function( MarmotKitError_FollowListUnavailable value)?  followListUnavailable,TResult Function( MarmotKitError_FollowListTooLarge value)?  followListTooLarge,TResult Function( MarmotKitError_TransportClosed value)?  transportClosed,TResult Function( MarmotKitError_RuntimeBusy value)?  runtimeBusy,TResult Function( MarmotKitError_AccountSessionBusy value)?  accountSessionBusy,TResult Function( MarmotKitError_AccountSetupRecoveryRequired value)?  accountSetupRecoveryRequired,TResult Function( MarmotKitError_AccountSetupRetryRequired value)?  accountSetupRetryRequired,TResult Function( MarmotKitError_OnboardingActionUnavailable value)?  onboardingActionUnavailable,TResult Function( MarmotKitError_OnboardingRequired value)?  onboardingRequired,TResult Function( MarmotKitError_AccountSetupResetNotApplicable value)?  accountSetupResetNotApplicable,TResult Function( MarmotKitError_AccountSetupKeyPackageRecoveryAvailable value)?  accountSetupKeyPackageRecoveryAvailable,TResult Function( MarmotKitError_RuntimeStopping value)?  runtimeStopping,TResult Function( MarmotKitError_AttachmentModeRequired value)?  attachmentModeRequired,TResult Function( MarmotKitError_AttachmentAccountSignedOut value)?  attachmentAccountSignedOut,TResult Function( MarmotKitError_AccountCatchUp value)?  accountCatchUp,TResult Function( MarmotKitError_NotGroupAdmin value)?  notGroupAdmin,TResult Function( MarmotKitError_AdminCannotSelfRemove value)?  adminCannotSelfRemove,TResult Function( MarmotKitError_LeaveAlreadyRequested value)?  leaveAlreadyRequested,TResult Function( MarmotKitError_LeaveNotBlocked value)?  leaveNotBlocked,TResult Function( MarmotKitError_WouldRemoveLastAdmin value)?  wouldRemoveLastAdmin,TResult Function( MarmotKitError_DisbandingUnsupportedMembers value)?  disbandingUnsupportedMembers,TResult Function( MarmotKitError_DisbandingNotEnabled value)?  disbandingNotEnabled,TResult Function( MarmotKitError_AccountDevicesActivationRefused value)?  accountDevicesActivationRefused,TResult Function( MarmotKitError_GroupDisbanding value)?  groupDisbanding,TResult Function( MarmotKitError_GroupRemoved value)?  groupRemoved,TResult Function( MarmotKitError_GroupCatchingUp value)?  groupCatchingUp,TResult Function( MarmotKitError_GroupCommitUndelivered value)?  groupCommitUndelivered,TResult Function( MarmotKitError_GroupCommitPending value)?  groupCommitPending,TResult Function( MarmotKitError_MemberNotInGroup value)?  memberNotInGroup,TResult Function( MarmotKitError_AlreadyAdmin value)?  alreadyAdmin,TResult Function( MarmotKitError_NotAdmin value)?  notAdmin,TResult Function( MarmotKitError_StorageBusy value)?  storageBusy,TResult Function( MarmotKitError_StorageClosed value)?  storageClosed,TResult Function( MarmotKitError_StorageFull value)?  storageFull,TResult Function( MarmotKitError_SecretNotFound value)?  secretNotFound,TResult Function( MarmotKitError_KeystoreUnavailable value)?  keystoreUnavailable,TResult Function( MarmotKitError_EmptyPassphrase value)?  emptyPassphrase,TResult Function( MarmotKitError_EncryptionFailed value)?  encryptionFailed,TResult Function( MarmotKitError_Io value)?  io,TResult Function( MarmotKitError_ExternalSignerUnavailable value)?  externalSignerUnavailable,TResult Function( MarmotKitError_ExternalSignerMismatch value)?  externalSignerMismatch,TResult Function( MarmotKitError_Nip46 value)?  nip46,TResult Function( MarmotKitError_ExternalSignerRejected value)?  externalSignerRejected,TResult Function( MarmotKitError_GroupSendQueueFull value)?  groupSendQueueFull,TResult Function( MarmotKitError_GroupUnrecoverableRepairRequired value)?  groupUnrecoverableRepairRequired,TResult Function( MarmotKitError_InvalidSticker value)?  invalidSticker,TResult Function( MarmotKitError_StickerNotFound value)?  stickerNotFound,TResult Function( MarmotKitError_StickerNetwork value)?  stickerNetwork,TResult Function( MarmotKitError_StickerImport value)?  stickerImport,TResult Function( MarmotKitError_StickerImportUnsupported value)?  stickerImportUnsupported,TResult Function( MarmotKitError_InvalidEmojiSet value)?  invalidEmojiSet,TResult Function( MarmotKitError_EmojiSetNotFound value)?  emojiSetNotFound,TResult Function( MarmotKitError_EmojiSetNetwork value)?  emojiSetNetwork,TResult Function( MarmotKitError_EmojiImageTooLarge value)?  emojiImageTooLarge,TResult Function( MarmotKitError_EmojiImageUnsupported value)?  emojiImageUnsupported,TResult Function( MarmotKitError_EmojiSetLimit value)?  emojiSetLimit,TResult Function( MarmotKitError_EmojiSetChanged value)?  emojiSetChanged,TResult Function( MarmotKitError_EmojiSetInstallCancelled value)?  emojiSetInstallCancelled,TResult Function( MarmotKitError_AccountUnlinked value)?  accountUnlinked,TResult Function( MarmotKitError_GroupRecoveryUnsettled value)?  groupRecoveryUnsettled,TResult Function( MarmotKitError_GroupRecoverySourceMismatch value)?  groupRecoverySourceMismatch,TResult Function( MarmotKitError_Runtime value)?  runtime,TResult Function( MarmotKitError_AccountWorkerBusy value)?  accountWorkerBusy,TResult Function( MarmotKitError_AccountWorkerResponseTimedOut value)?  accountWorkerResponseTimedOut,TResult Function( MarmotKitError_ChatWindowInvalidLimit value)?  chatWindowInvalidLimit,TResult Function( MarmotKitError_ChatWindowStale value)?  chatWindowStale,TResult Function( MarmotKitError_ChatWindowAnchorOutside value)?  chatWindowAnchorOutside,TResult Function( MarmotKitError_ChatWindowClosed value)?  chatWindowClosed,TResult Function( MarmotKitError_ChatWindowQuery value)?  chatWindowQuery,TResult Function( MarmotKitError_InvalidChatListQuery value)?  invalidChatListQuery,TResult Function( MarmotKitError_ConversationWindowInvalidLimit value)?  conversationWindowInvalidLimit,TResult Function( MarmotKitError_MessageDraftRevisionConflict value)?  messageDraftRevisionConflict,TResult Function( MarmotKitError_ConversationWindowStale value)?  conversationWindowStale,TResult Function( MarmotKitError_ConversationWindowWrongGeneration value)?  conversationWindowWrongGeneration,TResult Function( MarmotKitError_ConversationWindowAnchorOutside value)?  conversationWindowAnchorOutside,TResult Function( MarmotKitError_ConversationWindowClosed value)?  conversationWindowClosed,TResult Function( MarmotKitError_ConversationWindowNotReady value)?  conversationWindowNotReady,TResult Function( MarmotKitError_ConversationWindowTimedOut value)?  conversationWindowTimedOut,TResult Function( MarmotKitError_ConversationWindowInvalidTarget value)?  conversationWindowInvalidTarget,TResult Function( MarmotKitError_ConversationWindowQuery value)?  conversationWindowQuery,TResult Function( MarmotKitError_ConversationWindowPresentation value)?  conversationWindowPresentation,TResult Function( MarmotKitError_ConversationWindowMessageNotRetained value)?  conversationWindowMessageNotRetained,TResult Function( MarmotKitError_InvalidAppComponent value)?  invalidAppComponent,TResult Function( MarmotKitError_ReactionNotFound value)?  reactionNotFound,TResult Function( MarmotKitError_IncompatibleKeyPackage value)?  incompatibleKeyPackage,TResult Function( MarmotKitError_RelayCheckRunning value)?  relayCheckRunning,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( MarmotKitError_UserBlocked value)?  userBlocked,TResult Function( MarmotKitError_BlockListUnavailable value)?  blockListUnavailable,TResult Function( MarmotKitError_BlockPublicationUncertain value)?  blockPublicationUncertain,TResult Function( MarmotKitError_ModerationReportingNotConfigured value)?  moderationReportingNotConfigured,TResult Function( MarmotKitError_InvalidModerationReportConfig value)?  invalidModerationReportConfig,TResult Function( MarmotKitError_InvalidReportedPublicKey value)?  invalidReportedPublicKey,TResult Function( MarmotKitError_CannotReportSelf value)?  cannotReportSelf,TResult Function( MarmotKitError_ModerationReportRateLimited value)?  moderationReportRateLimited,TResult Function( MarmotKitError_InvalidEditTarget value)?  invalidEditTarget,TResult Function( MarmotKitError_ConsentRequired value)?  consentRequired,TResult Function( MarmotKitError_InvalidProductAnalyticsConfiguration value)?  invalidProductAnalyticsConfiguration,TResult Function( MarmotKitError_InvalidProductObservation value)?  invalidProductObservation,TResult Function( MarmotKitError_DuplicateIdentity value)?  duplicateIdentity,TResult Function( MarmotKitError_UnknownAccount value)?  unknownAccount,TResult Function( MarmotKitError_UnknownGroup value)?  unknownGroup,TResult Function( MarmotKitError_GroupInviteNotPending value)?  groupInviteNotPending,TResult Function( MarmotKitError_CreatedGroupProjectionUnavailable value)?  createdGroupProjectionUnavailable,TResult Function( MarmotKitError_CreatedGroupMemberReportUnavailable value)?  createdGroupMemberReportUnavailable,TResult Function( MarmotKitError_InvalidGroupMembershipPage value)?  invalidGroupMembershipPage,TResult Function( MarmotKitError_InvalidCachedIdentityPage value)?  invalidCachedIdentityPage,TResult Function( MarmotKitError_InvalidPublicEventReferences value)?  invalidPublicEventReferences,TResult Function( MarmotKitError_GroupHydrationPending value)?  groupHydrationPending,TResult Function( MarmotKitError_DirectConversationIndexNotReady value)?  directConversationIndexNotReady,TResult Function( MarmotKitError_ChatPresentationNotReady value)?  chatPresentationNotReady,TResult Function( MarmotKitError_InvalidChatPin value)?  invalidChatPin,TResult Function( MarmotKitError_InvalidMessageDraft value)?  invalidMessageDraft,TResult Function( MarmotKitError_InvalidMediaReference value)?  invalidMediaReference,TResult Function( MarmotKitError_MediaReferenceStaleEpoch value)?  mediaReferenceStaleEpoch,TResult Function( MarmotKitError_MediaReferenceEpochUnsettled value)?  mediaReferenceEpochUnsettled,TResult Function( MarmotKitError_MediaAttachmentRejected value)?  mediaAttachmentRejected,TResult Function( MarmotKitError_MediaUnfetchable value)?  mediaUnfetchable,TResult Function( MarmotKitError_MediaDownloadFailed value)?  mediaDownloadFailed,TResult Function( MarmotKitError_InvalidHex value)?  invalidHex,TResult Function( MarmotKitError_InvalidIdentity value)?  invalidIdentity,TResult Function( MarmotKitError_InvalidKeyPackageEvent value)?  invalidKeyPackageEvent,TResult Function( MarmotKitError_MissingKeyPackage value)?  missingKeyPackage,TResult Function( MarmotKitError_MissingMemberInboxRoute value)?  missingMemberInboxRoute,TResult Function( MarmotKitError_DirectoryLookupIncomplete value)?  directoryLookupIncomplete,TResult Function( MarmotKitError_Publish value)?  publish,TResult Function( MarmotKitError_EventTooLarge value)?  eventTooLarge,TResult Function( MarmotKitError_NoUsableRelay value)?  noUsableRelay,TResult Function( MarmotKitError_RatchetTreeBlobUploadFailed value)?  ratchetTreeBlobUploadFailed,TResult Function( MarmotKitError_FollowListUnavailable value)?  followListUnavailable,TResult Function( MarmotKitError_FollowListTooLarge value)?  followListTooLarge,TResult Function( MarmotKitError_TransportClosed value)?  transportClosed,TResult Function( MarmotKitError_RuntimeBusy value)?  runtimeBusy,TResult Function( MarmotKitError_AccountSessionBusy value)?  accountSessionBusy,TResult Function( MarmotKitError_AccountSetupRecoveryRequired value)?  accountSetupRecoveryRequired,TResult Function( MarmotKitError_AccountSetupRetryRequired value)?  accountSetupRetryRequired,TResult Function( MarmotKitError_OnboardingActionUnavailable value)?  onboardingActionUnavailable,TResult Function( MarmotKitError_OnboardingRequired value)?  onboardingRequired,TResult Function( MarmotKitError_AccountSetupResetNotApplicable value)?  accountSetupResetNotApplicable,TResult Function( MarmotKitError_AccountSetupKeyPackageRecoveryAvailable value)?  accountSetupKeyPackageRecoveryAvailable,TResult Function( MarmotKitError_RuntimeStopping value)?  runtimeStopping,TResult Function( MarmotKitError_AttachmentModeRequired value)?  attachmentModeRequired,TResult Function( MarmotKitError_AttachmentAccountSignedOut value)?  attachmentAccountSignedOut,TResult Function( MarmotKitError_AccountCatchUp value)?  accountCatchUp,TResult Function( MarmotKitError_NotGroupAdmin value)?  notGroupAdmin,TResult Function( MarmotKitError_AdminCannotSelfRemove value)?  adminCannotSelfRemove,TResult Function( MarmotKitError_LeaveAlreadyRequested value)?  leaveAlreadyRequested,TResult Function( MarmotKitError_LeaveNotBlocked value)?  leaveNotBlocked,TResult Function( MarmotKitError_WouldRemoveLastAdmin value)?  wouldRemoveLastAdmin,TResult Function( MarmotKitError_DisbandingUnsupportedMembers value)?  disbandingUnsupportedMembers,TResult Function( MarmotKitError_DisbandingNotEnabled value)?  disbandingNotEnabled,TResult Function( MarmotKitError_AccountDevicesActivationRefused value)?  accountDevicesActivationRefused,TResult Function( MarmotKitError_GroupDisbanding value)?  groupDisbanding,TResult Function( MarmotKitError_GroupRemoved value)?  groupRemoved,TResult Function( MarmotKitError_GroupCatchingUp value)?  groupCatchingUp,TResult Function( MarmotKitError_GroupCommitUndelivered value)?  groupCommitUndelivered,TResult Function( MarmotKitError_GroupCommitPending value)?  groupCommitPending,TResult Function( MarmotKitError_MemberNotInGroup value)?  memberNotInGroup,TResult Function( MarmotKitError_AlreadyAdmin value)?  alreadyAdmin,TResult Function( MarmotKitError_NotAdmin value)?  notAdmin,TResult Function( MarmotKitError_StorageBusy value)?  storageBusy,TResult Function( MarmotKitError_StorageClosed value)?  storageClosed,TResult Function( MarmotKitError_StorageFull value)?  storageFull,TResult Function( MarmotKitError_SecretNotFound value)?  secretNotFound,TResult Function( MarmotKitError_KeystoreUnavailable value)?  keystoreUnavailable,TResult Function( MarmotKitError_EmptyPassphrase value)?  emptyPassphrase,TResult Function( MarmotKitError_EncryptionFailed value)?  encryptionFailed,TResult Function( MarmotKitError_Io value)?  io,TResult Function( MarmotKitError_ExternalSignerUnavailable value)?  externalSignerUnavailable,TResult Function( MarmotKitError_ExternalSignerMismatch value)?  externalSignerMismatch,TResult Function( MarmotKitError_Nip46 value)?  nip46,TResult Function( MarmotKitError_ExternalSignerRejected value)?  externalSignerRejected,TResult Function( MarmotKitError_GroupSendQueueFull value)?  groupSendQueueFull,TResult Function( MarmotKitError_GroupUnrecoverableRepairRequired value)?  groupUnrecoverableRepairRequired,TResult Function( MarmotKitError_InvalidSticker value)?  invalidSticker,TResult Function( MarmotKitError_StickerNotFound value)?  stickerNotFound,TResult Function( MarmotKitError_StickerNetwork value)?  stickerNetwork,TResult Function( MarmotKitError_StickerImport value)?  stickerImport,TResult Function( MarmotKitError_StickerImportUnsupported value)?  stickerImportUnsupported,TResult Function( MarmotKitError_InvalidEmojiSet value)?  invalidEmojiSet,TResult Function( MarmotKitError_EmojiSetNotFound value)?  emojiSetNotFound,TResult Function( MarmotKitError_EmojiSetNetwork value)?  emojiSetNetwork,TResult Function( MarmotKitError_EmojiImageTooLarge value)?  emojiImageTooLarge,TResult Function( MarmotKitError_EmojiImageUnsupported value)?  emojiImageUnsupported,TResult Function( MarmotKitError_EmojiSetLimit value)?  emojiSetLimit,TResult Function( MarmotKitError_EmojiSetChanged value)?  emojiSetChanged,TResult Function( MarmotKitError_EmojiSetInstallCancelled value)?  emojiSetInstallCancelled,TResult Function( MarmotKitError_AccountUnlinked value)?  accountUnlinked,TResult Function( MarmotKitError_GroupRecoveryUnsettled value)?  groupRecoveryUnsettled,TResult Function( MarmotKitError_GroupRecoverySourceMismatch value)?  groupRecoverySourceMismatch,TResult Function( MarmotKitError_Runtime value)?  runtime,TResult Function( MarmotKitError_AccountWorkerBusy value)?  accountWorkerBusy,TResult Function( MarmotKitError_AccountWorkerResponseTimedOut value)?  accountWorkerResponseTimedOut,TResult Function( MarmotKitError_ChatWindowInvalidLimit value)?  chatWindowInvalidLimit,TResult Function( MarmotKitError_ChatWindowStale value)?  chatWindowStale,TResult Function( MarmotKitError_ChatWindowAnchorOutside value)?  chatWindowAnchorOutside,TResult Function( MarmotKitError_ChatWindowClosed value)?  chatWindowClosed,TResult Function( MarmotKitError_ChatWindowQuery value)?  chatWindowQuery,TResult Function( MarmotKitError_InvalidChatListQuery value)?  invalidChatListQuery,TResult Function( MarmotKitError_ConversationWindowInvalidLimit value)?  conversationWindowInvalidLimit,TResult Function( MarmotKitError_MessageDraftRevisionConflict value)?  messageDraftRevisionConflict,TResult Function( MarmotKitError_ConversationWindowStale value)?  conversationWindowStale,TResult Function( MarmotKitError_ConversationWindowWrongGeneration value)?  conversationWindowWrongGeneration,TResult Function( MarmotKitError_ConversationWindowAnchorOutside value)?  conversationWindowAnchorOutside,TResult Function( MarmotKitError_ConversationWindowClosed value)?  conversationWindowClosed,TResult Function( MarmotKitError_ConversationWindowNotReady value)?  conversationWindowNotReady,TResult Function( MarmotKitError_ConversationWindowTimedOut value)?  conversationWindowTimedOut,TResult Function( MarmotKitError_ConversationWindowInvalidTarget value)?  conversationWindowInvalidTarget,TResult Function( MarmotKitError_ConversationWindowQuery value)?  conversationWindowQuery,TResult Function( MarmotKitError_ConversationWindowPresentation value)?  conversationWindowPresentation,TResult Function( MarmotKitError_ConversationWindowMessageNotRetained value)?  conversationWindowMessageNotRetained,TResult Function( MarmotKitError_InvalidAppComponent value)?  invalidAppComponent,TResult Function( MarmotKitError_ReactionNotFound value)?  reactionNotFound,TResult Function( MarmotKitError_IncompatibleKeyPackage value)?  incompatibleKeyPackage,TResult Function( MarmotKitError_RelayCheckRunning value)?  relayCheckRunning,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case MarmotKitError_UserBlocked() when userBlocked != null:
@@ -57107,7 +59966,8 @@ return missingMemberInboxRoute(_that);case MarmotKitError_DirectoryLookupIncompl
 return directoryLookupIncomplete(_that);case MarmotKitError_Publish() when publish != null:
 return publish(_that);case MarmotKitError_EventTooLarge() when eventTooLarge != null:
 return eventTooLarge(_that);case MarmotKitError_NoUsableRelay() when noUsableRelay != null:
-return noUsableRelay(_that);case MarmotKitError_FollowListUnavailable() when followListUnavailable != null:
+return noUsableRelay(_that);case MarmotKitError_RatchetTreeBlobUploadFailed() when ratchetTreeBlobUploadFailed != null:
+return ratchetTreeBlobUploadFailed(_that);case MarmotKitError_FollowListUnavailable() when followListUnavailable != null:
 return followListUnavailable(_that);case MarmotKitError_FollowListTooLarge() when followListTooLarge != null:
 return followListTooLarge(_that);case MarmotKitError_TransportClosed() when transportClosed != null:
 return transportClosed(_that);case MarmotKitError_RuntimeBusy() when runtimeBusy != null:
@@ -57211,7 +60071,7 @@ return relayCheckRunning(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( MarmotKitError_UserBlocked value)  userBlocked,required TResult Function( MarmotKitError_BlockListUnavailable value)  blockListUnavailable,required TResult Function( MarmotKitError_BlockPublicationUncertain value)  blockPublicationUncertain,required TResult Function( MarmotKitError_ModerationReportingNotConfigured value)  moderationReportingNotConfigured,required TResult Function( MarmotKitError_InvalidModerationReportConfig value)  invalidModerationReportConfig,required TResult Function( MarmotKitError_InvalidReportedPublicKey value)  invalidReportedPublicKey,required TResult Function( MarmotKitError_CannotReportSelf value)  cannotReportSelf,required TResult Function( MarmotKitError_ModerationReportRateLimited value)  moderationReportRateLimited,required TResult Function( MarmotKitError_InvalidEditTarget value)  invalidEditTarget,required TResult Function( MarmotKitError_ConsentRequired value)  consentRequired,required TResult Function( MarmotKitError_InvalidProductAnalyticsConfiguration value)  invalidProductAnalyticsConfiguration,required TResult Function( MarmotKitError_InvalidProductObservation value)  invalidProductObservation,required TResult Function( MarmotKitError_DuplicateIdentity value)  duplicateIdentity,required TResult Function( MarmotKitError_UnknownAccount value)  unknownAccount,required TResult Function( MarmotKitError_UnknownGroup value)  unknownGroup,required TResult Function( MarmotKitError_GroupInviteNotPending value)  groupInviteNotPending,required TResult Function( MarmotKitError_CreatedGroupProjectionUnavailable value)  createdGroupProjectionUnavailable,required TResult Function( MarmotKitError_CreatedGroupMemberReportUnavailable value)  createdGroupMemberReportUnavailable,required TResult Function( MarmotKitError_InvalidGroupMembershipPage value)  invalidGroupMembershipPage,required TResult Function( MarmotKitError_InvalidCachedIdentityPage value)  invalidCachedIdentityPage,required TResult Function( MarmotKitError_InvalidPublicEventReferences value)  invalidPublicEventReferences,required TResult Function( MarmotKitError_GroupHydrationPending value)  groupHydrationPending,required TResult Function( MarmotKitError_DirectConversationIndexNotReady value)  directConversationIndexNotReady,required TResult Function( MarmotKitError_ChatPresentationNotReady value)  chatPresentationNotReady,required TResult Function( MarmotKitError_InvalidChatPin value)  invalidChatPin,required TResult Function( MarmotKitError_InvalidMessageDraft value)  invalidMessageDraft,required TResult Function( MarmotKitError_InvalidMediaReference value)  invalidMediaReference,required TResult Function( MarmotKitError_MediaReferenceStaleEpoch value)  mediaReferenceStaleEpoch,required TResult Function( MarmotKitError_MediaReferenceEpochUnsettled value)  mediaReferenceEpochUnsettled,required TResult Function( MarmotKitError_MediaAttachmentRejected value)  mediaAttachmentRejected,required TResult Function( MarmotKitError_MediaUnfetchable value)  mediaUnfetchable,required TResult Function( MarmotKitError_MediaDownloadFailed value)  mediaDownloadFailed,required TResult Function( MarmotKitError_InvalidHex value)  invalidHex,required TResult Function( MarmotKitError_InvalidIdentity value)  invalidIdentity,required TResult Function( MarmotKitError_InvalidKeyPackageEvent value)  invalidKeyPackageEvent,required TResult Function( MarmotKitError_MissingKeyPackage value)  missingKeyPackage,required TResult Function( MarmotKitError_MissingMemberInboxRoute value)  missingMemberInboxRoute,required TResult Function( MarmotKitError_DirectoryLookupIncomplete value)  directoryLookupIncomplete,required TResult Function( MarmotKitError_Publish value)  publish,required TResult Function( MarmotKitError_EventTooLarge value)  eventTooLarge,required TResult Function( MarmotKitError_NoUsableRelay value)  noUsableRelay,required TResult Function( MarmotKitError_FollowListUnavailable value)  followListUnavailable,required TResult Function( MarmotKitError_FollowListTooLarge value)  followListTooLarge,required TResult Function( MarmotKitError_TransportClosed value)  transportClosed,required TResult Function( MarmotKitError_RuntimeBusy value)  runtimeBusy,required TResult Function( MarmotKitError_AccountSessionBusy value)  accountSessionBusy,required TResult Function( MarmotKitError_AccountSetupRecoveryRequired value)  accountSetupRecoveryRequired,required TResult Function( MarmotKitError_AccountSetupRetryRequired value)  accountSetupRetryRequired,required TResult Function( MarmotKitError_OnboardingActionUnavailable value)  onboardingActionUnavailable,required TResult Function( MarmotKitError_OnboardingRequired value)  onboardingRequired,required TResult Function( MarmotKitError_AccountSetupResetNotApplicable value)  accountSetupResetNotApplicable,required TResult Function( MarmotKitError_AccountSetupKeyPackageRecoveryAvailable value)  accountSetupKeyPackageRecoveryAvailable,required TResult Function( MarmotKitError_RuntimeStopping value)  runtimeStopping,required TResult Function( MarmotKitError_AttachmentModeRequired value)  attachmentModeRequired,required TResult Function( MarmotKitError_AttachmentAccountSignedOut value)  attachmentAccountSignedOut,required TResult Function( MarmotKitError_AccountCatchUp value)  accountCatchUp,required TResult Function( MarmotKitError_NotGroupAdmin value)  notGroupAdmin,required TResult Function( MarmotKitError_AdminCannotSelfRemove value)  adminCannotSelfRemove,required TResult Function( MarmotKitError_LeaveAlreadyRequested value)  leaveAlreadyRequested,required TResult Function( MarmotKitError_LeaveNotBlocked value)  leaveNotBlocked,required TResult Function( MarmotKitError_WouldRemoveLastAdmin value)  wouldRemoveLastAdmin,required TResult Function( MarmotKitError_DisbandingUnsupportedMembers value)  disbandingUnsupportedMembers,required TResult Function( MarmotKitError_DisbandingNotEnabled value)  disbandingNotEnabled,required TResult Function( MarmotKitError_AccountDevicesActivationRefused value)  accountDevicesActivationRefused,required TResult Function( MarmotKitError_GroupDisbanding value)  groupDisbanding,required TResult Function( MarmotKitError_GroupRemoved value)  groupRemoved,required TResult Function( MarmotKitError_GroupCatchingUp value)  groupCatchingUp,required TResult Function( MarmotKitError_GroupCommitUndelivered value)  groupCommitUndelivered,required TResult Function( MarmotKitError_GroupCommitPending value)  groupCommitPending,required TResult Function( MarmotKitError_MemberNotInGroup value)  memberNotInGroup,required TResult Function( MarmotKitError_AlreadyAdmin value)  alreadyAdmin,required TResult Function( MarmotKitError_NotAdmin value)  notAdmin,required TResult Function( MarmotKitError_StorageBusy value)  storageBusy,required TResult Function( MarmotKitError_StorageClosed value)  storageClosed,required TResult Function( MarmotKitError_StorageFull value)  storageFull,required TResult Function( MarmotKitError_SecretNotFound value)  secretNotFound,required TResult Function( MarmotKitError_KeystoreUnavailable value)  keystoreUnavailable,required TResult Function( MarmotKitError_EmptyPassphrase value)  emptyPassphrase,required TResult Function( MarmotKitError_EncryptionFailed value)  encryptionFailed,required TResult Function( MarmotKitError_Io value)  io,required TResult Function( MarmotKitError_ExternalSignerUnavailable value)  externalSignerUnavailable,required TResult Function( MarmotKitError_ExternalSignerMismatch value)  externalSignerMismatch,required TResult Function( MarmotKitError_Nip46 value)  nip46,required TResult Function( MarmotKitError_ExternalSignerRejected value)  externalSignerRejected,required TResult Function( MarmotKitError_GroupSendQueueFull value)  groupSendQueueFull,required TResult Function( MarmotKitError_GroupUnrecoverableRepairRequired value)  groupUnrecoverableRepairRequired,required TResult Function( MarmotKitError_InvalidSticker value)  invalidSticker,required TResult Function( MarmotKitError_StickerNotFound value)  stickerNotFound,required TResult Function( MarmotKitError_StickerNetwork value)  stickerNetwork,required TResult Function( MarmotKitError_StickerImport value)  stickerImport,required TResult Function( MarmotKitError_StickerImportUnsupported value)  stickerImportUnsupported,required TResult Function( MarmotKitError_InvalidEmojiSet value)  invalidEmojiSet,required TResult Function( MarmotKitError_EmojiSetNotFound value)  emojiSetNotFound,required TResult Function( MarmotKitError_EmojiSetNetwork value)  emojiSetNetwork,required TResult Function( MarmotKitError_EmojiImageTooLarge value)  emojiImageTooLarge,required TResult Function( MarmotKitError_EmojiImageUnsupported value)  emojiImageUnsupported,required TResult Function( MarmotKitError_EmojiSetLimit value)  emojiSetLimit,required TResult Function( MarmotKitError_EmojiSetChanged value)  emojiSetChanged,required TResult Function( MarmotKitError_EmojiSetInstallCancelled value)  emojiSetInstallCancelled,required TResult Function( MarmotKitError_AccountUnlinked value)  accountUnlinked,required TResult Function( MarmotKitError_GroupRecoveryUnsettled value)  groupRecoveryUnsettled,required TResult Function( MarmotKitError_GroupRecoverySourceMismatch value)  groupRecoverySourceMismatch,required TResult Function( MarmotKitError_Runtime value)  runtime,required TResult Function( MarmotKitError_AccountWorkerBusy value)  accountWorkerBusy,required TResult Function( MarmotKitError_AccountWorkerResponseTimedOut value)  accountWorkerResponseTimedOut,required TResult Function( MarmotKitError_ChatWindowInvalidLimit value)  chatWindowInvalidLimit,required TResult Function( MarmotKitError_ChatWindowStale value)  chatWindowStale,required TResult Function( MarmotKitError_ChatWindowAnchorOutside value)  chatWindowAnchorOutside,required TResult Function( MarmotKitError_ChatWindowClosed value)  chatWindowClosed,required TResult Function( MarmotKitError_ChatWindowQuery value)  chatWindowQuery,required TResult Function( MarmotKitError_InvalidChatListQuery value)  invalidChatListQuery,required TResult Function( MarmotKitError_ConversationWindowInvalidLimit value)  conversationWindowInvalidLimit,required TResult Function( MarmotKitError_MessageDraftRevisionConflict value)  messageDraftRevisionConflict,required TResult Function( MarmotKitError_ConversationWindowStale value)  conversationWindowStale,required TResult Function( MarmotKitError_ConversationWindowWrongGeneration value)  conversationWindowWrongGeneration,required TResult Function( MarmotKitError_ConversationWindowAnchorOutside value)  conversationWindowAnchorOutside,required TResult Function( MarmotKitError_ConversationWindowClosed value)  conversationWindowClosed,required TResult Function( MarmotKitError_ConversationWindowNotReady value)  conversationWindowNotReady,required TResult Function( MarmotKitError_ConversationWindowTimedOut value)  conversationWindowTimedOut,required TResult Function( MarmotKitError_ConversationWindowInvalidTarget value)  conversationWindowInvalidTarget,required TResult Function( MarmotKitError_ConversationWindowQuery value)  conversationWindowQuery,required TResult Function( MarmotKitError_ConversationWindowPresentation value)  conversationWindowPresentation,required TResult Function( MarmotKitError_ConversationWindowMessageNotRetained value)  conversationWindowMessageNotRetained,required TResult Function( MarmotKitError_InvalidAppComponent value)  invalidAppComponent,required TResult Function( MarmotKitError_ReactionNotFound value)  reactionNotFound,required TResult Function( MarmotKitError_IncompatibleKeyPackage value)  incompatibleKeyPackage,required TResult Function( MarmotKitError_RelayCheckRunning value)  relayCheckRunning,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( MarmotKitError_UserBlocked value)  userBlocked,required TResult Function( MarmotKitError_BlockListUnavailable value)  blockListUnavailable,required TResult Function( MarmotKitError_BlockPublicationUncertain value)  blockPublicationUncertain,required TResult Function( MarmotKitError_ModerationReportingNotConfigured value)  moderationReportingNotConfigured,required TResult Function( MarmotKitError_InvalidModerationReportConfig value)  invalidModerationReportConfig,required TResult Function( MarmotKitError_InvalidReportedPublicKey value)  invalidReportedPublicKey,required TResult Function( MarmotKitError_CannotReportSelf value)  cannotReportSelf,required TResult Function( MarmotKitError_ModerationReportRateLimited value)  moderationReportRateLimited,required TResult Function( MarmotKitError_InvalidEditTarget value)  invalidEditTarget,required TResult Function( MarmotKitError_ConsentRequired value)  consentRequired,required TResult Function( MarmotKitError_InvalidProductAnalyticsConfiguration value)  invalidProductAnalyticsConfiguration,required TResult Function( MarmotKitError_InvalidProductObservation value)  invalidProductObservation,required TResult Function( MarmotKitError_DuplicateIdentity value)  duplicateIdentity,required TResult Function( MarmotKitError_UnknownAccount value)  unknownAccount,required TResult Function( MarmotKitError_UnknownGroup value)  unknownGroup,required TResult Function( MarmotKitError_GroupInviteNotPending value)  groupInviteNotPending,required TResult Function( MarmotKitError_CreatedGroupProjectionUnavailable value)  createdGroupProjectionUnavailable,required TResult Function( MarmotKitError_CreatedGroupMemberReportUnavailable value)  createdGroupMemberReportUnavailable,required TResult Function( MarmotKitError_InvalidGroupMembershipPage value)  invalidGroupMembershipPage,required TResult Function( MarmotKitError_InvalidCachedIdentityPage value)  invalidCachedIdentityPage,required TResult Function( MarmotKitError_InvalidPublicEventReferences value)  invalidPublicEventReferences,required TResult Function( MarmotKitError_GroupHydrationPending value)  groupHydrationPending,required TResult Function( MarmotKitError_DirectConversationIndexNotReady value)  directConversationIndexNotReady,required TResult Function( MarmotKitError_ChatPresentationNotReady value)  chatPresentationNotReady,required TResult Function( MarmotKitError_InvalidChatPin value)  invalidChatPin,required TResult Function( MarmotKitError_InvalidMessageDraft value)  invalidMessageDraft,required TResult Function( MarmotKitError_InvalidMediaReference value)  invalidMediaReference,required TResult Function( MarmotKitError_MediaReferenceStaleEpoch value)  mediaReferenceStaleEpoch,required TResult Function( MarmotKitError_MediaReferenceEpochUnsettled value)  mediaReferenceEpochUnsettled,required TResult Function( MarmotKitError_MediaAttachmentRejected value)  mediaAttachmentRejected,required TResult Function( MarmotKitError_MediaUnfetchable value)  mediaUnfetchable,required TResult Function( MarmotKitError_MediaDownloadFailed value)  mediaDownloadFailed,required TResult Function( MarmotKitError_InvalidHex value)  invalidHex,required TResult Function( MarmotKitError_InvalidIdentity value)  invalidIdentity,required TResult Function( MarmotKitError_InvalidKeyPackageEvent value)  invalidKeyPackageEvent,required TResult Function( MarmotKitError_MissingKeyPackage value)  missingKeyPackage,required TResult Function( MarmotKitError_MissingMemberInboxRoute value)  missingMemberInboxRoute,required TResult Function( MarmotKitError_DirectoryLookupIncomplete value)  directoryLookupIncomplete,required TResult Function( MarmotKitError_Publish value)  publish,required TResult Function( MarmotKitError_EventTooLarge value)  eventTooLarge,required TResult Function( MarmotKitError_NoUsableRelay value)  noUsableRelay,required TResult Function( MarmotKitError_RatchetTreeBlobUploadFailed value)  ratchetTreeBlobUploadFailed,required TResult Function( MarmotKitError_FollowListUnavailable value)  followListUnavailable,required TResult Function( MarmotKitError_FollowListTooLarge value)  followListTooLarge,required TResult Function( MarmotKitError_TransportClosed value)  transportClosed,required TResult Function( MarmotKitError_RuntimeBusy value)  runtimeBusy,required TResult Function( MarmotKitError_AccountSessionBusy value)  accountSessionBusy,required TResult Function( MarmotKitError_AccountSetupRecoveryRequired value)  accountSetupRecoveryRequired,required TResult Function( MarmotKitError_AccountSetupRetryRequired value)  accountSetupRetryRequired,required TResult Function( MarmotKitError_OnboardingActionUnavailable value)  onboardingActionUnavailable,required TResult Function( MarmotKitError_OnboardingRequired value)  onboardingRequired,required TResult Function( MarmotKitError_AccountSetupResetNotApplicable value)  accountSetupResetNotApplicable,required TResult Function( MarmotKitError_AccountSetupKeyPackageRecoveryAvailable value)  accountSetupKeyPackageRecoveryAvailable,required TResult Function( MarmotKitError_RuntimeStopping value)  runtimeStopping,required TResult Function( MarmotKitError_AttachmentModeRequired value)  attachmentModeRequired,required TResult Function( MarmotKitError_AttachmentAccountSignedOut value)  attachmentAccountSignedOut,required TResult Function( MarmotKitError_AccountCatchUp value)  accountCatchUp,required TResult Function( MarmotKitError_NotGroupAdmin value)  notGroupAdmin,required TResult Function( MarmotKitError_AdminCannotSelfRemove value)  adminCannotSelfRemove,required TResult Function( MarmotKitError_LeaveAlreadyRequested value)  leaveAlreadyRequested,required TResult Function( MarmotKitError_LeaveNotBlocked value)  leaveNotBlocked,required TResult Function( MarmotKitError_WouldRemoveLastAdmin value)  wouldRemoveLastAdmin,required TResult Function( MarmotKitError_DisbandingUnsupportedMembers value)  disbandingUnsupportedMembers,required TResult Function( MarmotKitError_DisbandingNotEnabled value)  disbandingNotEnabled,required TResult Function( MarmotKitError_AccountDevicesActivationRefused value)  accountDevicesActivationRefused,required TResult Function( MarmotKitError_GroupDisbanding value)  groupDisbanding,required TResult Function( MarmotKitError_GroupRemoved value)  groupRemoved,required TResult Function( MarmotKitError_GroupCatchingUp value)  groupCatchingUp,required TResult Function( MarmotKitError_GroupCommitUndelivered value)  groupCommitUndelivered,required TResult Function( MarmotKitError_GroupCommitPending value)  groupCommitPending,required TResult Function( MarmotKitError_MemberNotInGroup value)  memberNotInGroup,required TResult Function( MarmotKitError_AlreadyAdmin value)  alreadyAdmin,required TResult Function( MarmotKitError_NotAdmin value)  notAdmin,required TResult Function( MarmotKitError_StorageBusy value)  storageBusy,required TResult Function( MarmotKitError_StorageClosed value)  storageClosed,required TResult Function( MarmotKitError_StorageFull value)  storageFull,required TResult Function( MarmotKitError_SecretNotFound value)  secretNotFound,required TResult Function( MarmotKitError_KeystoreUnavailable value)  keystoreUnavailable,required TResult Function( MarmotKitError_EmptyPassphrase value)  emptyPassphrase,required TResult Function( MarmotKitError_EncryptionFailed value)  encryptionFailed,required TResult Function( MarmotKitError_Io value)  io,required TResult Function( MarmotKitError_ExternalSignerUnavailable value)  externalSignerUnavailable,required TResult Function( MarmotKitError_ExternalSignerMismatch value)  externalSignerMismatch,required TResult Function( MarmotKitError_Nip46 value)  nip46,required TResult Function( MarmotKitError_ExternalSignerRejected value)  externalSignerRejected,required TResult Function( MarmotKitError_GroupSendQueueFull value)  groupSendQueueFull,required TResult Function( MarmotKitError_GroupUnrecoverableRepairRequired value)  groupUnrecoverableRepairRequired,required TResult Function( MarmotKitError_InvalidSticker value)  invalidSticker,required TResult Function( MarmotKitError_StickerNotFound value)  stickerNotFound,required TResult Function( MarmotKitError_StickerNetwork value)  stickerNetwork,required TResult Function( MarmotKitError_StickerImport value)  stickerImport,required TResult Function( MarmotKitError_StickerImportUnsupported value)  stickerImportUnsupported,required TResult Function( MarmotKitError_InvalidEmojiSet value)  invalidEmojiSet,required TResult Function( MarmotKitError_EmojiSetNotFound value)  emojiSetNotFound,required TResult Function( MarmotKitError_EmojiSetNetwork value)  emojiSetNetwork,required TResult Function( MarmotKitError_EmojiImageTooLarge value)  emojiImageTooLarge,required TResult Function( MarmotKitError_EmojiImageUnsupported value)  emojiImageUnsupported,required TResult Function( MarmotKitError_EmojiSetLimit value)  emojiSetLimit,required TResult Function( MarmotKitError_EmojiSetChanged value)  emojiSetChanged,required TResult Function( MarmotKitError_EmojiSetInstallCancelled value)  emojiSetInstallCancelled,required TResult Function( MarmotKitError_AccountUnlinked value)  accountUnlinked,required TResult Function( MarmotKitError_GroupRecoveryUnsettled value)  groupRecoveryUnsettled,required TResult Function( MarmotKitError_GroupRecoverySourceMismatch value)  groupRecoverySourceMismatch,required TResult Function( MarmotKitError_Runtime value)  runtime,required TResult Function( MarmotKitError_AccountWorkerBusy value)  accountWorkerBusy,required TResult Function( MarmotKitError_AccountWorkerResponseTimedOut value)  accountWorkerResponseTimedOut,required TResult Function( MarmotKitError_ChatWindowInvalidLimit value)  chatWindowInvalidLimit,required TResult Function( MarmotKitError_ChatWindowStale value)  chatWindowStale,required TResult Function( MarmotKitError_ChatWindowAnchorOutside value)  chatWindowAnchorOutside,required TResult Function( MarmotKitError_ChatWindowClosed value)  chatWindowClosed,required TResult Function( MarmotKitError_ChatWindowQuery value)  chatWindowQuery,required TResult Function( MarmotKitError_InvalidChatListQuery value)  invalidChatListQuery,required TResult Function( MarmotKitError_ConversationWindowInvalidLimit value)  conversationWindowInvalidLimit,required TResult Function( MarmotKitError_MessageDraftRevisionConflict value)  messageDraftRevisionConflict,required TResult Function( MarmotKitError_ConversationWindowStale value)  conversationWindowStale,required TResult Function( MarmotKitError_ConversationWindowWrongGeneration value)  conversationWindowWrongGeneration,required TResult Function( MarmotKitError_ConversationWindowAnchorOutside value)  conversationWindowAnchorOutside,required TResult Function( MarmotKitError_ConversationWindowClosed value)  conversationWindowClosed,required TResult Function( MarmotKitError_ConversationWindowNotReady value)  conversationWindowNotReady,required TResult Function( MarmotKitError_ConversationWindowTimedOut value)  conversationWindowTimedOut,required TResult Function( MarmotKitError_ConversationWindowInvalidTarget value)  conversationWindowInvalidTarget,required TResult Function( MarmotKitError_ConversationWindowQuery value)  conversationWindowQuery,required TResult Function( MarmotKitError_ConversationWindowPresentation value)  conversationWindowPresentation,required TResult Function( MarmotKitError_ConversationWindowMessageNotRetained value)  conversationWindowMessageNotRetained,required TResult Function( MarmotKitError_InvalidAppComponent value)  invalidAppComponent,required TResult Function( MarmotKitError_ReactionNotFound value)  reactionNotFound,required TResult Function( MarmotKitError_IncompatibleKeyPackage value)  incompatibleKeyPackage,required TResult Function( MarmotKitError_RelayCheckRunning value)  relayCheckRunning,}){
 final _that = this;
 switch (_that) {
 case MarmotKitError_UserBlocked():
@@ -57255,7 +60115,8 @@ return missingMemberInboxRoute(_that);case MarmotKitError_DirectoryLookupIncompl
 return directoryLookupIncomplete(_that);case MarmotKitError_Publish():
 return publish(_that);case MarmotKitError_EventTooLarge():
 return eventTooLarge(_that);case MarmotKitError_NoUsableRelay():
-return noUsableRelay(_that);case MarmotKitError_FollowListUnavailable():
+return noUsableRelay(_that);case MarmotKitError_RatchetTreeBlobUploadFailed():
+return ratchetTreeBlobUploadFailed(_that);case MarmotKitError_FollowListUnavailable():
 return followListUnavailable(_that);case MarmotKitError_FollowListTooLarge():
 return followListTooLarge(_that);case MarmotKitError_TransportClosed():
 return transportClosed(_that);case MarmotKitError_RuntimeBusy():
@@ -57355,7 +60216,7 @@ return relayCheckRunning(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( MarmotKitError_UserBlocked value)?  userBlocked,TResult? Function( MarmotKitError_BlockListUnavailable value)?  blockListUnavailable,TResult? Function( MarmotKitError_BlockPublicationUncertain value)?  blockPublicationUncertain,TResult? Function( MarmotKitError_ModerationReportingNotConfigured value)?  moderationReportingNotConfigured,TResult? Function( MarmotKitError_InvalidModerationReportConfig value)?  invalidModerationReportConfig,TResult? Function( MarmotKitError_InvalidReportedPublicKey value)?  invalidReportedPublicKey,TResult? Function( MarmotKitError_CannotReportSelf value)?  cannotReportSelf,TResult? Function( MarmotKitError_ModerationReportRateLimited value)?  moderationReportRateLimited,TResult? Function( MarmotKitError_InvalidEditTarget value)?  invalidEditTarget,TResult? Function( MarmotKitError_ConsentRequired value)?  consentRequired,TResult? Function( MarmotKitError_InvalidProductAnalyticsConfiguration value)?  invalidProductAnalyticsConfiguration,TResult? Function( MarmotKitError_InvalidProductObservation value)?  invalidProductObservation,TResult? Function( MarmotKitError_DuplicateIdentity value)?  duplicateIdentity,TResult? Function( MarmotKitError_UnknownAccount value)?  unknownAccount,TResult? Function( MarmotKitError_UnknownGroup value)?  unknownGroup,TResult? Function( MarmotKitError_GroupInviteNotPending value)?  groupInviteNotPending,TResult? Function( MarmotKitError_CreatedGroupProjectionUnavailable value)?  createdGroupProjectionUnavailable,TResult? Function( MarmotKitError_CreatedGroupMemberReportUnavailable value)?  createdGroupMemberReportUnavailable,TResult? Function( MarmotKitError_InvalidGroupMembershipPage value)?  invalidGroupMembershipPage,TResult? Function( MarmotKitError_InvalidCachedIdentityPage value)?  invalidCachedIdentityPage,TResult? Function( MarmotKitError_InvalidPublicEventReferences value)?  invalidPublicEventReferences,TResult? Function( MarmotKitError_GroupHydrationPending value)?  groupHydrationPending,TResult? Function( MarmotKitError_DirectConversationIndexNotReady value)?  directConversationIndexNotReady,TResult? Function( MarmotKitError_ChatPresentationNotReady value)?  chatPresentationNotReady,TResult? Function( MarmotKitError_InvalidChatPin value)?  invalidChatPin,TResult? Function( MarmotKitError_InvalidMessageDraft value)?  invalidMessageDraft,TResult? Function( MarmotKitError_InvalidMediaReference value)?  invalidMediaReference,TResult? Function( MarmotKitError_MediaReferenceStaleEpoch value)?  mediaReferenceStaleEpoch,TResult? Function( MarmotKitError_MediaReferenceEpochUnsettled value)?  mediaReferenceEpochUnsettled,TResult? Function( MarmotKitError_MediaAttachmentRejected value)?  mediaAttachmentRejected,TResult? Function( MarmotKitError_MediaUnfetchable value)?  mediaUnfetchable,TResult? Function( MarmotKitError_MediaDownloadFailed value)?  mediaDownloadFailed,TResult? Function( MarmotKitError_InvalidHex value)?  invalidHex,TResult? Function( MarmotKitError_InvalidIdentity value)?  invalidIdentity,TResult? Function( MarmotKitError_InvalidKeyPackageEvent value)?  invalidKeyPackageEvent,TResult? Function( MarmotKitError_MissingKeyPackage value)?  missingKeyPackage,TResult? Function( MarmotKitError_MissingMemberInboxRoute value)?  missingMemberInboxRoute,TResult? Function( MarmotKitError_DirectoryLookupIncomplete value)?  directoryLookupIncomplete,TResult? Function( MarmotKitError_Publish value)?  publish,TResult? Function( MarmotKitError_EventTooLarge value)?  eventTooLarge,TResult? Function( MarmotKitError_NoUsableRelay value)?  noUsableRelay,TResult? Function( MarmotKitError_FollowListUnavailable value)?  followListUnavailable,TResult? Function( MarmotKitError_FollowListTooLarge value)?  followListTooLarge,TResult? Function( MarmotKitError_TransportClosed value)?  transportClosed,TResult? Function( MarmotKitError_RuntimeBusy value)?  runtimeBusy,TResult? Function( MarmotKitError_AccountSessionBusy value)?  accountSessionBusy,TResult? Function( MarmotKitError_AccountSetupRecoveryRequired value)?  accountSetupRecoveryRequired,TResult? Function( MarmotKitError_AccountSetupRetryRequired value)?  accountSetupRetryRequired,TResult? Function( MarmotKitError_OnboardingActionUnavailable value)?  onboardingActionUnavailable,TResult? Function( MarmotKitError_OnboardingRequired value)?  onboardingRequired,TResult? Function( MarmotKitError_AccountSetupResetNotApplicable value)?  accountSetupResetNotApplicable,TResult? Function( MarmotKitError_AccountSetupKeyPackageRecoveryAvailable value)?  accountSetupKeyPackageRecoveryAvailable,TResult? Function( MarmotKitError_RuntimeStopping value)?  runtimeStopping,TResult? Function( MarmotKitError_AttachmentModeRequired value)?  attachmentModeRequired,TResult? Function( MarmotKitError_AttachmentAccountSignedOut value)?  attachmentAccountSignedOut,TResult? Function( MarmotKitError_AccountCatchUp value)?  accountCatchUp,TResult? Function( MarmotKitError_NotGroupAdmin value)?  notGroupAdmin,TResult? Function( MarmotKitError_AdminCannotSelfRemove value)?  adminCannotSelfRemove,TResult? Function( MarmotKitError_LeaveAlreadyRequested value)?  leaveAlreadyRequested,TResult? Function( MarmotKitError_LeaveNotBlocked value)?  leaveNotBlocked,TResult? Function( MarmotKitError_WouldRemoveLastAdmin value)?  wouldRemoveLastAdmin,TResult? Function( MarmotKitError_DisbandingUnsupportedMembers value)?  disbandingUnsupportedMembers,TResult? Function( MarmotKitError_DisbandingNotEnabled value)?  disbandingNotEnabled,TResult? Function( MarmotKitError_AccountDevicesActivationRefused value)?  accountDevicesActivationRefused,TResult? Function( MarmotKitError_GroupDisbanding value)?  groupDisbanding,TResult? Function( MarmotKitError_GroupRemoved value)?  groupRemoved,TResult? Function( MarmotKitError_GroupCatchingUp value)?  groupCatchingUp,TResult? Function( MarmotKitError_GroupCommitUndelivered value)?  groupCommitUndelivered,TResult? Function( MarmotKitError_GroupCommitPending value)?  groupCommitPending,TResult? Function( MarmotKitError_MemberNotInGroup value)?  memberNotInGroup,TResult? Function( MarmotKitError_AlreadyAdmin value)?  alreadyAdmin,TResult? Function( MarmotKitError_NotAdmin value)?  notAdmin,TResult? Function( MarmotKitError_StorageBusy value)?  storageBusy,TResult? Function( MarmotKitError_StorageClosed value)?  storageClosed,TResult? Function( MarmotKitError_StorageFull value)?  storageFull,TResult? Function( MarmotKitError_SecretNotFound value)?  secretNotFound,TResult? Function( MarmotKitError_KeystoreUnavailable value)?  keystoreUnavailable,TResult? Function( MarmotKitError_EmptyPassphrase value)?  emptyPassphrase,TResult? Function( MarmotKitError_EncryptionFailed value)?  encryptionFailed,TResult? Function( MarmotKitError_Io value)?  io,TResult? Function( MarmotKitError_ExternalSignerUnavailable value)?  externalSignerUnavailable,TResult? Function( MarmotKitError_ExternalSignerMismatch value)?  externalSignerMismatch,TResult? Function( MarmotKitError_Nip46 value)?  nip46,TResult? Function( MarmotKitError_ExternalSignerRejected value)?  externalSignerRejected,TResult? Function( MarmotKitError_GroupSendQueueFull value)?  groupSendQueueFull,TResult? Function( MarmotKitError_GroupUnrecoverableRepairRequired value)?  groupUnrecoverableRepairRequired,TResult? Function( MarmotKitError_InvalidSticker value)?  invalidSticker,TResult? Function( MarmotKitError_StickerNotFound value)?  stickerNotFound,TResult? Function( MarmotKitError_StickerNetwork value)?  stickerNetwork,TResult? Function( MarmotKitError_StickerImport value)?  stickerImport,TResult? Function( MarmotKitError_StickerImportUnsupported value)?  stickerImportUnsupported,TResult? Function( MarmotKitError_InvalidEmojiSet value)?  invalidEmojiSet,TResult? Function( MarmotKitError_EmojiSetNotFound value)?  emojiSetNotFound,TResult? Function( MarmotKitError_EmojiSetNetwork value)?  emojiSetNetwork,TResult? Function( MarmotKitError_EmojiImageTooLarge value)?  emojiImageTooLarge,TResult? Function( MarmotKitError_EmojiImageUnsupported value)?  emojiImageUnsupported,TResult? Function( MarmotKitError_EmojiSetLimit value)?  emojiSetLimit,TResult? Function( MarmotKitError_EmojiSetChanged value)?  emojiSetChanged,TResult? Function( MarmotKitError_EmojiSetInstallCancelled value)?  emojiSetInstallCancelled,TResult? Function( MarmotKitError_AccountUnlinked value)?  accountUnlinked,TResult? Function( MarmotKitError_GroupRecoveryUnsettled value)?  groupRecoveryUnsettled,TResult? Function( MarmotKitError_GroupRecoverySourceMismatch value)?  groupRecoverySourceMismatch,TResult? Function( MarmotKitError_Runtime value)?  runtime,TResult? Function( MarmotKitError_AccountWorkerBusy value)?  accountWorkerBusy,TResult? Function( MarmotKitError_AccountWorkerResponseTimedOut value)?  accountWorkerResponseTimedOut,TResult? Function( MarmotKitError_ChatWindowInvalidLimit value)?  chatWindowInvalidLimit,TResult? Function( MarmotKitError_ChatWindowStale value)?  chatWindowStale,TResult? Function( MarmotKitError_ChatWindowAnchorOutside value)?  chatWindowAnchorOutside,TResult? Function( MarmotKitError_ChatWindowClosed value)?  chatWindowClosed,TResult? Function( MarmotKitError_ChatWindowQuery value)?  chatWindowQuery,TResult? Function( MarmotKitError_InvalidChatListQuery value)?  invalidChatListQuery,TResult? Function( MarmotKitError_ConversationWindowInvalidLimit value)?  conversationWindowInvalidLimit,TResult? Function( MarmotKitError_MessageDraftRevisionConflict value)?  messageDraftRevisionConflict,TResult? Function( MarmotKitError_ConversationWindowStale value)?  conversationWindowStale,TResult? Function( MarmotKitError_ConversationWindowWrongGeneration value)?  conversationWindowWrongGeneration,TResult? Function( MarmotKitError_ConversationWindowAnchorOutside value)?  conversationWindowAnchorOutside,TResult? Function( MarmotKitError_ConversationWindowClosed value)?  conversationWindowClosed,TResult? Function( MarmotKitError_ConversationWindowNotReady value)?  conversationWindowNotReady,TResult? Function( MarmotKitError_ConversationWindowTimedOut value)?  conversationWindowTimedOut,TResult? Function( MarmotKitError_ConversationWindowInvalidTarget value)?  conversationWindowInvalidTarget,TResult? Function( MarmotKitError_ConversationWindowQuery value)?  conversationWindowQuery,TResult? Function( MarmotKitError_ConversationWindowPresentation value)?  conversationWindowPresentation,TResult? Function( MarmotKitError_ConversationWindowMessageNotRetained value)?  conversationWindowMessageNotRetained,TResult? Function( MarmotKitError_InvalidAppComponent value)?  invalidAppComponent,TResult? Function( MarmotKitError_ReactionNotFound value)?  reactionNotFound,TResult? Function( MarmotKitError_IncompatibleKeyPackage value)?  incompatibleKeyPackage,TResult? Function( MarmotKitError_RelayCheckRunning value)?  relayCheckRunning,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( MarmotKitError_UserBlocked value)?  userBlocked,TResult? Function( MarmotKitError_BlockListUnavailable value)?  blockListUnavailable,TResult? Function( MarmotKitError_BlockPublicationUncertain value)?  blockPublicationUncertain,TResult? Function( MarmotKitError_ModerationReportingNotConfigured value)?  moderationReportingNotConfigured,TResult? Function( MarmotKitError_InvalidModerationReportConfig value)?  invalidModerationReportConfig,TResult? Function( MarmotKitError_InvalidReportedPublicKey value)?  invalidReportedPublicKey,TResult? Function( MarmotKitError_CannotReportSelf value)?  cannotReportSelf,TResult? Function( MarmotKitError_ModerationReportRateLimited value)?  moderationReportRateLimited,TResult? Function( MarmotKitError_InvalidEditTarget value)?  invalidEditTarget,TResult? Function( MarmotKitError_ConsentRequired value)?  consentRequired,TResult? Function( MarmotKitError_InvalidProductAnalyticsConfiguration value)?  invalidProductAnalyticsConfiguration,TResult? Function( MarmotKitError_InvalidProductObservation value)?  invalidProductObservation,TResult? Function( MarmotKitError_DuplicateIdentity value)?  duplicateIdentity,TResult? Function( MarmotKitError_UnknownAccount value)?  unknownAccount,TResult? Function( MarmotKitError_UnknownGroup value)?  unknownGroup,TResult? Function( MarmotKitError_GroupInviteNotPending value)?  groupInviteNotPending,TResult? Function( MarmotKitError_CreatedGroupProjectionUnavailable value)?  createdGroupProjectionUnavailable,TResult? Function( MarmotKitError_CreatedGroupMemberReportUnavailable value)?  createdGroupMemberReportUnavailable,TResult? Function( MarmotKitError_InvalidGroupMembershipPage value)?  invalidGroupMembershipPage,TResult? Function( MarmotKitError_InvalidCachedIdentityPage value)?  invalidCachedIdentityPage,TResult? Function( MarmotKitError_InvalidPublicEventReferences value)?  invalidPublicEventReferences,TResult? Function( MarmotKitError_GroupHydrationPending value)?  groupHydrationPending,TResult? Function( MarmotKitError_DirectConversationIndexNotReady value)?  directConversationIndexNotReady,TResult? Function( MarmotKitError_ChatPresentationNotReady value)?  chatPresentationNotReady,TResult? Function( MarmotKitError_InvalidChatPin value)?  invalidChatPin,TResult? Function( MarmotKitError_InvalidMessageDraft value)?  invalidMessageDraft,TResult? Function( MarmotKitError_InvalidMediaReference value)?  invalidMediaReference,TResult? Function( MarmotKitError_MediaReferenceStaleEpoch value)?  mediaReferenceStaleEpoch,TResult? Function( MarmotKitError_MediaReferenceEpochUnsettled value)?  mediaReferenceEpochUnsettled,TResult? Function( MarmotKitError_MediaAttachmentRejected value)?  mediaAttachmentRejected,TResult? Function( MarmotKitError_MediaUnfetchable value)?  mediaUnfetchable,TResult? Function( MarmotKitError_MediaDownloadFailed value)?  mediaDownloadFailed,TResult? Function( MarmotKitError_InvalidHex value)?  invalidHex,TResult? Function( MarmotKitError_InvalidIdentity value)?  invalidIdentity,TResult? Function( MarmotKitError_InvalidKeyPackageEvent value)?  invalidKeyPackageEvent,TResult? Function( MarmotKitError_MissingKeyPackage value)?  missingKeyPackage,TResult? Function( MarmotKitError_MissingMemberInboxRoute value)?  missingMemberInboxRoute,TResult? Function( MarmotKitError_DirectoryLookupIncomplete value)?  directoryLookupIncomplete,TResult? Function( MarmotKitError_Publish value)?  publish,TResult? Function( MarmotKitError_EventTooLarge value)?  eventTooLarge,TResult? Function( MarmotKitError_NoUsableRelay value)?  noUsableRelay,TResult? Function( MarmotKitError_RatchetTreeBlobUploadFailed value)?  ratchetTreeBlobUploadFailed,TResult? Function( MarmotKitError_FollowListUnavailable value)?  followListUnavailable,TResult? Function( MarmotKitError_FollowListTooLarge value)?  followListTooLarge,TResult? Function( MarmotKitError_TransportClosed value)?  transportClosed,TResult? Function( MarmotKitError_RuntimeBusy value)?  runtimeBusy,TResult? Function( MarmotKitError_AccountSessionBusy value)?  accountSessionBusy,TResult? Function( MarmotKitError_AccountSetupRecoveryRequired value)?  accountSetupRecoveryRequired,TResult? Function( MarmotKitError_AccountSetupRetryRequired value)?  accountSetupRetryRequired,TResult? Function( MarmotKitError_OnboardingActionUnavailable value)?  onboardingActionUnavailable,TResult? Function( MarmotKitError_OnboardingRequired value)?  onboardingRequired,TResult? Function( MarmotKitError_AccountSetupResetNotApplicable value)?  accountSetupResetNotApplicable,TResult? Function( MarmotKitError_AccountSetupKeyPackageRecoveryAvailable value)?  accountSetupKeyPackageRecoveryAvailable,TResult? Function( MarmotKitError_RuntimeStopping value)?  runtimeStopping,TResult? Function( MarmotKitError_AttachmentModeRequired value)?  attachmentModeRequired,TResult? Function( MarmotKitError_AttachmentAccountSignedOut value)?  attachmentAccountSignedOut,TResult? Function( MarmotKitError_AccountCatchUp value)?  accountCatchUp,TResult? Function( MarmotKitError_NotGroupAdmin value)?  notGroupAdmin,TResult? Function( MarmotKitError_AdminCannotSelfRemove value)?  adminCannotSelfRemove,TResult? Function( MarmotKitError_LeaveAlreadyRequested value)?  leaveAlreadyRequested,TResult? Function( MarmotKitError_LeaveNotBlocked value)?  leaveNotBlocked,TResult? Function( MarmotKitError_WouldRemoveLastAdmin value)?  wouldRemoveLastAdmin,TResult? Function( MarmotKitError_DisbandingUnsupportedMembers value)?  disbandingUnsupportedMembers,TResult? Function( MarmotKitError_DisbandingNotEnabled value)?  disbandingNotEnabled,TResult? Function( MarmotKitError_AccountDevicesActivationRefused value)?  accountDevicesActivationRefused,TResult? Function( MarmotKitError_GroupDisbanding value)?  groupDisbanding,TResult? Function( MarmotKitError_GroupRemoved value)?  groupRemoved,TResult? Function( MarmotKitError_GroupCatchingUp value)?  groupCatchingUp,TResult? Function( MarmotKitError_GroupCommitUndelivered value)?  groupCommitUndelivered,TResult? Function( MarmotKitError_GroupCommitPending value)?  groupCommitPending,TResult? Function( MarmotKitError_MemberNotInGroup value)?  memberNotInGroup,TResult? Function( MarmotKitError_AlreadyAdmin value)?  alreadyAdmin,TResult? Function( MarmotKitError_NotAdmin value)?  notAdmin,TResult? Function( MarmotKitError_StorageBusy value)?  storageBusy,TResult? Function( MarmotKitError_StorageClosed value)?  storageClosed,TResult? Function( MarmotKitError_StorageFull value)?  storageFull,TResult? Function( MarmotKitError_SecretNotFound value)?  secretNotFound,TResult? Function( MarmotKitError_KeystoreUnavailable value)?  keystoreUnavailable,TResult? Function( MarmotKitError_EmptyPassphrase value)?  emptyPassphrase,TResult? Function( MarmotKitError_EncryptionFailed value)?  encryptionFailed,TResult? Function( MarmotKitError_Io value)?  io,TResult? Function( MarmotKitError_ExternalSignerUnavailable value)?  externalSignerUnavailable,TResult? Function( MarmotKitError_ExternalSignerMismatch value)?  externalSignerMismatch,TResult? Function( MarmotKitError_Nip46 value)?  nip46,TResult? Function( MarmotKitError_ExternalSignerRejected value)?  externalSignerRejected,TResult? Function( MarmotKitError_GroupSendQueueFull value)?  groupSendQueueFull,TResult? Function( MarmotKitError_GroupUnrecoverableRepairRequired value)?  groupUnrecoverableRepairRequired,TResult? Function( MarmotKitError_InvalidSticker value)?  invalidSticker,TResult? Function( MarmotKitError_StickerNotFound value)?  stickerNotFound,TResult? Function( MarmotKitError_StickerNetwork value)?  stickerNetwork,TResult? Function( MarmotKitError_StickerImport value)?  stickerImport,TResult? Function( MarmotKitError_StickerImportUnsupported value)?  stickerImportUnsupported,TResult? Function( MarmotKitError_InvalidEmojiSet value)?  invalidEmojiSet,TResult? Function( MarmotKitError_EmojiSetNotFound value)?  emojiSetNotFound,TResult? Function( MarmotKitError_EmojiSetNetwork value)?  emojiSetNetwork,TResult? Function( MarmotKitError_EmojiImageTooLarge value)?  emojiImageTooLarge,TResult? Function( MarmotKitError_EmojiImageUnsupported value)?  emojiImageUnsupported,TResult? Function( MarmotKitError_EmojiSetLimit value)?  emojiSetLimit,TResult? Function( MarmotKitError_EmojiSetChanged value)?  emojiSetChanged,TResult? Function( MarmotKitError_EmojiSetInstallCancelled value)?  emojiSetInstallCancelled,TResult? Function( MarmotKitError_AccountUnlinked value)?  accountUnlinked,TResult? Function( MarmotKitError_GroupRecoveryUnsettled value)?  groupRecoveryUnsettled,TResult? Function( MarmotKitError_GroupRecoverySourceMismatch value)?  groupRecoverySourceMismatch,TResult? Function( MarmotKitError_Runtime value)?  runtime,TResult? Function( MarmotKitError_AccountWorkerBusy value)?  accountWorkerBusy,TResult? Function( MarmotKitError_AccountWorkerResponseTimedOut value)?  accountWorkerResponseTimedOut,TResult? Function( MarmotKitError_ChatWindowInvalidLimit value)?  chatWindowInvalidLimit,TResult? Function( MarmotKitError_ChatWindowStale value)?  chatWindowStale,TResult? Function( MarmotKitError_ChatWindowAnchorOutside value)?  chatWindowAnchorOutside,TResult? Function( MarmotKitError_ChatWindowClosed value)?  chatWindowClosed,TResult? Function( MarmotKitError_ChatWindowQuery value)?  chatWindowQuery,TResult? Function( MarmotKitError_InvalidChatListQuery value)?  invalidChatListQuery,TResult? Function( MarmotKitError_ConversationWindowInvalidLimit value)?  conversationWindowInvalidLimit,TResult? Function( MarmotKitError_MessageDraftRevisionConflict value)?  messageDraftRevisionConflict,TResult? Function( MarmotKitError_ConversationWindowStale value)?  conversationWindowStale,TResult? Function( MarmotKitError_ConversationWindowWrongGeneration value)?  conversationWindowWrongGeneration,TResult? Function( MarmotKitError_ConversationWindowAnchorOutside value)?  conversationWindowAnchorOutside,TResult? Function( MarmotKitError_ConversationWindowClosed value)?  conversationWindowClosed,TResult? Function( MarmotKitError_ConversationWindowNotReady value)?  conversationWindowNotReady,TResult? Function( MarmotKitError_ConversationWindowTimedOut value)?  conversationWindowTimedOut,TResult? Function( MarmotKitError_ConversationWindowInvalidTarget value)?  conversationWindowInvalidTarget,TResult? Function( MarmotKitError_ConversationWindowQuery value)?  conversationWindowQuery,TResult? Function( MarmotKitError_ConversationWindowPresentation value)?  conversationWindowPresentation,TResult? Function( MarmotKitError_ConversationWindowMessageNotRetained value)?  conversationWindowMessageNotRetained,TResult? Function( MarmotKitError_InvalidAppComponent value)?  invalidAppComponent,TResult? Function( MarmotKitError_ReactionNotFound value)?  reactionNotFound,TResult? Function( MarmotKitError_IncompatibleKeyPackage value)?  incompatibleKeyPackage,TResult? Function( MarmotKitError_RelayCheckRunning value)?  relayCheckRunning,}){
 final _that = this;
 switch (_that) {
 case MarmotKitError_UserBlocked() when userBlocked != null:
@@ -57399,7 +60260,8 @@ return missingMemberInboxRoute(_that);case MarmotKitError_DirectoryLookupIncompl
 return directoryLookupIncomplete(_that);case MarmotKitError_Publish() when publish != null:
 return publish(_that);case MarmotKitError_EventTooLarge() when eventTooLarge != null:
 return eventTooLarge(_that);case MarmotKitError_NoUsableRelay() when noUsableRelay != null:
-return noUsableRelay(_that);case MarmotKitError_FollowListUnavailable() when followListUnavailable != null:
+return noUsableRelay(_that);case MarmotKitError_RatchetTreeBlobUploadFailed() when ratchetTreeBlobUploadFailed != null:
+return ratchetTreeBlobUploadFailed(_that);case MarmotKitError_FollowListUnavailable() when followListUnavailable != null:
 return followListUnavailable(_that);case MarmotKitError_FollowListTooLarge() when followListTooLarge != null:
 return followListTooLarge(_that);case MarmotKitError_TransportClosed() when transportClosed != null:
 return transportClosed(_that);case MarmotKitError_RuntimeBusy() when runtimeBusy != null:
@@ -57502,7 +60364,7 @@ return relayCheckRunning(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  userBlocked,TResult Function()?  blockListUnavailable,TResult Function()?  blockPublicationUncertain,TResult Function()?  moderationReportingNotConfigured,TResult Function( String details)?  invalidModerationReportConfig,TResult Function()?  invalidReportedPublicKey,TResult Function()?  cannotReportSelf,TResult Function()?  moderationReportRateLimited,TResult Function()?  invalidEditTarget,TResult Function()?  consentRequired,TResult Function()?  invalidProductAnalyticsConfiguration,TResult Function()?  invalidProductObservation,TResult Function( String account)?  duplicateIdentity,TResult Function( String accountRef)?  unknownAccount,TResult Function( String groupIdHex)?  unknownGroup,TResult Function()?  groupInviteNotPending,TResult Function( String groupIdHex)?  createdGroupProjectionUnavailable,TResult Function( String groupIdHex)?  createdGroupMemberReportUnavailable,TResult Function( int maxGroups)?  invalidGroupMembershipPage,TResult Function( int maxAccounts)?  invalidCachedIdentityPage,TResult Function( int maxReferences)?  invalidPublicEventReferences,TResult Function( String groupIdHex)?  groupHydrationPending,TResult Function()?  directConversationIndexNotReady,TResult Function()?  chatPresentationNotReady,TResult Function( String details)?  invalidChatPin,TResult Function( String details)?  invalidMessageDraft,TResult Function( String details)?  invalidMediaReference,TResult Function( int sourceEpoch,  int currentEpoch)?  mediaReferenceStaleEpoch,TResult Function( int sourceEpoch)?  mediaReferenceEpochUnsettled,TResult Function( MediaAttachmentRejectionKindFfi kind,  String details)?  mediaAttachmentRejected,TResult Function( String details)?  mediaUnfetchable,TResult Function( String details)?  mediaDownloadFailed,TResult Function( String details)?  invalidHex,TResult Function( String details)?  invalidIdentity,TResult Function( String details)?  invalidKeyPackageEvent,TResult Function( String account,  MissingKeyPackageReasonFfi reason)?  missingKeyPackage,TResult Function( String account)?  missingMemberInboxRoute,TResult Function( String account)?  directoryLookupIncomplete,TResult Function( String details)?  publish,TResult Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)?  eventTooLarge,TResult Function()?  noUsableRelay,TResult Function()?  followListUnavailable,TResult Function()?  followListTooLarge,TResult Function()?  transportClosed,TResult Function()?  runtimeBusy,TResult Function()?  accountSessionBusy,TResult Function()?  accountSetupRecoveryRequired,TResult Function()?  accountSetupRetryRequired,TResult Function()?  onboardingActionUnavailable,TResult Function()?  onboardingRequired,TResult Function()?  accountSetupResetNotApplicable,TResult Function()?  accountSetupKeyPackageRecoveryAvailable,TResult Function()?  runtimeStopping,TResult Function()?  attachmentModeRequired,TResult Function()?  attachmentAccountSignedOut,TResult Function( String details)?  accountCatchUp,TResult Function( String groupIdHex)?  notGroupAdmin,TResult Function( String groupIdHex)?  adminCannotSelfRemove,TResult Function( String groupIdHex)?  leaveAlreadyRequested,TResult Function( String groupIdHex)?  leaveNotBlocked,TResult Function( String groupIdHex)?  wouldRemoveLastAdmin,TResult Function( String groupIdHex,  List<String> memberIdsHex)?  disbandingUnsupportedMembers,TResult Function( String groupIdHex)?  disbandingNotEnabled,TResult Function( String groupIdHex,  AccountDevicesActivationFfi reason)?  accountDevicesActivationRefused,TResult Function( String groupIdHex)?  groupDisbanding,TResult Function( String groupIdHex)?  groupRemoved,TResult Function( String groupIdHex)?  groupCatchingUp,TResult Function( String groupIdHex)?  groupCommitUndelivered,TResult Function( String groupIdHex)?  groupCommitPending,TResult Function( String groupIdHex,  String memberIdHex)?  memberNotInGroup,TResult Function( String groupIdHex,  String memberIdHex)?  alreadyAdmin,TResult Function( String groupIdHex,  String memberIdHex)?  notAdmin,TResult Function( String details)?  storageBusy,TResult Function( String details)?  storageClosed,TResult Function( String details)?  storageFull,TResult Function( String details)?  secretNotFound,TResult Function( String details)?  keystoreUnavailable,TResult Function()?  emptyPassphrase,TResult Function( String details)?  encryptionFailed,TResult Function( String details)?  io,TResult Function( String account)?  externalSignerUnavailable,TResult Function()?  externalSignerMismatch,TResult Function( Nip46ErrorFfi reason)?  nip46,TResult Function()?  externalSignerRejected,TResult Function( String groupIdHex)?  groupSendQueueFull,TResult Function( String groupIdHex)?  groupUnrecoverableRepairRequired,TResult Function( String details)?  invalidSticker,TResult Function()?  stickerNotFound,TResult Function( String details)?  stickerNetwork,TResult Function( String details)?  stickerImport,TResult Function()?  stickerImportUnsupported,TResult Function( String details)?  invalidEmojiSet,TResult Function()?  emojiSetNotFound,TResult Function( String details)?  emojiSetNetwork,TResult Function( String details)?  emojiImageTooLarge,TResult Function( String details)?  emojiImageUnsupported,TResult Function( String details)?  emojiSetLimit,TResult Function( String currentEventIdHex)?  emojiSetChanged,TResult Function()?  emojiSetInstallCancelled,TResult Function( String accountRef)?  accountUnlinked,TResult Function( String groupIdHex)?  groupRecoveryUnsettled,TResult Function( String groupIdHex)?  groupRecoverySourceMismatch,TResult Function( String details)?  runtime,TResult Function()?  accountWorkerBusy,TResult Function()?  accountWorkerResponseTimedOut,TResult Function()?  chatWindowInvalidLimit,TResult Function()?  chatWindowStale,TResult Function()?  chatWindowAnchorOutside,TResult Function()?  chatWindowClosed,TResult Function( String details)?  chatWindowQuery,TResult Function( ChatListQueryErrorFfi reason)?  invalidChatListQuery,TResult Function()?  conversationWindowInvalidLimit,TResult Function()?  messageDraftRevisionConflict,TResult Function()?  conversationWindowStale,TResult Function()?  conversationWindowWrongGeneration,TResult Function()?  conversationWindowAnchorOutside,TResult Function()?  conversationWindowClosed,TResult Function()?  conversationWindowNotReady,TResult Function()?  conversationWindowTimedOut,TResult Function()?  conversationWindowInvalidTarget,TResult Function( String details)?  conversationWindowQuery,TResult Function( String details)?  conversationWindowPresentation,TResult Function()?  conversationWindowMessageNotRetained,TResult Function( String details)?  invalidAppComponent,TResult Function()?  reactionNotFound,TResult Function()?  incompatibleKeyPackage,TResult Function()?  relayCheckRunning,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  userBlocked,TResult Function()?  blockListUnavailable,TResult Function()?  blockPublicationUncertain,TResult Function()?  moderationReportingNotConfigured,TResult Function( String details)?  invalidModerationReportConfig,TResult Function()?  invalidReportedPublicKey,TResult Function()?  cannotReportSelf,TResult Function()?  moderationReportRateLimited,TResult Function()?  invalidEditTarget,TResult Function()?  consentRequired,TResult Function()?  invalidProductAnalyticsConfiguration,TResult Function()?  invalidProductObservation,TResult Function( String account)?  duplicateIdentity,TResult Function( String accountRef)?  unknownAccount,TResult Function( String groupIdHex)?  unknownGroup,TResult Function()?  groupInviteNotPending,TResult Function( String groupIdHex)?  createdGroupProjectionUnavailable,TResult Function( String groupIdHex)?  createdGroupMemberReportUnavailable,TResult Function( int maxGroups)?  invalidGroupMembershipPage,TResult Function( int maxAccounts)?  invalidCachedIdentityPage,TResult Function( int maxReferences)?  invalidPublicEventReferences,TResult Function( String groupIdHex)?  groupHydrationPending,TResult Function()?  directConversationIndexNotReady,TResult Function()?  chatPresentationNotReady,TResult Function( String details)?  invalidChatPin,TResult Function( String details)?  invalidMessageDraft,TResult Function( String details)?  invalidMediaReference,TResult Function( int sourceEpoch,  int currentEpoch)?  mediaReferenceStaleEpoch,TResult Function( int sourceEpoch)?  mediaReferenceEpochUnsettled,TResult Function( MediaAttachmentRejectionKindFfi kind,  String details)?  mediaAttachmentRejected,TResult Function( String details)?  mediaUnfetchable,TResult Function( String details)?  mediaDownloadFailed,TResult Function( String details)?  invalidHex,TResult Function( String details)?  invalidIdentity,TResult Function( String details)?  invalidKeyPackageEvent,TResult Function( String account,  MissingKeyPackageReasonFfi reason)?  missingKeyPackage,TResult Function( String account)?  missingMemberInboxRoute,TResult Function( String account)?  directoryLookupIncomplete,TResult Function( String details)?  publish,TResult Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)?  eventTooLarge,TResult Function()?  noUsableRelay,TResult Function()?  ratchetTreeBlobUploadFailed,TResult Function()?  followListUnavailable,TResult Function()?  followListTooLarge,TResult Function()?  transportClosed,TResult Function()?  runtimeBusy,TResult Function()?  accountSessionBusy,TResult Function()?  accountSetupRecoveryRequired,TResult Function()?  accountSetupRetryRequired,TResult Function()?  onboardingActionUnavailable,TResult Function()?  onboardingRequired,TResult Function()?  accountSetupResetNotApplicable,TResult Function()?  accountSetupKeyPackageRecoveryAvailable,TResult Function()?  runtimeStopping,TResult Function()?  attachmentModeRequired,TResult Function()?  attachmentAccountSignedOut,TResult Function( String details)?  accountCatchUp,TResult Function( String groupIdHex)?  notGroupAdmin,TResult Function( String groupIdHex)?  adminCannotSelfRemove,TResult Function( String groupIdHex)?  leaveAlreadyRequested,TResult Function( String groupIdHex)?  leaveNotBlocked,TResult Function( String groupIdHex)?  wouldRemoveLastAdmin,TResult Function( String groupIdHex,  List<String> memberIdsHex)?  disbandingUnsupportedMembers,TResult Function( String groupIdHex)?  disbandingNotEnabled,TResult Function( String groupIdHex,  AccountDevicesActivationFfi reason)?  accountDevicesActivationRefused,TResult Function( String groupIdHex)?  groupDisbanding,TResult Function( String groupIdHex)?  groupRemoved,TResult Function( String groupIdHex)?  groupCatchingUp,TResult Function( String groupIdHex)?  groupCommitUndelivered,TResult Function( String groupIdHex)?  groupCommitPending,TResult Function( String groupIdHex,  String memberIdHex)?  memberNotInGroup,TResult Function( String groupIdHex,  String memberIdHex)?  alreadyAdmin,TResult Function( String groupIdHex,  String memberIdHex)?  notAdmin,TResult Function( String details)?  storageBusy,TResult Function( String details)?  storageClosed,TResult Function( String details)?  storageFull,TResult Function( String details)?  secretNotFound,TResult Function( String details)?  keystoreUnavailable,TResult Function()?  emptyPassphrase,TResult Function( String details)?  encryptionFailed,TResult Function( String details)?  io,TResult Function( String account)?  externalSignerUnavailable,TResult Function()?  externalSignerMismatch,TResult Function( Nip46ErrorFfi reason)?  nip46,TResult Function()?  externalSignerRejected,TResult Function( String groupIdHex)?  groupSendQueueFull,TResult Function( String groupIdHex)?  groupUnrecoverableRepairRequired,TResult Function( String details)?  invalidSticker,TResult Function()?  stickerNotFound,TResult Function( String details)?  stickerNetwork,TResult Function( String details)?  stickerImport,TResult Function()?  stickerImportUnsupported,TResult Function( String details)?  invalidEmojiSet,TResult Function()?  emojiSetNotFound,TResult Function( String details)?  emojiSetNetwork,TResult Function( String details)?  emojiImageTooLarge,TResult Function( String details)?  emojiImageUnsupported,TResult Function( String details)?  emojiSetLimit,TResult Function( String currentEventIdHex)?  emojiSetChanged,TResult Function()?  emojiSetInstallCancelled,TResult Function( String accountRef)?  accountUnlinked,TResult Function( String groupIdHex)?  groupRecoveryUnsettled,TResult Function( String groupIdHex)?  groupRecoverySourceMismatch,TResult Function( String details)?  runtime,TResult Function()?  accountWorkerBusy,TResult Function()?  accountWorkerResponseTimedOut,TResult Function()?  chatWindowInvalidLimit,TResult Function()?  chatWindowStale,TResult Function()?  chatWindowAnchorOutside,TResult Function()?  chatWindowClosed,TResult Function( String details)?  chatWindowQuery,TResult Function( ChatListQueryErrorFfi reason)?  invalidChatListQuery,TResult Function()?  conversationWindowInvalidLimit,TResult Function()?  messageDraftRevisionConflict,TResult Function()?  conversationWindowStale,TResult Function()?  conversationWindowWrongGeneration,TResult Function()?  conversationWindowAnchorOutside,TResult Function()?  conversationWindowClosed,TResult Function()?  conversationWindowNotReady,TResult Function()?  conversationWindowTimedOut,TResult Function()?  conversationWindowInvalidTarget,TResult Function( String details)?  conversationWindowQuery,TResult Function( String details)?  conversationWindowPresentation,TResult Function()?  conversationWindowMessageNotRetained,TResult Function( String details)?  invalidAppComponent,TResult Function()?  reactionNotFound,TResult Function()?  incompatibleKeyPackage,TResult Function()?  relayCheckRunning,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case MarmotKitError_UserBlocked() when userBlocked != null:
 return userBlocked();case MarmotKitError_BlockListUnavailable() when blockListUnavailable != null:
@@ -57545,7 +60407,8 @@ return missingMemberInboxRoute(_that.account);case MarmotKitError_DirectoryLooku
 return directoryLookupIncomplete(_that.account);case MarmotKitError_Publish() when publish != null:
 return publish(_that.details);case MarmotKitError_EventTooLarge() when eventTooLarge != null:
 return eventTooLarge(_that.artifact,_that.sizeClass);case MarmotKitError_NoUsableRelay() when noUsableRelay != null:
-return noUsableRelay();case MarmotKitError_FollowListUnavailable() when followListUnavailable != null:
+return noUsableRelay();case MarmotKitError_RatchetTreeBlobUploadFailed() when ratchetTreeBlobUploadFailed != null:
+return ratchetTreeBlobUploadFailed();case MarmotKitError_FollowListUnavailable() when followListUnavailable != null:
 return followListUnavailable();case MarmotKitError_FollowListTooLarge() when followListTooLarge != null:
 return followListTooLarge();case MarmotKitError_TransportClosed() when transportClosed != null:
 return transportClosed();case MarmotKitError_RuntimeBusy() when runtimeBusy != null:
@@ -57649,7 +60512,7 @@ return relayCheckRunning();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  userBlocked,required TResult Function()  blockListUnavailable,required TResult Function()  blockPublicationUncertain,required TResult Function()  moderationReportingNotConfigured,required TResult Function( String details)  invalidModerationReportConfig,required TResult Function()  invalidReportedPublicKey,required TResult Function()  cannotReportSelf,required TResult Function()  moderationReportRateLimited,required TResult Function()  invalidEditTarget,required TResult Function()  consentRequired,required TResult Function()  invalidProductAnalyticsConfiguration,required TResult Function()  invalidProductObservation,required TResult Function( String account)  duplicateIdentity,required TResult Function( String accountRef)  unknownAccount,required TResult Function( String groupIdHex)  unknownGroup,required TResult Function()  groupInviteNotPending,required TResult Function( String groupIdHex)  createdGroupProjectionUnavailable,required TResult Function( String groupIdHex)  createdGroupMemberReportUnavailable,required TResult Function( int maxGroups)  invalidGroupMembershipPage,required TResult Function( int maxAccounts)  invalidCachedIdentityPage,required TResult Function( int maxReferences)  invalidPublicEventReferences,required TResult Function( String groupIdHex)  groupHydrationPending,required TResult Function()  directConversationIndexNotReady,required TResult Function()  chatPresentationNotReady,required TResult Function( String details)  invalidChatPin,required TResult Function( String details)  invalidMessageDraft,required TResult Function( String details)  invalidMediaReference,required TResult Function( int sourceEpoch,  int currentEpoch)  mediaReferenceStaleEpoch,required TResult Function( int sourceEpoch)  mediaReferenceEpochUnsettled,required TResult Function( MediaAttachmentRejectionKindFfi kind,  String details)  mediaAttachmentRejected,required TResult Function( String details)  mediaUnfetchable,required TResult Function( String details)  mediaDownloadFailed,required TResult Function( String details)  invalidHex,required TResult Function( String details)  invalidIdentity,required TResult Function( String details)  invalidKeyPackageEvent,required TResult Function( String account,  MissingKeyPackageReasonFfi reason)  missingKeyPackage,required TResult Function( String account)  missingMemberInboxRoute,required TResult Function( String account)  directoryLookupIncomplete,required TResult Function( String details)  publish,required TResult Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)  eventTooLarge,required TResult Function()  noUsableRelay,required TResult Function()  followListUnavailable,required TResult Function()  followListTooLarge,required TResult Function()  transportClosed,required TResult Function()  runtimeBusy,required TResult Function()  accountSessionBusy,required TResult Function()  accountSetupRecoveryRequired,required TResult Function()  accountSetupRetryRequired,required TResult Function()  onboardingActionUnavailable,required TResult Function()  onboardingRequired,required TResult Function()  accountSetupResetNotApplicable,required TResult Function()  accountSetupKeyPackageRecoveryAvailable,required TResult Function()  runtimeStopping,required TResult Function()  attachmentModeRequired,required TResult Function()  attachmentAccountSignedOut,required TResult Function( String details)  accountCatchUp,required TResult Function( String groupIdHex)  notGroupAdmin,required TResult Function( String groupIdHex)  adminCannotSelfRemove,required TResult Function( String groupIdHex)  leaveAlreadyRequested,required TResult Function( String groupIdHex)  leaveNotBlocked,required TResult Function( String groupIdHex)  wouldRemoveLastAdmin,required TResult Function( String groupIdHex,  List<String> memberIdsHex)  disbandingUnsupportedMembers,required TResult Function( String groupIdHex)  disbandingNotEnabled,required TResult Function( String groupIdHex,  AccountDevicesActivationFfi reason)  accountDevicesActivationRefused,required TResult Function( String groupIdHex)  groupDisbanding,required TResult Function( String groupIdHex)  groupRemoved,required TResult Function( String groupIdHex)  groupCatchingUp,required TResult Function( String groupIdHex)  groupCommitUndelivered,required TResult Function( String groupIdHex)  groupCommitPending,required TResult Function( String groupIdHex,  String memberIdHex)  memberNotInGroup,required TResult Function( String groupIdHex,  String memberIdHex)  alreadyAdmin,required TResult Function( String groupIdHex,  String memberIdHex)  notAdmin,required TResult Function( String details)  storageBusy,required TResult Function( String details)  storageClosed,required TResult Function( String details)  storageFull,required TResult Function( String details)  secretNotFound,required TResult Function( String details)  keystoreUnavailable,required TResult Function()  emptyPassphrase,required TResult Function( String details)  encryptionFailed,required TResult Function( String details)  io,required TResult Function( String account)  externalSignerUnavailable,required TResult Function()  externalSignerMismatch,required TResult Function( Nip46ErrorFfi reason)  nip46,required TResult Function()  externalSignerRejected,required TResult Function( String groupIdHex)  groupSendQueueFull,required TResult Function( String groupIdHex)  groupUnrecoverableRepairRequired,required TResult Function( String details)  invalidSticker,required TResult Function()  stickerNotFound,required TResult Function( String details)  stickerNetwork,required TResult Function( String details)  stickerImport,required TResult Function()  stickerImportUnsupported,required TResult Function( String details)  invalidEmojiSet,required TResult Function()  emojiSetNotFound,required TResult Function( String details)  emojiSetNetwork,required TResult Function( String details)  emojiImageTooLarge,required TResult Function( String details)  emojiImageUnsupported,required TResult Function( String details)  emojiSetLimit,required TResult Function( String currentEventIdHex)  emojiSetChanged,required TResult Function()  emojiSetInstallCancelled,required TResult Function( String accountRef)  accountUnlinked,required TResult Function( String groupIdHex)  groupRecoveryUnsettled,required TResult Function( String groupIdHex)  groupRecoverySourceMismatch,required TResult Function( String details)  runtime,required TResult Function()  accountWorkerBusy,required TResult Function()  accountWorkerResponseTimedOut,required TResult Function()  chatWindowInvalidLimit,required TResult Function()  chatWindowStale,required TResult Function()  chatWindowAnchorOutside,required TResult Function()  chatWindowClosed,required TResult Function( String details)  chatWindowQuery,required TResult Function( ChatListQueryErrorFfi reason)  invalidChatListQuery,required TResult Function()  conversationWindowInvalidLimit,required TResult Function()  messageDraftRevisionConflict,required TResult Function()  conversationWindowStale,required TResult Function()  conversationWindowWrongGeneration,required TResult Function()  conversationWindowAnchorOutside,required TResult Function()  conversationWindowClosed,required TResult Function()  conversationWindowNotReady,required TResult Function()  conversationWindowTimedOut,required TResult Function()  conversationWindowInvalidTarget,required TResult Function( String details)  conversationWindowQuery,required TResult Function( String details)  conversationWindowPresentation,required TResult Function()  conversationWindowMessageNotRetained,required TResult Function( String details)  invalidAppComponent,required TResult Function()  reactionNotFound,required TResult Function()  incompatibleKeyPackage,required TResult Function()  relayCheckRunning,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  userBlocked,required TResult Function()  blockListUnavailable,required TResult Function()  blockPublicationUncertain,required TResult Function()  moderationReportingNotConfigured,required TResult Function( String details)  invalidModerationReportConfig,required TResult Function()  invalidReportedPublicKey,required TResult Function()  cannotReportSelf,required TResult Function()  moderationReportRateLimited,required TResult Function()  invalidEditTarget,required TResult Function()  consentRequired,required TResult Function()  invalidProductAnalyticsConfiguration,required TResult Function()  invalidProductObservation,required TResult Function( String account)  duplicateIdentity,required TResult Function( String accountRef)  unknownAccount,required TResult Function( String groupIdHex)  unknownGroup,required TResult Function()  groupInviteNotPending,required TResult Function( String groupIdHex)  createdGroupProjectionUnavailable,required TResult Function( String groupIdHex)  createdGroupMemberReportUnavailable,required TResult Function( int maxGroups)  invalidGroupMembershipPage,required TResult Function( int maxAccounts)  invalidCachedIdentityPage,required TResult Function( int maxReferences)  invalidPublicEventReferences,required TResult Function( String groupIdHex)  groupHydrationPending,required TResult Function()  directConversationIndexNotReady,required TResult Function()  chatPresentationNotReady,required TResult Function( String details)  invalidChatPin,required TResult Function( String details)  invalidMessageDraft,required TResult Function( String details)  invalidMediaReference,required TResult Function( int sourceEpoch,  int currentEpoch)  mediaReferenceStaleEpoch,required TResult Function( int sourceEpoch)  mediaReferenceEpochUnsettled,required TResult Function( MediaAttachmentRejectionKindFfi kind,  String details)  mediaAttachmentRejected,required TResult Function( String details)  mediaUnfetchable,required TResult Function( String details)  mediaDownloadFailed,required TResult Function( String details)  invalidHex,required TResult Function( String details)  invalidIdentity,required TResult Function( String details)  invalidKeyPackageEvent,required TResult Function( String account,  MissingKeyPackageReasonFfi reason)  missingKeyPackage,required TResult Function( String account)  missingMemberInboxRoute,required TResult Function( String account)  directoryLookupIncomplete,required TResult Function( String details)  publish,required TResult Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)  eventTooLarge,required TResult Function()  noUsableRelay,required TResult Function()  ratchetTreeBlobUploadFailed,required TResult Function()  followListUnavailable,required TResult Function()  followListTooLarge,required TResult Function()  transportClosed,required TResult Function()  runtimeBusy,required TResult Function()  accountSessionBusy,required TResult Function()  accountSetupRecoveryRequired,required TResult Function()  accountSetupRetryRequired,required TResult Function()  onboardingActionUnavailable,required TResult Function()  onboardingRequired,required TResult Function()  accountSetupResetNotApplicable,required TResult Function()  accountSetupKeyPackageRecoveryAvailable,required TResult Function()  runtimeStopping,required TResult Function()  attachmentModeRequired,required TResult Function()  attachmentAccountSignedOut,required TResult Function( String details)  accountCatchUp,required TResult Function( String groupIdHex)  notGroupAdmin,required TResult Function( String groupIdHex)  adminCannotSelfRemove,required TResult Function( String groupIdHex)  leaveAlreadyRequested,required TResult Function( String groupIdHex)  leaveNotBlocked,required TResult Function( String groupIdHex)  wouldRemoveLastAdmin,required TResult Function( String groupIdHex,  List<String> memberIdsHex)  disbandingUnsupportedMembers,required TResult Function( String groupIdHex)  disbandingNotEnabled,required TResult Function( String groupIdHex,  AccountDevicesActivationFfi reason)  accountDevicesActivationRefused,required TResult Function( String groupIdHex)  groupDisbanding,required TResult Function( String groupIdHex)  groupRemoved,required TResult Function( String groupIdHex)  groupCatchingUp,required TResult Function( String groupIdHex)  groupCommitUndelivered,required TResult Function( String groupIdHex)  groupCommitPending,required TResult Function( String groupIdHex,  String memberIdHex)  memberNotInGroup,required TResult Function( String groupIdHex,  String memberIdHex)  alreadyAdmin,required TResult Function( String groupIdHex,  String memberIdHex)  notAdmin,required TResult Function( String details)  storageBusy,required TResult Function( String details)  storageClosed,required TResult Function( String details)  storageFull,required TResult Function( String details)  secretNotFound,required TResult Function( String details)  keystoreUnavailable,required TResult Function()  emptyPassphrase,required TResult Function( String details)  encryptionFailed,required TResult Function( String details)  io,required TResult Function( String account)  externalSignerUnavailable,required TResult Function()  externalSignerMismatch,required TResult Function( Nip46ErrorFfi reason)  nip46,required TResult Function()  externalSignerRejected,required TResult Function( String groupIdHex)  groupSendQueueFull,required TResult Function( String groupIdHex)  groupUnrecoverableRepairRequired,required TResult Function( String details)  invalidSticker,required TResult Function()  stickerNotFound,required TResult Function( String details)  stickerNetwork,required TResult Function( String details)  stickerImport,required TResult Function()  stickerImportUnsupported,required TResult Function( String details)  invalidEmojiSet,required TResult Function()  emojiSetNotFound,required TResult Function( String details)  emojiSetNetwork,required TResult Function( String details)  emojiImageTooLarge,required TResult Function( String details)  emojiImageUnsupported,required TResult Function( String details)  emojiSetLimit,required TResult Function( String currentEventIdHex)  emojiSetChanged,required TResult Function()  emojiSetInstallCancelled,required TResult Function( String accountRef)  accountUnlinked,required TResult Function( String groupIdHex)  groupRecoveryUnsettled,required TResult Function( String groupIdHex)  groupRecoverySourceMismatch,required TResult Function( String details)  runtime,required TResult Function()  accountWorkerBusy,required TResult Function()  accountWorkerResponseTimedOut,required TResult Function()  chatWindowInvalidLimit,required TResult Function()  chatWindowStale,required TResult Function()  chatWindowAnchorOutside,required TResult Function()  chatWindowClosed,required TResult Function( String details)  chatWindowQuery,required TResult Function( ChatListQueryErrorFfi reason)  invalidChatListQuery,required TResult Function()  conversationWindowInvalidLimit,required TResult Function()  messageDraftRevisionConflict,required TResult Function()  conversationWindowStale,required TResult Function()  conversationWindowWrongGeneration,required TResult Function()  conversationWindowAnchorOutside,required TResult Function()  conversationWindowClosed,required TResult Function()  conversationWindowNotReady,required TResult Function()  conversationWindowTimedOut,required TResult Function()  conversationWindowInvalidTarget,required TResult Function( String details)  conversationWindowQuery,required TResult Function( String details)  conversationWindowPresentation,required TResult Function()  conversationWindowMessageNotRetained,required TResult Function( String details)  invalidAppComponent,required TResult Function()  reactionNotFound,required TResult Function()  incompatibleKeyPackage,required TResult Function()  relayCheckRunning,}) {final _that = this;
 switch (_that) {
 case MarmotKitError_UserBlocked():
 return userBlocked();case MarmotKitError_BlockListUnavailable():
@@ -57692,7 +60555,8 @@ return missingMemberInboxRoute(_that.account);case MarmotKitError_DirectoryLooku
 return directoryLookupIncomplete(_that.account);case MarmotKitError_Publish():
 return publish(_that.details);case MarmotKitError_EventTooLarge():
 return eventTooLarge(_that.artifact,_that.sizeClass);case MarmotKitError_NoUsableRelay():
-return noUsableRelay();case MarmotKitError_FollowListUnavailable():
+return noUsableRelay();case MarmotKitError_RatchetTreeBlobUploadFailed():
+return ratchetTreeBlobUploadFailed();case MarmotKitError_FollowListUnavailable():
 return followListUnavailable();case MarmotKitError_FollowListTooLarge():
 return followListTooLarge();case MarmotKitError_TransportClosed():
 return transportClosed();case MarmotKitError_RuntimeBusy():
@@ -57792,7 +60656,7 @@ return relayCheckRunning();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  userBlocked,TResult? Function()?  blockListUnavailable,TResult? Function()?  blockPublicationUncertain,TResult? Function()?  moderationReportingNotConfigured,TResult? Function( String details)?  invalidModerationReportConfig,TResult? Function()?  invalidReportedPublicKey,TResult? Function()?  cannotReportSelf,TResult? Function()?  moderationReportRateLimited,TResult? Function()?  invalidEditTarget,TResult? Function()?  consentRequired,TResult? Function()?  invalidProductAnalyticsConfiguration,TResult? Function()?  invalidProductObservation,TResult? Function( String account)?  duplicateIdentity,TResult? Function( String accountRef)?  unknownAccount,TResult? Function( String groupIdHex)?  unknownGroup,TResult? Function()?  groupInviteNotPending,TResult? Function( String groupIdHex)?  createdGroupProjectionUnavailable,TResult? Function( String groupIdHex)?  createdGroupMemberReportUnavailable,TResult? Function( int maxGroups)?  invalidGroupMembershipPage,TResult? Function( int maxAccounts)?  invalidCachedIdentityPage,TResult? Function( int maxReferences)?  invalidPublicEventReferences,TResult? Function( String groupIdHex)?  groupHydrationPending,TResult? Function()?  directConversationIndexNotReady,TResult? Function()?  chatPresentationNotReady,TResult? Function( String details)?  invalidChatPin,TResult? Function( String details)?  invalidMessageDraft,TResult? Function( String details)?  invalidMediaReference,TResult? Function( int sourceEpoch,  int currentEpoch)?  mediaReferenceStaleEpoch,TResult? Function( int sourceEpoch)?  mediaReferenceEpochUnsettled,TResult? Function( MediaAttachmentRejectionKindFfi kind,  String details)?  mediaAttachmentRejected,TResult? Function( String details)?  mediaUnfetchable,TResult? Function( String details)?  mediaDownloadFailed,TResult? Function( String details)?  invalidHex,TResult? Function( String details)?  invalidIdentity,TResult? Function( String details)?  invalidKeyPackageEvent,TResult? Function( String account,  MissingKeyPackageReasonFfi reason)?  missingKeyPackage,TResult? Function( String account)?  missingMemberInboxRoute,TResult? Function( String account)?  directoryLookupIncomplete,TResult? Function( String details)?  publish,TResult? Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)?  eventTooLarge,TResult? Function()?  noUsableRelay,TResult? Function()?  followListUnavailable,TResult? Function()?  followListTooLarge,TResult? Function()?  transportClosed,TResult? Function()?  runtimeBusy,TResult? Function()?  accountSessionBusy,TResult? Function()?  accountSetupRecoveryRequired,TResult? Function()?  accountSetupRetryRequired,TResult? Function()?  onboardingActionUnavailable,TResult? Function()?  onboardingRequired,TResult? Function()?  accountSetupResetNotApplicable,TResult? Function()?  accountSetupKeyPackageRecoveryAvailable,TResult? Function()?  runtimeStopping,TResult? Function()?  attachmentModeRequired,TResult? Function()?  attachmentAccountSignedOut,TResult? Function( String details)?  accountCatchUp,TResult? Function( String groupIdHex)?  notGroupAdmin,TResult? Function( String groupIdHex)?  adminCannotSelfRemove,TResult? Function( String groupIdHex)?  leaveAlreadyRequested,TResult? Function( String groupIdHex)?  leaveNotBlocked,TResult? Function( String groupIdHex)?  wouldRemoveLastAdmin,TResult? Function( String groupIdHex,  List<String> memberIdsHex)?  disbandingUnsupportedMembers,TResult? Function( String groupIdHex)?  disbandingNotEnabled,TResult? Function( String groupIdHex,  AccountDevicesActivationFfi reason)?  accountDevicesActivationRefused,TResult? Function( String groupIdHex)?  groupDisbanding,TResult? Function( String groupIdHex)?  groupRemoved,TResult? Function( String groupIdHex)?  groupCatchingUp,TResult? Function( String groupIdHex)?  groupCommitUndelivered,TResult? Function( String groupIdHex)?  groupCommitPending,TResult? Function( String groupIdHex,  String memberIdHex)?  memberNotInGroup,TResult? Function( String groupIdHex,  String memberIdHex)?  alreadyAdmin,TResult? Function( String groupIdHex,  String memberIdHex)?  notAdmin,TResult? Function( String details)?  storageBusy,TResult? Function( String details)?  storageClosed,TResult? Function( String details)?  storageFull,TResult? Function( String details)?  secretNotFound,TResult? Function( String details)?  keystoreUnavailable,TResult? Function()?  emptyPassphrase,TResult? Function( String details)?  encryptionFailed,TResult? Function( String details)?  io,TResult? Function( String account)?  externalSignerUnavailable,TResult? Function()?  externalSignerMismatch,TResult? Function( Nip46ErrorFfi reason)?  nip46,TResult? Function()?  externalSignerRejected,TResult? Function( String groupIdHex)?  groupSendQueueFull,TResult? Function( String groupIdHex)?  groupUnrecoverableRepairRequired,TResult? Function( String details)?  invalidSticker,TResult? Function()?  stickerNotFound,TResult? Function( String details)?  stickerNetwork,TResult? Function( String details)?  stickerImport,TResult? Function()?  stickerImportUnsupported,TResult? Function( String details)?  invalidEmojiSet,TResult? Function()?  emojiSetNotFound,TResult? Function( String details)?  emojiSetNetwork,TResult? Function( String details)?  emojiImageTooLarge,TResult? Function( String details)?  emojiImageUnsupported,TResult? Function( String details)?  emojiSetLimit,TResult? Function( String currentEventIdHex)?  emojiSetChanged,TResult? Function()?  emojiSetInstallCancelled,TResult? Function( String accountRef)?  accountUnlinked,TResult? Function( String groupIdHex)?  groupRecoveryUnsettled,TResult? Function( String groupIdHex)?  groupRecoverySourceMismatch,TResult? Function( String details)?  runtime,TResult? Function()?  accountWorkerBusy,TResult? Function()?  accountWorkerResponseTimedOut,TResult? Function()?  chatWindowInvalidLimit,TResult? Function()?  chatWindowStale,TResult? Function()?  chatWindowAnchorOutside,TResult? Function()?  chatWindowClosed,TResult? Function( String details)?  chatWindowQuery,TResult? Function( ChatListQueryErrorFfi reason)?  invalidChatListQuery,TResult? Function()?  conversationWindowInvalidLimit,TResult? Function()?  messageDraftRevisionConflict,TResult? Function()?  conversationWindowStale,TResult? Function()?  conversationWindowWrongGeneration,TResult? Function()?  conversationWindowAnchorOutside,TResult? Function()?  conversationWindowClosed,TResult? Function()?  conversationWindowNotReady,TResult? Function()?  conversationWindowTimedOut,TResult? Function()?  conversationWindowInvalidTarget,TResult? Function( String details)?  conversationWindowQuery,TResult? Function( String details)?  conversationWindowPresentation,TResult? Function()?  conversationWindowMessageNotRetained,TResult? Function( String details)?  invalidAppComponent,TResult? Function()?  reactionNotFound,TResult? Function()?  incompatibleKeyPackage,TResult? Function()?  relayCheckRunning,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  userBlocked,TResult? Function()?  blockListUnavailable,TResult? Function()?  blockPublicationUncertain,TResult? Function()?  moderationReportingNotConfigured,TResult? Function( String details)?  invalidModerationReportConfig,TResult? Function()?  invalidReportedPublicKey,TResult? Function()?  cannotReportSelf,TResult? Function()?  moderationReportRateLimited,TResult? Function()?  invalidEditTarget,TResult? Function()?  consentRequired,TResult? Function()?  invalidProductAnalyticsConfiguration,TResult? Function()?  invalidProductObservation,TResult? Function( String account)?  duplicateIdentity,TResult? Function( String accountRef)?  unknownAccount,TResult? Function( String groupIdHex)?  unknownGroup,TResult? Function()?  groupInviteNotPending,TResult? Function( String groupIdHex)?  createdGroupProjectionUnavailable,TResult? Function( String groupIdHex)?  createdGroupMemberReportUnavailable,TResult? Function( int maxGroups)?  invalidGroupMembershipPage,TResult? Function( int maxAccounts)?  invalidCachedIdentityPage,TResult? Function( int maxReferences)?  invalidPublicEventReferences,TResult? Function( String groupIdHex)?  groupHydrationPending,TResult? Function()?  directConversationIndexNotReady,TResult? Function()?  chatPresentationNotReady,TResult? Function( String details)?  invalidChatPin,TResult? Function( String details)?  invalidMessageDraft,TResult? Function( String details)?  invalidMediaReference,TResult? Function( int sourceEpoch,  int currentEpoch)?  mediaReferenceStaleEpoch,TResult? Function( int sourceEpoch)?  mediaReferenceEpochUnsettled,TResult? Function( MediaAttachmentRejectionKindFfi kind,  String details)?  mediaAttachmentRejected,TResult? Function( String details)?  mediaUnfetchable,TResult? Function( String details)?  mediaDownloadFailed,TResult? Function( String details)?  invalidHex,TResult? Function( String details)?  invalidIdentity,TResult? Function( String details)?  invalidKeyPackageEvent,TResult? Function( String account,  MissingKeyPackageReasonFfi reason)?  missingKeyPackage,TResult? Function( String account)?  missingMemberInboxRoute,TResult? Function( String account)?  directoryLookupIncomplete,TResult? Function( String details)?  publish,TResult? Function( OversizedArtifactFfi artifact,  EventSizeClassFfi sizeClass)?  eventTooLarge,TResult? Function()?  noUsableRelay,TResult? Function()?  ratchetTreeBlobUploadFailed,TResult? Function()?  followListUnavailable,TResult? Function()?  followListTooLarge,TResult? Function()?  transportClosed,TResult? Function()?  runtimeBusy,TResult? Function()?  accountSessionBusy,TResult? Function()?  accountSetupRecoveryRequired,TResult? Function()?  accountSetupRetryRequired,TResult? Function()?  onboardingActionUnavailable,TResult? Function()?  onboardingRequired,TResult? Function()?  accountSetupResetNotApplicable,TResult? Function()?  accountSetupKeyPackageRecoveryAvailable,TResult? Function()?  runtimeStopping,TResult? Function()?  attachmentModeRequired,TResult? Function()?  attachmentAccountSignedOut,TResult? Function( String details)?  accountCatchUp,TResult? Function( String groupIdHex)?  notGroupAdmin,TResult? Function( String groupIdHex)?  adminCannotSelfRemove,TResult? Function( String groupIdHex)?  leaveAlreadyRequested,TResult? Function( String groupIdHex)?  leaveNotBlocked,TResult? Function( String groupIdHex)?  wouldRemoveLastAdmin,TResult? Function( String groupIdHex,  List<String> memberIdsHex)?  disbandingUnsupportedMembers,TResult? Function( String groupIdHex)?  disbandingNotEnabled,TResult? Function( String groupIdHex,  AccountDevicesActivationFfi reason)?  accountDevicesActivationRefused,TResult? Function( String groupIdHex)?  groupDisbanding,TResult? Function( String groupIdHex)?  groupRemoved,TResult? Function( String groupIdHex)?  groupCatchingUp,TResult? Function( String groupIdHex)?  groupCommitUndelivered,TResult? Function( String groupIdHex)?  groupCommitPending,TResult? Function( String groupIdHex,  String memberIdHex)?  memberNotInGroup,TResult? Function( String groupIdHex,  String memberIdHex)?  alreadyAdmin,TResult? Function( String groupIdHex,  String memberIdHex)?  notAdmin,TResult? Function( String details)?  storageBusy,TResult? Function( String details)?  storageClosed,TResult? Function( String details)?  storageFull,TResult? Function( String details)?  secretNotFound,TResult? Function( String details)?  keystoreUnavailable,TResult? Function()?  emptyPassphrase,TResult? Function( String details)?  encryptionFailed,TResult? Function( String details)?  io,TResult? Function( String account)?  externalSignerUnavailable,TResult? Function()?  externalSignerMismatch,TResult? Function( Nip46ErrorFfi reason)?  nip46,TResult? Function()?  externalSignerRejected,TResult? Function( String groupIdHex)?  groupSendQueueFull,TResult? Function( String groupIdHex)?  groupUnrecoverableRepairRequired,TResult? Function( String details)?  invalidSticker,TResult? Function()?  stickerNotFound,TResult? Function( String details)?  stickerNetwork,TResult? Function( String details)?  stickerImport,TResult? Function()?  stickerImportUnsupported,TResult? Function( String details)?  invalidEmojiSet,TResult? Function()?  emojiSetNotFound,TResult? Function( String details)?  emojiSetNetwork,TResult? Function( String details)?  emojiImageTooLarge,TResult? Function( String details)?  emojiImageUnsupported,TResult? Function( String details)?  emojiSetLimit,TResult? Function( String currentEventIdHex)?  emojiSetChanged,TResult? Function()?  emojiSetInstallCancelled,TResult? Function( String accountRef)?  accountUnlinked,TResult? Function( String groupIdHex)?  groupRecoveryUnsettled,TResult? Function( String groupIdHex)?  groupRecoverySourceMismatch,TResult? Function( String details)?  runtime,TResult? Function()?  accountWorkerBusy,TResult? Function()?  accountWorkerResponseTimedOut,TResult? Function()?  chatWindowInvalidLimit,TResult? Function()?  chatWindowStale,TResult? Function()?  chatWindowAnchorOutside,TResult? Function()?  chatWindowClosed,TResult? Function( String details)?  chatWindowQuery,TResult? Function( ChatListQueryErrorFfi reason)?  invalidChatListQuery,TResult? Function()?  conversationWindowInvalidLimit,TResult? Function()?  messageDraftRevisionConflict,TResult? Function()?  conversationWindowStale,TResult? Function()?  conversationWindowWrongGeneration,TResult? Function()?  conversationWindowAnchorOutside,TResult? Function()?  conversationWindowClosed,TResult? Function()?  conversationWindowNotReady,TResult? Function()?  conversationWindowTimedOut,TResult? Function()?  conversationWindowInvalidTarget,TResult? Function( String details)?  conversationWindowQuery,TResult? Function( String details)?  conversationWindowPresentation,TResult? Function()?  conversationWindowMessageNotRetained,TResult? Function( String details)?  invalidAppComponent,TResult? Function()?  reactionNotFound,TResult? Function()?  incompatibleKeyPackage,TResult? Function()?  relayCheckRunning,}) {final _that = this;
 switch (_that) {
 case MarmotKitError_UserBlocked() when userBlocked != null:
 return userBlocked();case MarmotKitError_BlockListUnavailable() when blockListUnavailable != null:
@@ -57835,7 +60699,8 @@ return missingMemberInboxRoute(_that.account);case MarmotKitError_DirectoryLooku
 return directoryLookupIncomplete(_that.account);case MarmotKitError_Publish() when publish != null:
 return publish(_that.details);case MarmotKitError_EventTooLarge() when eventTooLarge != null:
 return eventTooLarge(_that.artifact,_that.sizeClass);case MarmotKitError_NoUsableRelay() when noUsableRelay != null:
-return noUsableRelay();case MarmotKitError_FollowListUnavailable() when followListUnavailable != null:
+return noUsableRelay();case MarmotKitError_RatchetTreeBlobUploadFailed() when ratchetTreeBlobUploadFailed != null:
+return ratchetTreeBlobUploadFailed();case MarmotKitError_FollowListUnavailable() when followListUnavailable != null:
 return followListUnavailable();case MarmotKitError_FollowListTooLarge() when followListTooLarge != null:
 return followListTooLarge();case MarmotKitError_TransportClosed() when transportClosed != null:
 return transportClosed();case MarmotKitError_RuntimeBusy() when runtimeBusy != null:
@@ -60125,6 +62990,38 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
   return 'MarmotKitError.noUsableRelay()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class MarmotKitError_RatchetTreeBlobUploadFailed extends MarmotKitError {
+  const MarmotKitError_RatchetTreeBlobUploadFailed(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MarmotKitError_RatchetTreeBlobUploadFailed);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'MarmotKitError.ratchetTreeBlobUploadFailed()';
 }
 
 
@@ -82450,7 +85347,7 @@ as List<String>,
 /// @nodoc
 mixin _$PublicEventPreviewFfi {
 
- String get reference; PublicEventPreviewStateFfi get state; String? get eventJson; int? get fetchedAt;
+ String get reference; PublicEventPreviewStateFfi get state; String? get eventJson; int? get fetchedAt; String? get shareReference;
 /// Create a copy of PublicEventPreviewFfi
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -82461,16 +85358,16 @@ $PublicEventPreviewFfiCopyWith<PublicEventPreviewFfi> get copyWith => _$PublicEv
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PublicEventPreviewFfi&&(identical(other.reference, reference) || other.reference == reference)&&(identical(other.state, state) || other.state == state)&&(identical(other.eventJson, eventJson) || other.eventJson == eventJson)&&(identical(other.fetchedAt, fetchedAt) || other.fetchedAt == fetchedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PublicEventPreviewFfi&&(identical(other.reference, reference) || other.reference == reference)&&(identical(other.state, state) || other.state == state)&&(identical(other.eventJson, eventJson) || other.eventJson == eventJson)&&(identical(other.fetchedAt, fetchedAt) || other.fetchedAt == fetchedAt)&&(identical(other.shareReference, shareReference) || other.shareReference == shareReference));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,reference,state,eventJson,fetchedAt);
+int get hashCode => Object.hash(runtimeType,reference,state,eventJson,fetchedAt,shareReference);
 
 @override
 String toString() {
-  return 'PublicEventPreviewFfi(reference: $reference, state: $state, eventJson: $eventJson, fetchedAt: $fetchedAt)';
+  return 'PublicEventPreviewFfi(reference: $reference, state: $state, eventJson: $eventJson, fetchedAt: $fetchedAt, shareReference: $shareReference)';
 }
 
 
@@ -82481,7 +85378,7 @@ abstract mixin class $PublicEventPreviewFfiCopyWith<$Res>  {
   factory $PublicEventPreviewFfiCopyWith(PublicEventPreviewFfi value, $Res Function(PublicEventPreviewFfi) _then) = _$PublicEventPreviewFfiCopyWithImpl;
 @useResult
 $Res call({
- String reference, PublicEventPreviewStateFfi state, String? eventJson, int? fetchedAt
+ String reference, PublicEventPreviewStateFfi state, String? eventJson, int? fetchedAt, String? shareReference
 });
 
 
@@ -82498,13 +85395,14 @@ class _$PublicEventPreviewFfiCopyWithImpl<$Res>
 
 /// Create a copy of PublicEventPreviewFfi
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? reference = null,Object? state = null,Object? eventJson = freezed,Object? fetchedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? reference = null,Object? state = null,Object? eventJson = freezed,Object? fetchedAt = freezed,Object? shareReference = freezed,}) {
   return _then(_self.copyWith(
 reference: null == reference ? _self.reference : reference // ignore: cast_nullable_to_non_nullable
 as String,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
 as PublicEventPreviewStateFfi,eventJson: freezed == eventJson ? _self.eventJson : eventJson // ignore: cast_nullable_to_non_nullable
 as String?,fetchedAt: freezed == fetchedAt ? _self.fetchedAt : fetchedAt // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,shareReference: freezed == shareReference ? _self.shareReference : shareReference // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -82586,10 +85484,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String reference,  PublicEventPreviewStateFfi state,  String? eventJson,  int? fetchedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String reference,  PublicEventPreviewStateFfi state,  String? eventJson,  int? fetchedAt,  String? shareReference)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PublicEventPreviewFfi() when $default != null:
-return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt);case _:
+return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt,_that.shareReference);case _:
   return orElse();
 
 }
@@ -82607,10 +85505,10 @@ return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt);cas
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String reference,  PublicEventPreviewStateFfi state,  String? eventJson,  int? fetchedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String reference,  PublicEventPreviewStateFfi state,  String? eventJson,  int? fetchedAt,  String? shareReference)  $default,) {final _that = this;
 switch (_that) {
 case _PublicEventPreviewFfi():
-return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt);}
+return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt,_that.shareReference);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -82624,10 +85522,10 @@ return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String reference,  PublicEventPreviewStateFfi state,  String? eventJson,  int? fetchedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String reference,  PublicEventPreviewStateFfi state,  String? eventJson,  int? fetchedAt,  String? shareReference)?  $default,) {final _that = this;
 switch (_that) {
 case _PublicEventPreviewFfi() when $default != null:
-return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt);case _:
+return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt,_that.shareReference);case _:
   return null;
 
 }
@@ -82639,13 +85537,14 @@ return $default(_that.reference,_that.state,_that.eventJson,_that.fetchedAt);cas
 
 
 class _PublicEventPreviewFfi implements PublicEventPreviewFfi {
-  const _PublicEventPreviewFfi({required this.reference, required this.state, this.eventJson, this.fetchedAt});
+  const _PublicEventPreviewFfi({required this.reference, required this.state, this.eventJson, this.fetchedAt, this.shareReference = null});
   
 
 @override final  String reference;
 @override final  PublicEventPreviewStateFfi state;
 @override final  String? eventJson;
 @override final  int? fetchedAt;
+@override@JsonKey() final  String? shareReference;
 
 /// Create a copy of PublicEventPreviewFfi
 /// with the given fields replaced by the non-null parameter values.
@@ -82657,16 +85556,16 @@ _$PublicEventPreviewFfiCopyWith<_PublicEventPreviewFfi> get copyWith => __$Publi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PublicEventPreviewFfi&&(identical(other.reference, reference) || other.reference == reference)&&(identical(other.state, state) || other.state == state)&&(identical(other.eventJson, eventJson) || other.eventJson == eventJson)&&(identical(other.fetchedAt, fetchedAt) || other.fetchedAt == fetchedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PublicEventPreviewFfi&&(identical(other.reference, reference) || other.reference == reference)&&(identical(other.state, state) || other.state == state)&&(identical(other.eventJson, eventJson) || other.eventJson == eventJson)&&(identical(other.fetchedAt, fetchedAt) || other.fetchedAt == fetchedAt)&&(identical(other.shareReference, shareReference) || other.shareReference == shareReference));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,reference,state,eventJson,fetchedAt);
+int get hashCode => Object.hash(runtimeType,reference,state,eventJson,fetchedAt,shareReference);
 
 @override
 String toString() {
-  return 'PublicEventPreviewFfi(reference: $reference, state: $state, eventJson: $eventJson, fetchedAt: $fetchedAt)';
+  return 'PublicEventPreviewFfi(reference: $reference, state: $state, eventJson: $eventJson, fetchedAt: $fetchedAt, shareReference: $shareReference)';
 }
 
 
@@ -82677,7 +85576,7 @@ abstract mixin class _$PublicEventPreviewFfiCopyWith<$Res> implements $PublicEve
   factory _$PublicEventPreviewFfiCopyWith(_PublicEventPreviewFfi value, $Res Function(_PublicEventPreviewFfi) _then) = __$PublicEventPreviewFfiCopyWithImpl;
 @override @useResult
 $Res call({
- String reference, PublicEventPreviewStateFfi state, String? eventJson, int? fetchedAt
+ String reference, PublicEventPreviewStateFfi state, String? eventJson, int? fetchedAt, String? shareReference
 });
 
 
@@ -82694,13 +85593,14 @@ class __$PublicEventPreviewFfiCopyWithImpl<$Res>
 
 /// Create a copy of PublicEventPreviewFfi
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? reference = null,Object? state = null,Object? eventJson = freezed,Object? fetchedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? reference = null,Object? state = null,Object? eventJson = freezed,Object? fetchedAt = freezed,Object? shareReference = freezed,}) {
   return _then(_PublicEventPreviewFfi(
 reference: null == reference ? _self.reference : reference // ignore: cast_nullable_to_non_nullable
 as String,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
 as PublicEventPreviewStateFfi,eventJson: freezed == eventJson ? _self.eventJson : eventJson // ignore: cast_nullable_to_non_nullable
 as String?,fetchedAt: freezed == fetchedAt ? _self.fetchedAt : fetchedAt // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,shareReference: freezed == shareReference ? _self.shareReference : shareReference // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

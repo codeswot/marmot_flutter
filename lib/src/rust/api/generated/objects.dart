@@ -234,6 +234,15 @@ abstract class GroupStateSubscription implements RustOpaqueInterface {
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Marmot>>
 abstract class Marmot implements RustOpaqueInterface {
+  /// Release the staging of uploaded `attachments` this host will not admit, such as a
+  /// send cancelled after its upload returned or one refused for good. An attachment a
+  /// pending or engine-owned message already owns keeps its staging. Repeating it is safe.
+  Future<void> abandonUploadedMedia({
+    required String accountRef,
+    required String groupIdHex,
+    required List<MediaAttachmentReferenceFfi> attachments,
+  });
+
   Future<AppGroupRecordFfi> acceptGroupInvite({
     required String accountRef,
     required String groupIdHex,
@@ -1105,6 +1114,12 @@ abstract class Marmot implements RustOpaqueInterface {
     required String slotIdHex,
   });
 
+  /// Dismiss one durable expired-invitation observation locally by `custody_id`.
+  Future<void> dismissExpiredInvitation({
+    required String accountRef,
+    required String custodyId,
+  });
+
   /// Dismiss one notice once the user accepts that this history may be
   /// incomplete. Durable, and recorded as its own outcome, never as
   /// recovered history. Returns false for a stale id; `InvalidHex` for a
@@ -1254,6 +1269,13 @@ abstract class Marmot implements RustOpaqueInterface {
   Future<ExistingDirectConversationFfi?> existingDirectConversation({
     required String accountRef,
     required String peerAccountId,
+  });
+
+  /// List durable unresolved expired-invitation observations for `group_id_hex`,
+  /// or across all groups of the account when `group_id_hex` is `None`.
+  Future<List<AppExpiredInvitationFfi>> expiredInvitations({
+    required String accountRef,
+    String? groupIdHex,
   });
 
   /// Export the active account's private key as a password-encrypted NIP-49
@@ -1557,10 +1579,12 @@ abstract class Marmot implements RustOpaqueInterface {
     String? groupIdHex,
   });
 
-  /// Invite eligible accounts from `member_refs` and report each account's
-  /// resolution outcome. A nonempty request with no eligible account creates
-  /// no operation or Commit. Empty requests and native membership-edit
-  /// refusals remain errors.
+  /// Invite eligible accounts from `member_refs` atomically in a single Commit
+  /// and report each account's resolution outcome. A nonempty request with no
+  /// eligible account creates no operation or Commit. Empty requests, oversized
+  /// or mixed-limit invites, active-plan conflicts, and native membership-edit
+  /// refusals fail atomically; use [`Self::invite_members_with_plan`] for
+  /// durable size-driven batching and per-invitee execution failures.
   Future<InviteMembersResultFfi> inviteMembers({
     required String accountRef,
     required String groupIdHex,
@@ -1584,15 +1608,45 @@ abstract class Marmot implements RustOpaqueInterface {
     required List<String> initialAdminRefs,
   });
 
-  /// Invite `member_refs` and grant admin to `initial_admin_refs` in the
-  /// same invite commit. Each initial admin must be requested as an invitee;
-  /// only selected accounts receive the grant. Inspect ordered member outcomes
-  /// even when the optional operation is present.
+  /// Invite `member_refs` and grant admin to `initial_admin_refs` atomically
+  /// in one invite commit. Each initial admin must be requested as an invitee;
+  /// only selected accounts receive the grant. Use [`Self::invite_members_with_plan`]
+  /// for durable size-driven batching and per-invitee execution failures.
   Future<InviteMembersResultFfi> inviteMembersWithInitialAdmins({
     required String accountRef,
     required String groupIdHex,
     required List<String> memberRefs,
     required List<String> initialAdminRefs,
+  });
+
+  /// Invite `member_refs` (and promote `initial_admin_refs`), automatically
+  /// splitting into a durable SQLite-backed multi-batch invite plan when
+  /// relay limits, mixed target limits, or an already-active plan require it.
+  ///
+  /// Small invites whose single Commit and inline Welcomes fit relay limits
+  /// execute on the fast single-Commit path with `plan = None`. Larger,
+  /// mixed-limit, or queued invites return `plan = Some(...)` carrying the
+  /// durable `plan_id`, `held_reason`, and typed per-invitee statuses; poll
+  /// [`Self::invite_plan`] or [`Self::invite_plans`] to observe background
+  /// batch completion.
+  Future<InviteMembersWithPlanResultFfi> inviteMembersWithPlan({
+    required String accountRef,
+    required String groupIdHex,
+    required List<String> memberRefs,
+    required List<String> initialAdminRefs,
+  });
+
+  /// Read one durable batched invite plan by `plan_id`.
+  Future<AppInvitePlanFfi?> invitePlan({
+    required String accountRef,
+    required String planId,
+  });
+
+  /// List durable batched invite plans for `group_id_hex`, or all active
+  /// durable invite plans for the account when `group_id_hex` is `None`.
+  Future<List<AppInvitePlanFfi>> invitePlans({
+    required String accountRef,
+    String? groupIdHex,
   });
 
   /// Return whether `account_ref` currently follows `user_ref`, using the
@@ -2470,10 +2524,10 @@ abstract class Marmot implements RustOpaqueInterface {
   });
 
   /// Fetch one referenced event from relays when it is missing or stale,
-  /// then return its local state. An event-ID preview never refetches once
-  /// every relay answered the fetch that cached it; otherwise, and for
-  /// `naddr` previews, it refetches after 30 minutes. Calls within 30
-  /// seconds of a finished fetch for the same reference return local state.
+  /// then return its local state. An event-ID preview refetches after 30
+  /// minutes if relay coverage was incomplete or the preview predates
+  /// relay hint retention. `naddr` previews also refetch after 30 minutes.
+  /// Calls within 30 seconds of a finished fetch for the same reference return local state.
   /// A failed or empty fetch keeps prior content.
   Future<PublicEventPreviewFfi> resolvePublicEventPreview({
     required String accountRef,
@@ -2732,6 +2786,19 @@ abstract class Marmot implements RustOpaqueInterface {
     required MessageDraftRevisionFfi revision,
     required List<MediaAttachmentReferenceFfi> attachments,
     required String clientToken,
+  });
+
+  /// [`Marmot::send_prepared_media_with_client_token`] as a reply, with the reply tags and
+  /// target rule of [`Marmot::reply_to_message_with_client_token`]. A captured draft is
+  /// consumed only while that revision is current and replies to the same target.
+  Future<LocalSendAcceptanceFfi> sendPreparedMediaReplyWithClientToken({
+    required String accountRef,
+    required String groupIdHex,
+    required String targetMessageId,
+    required List<MediaAttachmentReferenceFfi> attachments,
+    String? caption,
+    required String clientToken,
+    MessageDraftRevisionFfi? consumingDraft,
   });
 
   /// Admit an immutable ordinary-media snapshot and consume only its unchanged captured draft.
@@ -3205,6 +3272,19 @@ abstract class Marmot implements RustOpaqueInterface {
     required ReportReasonFfi reason,
     required String explanation,
     required ModerationReportOriginFfi origin,
+  });
+
+  /// Durably admit a kind-9 message carrying ordered, uploaded attachments
+  /// and application tags under [`Marmot::send_tagged_media`]'s rules.
+  /// Preserve each reference's upload epoch identity. The original payload
+  /// and token recover the same local send identity after restart.
+  Future<LocalSendAcceptanceFfi> submitTaggedMedia({
+    required String accountRef,
+    required String groupIdHex,
+    required List<MediaAttachmentReferenceFfi> attachments,
+    String? caption,
+    required List<List<String>> tags,
+    required String clientToken,
   });
 
   /// Durably admit a kind-9 reply with application tags. MDK owns the reply's `e` and `q` tags.

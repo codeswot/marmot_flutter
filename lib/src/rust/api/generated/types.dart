@@ -19,7 +19,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
 part 'types.freezed.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`
 
 @freezed
 sealed class AccountAttachmentEntryFfi with _$AccountAttachmentEntryFfi {
@@ -355,6 +355,23 @@ sealed class AppBlobEndpointFfi with _$AppBlobEndpointFfi {
 }
 
 @freezed
+sealed class AppExpiredInvitationFfi with _$AppExpiredInvitationFfi {
+  const factory AppExpiredInvitationFfi({
+    required String custodyId,
+    required String groupIdHex,
+    required String inviteeAccountIdHex,
+    required String keyPackageEventIdHex,
+    String? commitIdHex,
+    required int targetEpoch,
+    required int leafIndex,
+    required bool isOwnDevice,
+    required int releasedAt,
+    required int availableUntil,
+    required int observedAt,
+  }) = _AppExpiredInvitationFfi;
+}
+
+@freezed
 sealed class AppGroupEncryptedMediaComponentFfi
     with _$AppGroupEncryptedMediaComponentFfi {
   const factory AppGroupEncryptedMediaComponentFfi({
@@ -394,6 +411,11 @@ enum AppGroupHydrationQuarantineReasonFfi {
   /// re-join cannot clear it, and the next account open restores the live
   /// state.
   rewindRestoreFailed,
+
+  /// Stored group uses an MLS ciphersuite not enabled in this runtime's
+  /// supported ciphersuites; reopening with that suite configured and
+  /// re-hydrating recovers the group.
+  unsupportedCiphersuite,
 }
 
 @freezed
@@ -471,6 +493,124 @@ sealed class AppGroupRecordFfi with _$AppGroupRecordFfi {
     String? viaWelcomeMessageIdHex,
   }) = _AppGroupRecordFfi;
 }
+
+@freezed
+sealed class AppInvitePlanBatchFfi with _$AppInvitePlanBatchFfi {
+  const factory AppInvitePlanBatchFfi({
+    required List<String> members,
+    required AppInviteTreeModeFfi treeMode,
+  }) = _AppInvitePlanBatchFfi;
+}
+
+@freezed
+sealed class AppInvitePlanFfi with _$AppInvitePlanFfi {
+  const factory AppInvitePlanFfi({
+    required String planId,
+    required String groupIdHex,
+    required AppInvitePlanSourceFfi source,
+    required AppInvitePlanStatusFfi status,
+    AppInvitePlanHoldReasonFfi? heldReason,
+    required int createdAtMs,
+    required int updatedAtMs,
+    required int nextAttemptAtMs,
+    required int retryAttempts,
+    required int directoryIncompleteAttempts,
+    required int nextBatchSeq,
+    AppInvitePlanInFlightFfi? inFlight,
+    required List<AppInvitePlanBatchFfi> pendingBatches,
+    String? terminalFailureKind,
+    required List<AppInvitePlanMemberFfi> members,
+  }) = _AppInvitePlanFfi;
+}
+
+enum AppInvitePlanHoldReasonFfi { groupCommitUndelivered, groupCatchingUp }
+
+@freezed
+sealed class AppInvitePlanInFlightFfi with _$AppInvitePlanInFlightFfi {
+  const factory AppInvitePlanInFlightFfi({
+    required int batchSeq,
+    required AppInvitePlanInFlightStateFfi state,
+    required AppInviteTreeModeFfi treeMode,
+    String? commitIdHex,
+    required List<String> members,
+    required List<String> initialAdmins,
+  }) = _AppInvitePlanInFlightFfi;
+}
+
+enum AppInvitePlanInFlightStateFfi { staging, publishing }
+
+@freezed
+sealed class AppInvitePlanMemberFailureFfi
+    with _$AppInvitePlanMemberFailureFfi {
+  const AppInvitePlanMemberFailureFfi._();
+
+  const factory AppInvitePlanMemberFailureFfi.missingKeyPackage() =
+      AppInvitePlanMemberFailureFfi_MissingKeyPackage;
+  const factory AppInvitePlanMemberFailureFfi.obsoleteKeyPackage() =
+      AppInvitePlanMemberFailureFfi_ObsoleteKeyPackage;
+  const factory AppInvitePlanMemberFailureFfi.invalidKeyPackage() =
+      AppInvitePlanMemberFailureFfi_InvalidKeyPackage;
+  const factory AppInvitePlanMemberFailureFfi.incompatibleKeyPackage() =
+      AppInvitePlanMemberFailureFfi_IncompatibleKeyPackage;
+  const factory AppInvitePlanMemberFailureFfi.missingInboxRoute() =
+      AppInvitePlanMemberFailureFfi_MissingInboxRoute;
+  const factory AppInvitePlanMemberFailureFfi.directoryLookupIncomplete() =
+      AppInvitePlanMemberFailureFfi_DirectoryLookupIncomplete;
+  const factory AppInvitePlanMemberFailureFfi.eventTooLarge({
+    required OversizedArtifactFfi artifact,
+    required EventSizeClassFfi sizeClass,
+  }) = AppInvitePlanMemberFailureFfi_EventTooLarge;
+  const factory AppInvitePlanMemberFailureFfi.notGroupAdmin() =
+      AppInvitePlanMemberFailureFfi_NotGroupAdmin;
+  const factory AppInvitePlanMemberFailureFfi.groupTerminal() =
+      AppInvitePlanMemberFailureFfi_GroupTerminal;
+  const factory AppInvitePlanMemberFailureFfi.groupUnavailable() =
+      AppInvitePlanMemberFailureFfi_GroupUnavailable;
+  const factory AppInvitePlanMemberFailureFfi.noUsableRelay() =
+      AppInvitePlanMemberFailureFfi_NoUsableRelay;
+  const factory AppInvitePlanMemberFailureFfi.missingRequiredCapabilities() =
+      AppInvitePlanMemberFailureFfi_MissingRequiredCapabilities;
+  const factory AppInvitePlanMemberFailureFfi.blobUploadFailed() =
+      AppInvitePlanMemberFailureFfi_BlobUploadFailed;
+  const factory AppInvitePlanMemberFailureFfi.stageFailed() =
+      AppInvitePlanMemberFailureFfi_StageFailed;
+}
+
+@freezed
+sealed class AppInvitePlanMemberFfi with _$AppInvitePlanMemberFfi {
+  const factory AppInvitePlanMemberFfi({
+    required int position,
+    required String accountIdHex,
+    required bool initialAdmin,
+    required AppInviteTreeModeFfi treeMode,
+    required AppInvitePlanMemberStatusFfi status,
+    required int updatedAtMs,
+  }) = _AppInvitePlanMemberFfi;
+}
+
+@freezed
+sealed class AppInvitePlanMemberStatusFfi with _$AppInvitePlanMemberStatusFfi {
+  const AppInvitePlanMemberStatusFfi._();
+
+  const factory AppInvitePlanMemberStatusFfi.pending() =
+      AppInvitePlanMemberStatusFfi_Pending;
+  const factory AppInvitePlanMemberStatusFfi.inFlight() =
+      AppInvitePlanMemberStatusFfi_InFlight;
+  const factory AppInvitePlanMemberStatusFfi.confirmed({
+    required String commitIdHex,
+  }) = AppInvitePlanMemberStatusFfi_Confirmed;
+  const factory AppInvitePlanMemberStatusFfi.alreadyMember() =
+      AppInvitePlanMemberStatusFfi_AlreadyMember;
+  const factory AppInvitePlanMemberStatusFfi.failed({
+    required AppInvitePlanMemberFailureFfi failure,
+  }) = AppInvitePlanMemberStatusFfi_Failed;
+}
+
+enum AppInvitePlanSourceFfi { invite, foundingCreate }
+
+enum AppInvitePlanStatusFfi { active, completed, completedWithFailures, failed }
+
+enum AppInviteTreeModeFfi { inline, reference }
 
 @freezed
 sealed class AppMessageRecordFfi with _$AppMessageRecordFfi {
@@ -3013,6 +3153,11 @@ enum InviteDeliveryProblemFfi {
   /// lookup of their inbox relay list failed (no relay answered in full or
   /// in time). MDK looks it up again at its next retry.
   inboxLookupFailed,
+
+  /// Every relay tried refused the Welcome because it did not meet the
+  /// relay's NIP-13 proof-of-work requirement (even after MDK's bounded PoW
+  /// retry).
+  proofOfWorkRequired,
 }
 
 @freezed
@@ -3074,6 +3219,15 @@ sealed class InviteMembersResultFfi with _$InviteMembersResultFfi {
     SendSummaryFfi? summary,
     required List<MemberResolutionOutcomeFfi> memberOutcomes,
   }) = _InviteMembersResultFfi;
+}
+
+@freezed
+sealed class InviteMembersWithPlanResultFfi
+    with _$InviteMembersWithPlanResultFfi {
+  const factory InviteMembersWithPlanResultFfi({
+    required InviteMembersResultFfi invite,
+    AppInvitePlanFfi? plan,
+  }) = _InviteMembersWithPlanResultFfi;
 }
 
 /// How the Welcome's inbox relays answered, as counts, never names: `total`
@@ -3872,6 +4026,8 @@ sealed class MarmotKitError with _$MarmotKitError implements FrbException {
   /// MDK may send to none of the group's relays; nothing was sent. Do not
   /// offer a retry: it fails the same way while those relays stay.
   const factory MarmotKitError.noUsableRelay() = MarmotKitError_NoUsableRelay;
+  const factory MarmotKitError.ratchetTreeBlobUploadFailed() =
+      MarmotKitError_RatchetTreeBlobUploadFailed;
 
   /// No current kind-3 event was found on the account's known outbox/default
   /// relays. Retrying after directory/relay recovery is safe; publishing from
@@ -5336,6 +5492,7 @@ sealed class PublicEventPreviewFfi with _$PublicEventPreviewFfi {
     required PublicEventPreviewStateFfi state,
     String? eventJson,
     int? fetchedAt,
+    @Default(null) String? shareReference,
   }) = _PublicEventPreviewFfi;
 }
 
