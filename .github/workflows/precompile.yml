@@ -99,7 +99,7 @@ jobs:
       - uses: ./.github/actions/setup-odin # zizmor: ignore[self-repository] actionlint doesn't know `$/` yet
       # flutter-action has no linux arm64 SDK, so non-Windows jobs only need a Dart on PATH
       # (run_build_tool.sh falls back to `dart` when FLUTTER_ROOT is unset). Windows needs FLUTTER_ROOT for the .cmd.
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
         if: runner.os != 'Windows'
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         if: runner.os == 'Windows'
@@ -199,7 +199,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
       - name: Release tag
         id: tag
         run: |
